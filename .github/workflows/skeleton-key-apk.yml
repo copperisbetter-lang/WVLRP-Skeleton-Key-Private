@@ -22,25 +22,28 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          XAPK="$(find . -maxdepth 2 -type f \( -iname '*.xapk' -o -iname '*HUNTVISION*' \) | head -1)"
-          test -n "$XAPK" || { echo "::error::No Huntvision XAPK found in repository"; find . -maxdepth 2 -type f -printf '%p\n'; exit 2; }
-          echo "Using Huntvision package: $XAPK"
-          rm -rf build/huntvision-xapk build/huntvision-arm
-          mkdir -p build/huntvision-xapk build/huntvision-arm app/src/main/jniLibs/arm64-v8a
-          unzip -q "$XAPK" -d build/huntvision-xapk
-          ARM_APK="$(find build/huntvision-xapk -type f -iname '*arm64*apk' | head -1)"
-          test -n "$ARM_APK" || { echo "::error::arm64 split APK not found"; find build/huntvision-xapk -type f -printf '%p\n'; exit 3; }
-          echo "Using arm64 APK: $ARM_APK"
-          unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
-          SRC="build/huntvision-arm/lib/arm64-v8a"
-          for f in \
-            libc++_shared.so libfaac.so libavformat.so libavcodec.so libswscale.so \
-            libswresample.so libavutil.so libopenal.so libopenal_aec.so libmp4v2.so \
-            libcrypto.so libssl.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so libIvyIoSdkJni.so
-          do
-            test -f "$SRC/$f" || { echo "::error::Missing native dependency $f"; ls -1 "$SRC" || true; exit 4; }
-            cp "$SRC/$f" app/src/main/jniLibs/arm64-v8a/
-          done
+          PAYLOAD="$(find . -maxdepth 2 -type f \( -iname '*Huntvision*NativePayload*.zip' -o -iname '*.xapk' -o -iname '*HUNTVISION*' \) | head -1)"
+          test -n "$PAYLOAD" || { echo "::error::No Huntvision payload found"; exit 2; }
+          echo "Using Huntvision payload: $PAYLOAD"
+          rm -rf build/huntvision-payload
+          mkdir -p build/huntvision-payload app/src/main/jniLibs/arm64-v8a
+          unzip -q "$PAYLOAD" -d build/huntvision-payload
+
+          SRC="$(find build/huntvision-payload -type d -name 'arm64-v8a' | head -1)"
+          if [ -z "$SRC" ]; then
+            ARM_APK="$(find build/huntvision-payload -type f -iname '*arm64*apk' | head -1)"
+            test -n "$ARM_APK" || { echo "::error::Neither arm64-v8a payload nor arm64 split APK found"; find build/huntvision-payload -type f -printf '%p\n'; exit 3; }
+            mkdir -p build/huntvision-arm
+            unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
+            SRC="build/huntvision-arm/lib/arm64-v8a"
+          fi
+
+          echo "Native library source: $SRC"
+          cp "$SRC"/*.so app/src/main/jniLibs/arm64-v8a/
+          test -f app/src/main/jniLibs/arm64-v8a/libp2pJni.so || { echo "::error::libp2pJni.so missing"; exit 4; }
+          test -f app/src/main/jniLibs/arm64-v8a/libIOTCAPIs.so || { echo "::error::libIOTCAPIs.so missing"; exit 4; }
+          test -f app/src/main/jniLibs/arm64-v8a/libRDTAPIs.so || { echo "::error::libRDTAPIs.so missing"; exit 4; }
+          test -f app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so || { echo "::error::libIvyIoSdkJni.so missing"; exit 4; }
           echo "Packaged Huntvision native SDK:"
           ls -lh app/src/main/jniLibs/arm64-v8a/
 
