@@ -18,28 +18,34 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Extract Huntvision arm64 SDK
+      - name: Fetch complete Huntvision arm64 runtime
         shell: bash
         run: |
           set -euo pipefail
-          PAYLOAD="$(find . -maxdepth 2 -type f \( -iname '*Huntvision*NativePayload*.zip' -o -iname '*.xapk' -o -iname '*HUNTVISION*' \) | head -1)"
-          test -n "$PAYLOAD" || { echo "::error::No Huntvision payload found"; exit 2; }
-          echo "Using Huntvision payload: $PAYLOAD"
-          rm -rf build/huntvision-payload
-          mkdir -p build/huntvision-payload app/src/main/jniLibs/arm64-v8a
-          unzip -q "$PAYLOAD" -d build/huntvision-payload
-          SRC="$(find build/huntvision-payload -type d -name 'arm64-v8a' | head -1)"
-          if [ -z "$SRC" ]; then
-            ARM_APK="$(find build/huntvision-payload -type f -iname '*arm64*apk' | head -1)"
-            test -n "$ARM_APK" || { echo "::error::Neither arm64-v8a payload nor arm64 split APK found"; find build/huntvision-payload -type f -printf '%p\n'; exit 3; }
-            mkdir -p build/huntvision-arm
-            unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
-            SRC="build/huntvision-arm/lib/arm64-v8a"
-          fi
-          cp "$SRC"/*.so app/src/main/jniLibs/arm64-v8a/
-          for f in libp2pJni.so libIOTCAPIs.so libRDTAPIs.so libIvyIoSdkJni.so; do
-            test -f "app/src/main/jniLibs/arm64-v8a/$f" || { echo "::error::$f missing"; exit 4; }
+          rm -rf build/huntvision-full app/src/main/jniLibs/arm64-v8a
+          mkdir -p build/huntvision-full app/src/main/jniLibs/arm64-v8a
+
+          echo "Downloading current official-package mirror for com.huntivison.huntivison..."
+          curl -L --fail --retry 3 --retry-delay 3 \
+            -A "Mozilla/5.0" \
+            -o build/HUNTVISION.xapk \
+            "https://d.apkpure.net/b/XAPK/com.huntivison.huntivison?version=latest"
+
+          unzip -q build/HUNTVISION.xapk -d build/huntvision-full
+          ARM_APK="$(find build/huntvision-full -maxdepth 2 -type f -name 'config.arm64_v8a.apk' | head -1)"
+          test -n "$ARM_APK" || { echo "::error::arm64 Huntvision split not found"; find build/huntvision-full -maxdepth 2 -type f; exit 3; }
+
+          mkdir -p build/huntvision-arm
+          unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
+          cp build/huntvision-arm/lib/arm64-v8a/*.so app/src/main/jniLibs/arm64-v8a/
+
+          for f in libIvyIoSdkJni.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so \
+                   libc++_shared.so libfaac.so libavformat.so libavcodec.so libswscale.so \
+                   libswresample.so libavutil.so libopenal.so libopenal_aec.so libmp4v2.so \
+                   libcrypto.so libssl.so; do
+            test -f "app/src/main/jniLibs/arm64-v8a/$f" || { echo "::error::Required Huntvision runtime $f missing"; exit 4; }
           done
+          echo "Complete Huntvision runtime packaged:"
           ls -lh app/src/main/jniLibs/arm64-v8a/
 
       - name: Inspect Huntvision JNI ABI
