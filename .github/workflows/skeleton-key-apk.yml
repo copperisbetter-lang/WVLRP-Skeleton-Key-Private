@@ -22,13 +22,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          XAPK="vendor/HUNTVISION.xapk"
-          test -f "$XAPK" || { echo "::error::Missing $XAPK"; exit 2; }
+          XAPK="$(find . -maxdepth 2 -type f \( -iname '*.xapk' -o -iname '*HUNTVISION*' \) | head -1)"
+          test -n "$XAPK" || { echo "::error::No Huntvision XAPK found in repository"; find . -maxdepth 2 -type f -printf '%p\n'; exit 2; }
+          echo "Using Huntvision package: $XAPK"
           rm -rf build/huntvision-xapk build/huntvision-arm
           mkdir -p build/huntvision-xapk build/huntvision-arm app/src/main/jniLibs/arm64-v8a
           unzip -q "$XAPK" -d build/huntvision-xapk
-          ARM_APK="$(find build/huntvision-xapk -maxdepth 1 -type f -iname '*arm64*apk' | head -1)"
-          test -n "$ARM_APK" || { echo "::error::arm64 split APK not found"; exit 3; }
+          ARM_APK="$(find build/huntvision-xapk -type f -iname '*arm64*apk' | head -1)"
+          test -n "$ARM_APK" || { echo "::error::arm64 split APK not found"; find build/huntvision-xapk -type f -printf '%p\n'; exit 3; }
+          echo "Using arm64 APK: $ARM_APK"
           unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
           SRC="build/huntvision-arm/lib/arm64-v8a"
           for f in \
@@ -36,7 +38,7 @@ jobs:
             libswresample.so libavutil.so libopenal.so libopenal_aec.so libmp4v2.so \
             libcrypto.so libssl.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so libIvyIoSdkJni.so
           do
-            test -f "$SRC/$f" || { echo "::error::Missing native dependency $f"; exit 4; }
+            test -f "$SRC/$f" || { echo "::error::Missing native dependency $f"; ls -1 "$SRC" || true; exit 4; }
             cp "$SRC/$f" app/src/main/jniLibs/arm64-v8a/
           done
           echo "Packaged Huntvision native SDK:"
