@@ -58,6 +58,16 @@ jobs:
           echo "===== HUNTVISION JNI REPORT ====="
           cat "$OUT"
 
+      - name: Focus discovery symbols
+        shell: bash
+        run: |
+          set -euo pipefail
+          SO=app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so
+          echo "===== DISCOVERY JNI EXPORTS ====="
+          readelf -Ws "$SO" | grep 'Java_com_ivyio_sdk_IvyIoSdkJni_' | grep -Ei 'discover|init|create|getDevice|getConnection|login|openVideo' || true
+          echo "===== DISCOVERY NATIVE EXPORTS ====="
+          readelf -Ws "$SO" | grep -E 'IVY_.*Discovery|IVY_.*Login|IVY_.*Device|IVY_.*Connection' || true
+
       - uses: actions/upload-artifact@v4
         with:
           name: Huntvision-JNI-ABI-Report
