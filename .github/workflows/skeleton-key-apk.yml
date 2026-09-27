@@ -28,7 +28,6 @@ jobs:
           rm -rf build/huntvision-payload
           mkdir -p build/huntvision-payload app/src/main/jniLibs/arm64-v8a
           unzip -q "$PAYLOAD" -d build/huntvision-payload
-
           SRC="$(find build/huntvision-payload -type d -name 'arm64-v8a' | head -1)"
           if [ -z "$SRC" ]; then
             ARM_APK="$(find build/huntvision-payload -type f -iname '*arm64*apk' | head -1)"
@@ -37,15 +36,32 @@ jobs:
             unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
             SRC="build/huntvision-arm/lib/arm64-v8a"
           fi
-
-          echo "Native library source: $SRC"
           cp "$SRC"/*.so app/src/main/jniLibs/arm64-v8a/
-          test -f app/src/main/jniLibs/arm64-v8a/libp2pJni.so || { echo "::error::libp2pJni.so missing"; exit 4; }
-          test -f app/src/main/jniLibs/arm64-v8a/libIOTCAPIs.so || { echo "::error::libIOTCAPIs.so missing"; exit 4; }
-          test -f app/src/main/jniLibs/arm64-v8a/libRDTAPIs.so || { echo "::error::libRDTAPIs.so missing"; exit 4; }
-          test -f app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so || { echo "::error::libIvyIoSdkJni.so missing"; exit 4; }
-          echo "Packaged Huntvision native SDK:"
+          for f in libp2pJni.so libIOTCAPIs.so libRDTAPIs.so libIvyIoSdkJni.so; do
+            test -f "app/src/main/jniLibs/arm64-v8a/$f" || { echo "::error::$f missing"; exit 4; }
+          done
           ls -lh app/src/main/jniLibs/arm64-v8a/
+
+      - name: Inspect Huntvision JNI ABI
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/huntvision-abi
+          OUT=build/huntvision-abi/huntvision-jni-report.txt
+          : > "$OUT"
+          for f in app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so app/src/main/jniLibs/arm64-v8a/libp2pJni.so app/src/main/jniLibs/arm64-v8a/libIOTCAPIs.so app/src/main/jniLibs/arm64-v8a/libRDTAPIs.so; do
+            echo "===== $f : exported symbols =====" >> "$OUT"
+            readelf -Ws "$f" 2>/dev/null | grep -E 'JNI_OnLoad|Java_|IOTC_|RDT_|Discovery|discovery|Search|search|Login|login|Video|video|PTZ|ptz' >> "$OUT" || true
+            echo "===== $f : useful strings =====" >> "$OUT"
+            strings -a "$f" | grep -Ei 'com/ivyio|IvyIo|discovery|discover|device.?info|uid|p2p|iotc|rdt|login|openVideo|ptz' | sort -u | head -1200 >> "$OUT" || true
+          done
+          echo "===== HUNTVISION JNI REPORT ====="
+          cat "$OUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Huntvision-JNI-ABI-Report
+          path: build/huntvision-abi/huntvision-jni-report.txt
 
       - name: Build APK
         run: gradle :app:assembleDebug --stacktrace
