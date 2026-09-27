@@ -1,12 +1,10 @@
-name: Build Skeleton Key APK
-# retrigger clean C31W build after compile fix
+name: Build Private Huntvision Skeleton Key APK
+
 on:
   push:
-    branches: [main, master]
-    paths:
-      - '**'
-      - '.github/workflows/skeleton-key-apk.yml'
+    branches: [main]
   workflow_dispatch:
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -19,9 +17,35 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+
+      - name: Extract Huntvision arm64 SDK
+        shell: bash
+        run: |
+          set -euo pipefail
+          XAPK="vendor/HUNTVISION.xapk"
+          test -f "$XAPK" || { echo "::error::Missing $XAPK"; exit 2; }
+          rm -rf build/huntvision-xapk build/huntvision-arm
+          mkdir -p build/huntvision-xapk build/huntvision-arm app/src/main/jniLibs/arm64-v8a
+          unzip -q "$XAPK" -d build/huntvision-xapk
+          ARM_APK="$(find build/huntvision-xapk -maxdepth 1 -type f -iname '*arm64*apk' | head -1)"
+          test -n "$ARM_APK" || { echo "::error::arm64 split APK not found"; exit 3; }
+          unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
+          SRC="build/huntvision-arm/lib/arm64-v8a"
+          for f in \
+            libc++_shared.so libfaac.so libavformat.so libavcodec.so libswscale.so \
+            libswresample.so libavutil.so libopenal.so libopenal_aec.so libmp4v2.so \
+            libcrypto.so libssl.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so libIvyIoSdkJni.so
+          do
+            test -f "$SRC/$f" || { echo "::error::Missing native dependency $f"; exit 4; }
+            cp "$SRC/$f" app/src/main/jniLibs/arm64-v8a/
+          done
+          echo "Packaged Huntvision native SDK:"
+          ls -lh app/src/main/jniLibs/arm64-v8a/
+
       - name: Build APK
-                run: gradle :app:assembleDebug --stacktrace
+        run: gradle :app:assembleDebug --stacktrace
+
       - uses: actions/upload-artifact@v4
         with:
-          name: Skeleton-Key-APK
+          name: Skeleton-Key-Huntvision-APK
           path: app/build/outputs/apk/debug/app-debug.apk
