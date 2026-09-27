@@ -68,6 +68,26 @@ jobs:
           echo "===== DISCOVERY NATIVE EXPORTS ====="
           readelf -Ws "$SO" | grep -E 'IVY_.*Discovery|IVY_.*Login|IVY_.*Device|IVY_.*Connection' || true
 
+      - name: Decode Huntvision discovery JNI
+        shell: bash
+        run: |
+          set -euo pipefail
+          SO=app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so
+          OUT=build/huntvision-abi/discovery-jni-decode.txt
+          : > "$OUT"
+          for sym in Java_com_ivyio_sdk_IvyIoSdkJni_init Java_com_ivyio_sdk_IvyIoSdkJni_discovery Java_com_ivyio_sdk_IvyIoSdkJni_restartDiscovery Java_com_ivyio_sdk_IvyIoSdkJni_stopDiscovery Java_com_ivyio_sdk_IvyIoSdkJni_getDiscoveryState; do
+            echo "===== $sym =====" >> "$OUT"
+            llvm-objdump -d --demangle --disassemble-symbols="$sym" "$SO" >> "$OUT" 2>&1 || objdump -d -C --disassemble="$sym" "$SO" >> "$OUT" 2>&1 || true
+          done
+          echo "===== JNI/DESCRIPTOR STRINGS =====" >> "$OUT"
+          strings -a "$SO" | grep -E '^\(|\)I$|\)V$|\)Z$|Lcom/ivyio|Discovery|discovery' >> "$OUT" || true
+          cat "$OUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Huntvision-Discovery-JNI-Decode
+          path: build/huntvision-abi/discovery-jni-decode.txt
+
       - uses: actions/upload-artifact@v4
         with:
           name: Huntvision-JNI-ABI-Report
