@@ -29,7 +29,7 @@ class MainActivity : Activity() {
             setOnLongClickListener { copyReport(); true }
         }
         output.setOnLongClickListener { copyReport(); true }
-        log("Skeleton Key Pathway v12")
+        log("Skeleton Key Pathway v13")
         log("Tap SCAN. Long-press the button or report to COPY ALL.")
         log("Diagnostics are limited to devices visible from this phone's network.\n")
     }
