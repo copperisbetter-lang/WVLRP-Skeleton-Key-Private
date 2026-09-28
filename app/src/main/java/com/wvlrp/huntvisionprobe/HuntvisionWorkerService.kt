@@ -53,25 +53,22 @@ class HuntvisionWorkerService : Service() {
         try { send("DISCOVERY STATE: ${sdk.getDiscoveryState()}") }
         catch (t: Throwable) { send("STATE JAVA ERROR: ${t.javaClass.simpleName}: ${t.message}") }
 
-        var usable = nodes.take(count.coerceIn(0, nodes.size)).filter { it.hasIdentity() }
+        var usable = nodes.filter { it.hasIdentity() }
         if (usable.isEmpty()) {
-            send("No nodes first pass.")
-            send("STAGE 5: sdk.restartDiscovery()")
-            try { send("RESTART RETURN: ${sdk.restartDiscovery()}") }
-            catch (t: Throwable) { send("RESTART JAVA ERROR: ${t.javaClass.simpleName}: ${t.message}") }
-            Thread.sleep(1800)
-            send("STAGE 6: second sdk.discovery()")
-            val second = try { sdk.discovery(nodes) } catch (t: Throwable) {
-                send("SECOND DISCOVERY JAVA ERROR: ${t.javaClass.simpleName}: ${t.message}", true); stopSelf(); return
+            send("STAGE 5: waiting for asynchronous discovery results")
+            for (second in 1..6) {
+                Thread.sleep(750)
+                val state = runCatching { sdk.getDiscoveryState() }.getOrNull()
+                usable = nodes.filter { it.hasIdentity() }
+                send("WAIT ${second * 750}ms: state=$state nodes=${usable.size}")
+                if (usable.isNotEmpty()) break
             }
-            send("SECOND DISCOVERY COUNT: $second")
-            usable = nodes.take(second.coerceIn(0, nodes.size)).filter { it.hasIdentity() }
         }
 
         if (usable.isEmpty()) send("No Huntvision discovery nodes returned.")
         usable.forEachIndexed { i, n -> dump(i + 1, n) }
 
-        send("STAGE 7: sdk.stopDiscovery()")
+        send("STAGE 6: sdk.stopDiscovery()")
         runCatching { sdk.stopDiscovery() }
         send("=== PATHWAY COMPLETE ===\nLAN discovery -> DiscoveryNode -> UID/device ID -> Ivy/TUTK P2P identity\nLong-press to COPY ALL.", true)
         stopSelf()
