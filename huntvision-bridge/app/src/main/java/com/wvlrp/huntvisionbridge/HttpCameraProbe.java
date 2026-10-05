@@ -16,10 +16,10 @@ final class HttpCameraProbe {
     }
 
     static boolean probe(CameraInfo c, String user, String pass) {
-        int[] candidates = c.webPort > 0 ? new int[]{c.webPort, 88, 80, 8080} : new int[]{88, 80, 8080};
+        int[] candidates = c.webPort > 0 ? new int[]{c.webPort, 8888, 88, 80, 8080} : new int[]{8888, 88, 80, 8080};
         for (int port : candidates) {
             try {
-                String xml = get("http://" + c.ip + ":" + port + "/cgi-bin/CGIProxy.fcgi?cmd=getPortInfo", 1300);
+                String xml = get("http://" + c.ip + ":" + port + "/cgi-bin/CGIProxy.fcgi?cmd=getPortInfo&usr=" + enc(user) + "&pwd=" + enc(pass), 1600);
                 if (xml != null && (xml.contains("<webPort>") || xml.contains("<mediaPort>") || xml.contains("<onvifPort>"))) {
                     c.discovery = c.discovery.isEmpty() ? "Foscam/Huntvision CGI" : c.discovery + " + CGI";
                     c.webPort = intTag(xml, "webPort", port);
