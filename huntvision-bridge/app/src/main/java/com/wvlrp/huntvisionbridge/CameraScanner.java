@@ -29,6 +29,12 @@ final class CameraScanner {
 
     static List<CameraInfo> scan(Context context, String user, String pass, Progress progress) {
         Map<String, CameraInfo> found = new ConcurrentHashMap<>();
+        for (CameraInfo nativeCam : IvyDiscovery.find(progress)) {
+            String key = nativeCam.ip != null && !nativeCam.ip.isEmpty()
+                    ? nativeCam.ip
+                    : "ivy:" + nativeCam.uid + ":" + nativeCam.mac;
+            found.putIfAbsent(key, nativeCam);
+        }
         progress.onProgress("Listening for ONVIF / camera discovery…");
         wsDiscovery(context, found);
 
