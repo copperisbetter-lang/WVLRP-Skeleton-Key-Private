@@ -2,7 +2,10 @@ name: Build Private Huntvision Skeleton Key APK
 
 on:
   push:
-    branches: [main]
+    branches: [main, huntvision-rtsp-bridge]
+    paths:
+      - 'app/**'
+      - '.github/workflows/skeleton-key-apk.yml'
   workflow_dispatch:
 
 jobs:
@@ -18,93 +21,48 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: Fetch complete Huntvision arm64 runtime
+      - name: Fetch Huntvision 2.x arm64 runtime
         shell: bash
         run: |
           set -euo pipefail
-          rm -rf build/huntvision-full app/src/main/jniLibs/arm64-v8a
-          mkdir -p build/huntvision-full app/src/main/jniLibs/arm64-v8a
+          rm -rf build/huntvision-full build/huntvision-arm app/src/main/jniLibs/arm64-v8a
+          mkdir -p build/huntvision-full app/src/main/jniLibs/arm64-v8a app/src/main/assets
 
-          echo "Downloading current official-package mirror for com.huntivison.huntivison..."
-          curl -L --fail --retry 3 --retry-delay 3 \
-            -A "Mozilla/5.0" \
-            -o build/HUNTVISION.xapk \
-            "https://d.apkpure.net/b/XAPK/com.huntivison.huntivison?version=latest"
+          curl -L --fail --retry 3 --retry-delay 3             -A "Mozilla/5.0"             -o build/HUNTVISION.xapk             "https://d.apkpure.net/b/XAPK/com.huntivison.huntivison?version=latest"
 
           unzip -q build/HUNTVISION.xapk -d build/huntvision-full
           ARM_APK="$(find build/huntvision-full -maxdepth 2 -type f -name 'config.arm64_v8a.apk' | head -1)"
-          test -n "$ARM_APK" || { echo "::error::arm64 Huntvision split not found"; find build/huntvision-full -maxdepth 2 -type f; exit 3; }
+          BASE_APK="$(find build/huntvision-full -maxdepth 2 -type f -name 'com.huntivison.huntivison.apk' | head -1)"
+          test -n "$ARM_APK" || { echo "::error::arm64 Huntvision split not found"; exit 3; }
+          test -n "$BASE_APK" || { echo "::error::Huntvision base APK not found"; exit 3; }
 
-          mkdir -p build/huntvision-arm
+          mkdir -p build/huntvision-arm build/huntvision-base
           unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
           cp build/huntvision-arm/lib/arm64-v8a/*.so app/src/main/jniLibs/arm64-v8a/
+          unzip -q "$BASE_APK" -d build/huntvision-base
+          for f in foscam.security setting.security security-iot-mqtt.client.p12; do
+            if [ -f "build/huntvision-base/assets/$f" ]; then cp "build/huntvision-base/assets/$f" app/src/main/assets/; fi
+          done
 
-          for f in libIvyIoSdkJni.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so \
-                   libc++_shared.so libfaac.so libavformat.so libavcodec.so libswscale.so \
-                   libswresample.so libavutil.so libopenal.so libopenal_aec.so libmp4v2.so \
-                   libcrypto.so libssl.so; do
+          for f in libIvyIoSdkJni.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so                    libc++_shared.so libfaac.so libavformat.so libavcodec.so libswscale.so                    libswresample.so libavutil.so libopenal.so libopenal_aec.so libmp4v2.so                    libcrypto.so libssl.so; do
             test -f "app/src/main/jniLibs/arm64-v8a/$f" || { echo "::error::Required Huntvision runtime $f missing"; exit 4; }
           done
-          echo "Complete Huntvision runtime packaged:"
-          ls -lh app/src/main/jniLibs/arm64-v8a/
+          echo "Huntvision runtime ready: $(ls app/src/main/jniLibs/arm64-v8a/*.so | wc -l) native libraries"
 
-      - name: Inspect Huntvision JNI ABI
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p build/huntvision-abi
-          OUT=build/huntvision-abi/huntvision-jni-report.txt
-          : > "$OUT"
-          for f in app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so app/src/main/jniLibs/arm64-v8a/libp2pJni.so app/src/main/jniLibs/arm64-v8a/libIOTCAPIs.so app/src/main/jniLibs/arm64-v8a/libRDTAPIs.so; do
-            echo "===== $f : exported symbols =====" >> "$OUT"
-            readelf -Ws "$f" 2>/dev/null | grep -E 'JNI_OnLoad|Java_|IOTC_|RDT_|Discovery|discovery|Search|search|Login|login|Video|video|PTZ|ptz' >> "$OUT" || true
-            echo "===== $f : useful strings =====" >> "$OUT"
-            strings -a "$f" | grep -Ei 'com/ivyio|IvyIo|discovery|discover|device.?info|uid|p2p|iotc|rdt|login|openVideo|ptz' | sort -u | head -1200 >> "$OUT" || true
-          done
-          echo "===== HUNTVISION JNI REPORT ====="
-          cat "$OUT"
-
-      - name: Focus discovery symbols
+      - name: Verify recovered JNI entry points
         shell: bash
         run: |
           set -euo pipefail
           SO=app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so
-          echo "===== DISCOVERY JNI EXPORTS ====="
-          readelf -Ws "$SO" | grep 'Java_com_ivyio_sdk_IvyIoSdkJni_' | grep -Ei 'discover|init|create|getDevice|getConnection|login|openVideo' || true
-          echo "===== DISCOVERY NATIVE EXPORTS ====="
-          readelf -Ws "$SO" | grep -E 'IVY_.*Discovery|IVY_.*Login|IVY_.*Device|IVY_.*Connection' || true
-
-      - name: Decode Huntvision discovery JNI
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq binutils-aarch64-linux-gnu
-          SO=app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so
-          OUT=build/huntvision-abi/discovery-jni-decode.txt
-          : > "$OUT"
-          for sym in Java_com_ivyio_sdk_IvyIoSdkJni_init Java_com_ivyio_sdk_IvyIoSdkJni_discovery Java_com_ivyio_sdk_IvyIoSdkJni_restartDiscovery Java_com_ivyio_sdk_IvyIoSdkJni_stopDiscovery Java_com_ivyio_sdk_IvyIoSdkJni_getDiscoveryState; do
-            echo "===== $sym =====" >> "$OUT"
-            aarch64-linux-gnu-objdump -d -C --disassemble="$sym" "$SO" >> "$OUT" 2>&1 || true
+          for sym in             Java_com_ivyio_sdk_IvyIoSdkJni_init             Java_com_ivyio_sdk_IvyIoSdkJni_createEx             Java_com_ivyio_sdk_IvyIoSdkJni_login             Java_com_ivyio_sdk_IvyIoSdkJni_openVideo             Java_com_ivyio_sdk_IvyIoSdkJni_getStreamData; do
+            readelf -Ws "$SO" | grep -q "$sym" || { echo "::error::Missing JNI export $sym"; exit 5; }
           done
-          echo "===== JNI/DESCRIPTOR STRINGS =====" >> "$OUT"
-          strings -a "$SO" | grep -E '^\(|\)I$|\)V$|\)Z$|Lcom/ivyio|Discovery|discovery' >> "$OUT" || true
-          cat "$OUT"
 
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Huntvision-Discovery-JNI-Decode
-          path: build/huntvision-abi/discovery-jni-decode.txt
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Huntvision-JNI-ABI-Report
-          path: build/huntvision-abi/huntvision-jni-report.txt
-
-      - name: Build APK
+      - name: Build v15 live-decoder APK
         run: gradle :app:assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: Skeleton-Key-Huntvision-APK
+          name: WVLRP-Huntvision-Live-Decoder-v15
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
