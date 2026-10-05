@@ -56,7 +56,7 @@ final class CameraScanner {
             progress.onProgress("Checking " + c.ip + " (" + i + "/" + candidates.size() + ")…");
             boolean cgi = HttpCameraProbe.probe(c, user, pass);
             boolean onvif = OnvifProbe.probe(c, user, pass);
-            if (!cgi && !onvif && !c.discovery.contains("WS-Discovery")) continue;
+            if (!cgi && !onvif && !c.discovery.contains("WS-Discovery") && !c.discovery.contains("Huntvision")) continue;
             verifyRtsp(c, user, pass);
             cameras.add(c);
         }
@@ -69,7 +69,7 @@ final class CameraScanner {
             final String ip = prefix + n;
             if (ip.equals(local)) continue;
             pool.submit(() -> {
-                int[] ports = {80, 88, 443, 554, 888, 8080};
+                int[] ports = {80, 88, 443, 554, 888, 8080, 8888};
                 CameraInfo c = null;
                 for (int p : ports) {
                     if (open(ip, p, 180)) {
@@ -191,6 +191,7 @@ final class CameraScanner {
         if (c.mediaPort > 0) ports.add(c.mediaPort);
         if (c.webPort > 0) ports.add(c.webPort);
         if (c.openPorts.contains(554)) ports.add(554);
+        if (c.openPorts.contains(8888)) ports.add(8888);
         ports.add(554);
         if (c.onvifStreamUris.isEmpty()) {
             outer:
