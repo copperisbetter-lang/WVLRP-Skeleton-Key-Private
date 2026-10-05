@@ -34,7 +34,7 @@ final class NetUtil {
 
     static boolean isPrivateIpv4(String ip) {
         if (ip == null) return false;
-        return ip.startsWith("10.") || ip.startsWith("192.168.") || ip.matches("172\.(1[6-9]|2[0-9]|3[0-1])\..*");
+        return ip.startsWith("10.") || ip.startsWith("192.168.") || ip.matches("172\\.(1[6-9]|2[0-9]|3[0-1])\\..*");
     }
 
     static String utcNow() {
@@ -53,6 +53,6 @@ final class NetUtil {
 
     static String xmlEscape(String s) {
         if (s == null) return "";
-        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace(""", "&quot;").replace("'", "&apos;");
+        return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("\"", "&quot;").replace("'", "&apos;");
     }
 }
