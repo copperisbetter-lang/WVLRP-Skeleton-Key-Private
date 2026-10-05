@@ -3,6 +3,7 @@ name: Build Huntvision Bridge
 on:
   push:
     branches:
+      - main
       - huntvision-rtsp-bridge
     paths:
       - 'huntvision-bridge/**'
