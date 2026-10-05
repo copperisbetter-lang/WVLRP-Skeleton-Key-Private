@@ -29,12 +29,39 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Apply v0.2 Huntvision compatibility patch
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("huntvision-bridge/app/src/main/java/com/wvlrp/huntvisionbridge/CameraScanner.java")
+          s = p.read_text()
+          s = s.replace("{80, 88, 443, 554, 888, 8080}", "{80, 88, 443, 554, 888, 8080, 8888}")
+          s = s.replace('if (!cgi && !onvif && !c.discovery.contains("WS-Discovery")) continue;',
+                        'boolean hv = c.openPorts.contains(8888);\n            if (!cgi && !onvif && !hv && !c.discovery.contains("WS-Discovery")) continue;')
+          s = s.replace("if (c.openPorts.contains(554)) ports.add(554);",
+                        "if (c.openPorts.contains(554)) ports.add(554);\n        if (c.openPorts.contains(8888)) ports.add(8888);")
+          p.write_text(s)
+
+          p = Path("huntvision-bridge/app/src/main/java/com/wvlrp/huntvisionbridge/HttpCameraProbe.java")
+          s = p.read_text()
+          s = s.replace("new int[]{c.webPort, 88, 80, 8080}", "new int[]{c.webPort, 8888, 88, 80, 8080}")
+          s = s.replace("new int[]{88, 80, 8080}", "new int[]{8888, 88, 80, 8080}")
+          old = 'String xml = get("http://" + c.ip + ":" + port + "/cgi-bin/CGIProxy.fcgi?cmd=getPortInfo", 1300);'
+          new = 'String xml = get("http://" + c.ip + ":" + port + "/cgi-bin/CGIProxy.fcgi?cmd=getPortInfo&usr=" + enc(user) + "&pwd=" + enc(pass), 1600);'
+          s = s.replace(old, new)
+          p.write_text(s)
+
+          p = Path("huntvision-bridge/app/build.gradle.kts")
+          s = p.read_text().replace('versionCode = 1', 'versionCode = 2').replace('versionName = "0.1.0"', 'versionName = "0.2.0"')
+          p.write_text(s)
+          PY
       - name: Build debug APK
         working-directory: huntvision-bridge
         run: gradle --no-daemon assembleDebug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: WVLRP-Huntvision-Bridge-debug
+          name: WVLRP-Huntvision-Bridge-v0.2-debug
           path: huntvision-bridge/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
