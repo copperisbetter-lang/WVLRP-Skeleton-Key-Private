@@ -2,12 +2,11 @@ name: Build Huntvision Bridge
 
 on:
   push:
-    branches:
-      - main
-      - huntvision-rtsp-bridge
+    branches: [main]
     paths:
       - 'huntvision-bridge/**'
       - '.github/workflows/build-huntvision-bridge.yml'
+      - 'Huntvision-SkeletonKey-NativePayload.zip'
   workflow_dispatch:
 
 jobs:
@@ -15,53 +14,72 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Install Android SDK 35
         shell: bash
         run: |
           SDKMANAGER=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Apply v0.2 Huntvision compatibility patch
+
+      - name: Package Huntvision native runtime
         shell: bash
         run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path("huntvision-bridge/app/src/main/java/com/wvlrp/huntvisionbridge/CameraScanner.java")
-          s = p.read_text()
-          s = s.replace("{80, 88, 443, 554, 888, 8080}", "{80, 88, 443, 554, 888, 8080, 8888}")
-          s = s.replace('if (!cgi && !onvif && !c.discovery.contains("WS-Discovery")) continue;',
-                        'boolean hv = c.openPorts.contains(8888);\n            if (!cgi && !onvif && !hv && !c.discovery.contains("WS-Discovery")) continue;')
-          s = s.replace("if (c.openPorts.contains(554)) ports.add(554);",
-                        "if (c.openPorts.contains(554)) ports.add(554);\n        if (c.openPorts.contains(8888)) ports.add(8888);")
-          p.write_text(s)
+          set -euo pipefail
+          rm -rf build/huntvision-native huntvision-bridge/app/src/main/jniLibs/arm64-v8a
+          mkdir -p build/huntvision-native huntvision-bridge/app/src/main/jniLibs/arm64-v8a
 
-          p = Path("huntvision-bridge/app/src/main/java/com/wvlrp/huntvisionbridge/HttpCameraProbe.java")
-          s = p.read_text()
-          s = s.replace("new int[]{c.webPort, 88, 80, 8080}", "new int[]{c.webPort, 8888, 88, 80, 8080}")
-          s = s.replace("new int[]{88, 80, 8080}", "new int[]{8888, 88, 80, 8080}")
-          old = 'String xml = get("http://" + c.ip + ":" + port + "/cgi-bin/CGIProxy.fcgi?cmd=getPortInfo", 1300);'
-          new = 'String xml = get("http://" + c.ip + ":" + port + "/cgi-bin/CGIProxy.fcgi?cmd=getPortInfo&usr=" + enc(user) + "&pwd=" + enc(pass), 1600);'
-          s = s.replace(old, new)
-          p.write_text(s)
+          unzip -q Huntvision-SkeletonKey-NativePayload.zip -d build/huntvision-native || true
+          find build/huntvision-native -type f -name '*.so' -exec cp -f {} huntvision-bridge/app/src/main/jniLibs/arm64-v8a/ \;
 
-          p = Path("huntvision-bridge/app/build.gradle.kts")
-          s = p.read_text().replace('versionCode = 1', 'versionCode = 2').replace('versionName = "0.1.0"', 'versionName = "0.2.0"')
-          p.write_text(s)
-          PY
-      - name: Build debug APK
+          if [ ! -f huntvision-bridge/app/src/main/jniLibs/arm64-v8a/libIvyIoSdkJni.so ]; then
+            echo "Stored payload did not contain the full JNI runtime; fetching Huntvision package."
+            curl -L --fail --retry 3 --retry-delay 3 -A "Mozilla/5.0"               -o build/HUNTVISION.xapk               "https://d.apkpure.net/b/XAPK/com.huntivison.huntivison?version=latest"
+            rm -rf build/huntvision-xapk build/huntvision-arm
+            mkdir -p build/huntvision-xapk build/huntvision-arm
+            unzip -q build/HUNTVISION.xapk -d build/huntvision-xapk
+            ARM_APK="$(find build/huntvision-xapk -type f -name 'config.arm64_v8a.apk' | head -1)"
+            test -n "$ARM_APK"
+            unzip -q "$ARM_APK" 'lib/arm64-v8a/*' -d build/huntvision-arm
+            cp -f build/huntvision-arm/lib/arm64-v8a/*.so huntvision-bridge/app/src/main/jniLibs/arm64-v8a/
+          fi
+
+          for f in libIvyIoSdkJni.so libp2pJni.so libIOTCAPIs.so libRDTAPIs.so libc++_shared.so; do
+            test -f "huntvision-bridge/app/src/main/jniLibs/arm64-v8a/$f" || {
+              echo "::error::Required Huntvision runtime library missing: $f"
+              exit 4
+            }
+          done
+
+          echo "Native runtime packaged:"
+          ls -lh huntvision-bridge/app/src/main/jniLibs/arm64-v8a/
+
+      - name: Build v0.3 APK
         working-directory: huntvision-bridge
         run: gradle --no-daemon assembleDebug
+
+      - name: Verify APK
+        shell: bash
+        run: |
+          APK=huntvision-bridge/app/build/outputs/apk/debug/app-debug.apk
+          test -f "$APK"
+          /usr/local/lib/android/sdk/build-tools/35.0.0/apksigner verify --verbose "$APK"
+          unzip -t "$APK" >/dev/null
+          ls -lh "$APK"
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: WVLRP-Huntvision-Bridge-v0.2-debug
+          name: WVLRP-Huntvision-Bridge-v0.3-native
           path: huntvision-bridge/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
