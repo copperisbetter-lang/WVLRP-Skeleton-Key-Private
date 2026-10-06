@@ -49,43 +49,6 @@ jobs:
           done
           echo "Huntvision runtime ready: $(ls app/src/main/jniLibs/arm64-v8a/*.so | wc -l) native libraries"
 
-      - name: Inspect stock Huntvision Ivy video ABI
-        shell: bash
-        run: |
-          set -euo pipefail
-          BASE_APK="$(find build/huntvision-full -maxdepth 2 -type f -name 'com.huntivison.huntivison.apk' | head -1)"
-          test -n "$BASE_APK"
-          rm -rf build/huntvision-dex
-          mkdir -p build/huntvision-dex
-          unzip -q "$BASE_APK" 'classes*.dex' -d build/huntvision-dex
-          DEXDUMP="$(find "$ANDROID_HOME/build-tools" -type f -name dexdump | sort -V | tail -1)"
-          test -x "$DEXDUMP"
-          echo "===== IVY CLASS/METHOD STRINGS ====="
-          for d in build/huntvision-dex/classes*.dex; do
-            strings "$d" | grep -E 'IvyIoSdkJni|OpenVideoArgs|FrameData|getStreamData|getRawStreamData|openVideo' | sort -u | head -160 || true
-          done
-          echo "===== IVY CALLSITE DISASSEMBLY ====="
-          for d in build/huntvision-dex/classes*.dex; do
-            "$DEXDUMP" -d "$d" 2>/dev/null | grep -E -B45 -A20 'Lcom/ivyio/sdk/IvyIoSdkJni;\.(createEx|login|openVideo|getStreamData|getRawStreamData|getPermissionLevel)' | head -1400 || true
-          done
-          echo "===== FOS IPC WRAPPER CALLERS ====="
-          for d in build/huntvision-dex/classes*.dex; do
-            "$DEXDUMP" -d "$d" 2>/dev/null | grep -E -B140 -A120 'Lcom/fossdk/sdk/ipc/FosSdkJNI;\.(create|OpenVideo|GetVideoData2|GetRawData3Ex|Login)' | head -3200 || true
-          done
-          echo "===== CURRENT IPC CREATE WRAPPER DEFINITION ====="
-          for d in build/huntvision-dex/classes*.dex; do
-            "$DEXDUMP" -d "$d" 2>/dev/null | grep -F -B12 -A150 "type          : '(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ILjava/lang/String;IIILjava/lang/String;J)I'" | head -500 || true
-          done
-          echo "===== IPC CONNECT DEVICE LOGIN RESULT LOGIC ====="
-          for d in build/huntvision-dex/classes*.dex; do
-            "$DEXDUMP" -d "$d" 2>/dev/null | grep -F -B40 -A220 "com.foscam.foscam.entity.Camera.connectDevice:()V" | head -500 || true
-          done
-
-          echo "===== OPEN VIDEO ARG CLASS DEFINITIONS ====="
-          for d in build/huntvision-dex/classes*.dex; do
-            "$DEXDUMP" -d "$d" 2>/dev/null | grep -E -B10 -A120 "Class descriptor  : 'Lcom/ivyio/sdk/OpenVideoArgs(Type0|Type1)?;'" | head -600 || true
-          done
-
       - name: Verify recovered JNI entry points
         shell: bash
         run: |
