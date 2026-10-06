@@ -1,5 +1,8 @@
 name: Build Private Huntvision Skeleton Key APK
 
+permissions:
+  contents: write
+
 on:
   push:
     branches: [main, huntvision-rtsp-bridge]
@@ -66,3 +69,17 @@ jobs:
           name: WVLRP-Huntvision-Live-Decoder-v16
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+
+      - name: Publish built APK back to branch
+        if: github.ref == 'refs/heads/huntvision-rtsp-bridge'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build-artifacts/v16
+          cp app/build/outputs/apk/debug/app-debug.apk build-artifacts/v16/WVLRP-Huntvision-Live-Decoder-v16.apk
+          sha256sum build-artifacts/v16/WVLRP-Huntvision-Live-Decoder-v16.apk > build-artifacts/v16/SHA256.txt
+          git config user.name "WVLRP Build Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add build-artifacts/v16
+          git commit -m "CI: publish Huntvision live decoder v16" || exit 0
+          git push
