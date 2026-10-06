@@ -81,7 +81,7 @@ class HuntvisionWorkerService : Service() {
                     uid = target.uid?.takeIf { it.isNotBlank() } ?: uid
                     deviceType = target.type
                     send("TARGET FOUND: ip=${target.ip} port=${target.port} mac=$mac uid=${target.uid ?: ""} type=$deviceType state=${target.state} version=${target.version}")
-                } else send("Target $targetIp was not in discovery results; continuing direct by IP.")
+                } else send("Target $targetIp was not in discovery results; continuing direct by IP with verified C31W MAC $mac.")
                 IvyIoSdkJni.stopDiscovery()
             }.onFailure { send("Discovery skipped after ${it.javaClass.simpleName}: ${it.message}") }
 
