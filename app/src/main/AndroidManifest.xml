@@ -4,14 +4,14 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <application android:theme="@style/Theme.HuntvisionProbe"
-        android:label="WVLRP Huntvision Camera ID v0.6"
+        android:label="WVLRP Huntvision Camera ID v0.6.1"
         android:usesCleartextTraffic="true">
-        <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true">
+        <activity android:name="com.wvlrp.huntvisionprobe.MainActivity" android:screenOrientation="portrait" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <service android:name=".HuntvisionWorkerService" android:process=":huntvision" android:exported="false" />
+        <service android:name="com.wvlrp.huntvisionprobe.HuntvisionWorkerService" android:process=":huntvision" android:exported="false" />
     </application>
 </manifest>
