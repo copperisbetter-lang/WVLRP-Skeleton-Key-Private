@@ -58,12 +58,12 @@ jobs:
             readelf -Ws "$SO" | grep -q "$sym" || { echo "::error::Missing JNI export $sym"; exit 5; }
           done
 
-      - name: Build v19 C31W auto video-matrix stable APK
+      - name: Build v20 C31W positive-open video-matrix APK
         run: gradle :app:assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: WVLRP-Huntvision-Camera-ID-v0.6.1-no-conflict
+          name: WVLRP-Huntvision-Camera-ID-v0.6.2-positive-open-matrix
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
 
