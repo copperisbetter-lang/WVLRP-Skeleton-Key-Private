@@ -71,11 +71,11 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
         else @Suppress("DEPRECATION") registerReceiver(receiver, filter)
 
-        log("WVLRP Huntvision Camera ID v0.6")
+        log("WVLRP Huntvision Camera ID v0.6.2")
         log("Verified transport from capture: Ivy TCP, separate CTRL + MEDIA sockets on 192.168.1.26:8888.")
         log("Captured media payload: H.265/HEVC. RTSP is intentionally left blank unless independently discovered.")
         log("Target: Huntvision C31W / UID 7ZF544GA8T299IRWIJZZZCJE / MAC C6:36:7A:86:51:90")
-        log("Tap CONNECT + VERIFY once. This build automatically sweeps multiple Ivy video forms until one produces bytes.\n")
+        log("Tap CONNECT + VERIFY once. This build keeps positive Ivy open results and probes the stock 4→5→0 channel order plus the wider matrix.\n")
     }
 
     override fun onDestroy() {
