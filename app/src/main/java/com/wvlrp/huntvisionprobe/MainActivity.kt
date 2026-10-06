@@ -59,9 +59,9 @@ class MainActivity : Activity() {
         if (Build.VERSION.SDK_INT >= 33) registerReceiver(receiver, filter, RECEIVER_NOT_EXPORTED)
         else @Suppress("DEPRECATION") registerReceiver(receiver, filter)
 
-        log("Skeleton Key Live Decoder v15")
-        log("Direct Huntvision/Ivy decoder path recovered from the stock 2.1.22 app.")
-        log("Target preloaded: 192.168.1.26:8888. Enter the camera password, then CONNECT LIVE.\n")
+        log("Skeleton Key Live Decoder v16")
+        log("Verified Huntvision/Ivy live path recovered from stock 2.1.22: CTRL + MEDIA over TCP 8888.")
+        log("Verified C31W target preloaded: 192.168.1.26:8888, admin, blank password. Tap CONNECT LIVE.\n")
     }
 
     override fun onDestroy() {
