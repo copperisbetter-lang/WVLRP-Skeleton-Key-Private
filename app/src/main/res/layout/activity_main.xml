@@ -3,20 +3,21 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="16dp">
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="WVLRP Huntvision Live Decoder" android:textSize="24sp" android:textStyle="bold"/>
+            android:text="WVLRP Huntvision Camera ID" android:textSize="24sp" android:textStyle="bold"/>
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Uses Huntvision's own Ivy decoder path recovered from app 2.1.22."
+            android:text="Direct C31W Ivy/TCP verifier — video first, PTZ later."
             android:paddingTop="4dp" android:paddingBottom="10dp"/>
         <EditText android:id="@+id/ip" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Camera IP" android:singleLine="true"/>
-        <EditText android:id="@+id/port" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Media/control port" android:inputType="number" android:singleLine="true"/>
+        <EditText android:id="@+id/port" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Ivy port" android:inputType="number" android:singleLine="true"/>
         <EditText android:id="@+id/username" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Camera username" android:singleLine="true"/>
-        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Camera password" android:singleLine="true"/>
-        <EditText android:id="@+id/streamType" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Stream type (0 main, try 1 sub)" android:inputType="number" android:singleLine="true"/>
-        <Button android:id="@+id/connectButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CONNECT LIVE"/>
+        <EditText android:id="@+id/password" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Camera password (blank on this C31W)" android:singleLine="true"/>
+        <EditText android:id="@+id/streamType" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Stream type: 0 main / 1 sub" android:inputType="number" android:singleLine="true"/>
+        <Button android:id="@+id/connectButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CONNECT + VERIFY"/>
         <Button android:id="@+id/stopButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="STOP" android:enabled="false"/>
+        <Button android:id="@+id/copyButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="COPY WVLRP CONNECTION BLOCK"/>
         <ProgressBar android:id="@+id/progress" android:layout_width="wrap_content" android:layout_height="wrap_content" android:visibility="gone" android:layout_gravity="center_horizontal"/>
         <ImageView android:id="@+id/video" android:layout_width="match_parent" android:layout_height="260dp" android:adjustViewBounds="true" android:scaleType="fitCenter" android:background="#111111"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Decoder log (long-press to copy)" android:textStyle="bold" android:paddingTop="10dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Ivy verifier log (long-press to copy)" android:textStyle="bold" android:paddingTop="10dp"/>
         <TextView android:id="@+id/output" android:layout_width="match_parent" android:layout_height="wrap_content" android:textIsSelectable="true" android:fontFamily="monospace" android:paddingTop="6dp"/>
     </LinearLayout>
 </ScrollView>
