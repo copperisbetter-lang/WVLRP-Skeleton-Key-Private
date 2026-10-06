@@ -107,6 +107,7 @@ class HuntvisionWorkerService : Service() {
             val out = IvyIoInteger(0)
             var frameCount = 0L
             var firstFrame = true
+            var diagnosticCount = 0
             var lastPublish = 0L
             var bitmap: Bitmap? = null
             var bw = 0
@@ -118,6 +119,10 @@ class HuntvisionWorkerService : Service() {
                 frame.dataLen = 0
                 val rc = IvyIoSdkJni.getStreamData(handle, 0, frame, out, 2, 0)
                 val pixels = frame.data
+                if (frameCount == 0L && diagnosticCount < 12 && (rc != 0 || frame.dataLen > 0 || frame.video_w > 0 || frame.video_h > 0)) {
+                    diagnosticCount++
+                    send("FRAME PROBE #$diagnosticCount: rc=$rc dataLen=${frame.dataLen} array=${pixels?.size ?: 0} wh=${frame.video_w}x${frame.video_h} fmt=${frame.fmt} type=${frame.type} key=${frame.key} out=${out.value}")
+                }
                 if (rc == 0 && pixels != null && frame.dataLen > 0 && frame.video_w > 0 && frame.video_h > 0) {
                     val need = frame.video_w.toLong() * frame.video_h.toLong() * 4L
                     if (need <= Int.MAX_VALUE && pixels.size >= need.toInt()) {
@@ -142,7 +147,7 @@ class HuntvisionWorkerService : Service() {
                             lastPublish = now
                         }
                     } else if (firstFrame) {
-                        send("Decoded metadata arrived, but pixel buffer is smaller than ARGB frame: ${frame.video_w}x${frame.video_h}, dataLen=${frame.dataLen}, array=${pixels.size}")
+                        send("Decoded metadata arrived, but pixel buffer is smaller than Huntvision ARGB_8888 frame: ${frame.video_w}x${frame.video_h}, need=$need dataLen=${frame.dataLen}, array=${pixels.size}, fmt=${frame.fmt}")
                     }
                 } else if (frameCount == 0L && rc != 0) {
                     Thread.sleep(15)
