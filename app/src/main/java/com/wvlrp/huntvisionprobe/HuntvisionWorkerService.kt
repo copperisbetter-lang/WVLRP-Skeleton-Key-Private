@@ -361,20 +361,24 @@ class HuntvisionWorkerService : Service() {
                     }
                 }
 
-                if (firstRawHit != null) {
-                    val rawHit = firstRawHit!!
-                    if (rawHit.streamType == stream && rawHit.mode == mode) {
-                        val reopenArgs = OpenVideoArgsType0().apply { streamType = stream }
-                        val reopen = runCatching {
-                            IvyIoSdkJni.openVideo(handle, reopenArgs, 12_000, mode)
-                        }.getOrElse { -9999 }
-                        if (reopen == 0) return rawHit
-                    }
-                }
             }
         }
 
-        return firstRawHit
+        val rawHit = firstRawHit
+        if (rawHit != null && running.get()) {
+            activeStreamType = rawHit.streamType
+            activeMode = rawHit.mode
+            val reopenArgs = OpenVideoArgsType0().apply { streamType = rawHit.streamType }
+            val reopen = runCatching {
+                IvyIoSdkJni.openVideo(handle, reopenArgs, 12_000, rawHit.mode)
+            }.getOrElse {
+                send("Could not reopen raw-winning form: " + it.javaClass.simpleName + ": " + it.message)
+                -9999
+            }
+            if (reopen == 0) return rawHit
+        }
+
+        return null
     }
 
     private fun streamDecoded(profile: VideoProfile) {
