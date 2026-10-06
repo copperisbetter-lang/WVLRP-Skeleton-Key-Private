@@ -55,25 +55,13 @@ jobs:
           set -euo pipefail
           BASE_APK="$(find build/huntvision-full -maxdepth 2 -type f -name 'com.huntivison.huntivison.apk' | head -1)"
           test -n "$BASE_APK"
-
-          JADX_URL="$(python3 - <<'PY'
-import json, urllib.request
-data=json.load(urllib.request.urlopen('https://api.github.com/repos/skylot/jadx/releases/latest'))
-for a in data.get('assets', []):
-    n=a.get('name','')
-    if n.startswith('jadx-') and n.endswith('.zip') and 'gui' not in n.lower():
-        print(a['browser_download_url'])
-        break
-PY
-)"
-          test -n "$JADX_URL"
+          JADX_URL="$(curl -fsSL https://api.github.com/repos/skylot/jadx/releases/latest | python3 -c "import json,sys; d=json.load(sys.stdin); print(next(a['browser_download_url'] for a in d.get('assets',[]) if a.get('name','').startswith('jadx-') and a.get('name','').endswith('.zip') and 'gui' not in a.get('name','').lower()))")"
           rm -rf build/jadx build/huntvision-jadx
           mkdir -p build/jadx build/huntvision-jadx
           curl -L --fail --retry 3 -o build/jadx.zip "$JADX_URL"
           unzip -q build/jadx.zip -d build/jadx
           chmod +x build/jadx/bin/jadx
           build/jadx/bin/jadx --no-res -d build/huntvision-jadx "$BASE_APK" >/tmp/jadx.out 2>&1 || true
-
           echo "===== OFFICIAL IVY JNI DECLARATIONS ====="
           grep -R -n -A80 -B5 "class IvyIoSdkJni" build/huntvision-jadx/sources 2>/dev/null | head -220 || true
           echo "===== OFFICIAL OPEN VIDEO ARG CLASSES ====="
