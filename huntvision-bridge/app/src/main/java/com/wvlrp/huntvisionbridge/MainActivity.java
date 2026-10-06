@@ -45,6 +45,7 @@ public class MainActivity extends Activity {
     private View buildUi() {
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
+
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(18), dp(24), dp(18), dp(32));
@@ -54,15 +55,17 @@ public class MainActivity extends Activity {
         TextView brand = text("WVLRP", 32, true, Color.WHITE);
         brand.setLetterSpacing(.12f);
         root.addView(brand);
-        root.addView(text("HUNTVISION CAMERA BRIDGE", 14, true, Color.rgb(170,220,185)));
+        root.addView(text("HUNTVISION CAMERA ID", 14, true, Color.rgb(170, 220, 185)));
 
-        TextView intro = text("Find a Huntvision camera after setup and expose the local details WVLRP actually needs: IP, ports, exact RTSP streams, ONVIF endpoint, model/firmware, and copy-ready relay settings.", 15, false, Color.rgb(225,235,228));
+        TextView intro = text(
+                "One-tap LAN ID for Huntvision cameras. It now checks the proprietary Ivy TCP 8888 path we found in the Huntvision app, reports the real connection mode, and only shows RTSP when RTSP is actually verified.",
+                15, false, Color.rgb(225, 235, 228));
         intro.setPadding(0, dp(14), 0, dp(16));
         root.addView(intro);
 
         LinearLayout creds = panel();
         creds.addView(text("CAMERA LOGIN", 13, true, Color.WHITE));
-        creds.addView(text("Used only on this phone to verify RTSP/ONVIF. Nothing is uploaded.", 12, false, Color.LTGRAY));
+        creds.addView(text("Optional for ONVIF/RTSP verification. Huntvision TCP 8888 detection does not need the password.", 12, false, Color.LTGRAY));
         username = input("Username (usually admin)", false);
         username.setText("admin");
         password = input("Camera password", true);
@@ -71,7 +74,7 @@ public class MainActivity extends Activity {
         root.addView(creds);
 
         scan = new Button(this);
-        scan.setText("SCAN FOR HUNTVISION CAMERAS");
+        scan.setText("IDENTIFY HUNTVISION CAMERA");
         scan.setAllCaps(false);
         scan.setTextSize(15);
         scan.setTypeface(Typeface.DEFAULT_BOLD);
@@ -86,7 +89,7 @@ public class MainActivity extends Activity {
         sp.gravity = Gravity.CENTER_HORIZONTAL;
         root.addView(spinner, sp);
 
-        status = text("Ready. Connect this phone to the same Wi-Fi as the camera.", 13, false, Color.rgb(183,205,190));
+        status = text("Ready. Put the phone on the same Wi-Fi as the camera.", 13, false, Color.rgb(183, 205, 190));
         status.setGravity(Gravity.CENTER_HORIZONTAL);
         status.setPadding(0, dp(8), 0, dp(10));
         root.addView(status);
@@ -100,19 +103,24 @@ public class MainActivity extends Activity {
     private void startScan() {
         final String u = username.getText().toString().trim();
         final String p = password.getText().toString();
+
         scan.setEnabled(false);
         spinner.setVisibility(View.VISIBLE);
         results.removeAllViews();
-        status.setText("Starting local discovery…");
+        status.setText("Starting local camera ID scan…");
+
         worker.submit(() -> {
-            List<CameraInfo> cams = CameraScanner.scan(this, u, p, message -> runOnUiThread(() -> status.setText(message)));
+            List<CameraInfo> cams = CameraScanner.scan(this, u, p,
+                    message -> runOnUiThread(() -> status.setText(message)));
+
             runOnUiThread(() -> {
                 spinner.setVisibility(View.GONE);
                 scan.setEnabled(true);
+
                 if (cams.isEmpty()) {
-                    status.setText("No compatible camera answered. Make sure the phone and camera are on the same LAN, then scan again.");
+                    status.setText("No camera-like device answered. Confirm the phone and camera are on the same Wi-Fi and scan again.");
                 } else {
-                    status.setText("Found " + cams.size() + " compatible camera" + (cams.size() == 1 ? "." : "s."));
+                    status.setText("Found " + cams.size() + " camera" + (cams.size() == 1 ? "." : "s."));
                     for (CameraInfo c : cams) results.addView(cameraCard(c, u, p));
                 }
             });
@@ -124,63 +132,86 @@ public class MainActivity extends Activity {
         LinearLayout.LayoutParams cp = new LinearLayout.LayoutParams(-1, -2);
         cp.setMargins(0, dp(12), 0, 0);
         card.setLayoutParams(cp);
+
         card.addView(text(c.title(), 21, true, Color.WHITE));
-        card.addView(text("FOUND VIA " + (c.discovery.isEmpty() ? "LAN" : c.discovery.toUpperCase(Locale.US)), 11, true, Color.rgb(126,224,151)));
+        card.addView(text("FOUND VIA " +
+                (c.discovery.isEmpty() ? "LAN" : c.discovery.toUpperCase(Locale.US)),
+                11, true, Color.rgb(126, 224, 151)));
 
         addRow(card, "Local IP", c.ip);
+        addRow(card, "Connection mode", c.connectionMode());
+        addRow(card, "Open TCP ports", c.openPortsText());
+        addRow(card, "Huntvision / Ivy port", port(c.ivyPort));
         addRow(card, "Model", val(c.model));
         addRow(card, "Manufacturer", val(c.manufacturer));
         addRow(card, "Firmware", val(c.firmware));
-        addRow(card, "Serial / UID", !c.serial.isEmpty() ? c.serial : val(c.uid));
+        addRow(card, "UID", val(c.uid));
+        addRow(card, "Serial", val(c.serial));
         addRow(card, "MAC", val(c.mac));
         addRow(card, "HTTP / web port", port(c.webPort));
-        addRow(card, "HTTPS port", port(c.httpsPort));
-        addRow(card, "Media port", port(c.mediaPort));
         addRow(card, "RTSP port", port(c.rtspPort));
         addRow(card, "ONVIF port", port(c.onvifPort));
         addRow(card, "ONVIF device", val(c.onvifDeviceUrl));
 
         String main = c.bestMainRtsp(user, pass);
         String sub = c.bestSubRtsp(user, pass);
-        TextView rtspTitle = text("RTSP FOR WVLRP", 13, true, Color.WHITE);
-        rtspTitle.setPadding(0, dp(14), 0, dp(3));
-        card.addView(rtspTitle);
-        addRow(card, "Main stream", main);
-        addRow(card, "Sub stream", sub);
-        if (!c.verifiedRtspUris.isEmpty()) addRow(card, "Verification", "RTSP login + DESCRIBE succeeded");
-        else if (!c.onvifStreamUris.isEmpty()) addRow(card, "Verification", "Exact stream URI returned by ONVIF");
-        else addRow(card, "Verification", c.note.isEmpty() ? "Candidate URL — test in WVLRP relay" : c.note);
 
-        Button copyRtsp = action("COPY MAIN RTSP", () -> copy("WVLRP RTSP", main));
-        card.addView(copyRtsp);
-        Button copyBlock = action("COPY WVLRP CONNECTION BLOCK", () -> copy("WVLRP camera block", block(c, user, pass)));
-        card.addView(copyBlock);
+        TextView transportTitle = text("WVLRP CONNECTION", 13, true, Color.WHITE);
+        transportTitle.setPadding(0, dp(14), 0, dp(3));
+        card.addView(transportTitle);
+
+        if (c.isHuntvisionIvy()) {
+            addRow(card, "Primary path", "Ivy native session -> " + c.ip + ":" + c.ivyPort);
+        }
+        addRow(card, "RTSP main", main.isEmpty() ? "Not exposed / not verified" : main);
+        addRow(card, "RTSP sub", sub.isEmpty() ? "Not exposed / not verified" : sub);
+        if (!c.note.isEmpty()) addRow(card, "Result", c.note);
+
+        if (!main.isEmpty()) {
+            card.addView(action("COPY VERIFIED MAIN RTSP", () -> copy("WVLRP RTSP", main)));
+        }
+        card.addView(action("COPY CAMERA ID", () -> copy("Huntvision camera ID", idSummary(c))));
+        card.addView(action("COPY WVLRP CONNECTION BLOCK", () -> copy("WVLRP camera block", block(c, user, pass))));
         return card;
+    }
+
+    private String idSummary(CameraInfo c) {
+        return "IP=" + c.ip + "\n" +
+                "MODE=" + c.connectionMode() + "\n" +
+                "IVY_PORT=" + (c.ivyPort > 0 ? c.ivyPort : "") + "\n" +
+                "MODEL=" + c.model + "\n" +
+                "FIRMWARE=" + c.firmware + "\n" +
+                "UID=" + c.uid + "\n" +
+                "MAC=" + c.mac + "\n" +
+                "OPEN_PORTS=" + c.openPortsText() + "\n";
     }
 
     private String block(CameraInfo c, String user, String pass) {
         String main = c.bestMainRtsp(user, pass);
         String sub = c.bestSubRtsp(user, pass);
-        return "# WVLRP Huntvision camera\n" +
+        String transport = c.isHuntvisionIvy() ? "HUNTVISION_IVY_TCP" :
+                (!main.isEmpty() ? "RTSP" : "UNKNOWN");
+
+        return "# WVLRP camera connection\n" +
                 "CAMERA_HOST=" + c.ip + "\n" +
+                "CAMERA_TRANSPORT=" + transport + "\n" +
+                "CAMERA_IVY_PORT=" + (c.ivyPort > 0 ? c.ivyPort : "") + "\n" +
                 "CAMERA_USERNAME=" + user + "\n" +
                 "CAMERA_PASSWORD=" + pass + "\n" +
+                "CAMERA_UID=" + c.uid + "\n" +
+                "CAMERA_MAC=" + c.mac + "\n" +
+                "CAMERA_MODEL=" + c.model + "\n" +
+                "CAMERA_FIRMWARE=" + c.firmware + "\n" +
                 "CAMERA_RTSP_MAIN=" + main + "\n" +
                 "CAMERA_RTSP_SUB=" + sub + "\n" +
                 "CAMERA_RTSP_PORT=" + (c.rtspPort > 0 ? c.rtspPort : "") + "\n" +
                 "CAMERA_ONVIF_HOST=" + c.ip + "\n" +
                 "CAMERA_ONVIF_PORT=" + (c.onvifPort > 0 ? c.onvifPort : "") + "\n" +
-                "CAMERA_ONVIF_DEVICE=" + c.onvifDeviceUrl + "\n" +
-                "CAMERA_WEB_PORT=" + (c.webPort > 0 ? c.webPort : "") + "\n" +
-                "CAMERA_MEDIA_PORT=" + (c.mediaPort > 0 ? c.mediaPort : "") + "\n" +
-                "CAMERA_MODEL=" + c.model + "\n" +
-                "CAMERA_FIRMWARE=" + c.firmware + "\n" +
-                "CAMERA_MAC=" + c.mac + "\n" +
-                "CAMERA_SERIAL=" + c.serial + "\n";
+                "CAMERA_ONVIF_DEVICE=" + c.onvifDeviceUrl + "\n";
     }
 
     private void addRow(LinearLayout parent, String label, String value) {
-        TextView v = text(label + "\n" + value, 13, false, Color.rgb(218,229,221));
+        TextView v = text(label + "\n" + value, 13, false, Color.rgb(218, 229, 221));
         v.setTextIsSelectable(true);
         v.setPadding(0, dp(7), 0, dp(7));
         parent.addView(v);
@@ -201,7 +232,7 @@ public class MainActivity extends Activity {
     private EditText input(String hint, boolean secret) {
         EditText e = new EditText(this);
         e.setHint(hint);
-        e.setHintTextColor(Color.rgb(145,165,151));
+        e.setHintTextColor(Color.rgb(145, 165, 151));
         e.setTextColor(Color.WHITE);
         e.setSingleLine(true);
         e.setTextSize(15);
@@ -239,7 +270,15 @@ public class MainActivity extends Activity {
         Toast.makeText(this, label + " copied", Toast.LENGTH_SHORT).show();
     }
 
-    private String val(String s) { return s == null || s.isEmpty() ? "—" : s; }
-    private String port(int p) { return p > 0 ? Integer.toString(p) : "—"; }
-    private int dp(int x) { return Math.round(x * getResources().getDisplayMetrics().density); }
+    private String val(String s) {
+        return s == null || s.isEmpty() ? "—" : s;
+    }
+
+    private String port(int p) {
+        return p > 0 ? Integer.toString(p) : "—";
+    }
+
+    private int dp(int x) {
+        return Math.round(x * getResources().getDisplayMetrics().density);
+    }
 }
