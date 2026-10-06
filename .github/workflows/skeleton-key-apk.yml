@@ -70,7 +70,7 @@ jobs:
           done
           echo "===== FOS IPC WRAPPER CALLERS ====="
           for d in build/huntvision-dex/classes*.dex; do
-            "$DEXDUMP" -d "$d" 2>/dev/null | grep -E -B70 -A30 'Lcom/fossdk/sdk/ipc/FosSdkJNI;\.(OpenVideo|GetVideoData2|GetRawData3Ex|Login|Create|CreateEx)' | head -1800 || true
+            "$DEXDUMP" -d "$d" 2>/dev/null | grep -E -B140 -A120 'Lcom/fossdk/sdk/ipc/FosSdkJNI;\.(create|OpenVideo|GetVideoData2|GetRawData3Ex|Login)' | head -3200 || true
           done
           echo "===== OPEN VIDEO ARG CLASS DEFINITIONS ====="
           for d in build/huntvision-dex/classes*.dex; do
