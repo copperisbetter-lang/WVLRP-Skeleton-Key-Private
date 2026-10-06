@@ -4,12 +4,31 @@ android {
     namespace = "com.wvlrp.huntvisionprobe"
     compileSdk = 35
 
+    signingConfigs {
+        create("wvlrpStable") {
+            storeFile = rootProject.file("app/wvlrp-stable.keystore")
+            storePassword = "wvlrpbridge"
+            keyAlias = "wvlrpbridge"
+            keyPassword = "wvlrpbridge"
+        }
+    }
+
     defaultConfig {
-        applicationId = "com.wvlrp.huntvisionprobe.matrix061"
+        applicationId = "com.wvlrp.huntvisionprobe.matrixstable"
         minSdk = 26
         targetSdk = 35
-        versionCode = 19
-        versionName = "0.6.1-ivy-video-matrix-no-conflict"
+        versionCode = 20
+        versionName = "0.6.2-ivy-video-matrix-stable"
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.getByName("wvlrpStable")
+        }
+        release {
+            isMinifyEnabled = false
+            signingConfig = signingConfigs.getByName("wvlrpStable")
+        }
     }
 
     compileOptions {
