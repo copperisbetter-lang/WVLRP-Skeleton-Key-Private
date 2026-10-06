@@ -159,7 +159,7 @@ class HuntvisionWorkerService : Service() {
             )
 
             var winningSession: SessionProfile? = null
-            var profile: VideoProfile? = null
+            var winningProfile: VideoProfile? = null
 
             for ((index, candidate) in sessionCandidates.withIndex()) {
                 if (!running.get()) break
@@ -218,9 +218,10 @@ class HuntvisionWorkerService : Service() {
                 send("Trying the stock video path on this exact session before judging the login code.")
 
                 send("STAGE 5: AUTO VIDEO MATRIX on " + candidate.name)
-                profile = findWorkingProfile(preferredStream)
+                val candidateProfile = findWorkingProfile(preferredStream)
 
-                if (profile != null) {
+                if (candidateProfile != null) {
+                    winningProfile = candidateProfile
                     winningSession = SessionProfile(
                         candidate.name,
                         candidate.uidValue,
@@ -236,8 +237,8 @@ class HuntvisionWorkerService : Service() {
             }
 
             val session = winningSession
-            val winningProfile = profile
-            if (session == null || winningProfile == null) {
+            val selectedProfile = winningProfile
+            if (session == null || selectedProfile == null) {
                 send("SESSION MATRIX RESULT: no tested Huntvision session form produced video bytes.")
                 return
             }
@@ -250,7 +251,7 @@ class HuntvisionWorkerService : Service() {
                     " uid=" + if (session.uidValue.isBlank()) "<BLANK>" else session.uidValue
             )
 
-            profile = winningProfile
+            val profile = selectedProfile
 
             activeStreamType = profile.streamType
             activeMode = profile.mode
