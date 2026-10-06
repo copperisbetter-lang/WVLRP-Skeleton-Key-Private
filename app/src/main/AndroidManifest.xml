@@ -3,9 +3,14 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
-    <application android:theme="@style/Theme.HuntvisionProbe" android:label="Skeleton Key Live v15" android:usesCleartextTraffic="true">
+    <application android:theme="@style/Theme.HuntvisionProbe"
+        android:label="WVLRP Huntvision Camera ID v0.5"
+        android:usesCleartextTraffic="true">
         <activity android:name=".MainActivity" android:screenOrientation="portrait" android:exported="true">
-            <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
         </activity>
         <service android:name=".HuntvisionWorkerService" android:process=":huntvision" android:exported="false" />
     </application>
