@@ -4,7 +4,7 @@
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
     <application android:theme="@style/Theme.HuntvisionProbe"
-        android:label="WVLRP Huntvision Camera ID v0.7"
+        android:label="WVLRP Huntvision Camera ID v0.8"
         android:usesCleartextTraffic="true">
         <activity android:name="com.wvlrp.huntvisionprobe.MainActivity" android:screenOrientation="portrait" android:exported="true">
             <intent-filter>
