@@ -40,6 +40,22 @@ class HuntvisionWorkerService : Service() {
         val rawOnly: Boolean = false
     )
 
+    private data class SessionCandidate(
+        val name: String,
+        val uidValue: String,
+        val p2pMode: Int,
+        val loginTimeoutMs: Int
+    )
+
+    private data class SessionProfile(
+        val name: String,
+        val uidValue: String,
+        val p2pMode: Int,
+        val loginTimeoutMs: Int,
+        val loginResult: Int,
+        val permission: Int
+    )
+
     private val running = AtomicBoolean(false)
     @Volatile private var handle = -1
     @Volatile private var activeStreamType = 0
@@ -131,44 +147,110 @@ class HuntvisionWorkerService : Service() {
                 send("Discovery skipped after " + it.javaClass.simpleName + ": " + it.message)
             }
 
-            val url = Url().apply {
-                url = targetIp
-                port = targetPort
-            }
+            send("STAGE 4: STOCK HUNTVISION SESSION MATRIX")
+            send("Official Huntvision uses two createEx forms: UID session and direct-IP session with UID blank.")
+            send("This run will test both with TCP first, then AUTO, without building another APK.")
 
-            send("STAGE 4: createEx -> " + targetIp + ":" + targetPort + " (HUNTVISION_IVY_TCP)")
-            handle = IvyIoSdkJni.createEx(
-                url,
-                uid,
-                mac,
-                username,
-                password,
-                1,
-                deviceType,
-                "",
-                0L
+            val sessionCandidates = listOf(
+                SessionCandidate("UID_TCP", uid, 1, 10_000),
+                SessionCandidate("DIRECT_IP_TCP", "", 1, 20_000),
+                SessionCandidate("UID_AUTO", uid, 2, 10_000),
+                SessionCandidate("DIRECT_IP_AUTO", "", 2, 20_000)
             )
-            send("CREATE HANDLE: " + handle + " (uid=" + uid + " mac=" + mac + " p2pMode=TCP deviceType=" + deviceType + ")")
-            if (handle <= 0) error("createEx returned invalid handle " + handle)
 
-            send("STAGE 5: login(handle, 10000)")
-            val login = IvyIoSdkJni.login(handle, 10_000)
-            val permission = IvyIoInteger(-1)
-            runCatching { IvyIoSdkJni.getPermissionLevel(handle, permission) }
-            send("LOGIN RETURN: " + login + " permission=" + permission.value)
-            if (login != 0) {
-                send("Login returned " + login + "; continuing because some Ivy builds report session state asynchronously.")
+            var winningSession: SessionProfile? = null
+            var profile: VideoProfile? = null
+
+            for ((index, candidate) in sessionCandidates.withIndex()) {
+                if (!running.get()) break
+                resetSession()
+
+                val url = Url().apply {
+                    url = targetIp
+                    port = targetPort
+                }
+
+                send(
+                    "SESSION " + (index + 1) + "/" + sessionCandidates.size +
+                        ": " + candidate.name +
+                        " uid=" + if (candidate.uidValue.isBlank()) "<BLANK>" else candidate.uidValue +
+                        " p2pMode=" + candidate.p2pMode
+                )
+
+                handle = runCatching {
+                    IvyIoSdkJni.createEx(
+                        url,
+                        candidate.uidValue,
+                        mac,
+                        username,
+                        password,
+                        candidate.p2pMode,
+                        deviceType,
+                        "",
+                        0L
+                    )
+                }.getOrElse {
+                    send("CREATE EXCEPTION: " + it.javaClass.simpleName + ": " + it.message)
+                    -1
+                }
+
+                send("CREATE HANDLE: " + handle)
+                if (handle <= 0) {
+                    send("SESSION " + candidate.name + " rejected at createEx.")
+                    continue
+                }
+
+                val permission = IvyIoInteger(-1)
+                val login = runCatching {
+                    IvyIoSdkJni.login(handle, candidate.loginTimeoutMs)
+                }.getOrElse {
+                    send("LOGIN EXCEPTION: " + it.javaClass.simpleName + ": " + it.message)
+                    -9999
+                }
+                runCatching { IvyIoSdkJni.getPermissionLevel(handle, permission) }
+
+                send(
+                    "LOGIN RESULT: session=" + candidate.name +
+                        " return=" + login +
+                        " permission=" + permission.value +
+                        " timeout=" + candidate.loginTimeoutMs
+                )
+                send("Trying the stock video path on this exact session before judging the login code.")
+
+                send("STAGE 5: AUTO VIDEO MATRIX on " + candidate.name)
+                profile = findWorkingProfile(preferredStream)
+
+                if (profile != null) {
+                    winningSession = SessionProfile(
+                        candidate.name,
+                        candidate.uidValue,
+                        candidate.p2pMode,
+                        candidate.loginTimeoutMs,
+                        login,
+                        permission.value
+                    )
+                    break
+                }
+
+                send("SESSION " + candidate.name + ": no video bytes; moving to the next official connection form.")
             }
 
-            send("STAGE 6: AUTO VIDEO MATRIX")
-            send("One run will try stream 0/1, open mode 0/1, decoded variants 0/1/2, channels 4/5/0/1/2/3, reserved 0/1, plus matching raw selectors.")
-            send("No more one-build-per-guess.")
-
-            val profile = findWorkingProfile(preferredStream)
-            if (profile == null) {
-                send("AUTO MATRIX RESULT: Ivy login succeeded, but no video bytes arrived from any tested form.")
+            val session = winningSession
+            val winningProfile = profile
+            if (session == null || winningProfile == null) {
+                send("SESSION MATRIX RESULT: no tested Huntvision session form produced video bytes.")
                 return
             }
+
+            send(
+                "SESSION WINNER: " + session.name +
+                    " login=" + session.loginResult +
+                    " permission=" + session.permission +
+                    " p2pMode=" + session.p2pMode +
+                    " uid=" + if (session.uidValue.isBlank()) "<BLANK>" else session.uidValue
+            )
+
+            profile = winningProfile
 
             activeStreamType = profile.streamType
             activeMode = profile.mode
@@ -218,7 +300,9 @@ class HuntvisionWorkerService : Service() {
         streams.add(0)
         streams.add(1)
 
-        val modes = intArrayOf(0, 1)
+        // Stock Huntvision's IPC wrapper always passes native open mode 1.
+        // Probe that first; mode 0 remains only as a fallback.
+        val modes = intArrayOf(1, 0)
         val decodeVariants = intArrayOf(0, 1, 2)
         // The stock Huntvision viewer was observed trying channels 4 -> 5 -> 0.
         // Include those first, then the remaining nearby channel IDs.
@@ -239,7 +323,7 @@ class HuntvisionWorkerService : Service() {
                 send("Opening Ivy video • stream " + stream + " • mode " + mode + " ...")
 
                 val opened = runCatching {
-                    IvyIoSdkJni.openVideo(handle, args, 12_000, mode)
+                    IvyIoSdkJni.openVideo(handle, args, 30_000, mode)
                 }.getOrElse {
                     send("openVideo exception for stream=" + stream + " mode=" + mode + ": " + it.javaClass.simpleName + ": " + it.message)
                     -9999
@@ -387,7 +471,7 @@ class HuntvisionWorkerService : Service() {
             activeMode = rawHit.mode
             val reopenArgs = OpenVideoArgsType0().apply { streamType = rawHit.streamType }
             val reopen = runCatching {
-                IvyIoSdkJni.openVideo(handle, reopenArgs, 12_000, rawHit.mode)
+                IvyIoSdkJni.openVideo(handle, reopenArgs, 30_000, rawHit.mode)
             }.getOrElse {
                 send("Could not reopen raw-winning form: " + it.javaClass.simpleName + ": " + it.message)
                 -9999
@@ -687,6 +771,16 @@ class HuntvisionWorkerService : Service() {
             "CAMERA_ONVIF_PORT=",
             "CAMERA_ONVIF_DEVICE="
         ).joinToString("\n")
+    }
+
+    @Synchronized
+    private fun resetSession() {
+        val h = handle
+        if (h > 0) {
+            runCatching { IvyIoSdkJni.logout(h) }
+            runCatching { IvyIoSdkJni.destroy(h) }
+        }
+        handle = -1
     }
 
     @Synchronized
