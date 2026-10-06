@@ -22,6 +22,8 @@ class HuntvisionWorkerService : Service() {
         const val EXTRA_USER = "user"
         const val EXTRA_PASSWORD = "password"
         const val EXTRA_STREAM_TYPE = "streamType"
+        const val TARGET_UID = "7ZF544GA8T299IRWIJZZZCJE"
+        const val TARGET_MAC = "C6:36:7A:86:51:90"
     }
 
     private val running = AtomicBoolean(false)
@@ -64,8 +66,10 @@ class HuntvisionWorkerService : Service() {
             IvyIoSdkJni.init()
             send("SDK INIT: OK")
 
-            var mac = ""
+            var mac = TARGET_MAC
+            var uid = TARGET_UID
             var deviceType = 0
+            send("TARGET IDENTITY: uid=$uid mac=$mac model=C31W firmware=1.1.1.1_5.2.3.148")
             send("STAGE 3: Huntvision LAN discovery (50 slots)")
             runCatching {
                 val nodes = arrayOfNulls<DiscoveryNode>(50)
@@ -73,7 +77,8 @@ class HuntvisionWorkerService : Service() {
                 send("DISCOVERY RETURN: $count")
                 val target = nodes.filterNotNull().firstOrNull { it.ip == targetIp }
                 if (target != null) {
-                    mac = target.mac ?: ""
+                    mac = target.mac?.takeIf { it.isNotBlank() } ?: mac
+                    uid = target.uid?.takeIf { it.isNotBlank() } ?: uid
                     deviceType = target.type
                     send("TARGET FOUND: ip=${target.ip} port=${target.port} mac=$mac uid=${target.uid ?: ""} type=$deviceType state=${target.state} version=${target.version}")
                 } else send("Target $targetIp was not in discovery results; continuing direct by IP.")
@@ -81,9 +86,9 @@ class HuntvisionWorkerService : Service() {
             }.onFailure { send("Discovery skipped after ${it.javaClass.simpleName}: ${it.message}") }
 
             val url = Url().apply { url = targetIp; port = targetPort }
-            send("STAGE 4: createEx direct TCP -> $targetIp:$targetPort")
-            handle = IvyIoSdkJni.createEx(url, "", mac, username, password, 1, deviceType, "", 0L)
-            send("CREATE HANDLE: $handle (mac=${if (mac.isBlank()) "<blank>" else mac}, deviceType=$deviceType)")
+            send("STAGE 4: createEx direct Ivy TCP with known UID/MAC -> $targetIp:$targetPort")
+            handle = IvyIoSdkJni.createEx(url, uid, mac, username, password, 1, deviceType, "", 0L)
+            send("CREATE HANDLE: $handle (uid=$uid, mac=$mac, p2pMode=1, deviceType=$deviceType)")
             if (handle <= 0) throw IllegalStateException("createEx returned invalid handle $handle")
 
             send("STAGE 5: login(handle, 10000)")
