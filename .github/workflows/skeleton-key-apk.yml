@@ -58,11 +58,11 @@ jobs:
             readelf -Ws "$SO" | grep -q "$sym" || { echo "::error::Missing JNI export $sym"; exit 5; }
           done
 
-      - name: Build v15 live-decoder APK
+      - name: Build v16 verified C31W live-decoder APK
         run: gradle :app:assembleDebug --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
-          name: WVLRP-Huntvision-Live-Decoder-v15
+          name: WVLRP-Huntvision-Live-Decoder-v16
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
