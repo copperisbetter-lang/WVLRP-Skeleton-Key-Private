@@ -1,12 +1,13 @@
-name: Build Huntvision Camera ID
+name: Build Huntvision Camera ID v0.5
 
 on:
   push:
     branches:
-      - main
       - huntvision-rtsp-bridge
     paths:
-      - 'huntvision-bridge/**'
+      - 'app/**'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
       - '.github/workflows/build-huntvision-bridge.yml'
   workflow_dispatch:
 
@@ -15,26 +16,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Install Android SDK 35
         shell: bash
         run: |
           SDKMANAGER=/usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" 'platforms;android-35' 'build-tools;35.0.0' 'platform-tools'
+
       - name: Install Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Build camera ID APK
-        working-directory: huntvision-bridge
+
+      - name: Build Huntvision Camera ID
         run: gradle --no-daemon assembleDebug
+
+      - name: Rename APK
+        run: cp app/build/outputs/apk/debug/app-debug.apk WVLRP-Huntvision-Camera-ID-v0.5.apk
+
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: WVLRP-Huntvision-Camera-ID-v0.4
-          path: huntvision-bridge/app/build/outputs/apk/debug/app-debug.apk
+          name: WVLRP-Huntvision-Camera-ID-v0.5
+          path: WVLRP-Huntvision-Camera-ID-v0.5.apk
           if-no-files-found: error
