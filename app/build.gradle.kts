@@ -7,8 +7,8 @@ android {
         applicationId = "com.wvlrp.huntvisionprobe"
         minSdk = 26
         targetSdk = 35
-        versionCode = 17
-        versionName = "0.5-ivy-hevc-camera-id"
+        versionCode = 18
+        versionName = "0.6-ivy-video-matrix"
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
