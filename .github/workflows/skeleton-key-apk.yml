@@ -49,6 +49,44 @@ jobs:
           done
           echo "Huntvision runtime ready: $(ls app/src/main/jniLibs/arm64-v8a/*.so | wc -l) native libraries"
 
+      - name: Inspect stock Huntvision Ivy video calls
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE_APK="$(find build/huntvision-full -maxdepth 2 -type f -name 'com.huntivison.huntivison.apk' | head -1)"
+          test -n "$BASE_APK"
+
+          JADX_URL="$(python3 - <<'PY'
+import json, urllib.request
+data=json.load(urllib.request.urlopen('https://api.github.com/repos/skylot/jadx/releases/latest'))
+for a in data.get('assets', []):
+    n=a.get('name','')
+    if n.startswith('jadx-') and n.endswith('.zip') and 'gui' not in n.lower():
+        print(a['browser_download_url'])
+        break
+PY
+)"
+          test -n "$JADX_URL"
+          rm -rf build/jadx build/huntvision-jadx
+          mkdir -p build/jadx build/huntvision-jadx
+          curl -L --fail --retry 3 -o build/jadx.zip "$JADX_URL"
+          unzip -q build/jadx.zip -d build/jadx
+          chmod +x build/jadx/bin/jadx
+          build/jadx/bin/jadx --no-res -d build/huntvision-jadx "$BASE_APK" >/tmp/jadx.out 2>&1 || true
+
+          echo "===== OFFICIAL IVY JNI DECLARATIONS ====="
+          grep -R -n -A80 -B5 "class IvyIoSdkJni" build/huntvision-jadx/sources 2>/dev/null | head -220 || true
+          echo "===== OFFICIAL OPEN VIDEO ARG CLASSES ====="
+          grep -R -n -A80 -B5 "class OpenVideoArgs" build/huntvision-jadx/sources 2>/dev/null | head -260 || true
+          echo "===== OFFICIAL FRAME DATA CLASS ====="
+          grep -R -n -A100 -B5 "class FrameData" build/huntvision-jadx/sources 2>/dev/null | head -260 || true
+          echo "===== OFFICIAL openVideo CALL SITES ====="
+          grep -R -n -A12 -B12 "openVideo(" build/huntvision-jadx/sources 2>/dev/null | head -500 || true
+          echo "===== OFFICIAL getStreamData CALL SITES ====="
+          grep -R -n -A12 -B12 "getStreamData(" build/huntvision-jadx/sources 2>/dev/null | head -500 || true
+          echo "===== OFFICIAL getRawStreamData CALL SITES ====="
+          grep -R -n -A12 -B12 "getRawStreamData(" build/huntvision-jadx/sources 2>/dev/null | head -500 || true
+
       - name: Verify recovered JNI entry points
         shell: bash
         run: |
