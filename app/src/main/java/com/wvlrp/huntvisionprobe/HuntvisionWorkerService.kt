@@ -37,7 +37,24 @@ class HuntvisionWorkerService : Service() {
         val channel: Int,
         val reserved: Int = 0,
         val rawSelector: Int = -1,
-        val rawOnly: Boolean = false
+        val rawOnly: Boolean = false,
+        val argsType: Int = 0,
+        val chMode: Int = 0,
+        val qcMode: Int = 0,
+        val reDecChs: Int = 0,
+        val videoMode: Int = 0
+    )
+
+    private data class OpenCandidate(
+        val name: String,
+        val args: OpenVideoArgs,
+        val streamType: Int,
+        val mode: Int,
+        val argsType: Int,
+        val chMode: Int = 0,
+        val qcMode: Int = 0,
+        val reDecChs: Int = 0,
+        val videoMode: Int = 0
     )
 
     private data class SessionCandidate(
@@ -301,183 +318,172 @@ class HuntvisionWorkerService : Service() {
         streams.add(0)
         streams.add(1)
 
-        // Stock Huntvision's IPC wrapper always passes native open mode 1.
-        // Probe that first; mode 0 remains only as a fallback.
-        val modes = intArrayOf(1, 0)
-        val decodeVariants = intArrayOf(0, 1, 2)
-        // The stock Huntvision viewer was observed trying channels 4 -> 5 -> 0.
-        // Include those first, then the remaining nearby channel IDs.
-        val channels = intArrayOf(4, 5, 0, 1, 2, 3)
-        val reservedValues = intArrayOf(0, 1)
-        val rawSelectors = intArrayOf(4, 5, 0, 1, 2, 3)
-
-        var firstRawHit: VideoProfile? = null
-
+        val opens = mutableListOf<OpenCandidate>()
         for (stream in streams) {
-            for (mode in modes) {
-                if (!running.get()) return null
+            opens += OpenCandidate(
+                name = "TYPE0 s=" + stream,
+                args = OpenVideoArgsType0().apply { streamType = stream },
+                streamType = stream,
+                mode = 1,
+                argsType = 0
+            )
 
-                activeStreamType = stream
-                activeMode = mode
+            val type1Forms = arrayOf(
+                intArrayOf(0, 0, 0, 0),
+                intArrayOf(0, 0, 0, 1),
+                intArrayOf(1, 0, 0, 0),
+                intArrayOf(0, 1, 0, 0),
+                intArrayOf(0, 0, 1, 0),
+                intArrayOf(1, 0, 1, 0),
+                intArrayOf(1, 1, 0, 0),
+                intArrayOf(1, 1, 1, 1)
+            )
 
-                val args = OpenVideoArgsType0().apply { streamType = stream }
-                send("Opening Ivy video • stream " + stream + " • mode " + mode + " ...")
-
-                val opened = runCatching {
-                    IvyIoSdkJni.openVideo(handle, args, 30_000, mode)
-                }.getOrElse {
-                    send("openVideo exception for stream=" + stream + " mode=" + mode + ": " + it.javaClass.simpleName + ": " + it.message)
-                    -9999
+            for (form in type1Forms) {
+                val chMode = form[0]
+                val qcMode = form[1]
+                val reDecChs = form[2]
+                val videoMode = form[3]
+                val a = OpenVideoArgsType1().apply {
+                    streamType = stream
+                    this.chMode = chMode
+                    this.qcMode = qcMode
+                    this.reDecChs = reDecChs
+                    this.videoMode = videoMode
                 }
-
-                send("openVideo return=" + opened + " for stream=" + stream + " mode=" + mode)
-                // Do not assume zero is the only usable result. On this C31W we are seeing
-                // positive results (10), so probe the data path for any non-negative result.
-                if (opened < 0) continue
-                if (opened > 0) {
-                    send("Positive openVideo result " + opened + " — probing frame channels instead of discarding it.")
-                }
-
-                var keepOpen = false
-                try {
-                    val warmUntil = SystemClock.elapsedRealtime() + 900L
-                    while (running.get() && SystemClock.elapsedRealtime() < warmUntil) {
-                        Thread.sleep(25)
-                    }
-
-                    for (variant in decodeVariants) {
-                        for (channel in channels) {
-                            for (reserved in reservedValues) {
-                                if (!running.get()) return null
-
-                                val decoded = FrameData()
-                                val out = IvyIoInteger(0)
-                                val deadline = SystemClock.elapsedRealtime() + 900L
-                                var attempts = 0
-
-                                while (running.get() && SystemClock.elapsedRealtime() < deadline) {
-                                    decoded.dataLen = 0
-                                    val rc = runCatching {
-                                        IvyIoSdkJni.getStreamData(handle, variant, decoded, out, channel, reserved)
-                                    }.getOrElse {
-                                        send(
-                                            "Decoded probe exception stream=" + stream +
-                                                " mode=" + mode +
-                                                " variant=" + variant +
-                                                " channel=" + channel +
-                                                " reserved=" + reserved +
-                                                ": " + it.javaClass.simpleName + ": " + it.message
-                                        )
-                                        -9999
-                                    }
-
-                                    attempts++
-                                    val bytes = decoded.data
-                                    if (bytes != null && decoded.dataLen > 0) {
-                                        send(
-                                            "DECODED HIT: rc=" + rc +
-                                                " stream=" + stream +
-                                                " mode=" + mode +
-                                                " variant=" + variant +
-                                                " channel=" + channel +
-                                                " reserved=" + reserved +
-                                                " len=" + decoded.dataLen +
-                                                " array=" + bytes.size +
-                                                " wh=" + decoded.video_w + "x" + decoded.video_h +
-                                                " fmt=" + decoded.fmt +
-                                                " type=" + decoded.type +
-                                                " key=" + decoded.key +
-                                                " out=" + out.value
-                                        )
-                                        keepOpen = true
-                                        return VideoProfile(stream, mode, variant, channel, reserved)
-                                    }
-
-                                    if (attempts >= 6) break
-                                    Thread.sleep(25)
-                                }
-                            }
-                        }
-                    }
-
-                    for (selector in rawSelectors) {
-                        for (reserved in reservedValues) {
-                            if (!running.get()) return null
-                            val raw = FrameData()
-                            val out = IvyIoInteger(0)
-                            val deadline = SystemClock.elapsedRealtime() + 1_000L
-                            var attempts = 0
-
-                            while (running.get() && SystemClock.elapsedRealtime() < deadline) {
-                                raw.dataLen = 0
-                                val rc = runCatching {
-                                    IvyIoSdkJni.getRawStreamData(handle, selector, raw, out, reserved)
-                                }.getOrElse {
-                                    send(
-                                        "Raw probe exception stream=" + stream +
-                                            " mode=" + mode +
-                                            " selector=" + selector +
-                                            " reserved=" + reserved +
-                                            ": " + it.javaClass.simpleName + ": " + it.message
-                                    )
-                                    -9999
-                                }
-
-                                attempts++
-                                val bytes = raw.data
-                                if (bytes != null && raw.dataLen > 0) {
-                                    val codec = identifyRawCodec(raw)
-                                    send(
-                                        "RAW HIT: rc=" + rc +
-                                            " stream=" + stream +
-                                            " mode=" + mode +
-                                            " selector=" + selector +
-                                            " reserved=" + reserved +
-                                            " len=" + raw.dataLen +
-                                            " fmt=" + raw.fmt +
-                                            " codec=" + codec +
-                                            " key=" + raw.key +
-                                            " out=" + out.value
-                                    )
-                                    if (firstRawHit == null) {
-                                        firstRawHit = VideoProfile(
-                                            streamType = stream,
-                                            mode = mode,
-                                            decodeVariant = -1,
-                                            channel = -1,
-                                            reserved = reserved,
-                                            rawSelector = selector,
-                                            rawOnly = true
-                                        )
-                                    }
-                                    break
-                                }
-
-                                if (attempts >= 7) break
-                                Thread.sleep(25)
-                            }
-                        }
-                    }
-                } finally {
-                    if (!keepOpen) {
-                        runCatching { IvyIoSdkJni.closeVideo(handle, stream, mode) }
-                    }
-                }
+                opens += OpenCandidate(
+                    name = "TYPE1 s=" + stream +
+                        " ch=" + chMode +
+                        " qc=" + qcMode +
+                        " re=" + reDecChs +
+                        " vm=" + videoMode,
+                    args = a,
+                    streamType = stream,
+                    mode = 1,
+                    argsType = 1,
+                    chMode = chMode,
+                    qcMode = qcMode,
+                    reDecChs = reDecChs,
+                    videoMode = videoMode
+                )
             }
         }
 
-        val rawHit = firstRawHit
-        if (rawHit != null && running.get()) {
-            activeStreamType = rawHit.streamType
-            activeMode = rawHit.mode
-            val reopenArgs = OpenVideoArgsType0().apply { streamType = rawHit.streamType }
-            val reopen = runCatching {
-                IvyIoSdkJni.openVideo(handle, reopenArgs, 30_000, rawHit.mode)
+        send("VIDEO OPEN MATRIX: " + opens.size + " stock/Type1 forms; fast frame probe after each open.")
+        val channels = intArrayOf(0, 1, 4, 5, 2, 3)
+        val rawSelectors = intArrayOf(0, 1)
+
+        for ((i, candidate) in opens.withIndex()) {
+            if (!running.get()) return null
+
+            activeStreamType = candidate.streamType
+            activeMode = candidate.mode
+            send("OPEN " + (i + 1) + "/" + opens.size + " " + candidate.name)
+
+            val opened = runCatching {
+                IvyIoSdkJni.openVideo(handle, candidate.args, 10_000, candidate.mode)
             }.getOrElse {
-                send("Could not reopen raw-winning form: " + it.javaClass.simpleName + ": " + it.message)
+                send("openVideo exception " + candidate.name + ": " + it.javaClass.simpleName + ": " + it.message)
                 -9999
             }
-            if (reopen >= 0) return rawHit
+
+            send("openVideo return=" + opened + " • " + candidate.name)
+            if (opened < 0) continue
+
+            var keepOpen = false
+            try {
+                val warmUntil = SystemClock.elapsedRealtime() + 450L
+                while (running.get() && SystemClock.elapsedRealtime() < warmUntil) Thread.sleep(25)
+
+                // Exact stock IPC wrapper pattern: decodeVariant 0, reserved 0.
+                for (channel in channels) {
+                    val decoded = FrameData()
+                    val out = IvyIoInteger(0)
+                    repeat(5) {
+                        if (!running.get()) return null
+                        decoded.dataLen = 0
+                        val rc = runCatching {
+                            IvyIoSdkJni.getStreamData(handle, 0, decoded, out, channel, 0)
+                        }.getOrElse { -9999 }
+
+                        val bytes = decoded.data
+                        if (bytes != null && decoded.dataLen > 0) {
+                            send(
+                                "DECODED HIT: rc=" + rc +
+                                    " " + candidate.name +
+                                    " channel=" + channel +
+                                    " len=" + decoded.dataLen +
+                                    " wh=" + decoded.video_w + "x" + decoded.video_h +
+                                    " fmt=" + decoded.fmt +
+                                    " type=" + decoded.type +
+                                    " key=" + decoded.key +
+                                    " out=" + out.value
+                            )
+                            keepOpen = true
+                            return VideoProfile(
+                                streamType = candidate.streamType,
+                                mode = candidate.mode,
+                                decodeVariant = 0,
+                                channel = channel,
+                                reserved = 0,
+                                argsType = candidate.argsType,
+                                chMode = candidate.chMode,
+                                qcMode = candidate.qcMode,
+                                reDecChs = candidate.reDecChs,
+                                videoMode = candidate.videoMode
+                            )
+                        }
+                        Thread.sleep(25)
+                    }
+                }
+
+                // Exact stock IPC raw wrapper pattern: selector varies, reserved 0.
+                for (selector in rawSelectors) {
+                    val raw = FrameData()
+                    val out = IvyIoInteger(0)
+                    repeat(6) {
+                        if (!running.get()) return null
+                        raw.dataLen = 0
+                        val rc = runCatching {
+                            IvyIoSdkJni.getRawStreamData(handle, selector, raw, out, 0)
+                        }.getOrElse { -9999 }
+
+                        val bytes = raw.data
+                        if (bytes != null && raw.dataLen > 0) {
+                            send(
+                                "RAW HIT: rc=" + rc +
+                                    " " + candidate.name +
+                                    " selector=" + selector +
+                                    " len=" + raw.dataLen +
+                                    " codec=" + identifyRawCodec(raw) +
+                                    " fmt=" + raw.fmt +
+                                    " key=" + raw.key +
+                                    " out=" + out.value
+                            )
+                            keepOpen = true
+                            return VideoProfile(
+                                streamType = candidate.streamType,
+                                mode = candidate.mode,
+                                decodeVariant = -1,
+                                channel = -1,
+                                reserved = 0,
+                                rawSelector = selector,
+                                rawOnly = true,
+                                argsType = candidate.argsType,
+                                chMode = candidate.chMode,
+                                qcMode = candidate.qcMode,
+                                reDecChs = candidate.reDecChs,
+                                videoMode = candidate.videoMode
+                            )
+                        }
+                        Thread.sleep(25)
+                    }
+                }
+            } finally {
+                if (!keepOpen) {
+                    runCatching { IvyIoSdkJni.closeVideo(handle, candidate.streamType, candidate.mode) }
+                }
+            }
         }
 
         return null
@@ -751,6 +757,11 @@ class HuntvisionWorkerService : Service() {
             "CAMERA_IVY_MEDIA_SOCKET=SOCK____MEDIA",
             "CAMERA_IVY_MAGIC=IVYC",
             "CAMERA_IVY_STREAM_TYPE=" + profile.streamType,
+            "CAMERA_IVY_ARGS_TYPE=" + profile.argsType,
+            "CAMERA_IVY_CH_MODE=" + profile.chMode,
+            "CAMERA_IVY_QC_MODE=" + profile.qcMode,
+            "CAMERA_IVY_REDEC_CHS=" + profile.reDecChs,
+            "CAMERA_IVY_VIDEO_MODE=" + profile.videoMode,
             "CAMERA_IVY_OPEN_MODE=" + profile.mode,
             "CAMERA_IVY_DECODE_VARIANT=" + profile.decodeVariant,
             "CAMERA_IVY_CHANNEL=" + profile.channel,
