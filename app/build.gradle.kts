@@ -5,11 +5,11 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.wvlrp.huntvisionprobe.matrix062"
+        applicationId = "com.wvlrp.huntvisionprobe.matrix070"
         minSdk = 26
         targetSdk = 35
-        versionCode = 20
-        versionName = "0.6.2-ivy-video-matrix"
+        versionCode = 21
+        versionName = "0.7-stock-session-matrix"
     }
 
     compileOptions {
