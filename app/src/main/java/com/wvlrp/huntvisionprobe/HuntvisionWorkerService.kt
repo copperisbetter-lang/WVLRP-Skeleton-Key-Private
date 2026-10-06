@@ -30,9 +30,19 @@ class HuntvisionWorkerService : Service() {
         const val TARGET_FIRMWARE = "1.1.1.1_5.2.3.148"
     }
 
+    private data class VideoProfile(
+        val streamType: Int,
+        val mode: Int,
+        val decodeVariant: Int,
+        val channel: Int,
+        val rawSelector: Int = -1,
+        val rawOnly: Boolean = false
+    )
+
     private val running = AtomicBoolean(false)
     @Volatile private var handle = -1
     @Volatile private var activeStreamType = 0
+    @Volatile private var activeMode = 1
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -43,10 +53,10 @@ class HuntvisionWorkerService : Service() {
         val targetPort = intent.getIntExtra(EXTRA_PORT, 8888)
         val username = intent.getStringExtra(EXTRA_USER)?.ifBlank { "admin" } ?: "admin"
         val password = intent.getStringExtra(EXTRA_PASSWORD) ?: ""
-        val streamType = intent.getIntExtra(EXTRA_STREAM_TYPE, 0)
+        val preferredStream = intent.getIntExtra(EXTRA_STREAM_TYPE, 0)
 
         Thread {
-            runLive(targetIp, targetPort, username, password, streamType)
+            runLive(targetIp, targetPort, username, password, preferredStream)
         }.start()
 
         return START_NOT_STICKY
@@ -75,10 +85,8 @@ class HuntvisionWorkerService : Service() {
         targetPort: Int,
         username: String,
         password: String,
-        streamType: Int
+        preferredStream: Int
     ) {
-        activeStreamType = streamType
-
         try {
             send("STAGE 1: loading Huntvision IvyIoSdkJni")
             Class.forName("com.ivyio.sdk.IvyIoSdkJni")
@@ -92,13 +100,13 @@ class HuntvisionWorkerService : Service() {
             var uid = TARGET_UID
             var deviceType = 0
 
-            send("TARGET IDENTITY: uid=$uid mac=$mac model=$TARGET_MODEL firmware=$TARGET_FIRMWARE")
+            send("TARGET IDENTITY: uid=" + uid + " mac=" + mac + " model=" + TARGET_MODEL + " firmware=" + TARGET_FIRMWARE)
             send("STAGE 3: Huntvision LAN discovery")
 
             runCatching {
                 val nodes = arrayOfNulls<DiscoveryNode>(50)
                 val count = IvyIoSdkJni.discovery(nodes, nodes.size)
-                send("DISCOVERY RETURN: $count")
+                send("DISCOVERY RETURN: " + count)
 
                 val target = nodes.filterNotNull().firstOrNull { it.ip == targetIp }
                 if (target != null) {
@@ -106,15 +114,20 @@ class HuntvisionWorkerService : Service() {
                     uid = target.uid?.takeIf { it.isNotBlank() } ?: uid
                     deviceType = target.type
                     send(
-                        "TARGET FOUND: ip=${target.ip} port=${target.port} mac=$mac " +
-                            "uid=${target.uid ?: ""} type=$deviceType state=${target.state} version=${target.version}"
+                        "TARGET FOUND: ip=" + target.ip +
+                            " port=" + target.port +
+                            " mac=" + mac +
+                            " uid=" + (target.uid ?: "") +
+                            " type=" + deviceType +
+                            " state=" + target.state +
+                            " version=" + target.version
                     )
                 } else {
-                    send("Target $targetIp not returned by discovery; using verified UID/MAC directly.")
+                    send("Target " + targetIp + " not returned by discovery; using verified UID/MAC directly.")
                 }
                 IvyIoSdkJni.stopDiscovery()
             }.onFailure {
-                send("Discovery skipped after ${it.javaClass.simpleName}: ${it.message}")
+                send("Discovery skipped after " + it.javaClass.simpleName + ": " + it.message)
             }
 
             val url = Url().apply {
@@ -122,7 +135,7 @@ class HuntvisionWorkerService : Service() {
                 port = targetPort
             }
 
-            send("STAGE 4: createEx -> $targetIp:$targetPort (HUNTVISION_IVY_TCP)")
+            send("STAGE 4: createEx -> " + targetIp + ":" + targetPort + " (HUNTVISION_IVY_TCP)")
             handle = IvyIoSdkJni.createEx(
                 url,
                 uid,
@@ -134,132 +147,330 @@ class HuntvisionWorkerService : Service() {
                 "",
                 0L
             )
-            send("CREATE HANDLE: $handle (uid=$uid mac=$mac p2pMode=TCP deviceType=$deviceType)")
-            if (handle <= 0) error("createEx returned invalid handle $handle")
+            send("CREATE HANDLE: " + handle + " (uid=" + uid + " mac=" + mac + " p2pMode=TCP deviceType=" + deviceType + ")")
+            if (handle <= 0) error("createEx returned invalid handle " + handle)
 
             send("STAGE 5: login(handle, 10000)")
             val login = IvyIoSdkJni.login(handle, 10_000)
             val permission = IvyIoInteger(-1)
             runCatching { IvyIoSdkJni.getPermissionLevel(handle, permission) }
-            send("LOGIN RETURN: $login permission=${permission.value}")
+            send("LOGIN RETURN: " + login + " permission=" + permission.value)
             if (login != 0) {
-                send("Login returned $login; continuing because some Ivy builds report session state asynchronously.")
+                send("Login returned " + login + "; continuing because some Ivy builds report session state asynchronously.")
             }
 
-            val args = OpenVideoArgsType0().apply { this.streamType = streamType }
-            send("STAGE 6: openVideo(streamType=$streamType, timeout=30000, mode=1)")
-            val opened = IvyIoSdkJni.openVideo(handle, args, 30_000, 1)
-            send("OPEN VIDEO RETURN: $opened")
-            if (opened != 0) error("openVideo returned $opened")
+            send("STAGE 6: AUTO VIDEO MATRIX")
+            send("One run will try stream 0/1, open mode 0/1, decoded variants 0/1/2, channels 0/1/2, plus raw selectors 0/1.")
+            send("No more one-build-per-guess.")
 
-            send("STAGE 7: reading Ivy video; decoded request format=RGBA32, network codec=H.265/HEVC")
-            val decoded = FrameData()
-            val decodedOut = IvyIoInteger(0)
-            val raw = FrameData()
-            val rawOut = IvyIoInteger(0)
-
-            var verified = false
-            var verifiedBlockSent = false
-            var diagnosticCount = 0
-            var decodedFrameCount = 0L
-            var lastPublish = 0L
-            var lastRawProbe = 0L
-            val started = SystemClock.elapsedRealtime()
-
-            val liveFile = File(cacheDir, "huntvision-live.jpg")
-            val tempFile = File(cacheDir, "huntvision-live.tmp.jpg")
-
-            while (running.get()) {
-                decoded.dataLen = 0
-                val rc = IvyIoSdkJni.getStreamData(handle, 0, decoded, decodedOut, 2, 0)
-                val bytes = decoded.data
-
-                if (diagnosticCount < 12 && (rc != 0 || decoded.dataLen > 0 || decoded.video_w > 0 || decoded.video_h > 0)) {
-                    diagnosticCount++
-                    send(
-                        "FRAME PROBE #$diagnosticCount: rc=$rc dataLen=${decoded.dataLen} " +
-                            "array=${bytes?.size ?: 0} wh=${decoded.video_w}x${decoded.video_h} " +
-                            "fmt=${decoded.fmt} type=${decoded.type} key=${decoded.key} " +
-                            "fps=${decoded.video_frameRate} out=${decodedOut.value}"
-                    )
-                }
-
-                if (rc == 0 && bytes != null && decoded.dataLen > 0) {
-                    if (!verified) {
-                        verified = true
-                        send(
-                            "STREAM VERIFIED: live bytes received from $targetIp:$targetPort over Huntvision Ivy TCP. " +
-                                "Captured network codec is H.265/HEVC."
-                        )
-                    }
-
-                    val bitmap = decodeBitmap(decoded)
-                    if (bitmap != null) {
-                        decodedFrameCount++
-                        if (decodedFrameCount == 1L) {
-                            send(
-                                "FIRST DISPLAY FRAME: ${bitmap.width}x${bitmap.height} " +
-                                    "dataLen=${decoded.dataLen} fmt=${decoded.fmt} key=${decoded.key}"
-                            )
-                        }
-
-                        val now = SystemClock.elapsedRealtime()
-                        if (now - lastPublish >= 250L) {
-                            FileOutputStream(tempFile).use {
-                                bitmap.compress(Bitmap.CompressFormat.JPEG, 82, it)
-                            }
-                            if (liveFile.exists()) liveFile.delete()
-                            if (tempFile.renameTo(liveFile)) send(frame = liveFile)
-                            lastPublish = now
-                        }
-                        bitmap.recycle()
-                    }
-                }
-
-                if (!verified && SystemClock.elapsedRealtime() - started >= 6_000L) {
-                    val now = SystemClock.elapsedRealtime()
-                    if (now - lastRawProbe >= 500L) {
-                        lastRawProbe = now
-                        raw.dataLen = 0
-                        val rawRc = runCatching {
-                            IvyIoSdkJni.getRawStreamData(handle, streamType, raw, rawOut, 0)
-                        }.getOrElse {
-                            send("RAW PROBE ERROR: ${it.javaClass.simpleName}: ${it.message}")
-                            -9999
-                        }
-
-                        val rawBytes = raw.data
-                        if (rawRc == 0 && rawBytes != null && raw.dataLen > 0) {
-                            val codec = identifyRawCodec(raw)
-                            verified = true
-                            send(
-                                "RAW STREAM VERIFIED: dataLen=${raw.dataLen} fmt=${raw.fmt} " +
-                                    "codec=$codec key=${raw.key} out=${rawOut.value}"
-                            )
-                        }
-                    }
-                }
-
-                if (verified && !verifiedBlockSent) {
-                    verifiedBlockSent = true
-                    send(
-                        block = connectionBlock(
-                            targetIp, targetPort, username, password, streamType, true
-                        )
-                    )
-                }
-
-                if (rc != 0 && !verified) Thread.sleep(15)
+            val profile = findWorkingProfile(preferredStream)
+            if (profile == null) {
+                send("AUTO MATRIX RESULT: Ivy login succeeded, but no video bytes arrived from any tested form.")
+                return
             }
 
-            send("Verifier stopped after $decodedFrameCount display frames.")
+            activeStreamType = profile.streamType
+            activeMode = profile.mode
+
+            if (profile.rawOnly) {
+                send(
+                    "RAW VIDEO FORM FOUND: stream=" + profile.streamType +
+                        " mode=" + profile.mode +
+                        " rawSelector=" + profile.rawSelector +
+                        ". The camera IS delivering video bytes; decoded-frame settings still need a match."
+                )
+                send(
+                    block = connectionBlock(
+                        targetIp, targetPort, username, password, profile, true, "RAW"
+                    )
+                )
+                keepRawAlive(profile)
+                return
+            }
+
+            send(
+                "DECODED VIDEO FORM FOUND: stream=" + profile.streamType +
+                    " mode=" + profile.mode +
+                    " decodeVariant=" + profile.decodeVariant +
+                    " channel=" + profile.channel
+            )
+
+            send(
+                block = connectionBlock(
+                    targetIp, targetPort, username, password, profile, true, "DECODED"
+                )
+            )
+            streamDecoded(profile)
         } catch (t: Throwable) {
-            send("LIVE VERIFY ERROR: ${t.javaClass.simpleName}: ${t.message}")
+            send("LIVE VERIFY ERROR: " + t.javaClass.simpleName + ": " + t.message)
         } finally {
             cleanup()
             running.set(false)
             send("=== C31W LIVE VERIFY STOPPED ===", done = true)
             stopSelf()
+        }
+    }
+
+    private fun findWorkingProfile(preferredStream: Int): VideoProfile? {
+        val streams = linkedSetOf<Int>()
+        if (preferredStream == 0 || preferredStream == 1) streams.add(preferredStream)
+        streams.add(0)
+        streams.add(1)
+
+        val modes = intArrayOf(0, 1)
+        val decodeVariants = intArrayOf(0, 1, 2)
+        val channels = intArrayOf(0, 1, 2)
+        val rawSelectors = intArrayOf(0, 1)
+
+        var firstRawHit: VideoProfile? = null
+
+        for (stream in streams) {
+            for (mode in modes) {
+                if (!running.get()) return null
+
+                activeStreamType = stream
+                activeMode = mode
+
+                val args = OpenVideoArgsType0().apply { streamType = stream }
+                send("Opening Ivy video • stream " + stream + " • mode " + mode + " ...")
+
+                val opened = runCatching {
+                    IvyIoSdkJni.openVideo(handle, args, 12_000, mode)
+                }.getOrElse {
+                    send("openVideo exception for stream=" + stream + " mode=" + mode + ": " + it.javaClass.simpleName + ": " + it.message)
+                    -9999
+                }
+
+                send("openVideo return=" + opened + " for stream=" + stream + " mode=" + mode)
+                if (opened != 0) continue
+
+                var keepOpen = false
+                try {
+                    val warmUntil = SystemClock.elapsedRealtime() + 650L
+                    while (running.get() && SystemClock.elapsedRealtime() < warmUntil) {
+                        Thread.sleep(25)
+                    }
+
+                    for (variant in decodeVariants) {
+                        for (channel in channels) {
+                            if (!running.get()) return null
+
+                            val decoded = FrameData()
+                            val out = IvyIoInteger(0)
+                            val deadline = SystemClock.elapsedRealtime() + 650L
+                            var attempts = 0
+
+                            while (running.get() && SystemClock.elapsedRealtime() < deadline) {
+                                decoded.dataLen = 0
+                                val rc = runCatching {
+                                    IvyIoSdkJni.getStreamData(handle, variant, decoded, out, channel, 0)
+                                }.getOrElse {
+                                    send(
+                                        "Decoded probe exception stream=" + stream +
+                                            " mode=" + mode +
+                                            " variant=" + variant +
+                                            " channel=" + channel +
+                                            ": " + it.javaClass.simpleName + ": " + it.message
+                                    )
+                                    -9999
+                                }
+
+                                attempts++
+                                val bytes = decoded.data
+                                if (bytes != null && decoded.dataLen > 0) {
+                                    send(
+                                        "DECODED HIT: rc=" + rc +
+                                            " stream=" + stream +
+                                            " mode=" + mode +
+                                            " variant=" + variant +
+                                            " channel=" + channel +
+                                            " len=" + decoded.dataLen +
+                                            " array=" + bytes.size +
+                                            " wh=" + decoded.video_w + "x" + decoded.video_h +
+                                            " fmt=" + decoded.fmt +
+                                            " type=" + decoded.type +
+                                            " key=" + decoded.key +
+                                            " out=" + out.value
+                                    )
+                                    keepOpen = true
+                                    return VideoProfile(stream, mode, variant, channel)
+                                }
+
+                                if (attempts >= 5) break
+                                Thread.sleep(20)
+                            }
+                        }
+                    }
+
+                    for (selector in rawSelectors) {
+                        if (!running.get()) return null
+                        val raw = FrameData()
+                        val out = IvyIoInteger(0)
+                        val deadline = SystemClock.elapsedRealtime() + 850L
+                        var attempts = 0
+
+                        while (running.get() && SystemClock.elapsedRealtime() < deadline) {
+                            raw.dataLen = 0
+                            val rc = runCatching {
+                                IvyIoSdkJni.getRawStreamData(handle, selector, raw, out, 0)
+                            }.getOrElse {
+                                send(
+                                    "Raw probe exception stream=" + stream +
+                                        " mode=" + mode +
+                                        " selector=" + selector +
+                                        ": " + it.javaClass.simpleName + ": " + it.message
+                                )
+                                -9999
+                            }
+
+                            attempts++
+                            val bytes = raw.data
+                            if (bytes != null && raw.dataLen > 0) {
+                                val codec = identifyRawCodec(raw)
+                                send(
+                                    "RAW HIT: rc=" + rc +
+                                        " stream=" + stream +
+                                        " mode=" + mode +
+                                        " selector=" + selector +
+                                        " len=" + raw.dataLen +
+                                        " fmt=" + raw.fmt +
+                                        " codec=" + codec +
+                                        " key=" + raw.key +
+                                        " out=" + out.value
+                                )
+                                if (firstRawHit == null) {
+                                    firstRawHit = VideoProfile(
+                                        streamType = stream,
+                                        mode = mode,
+                                        decodeVariant = -1,
+                                        channel = -1,
+                                        rawSelector = selector,
+                                        rawOnly = true
+                                    )
+                                }
+                                break
+                            }
+
+                            if (attempts >= 6) break
+                            Thread.sleep(20)
+                        }
+                    }
+                } finally {
+                    if (!keepOpen) {
+                        runCatching { IvyIoSdkJni.closeVideo(handle, stream, mode) }
+                    }
+                }
+
+                if (firstRawHit != null) {
+                    val rawHit = firstRawHit!!
+                    if (rawHit.streamType == stream && rawHit.mode == mode) {
+                        val reopenArgs = OpenVideoArgsType0().apply { streamType = stream }
+                        val reopen = runCatching {
+                            IvyIoSdkJni.openVideo(handle, reopenArgs, 12_000, mode)
+                        }.getOrElse { -9999 }
+                        if (reopen == 0) return rawHit
+                    }
+                }
+            }
+        }
+
+        return firstRawHit
+    }
+
+    private fun streamDecoded(profile: VideoProfile) {
+        val liveFile = File(cacheDir, "huntvision-live.jpg")
+        val tempFile = File(cacheDir, "huntvision-live.tmp.jpg")
+        var frames = 0L
+        var lastPublish = 0L
+        var diagnostic = 0
+
+        while (running.get()) {
+            val decoded = FrameData()
+            val out = IvyIoInteger(0)
+            val rc = runCatching {
+                IvyIoSdkJni.getStreamData(
+                    handle,
+                    profile.decodeVariant,
+                    decoded,
+                    out,
+                    profile.channel,
+                    0
+                )
+            }.getOrElse {
+                send("Live decoded read exception: " + it.javaClass.simpleName + ": " + it.message)
+                -9999
+            }
+
+            val bytes = decoded.data
+            if (diagnostic < 8 && (rc != 0 || decoded.dataLen > 0)) {
+                diagnostic++
+                send(
+                    "LIVE FRAME #" + diagnostic +
+                        ": rc=" + rc +
+                        " len=" + decoded.dataLen +
+                        " wh=" + decoded.video_w + "x" + decoded.video_h +
+                        " fmt=" + decoded.fmt +
+                        " type=" + decoded.type +
+                        " key=" + decoded.key +
+                        " out=" + out.value
+                )
+            }
+
+            if (bytes != null && decoded.dataLen > 0) {
+                val bitmap = decodeBitmap(decoded)
+                if (bitmap != null) {
+                    frames++
+                    val now = SystemClock.elapsedRealtime()
+                    if (now - lastPublish >= 250L) {
+                        FileOutputStream(tempFile).use {
+                            bitmap.compress(Bitmap.CompressFormat.JPEG, 82, it)
+                        }
+                        if (liveFile.exists()) liveFile.delete()
+                        if (tempFile.renameTo(liveFile)) send(frame = liveFile)
+                        lastPublish = now
+                    }
+                    bitmap.recycle()
+                } else if (diagnostic < 8) {
+                    send(
+                        "Bytes arrived but pixel format " + decoded.fmt +
+                            " is not yet mapped to the preview converter. Stream transport is still verified."
+                    )
+                }
+            } else {
+                Thread.sleep(12)
+            }
+        }
+
+        send("Verifier stopped after " + frames + " display frames.")
+    }
+
+    private fun keepRawAlive(profile: VideoProfile) {
+        var packets = 0L
+        while (running.get()) {
+            val raw = FrameData()
+            val out = IvyIoInteger(0)
+            val rc = runCatching {
+                IvyIoSdkJni.getRawStreamData(handle, profile.rawSelector, raw, out, 0)
+            }.getOrElse {
+                send("Live raw read exception: " + it.javaClass.simpleName + ": " + it.message)
+                -9999
+            }
+
+            if (raw.data != null && raw.dataLen > 0) {
+                packets++
+                if (packets <= 6L || packets % 100L == 0L) {
+                    send(
+                        "RAW LIVE packet=" + packets +
+                            " rc=" + rc +
+                            " len=" + raw.dataLen +
+                            " codec=" + identifyRawCodec(raw) +
+                            " fmt=" + raw.fmt +
+                            " key=" + raw.key
+                    )
+                }
+            } else {
+                Thread.sleep(15)
+            }
         }
     }
 
@@ -376,9 +587,6 @@ class HuntvisionWorkerService : Service() {
     }
 
     private fun identifyRawCodec(frame: FrameData): String {
-        if (frame.fmt == 1) return "H265"
-        if (frame.fmt == 0) return "H264"
-
         val data = frame.data ?: return "UNKNOWN"
         val limit = if (frame.dataLen > 0) minOf(frame.dataLen, data.size) else data.size
 
@@ -406,7 +614,12 @@ class HuntvisionWorkerService : Service() {
                 if (h264Type in 1..12) return "H264"
             }
         }
-        return "UNKNOWN"
+
+        return when (frame.fmt) {
+            1 -> "H265_OR_FMT1"
+            0 -> "H264_OR_FMT0"
+            else -> "UNKNOWN"
+        }
     }
 
     private fun clamp(v: Int): Int = when {
@@ -420,37 +633,45 @@ class HuntvisionWorkerService : Service() {
         port: Int,
         user: String,
         password: String,
-        streamType: Int,
-        verified: Boolean
-    ): String = """
-CAMERA_HOST=$host
-CAMERA_TRANSPORT=HUNTVISION_IVY_TCP
-CAMERA_IVY_PORT=$port
-CAMERA_IVY_CONTROL_SOCKET=SOCK_____CTRL
-CAMERA_IVY_MEDIA_SOCKET=SOCK____MEDIA
-CAMERA_IVY_MAGIC=IVYC
-CAMERA_IVY_STREAM_TYPE=${if (streamType == 0) "MAIN" else "SUB"}
-CAMERA_VIDEO_CODEC=H265
-CAMERA_STREAM_VERIFIED=${if (verified) "YES" else "NO"}
-CAMERA_USERNAME=$user
-CAMERA_PASSWORD=$password
-CAMERA_UID=$TARGET_UID
-CAMERA_MAC=$TARGET_MAC
-CAMERA_MODEL=$TARGET_MODEL
-CAMERA_FIRMWARE=$TARGET_FIRMWARE
-CAMERA_RTSP_MAIN=
-CAMERA_RTSP_SUB=
-CAMERA_RTSP_PORT=
-CAMERA_ONVIF_HOST=$host
-CAMERA_ONVIF_PORT=
-CAMERA_ONVIF_DEVICE=
-""".trimIndent()
+        profile: VideoProfile,
+        verified: Boolean,
+        form: String
+    ): String {
+        return listOf(
+            "CAMERA_HOST=" + host,
+            "CAMERA_TRANSPORT=HUNTVISION_IVY_TCP",
+            "CAMERA_IVY_PORT=" + port,
+            "CAMERA_IVY_CONTROL_SOCKET=SOCK_____CTRL",
+            "CAMERA_IVY_MEDIA_SOCKET=SOCK____MEDIA",
+            "CAMERA_IVY_MAGIC=IVYC",
+            "CAMERA_IVY_STREAM_TYPE=" + profile.streamType,
+            "CAMERA_IVY_OPEN_MODE=" + profile.mode,
+            "CAMERA_IVY_DECODE_VARIANT=" + profile.decodeVariant,
+            "CAMERA_IVY_CHANNEL=" + profile.channel,
+            "CAMERA_IVY_RAW_SELECTOR=" + profile.rawSelector,
+            "CAMERA_VIDEO_FORM=" + form,
+            "CAMERA_VIDEO_CODEC=H265",
+            "CAMERA_STREAM_VERIFIED=" + if (verified) "YES" else "NO",
+            "CAMERA_USERNAME=" + user,
+            "CAMERA_PASSWORD=" + password,
+            "CAMERA_UID=" + TARGET_UID,
+            "CAMERA_MAC=" + TARGET_MAC,
+            "CAMERA_MODEL=" + TARGET_MODEL,
+            "CAMERA_FIRMWARE=" + TARGET_FIRMWARE,
+            "CAMERA_RTSP_MAIN=",
+            "CAMERA_RTSP_SUB=",
+            "CAMERA_RTSP_PORT=",
+            "CAMERA_ONVIF_HOST=" + host,
+            "CAMERA_ONVIF_PORT=",
+            "CAMERA_ONVIF_DEVICE="
+        ).joinToString("\n")
+    }
 
     @Synchronized
     private fun cleanup() {
         val h = handle
         if (h > 0) {
-            runCatching { IvyIoSdkJni.closeVideo(h, activeStreamType, 1) }
+            runCatching { IvyIoSdkJni.closeVideo(h, activeStreamType, activeMode) }
             runCatching { IvyIoSdkJni.logout(h) }
             runCatching { IvyIoSdkJni.destroy(h) }
         }
