@@ -6,7 +6,7 @@ on:
       - '.github/workflows/laura-private-3ddfa.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   reconstruct:
@@ -109,3 +109,14 @@ jobs:
             /tmp/3DDFA_V2/examples/results/laura_obj.obj
             /tmp/3DDFA_V2/examples/inputs/laura.jpg
           if-no-files-found: error
+
+      - name: Preserve the verified Laura model in PRIVATE GitHub source control
+        run: |
+          mkdir -p assets/private-laura/builds
+          cp /tmp/3DDFA_V2/laura-first-pass.glb assets/private-laura/builds/laura-original-3788-first-pass.glb
+          cp /tmp/3DDFA_V2/laura-first-pass-check.json assets/private-laura/builds/laura-original-3788-qa.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/private-laura/builds/laura-original-3788-first-pass.glb assets/private-laura/builds/laura-original-3788-qa.json
+          git commit -m "Preserve private Laura face reconstruction from approved photo 3788" || exit 0
+          git push origin HEAD:main
