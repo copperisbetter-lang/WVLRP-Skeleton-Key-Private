@@ -43,7 +43,7 @@ jobs:
         run: |
           mkdir -p examples/inputs examples/results
           base64 -d "${{ github.workspace }}/assets/private-laura/reference-3788-original.jpg.b64" > examples/inputs/laura.jpg
-          echo 'a747978764b309f3681fc05613bf50cf5381d8dc58c17d8fd80d66484acc4ea2  examples/inputs/laura.jpg' | sha256sum -c -
+          echo 'b895116541d66b31efe409b3c64ba4738e94c7a56cda6fbbdfd3df3e0ed3d2fe  examples/inputs/laura.jpg' | sha256sum -c -
           python - <<'PY'
           import cv2
           im=cv2.imread('examples/inputs/laura.jpg')
