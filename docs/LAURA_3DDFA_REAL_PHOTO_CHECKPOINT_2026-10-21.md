@@ -20,6 +20,14 @@ Project: WVLRP / The Wild — Laura 2 head
 - Existing Laura 2 body and animation systems remain unchanged.
 - Phone viewer from this session is a self-contained HTML containing the privately obtained GLB and original reference, stored in ChatGPT user artifact `Laura_3D_Interactive_Viewer.html`; NOT publicly hosted. No live phone verification yet.
 
+## 2026-10-21 later update — PERMANENT PRIVATE ASSET CONFIRMED
+- Follow-up successful run https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/39701964483 persisted the real owner-photo reconstruction in GitHub.
+- **Permanent private GLB:** `assets/private-laura/builds/laura-original-3788-first-pass.glb` (1,527,736 bytes; Git blob `2a6335d42ab323821a1715351ba5e4a1d109be8d`).
+- **Permanent QA manifest:** `assets/private-laura/builds/laura-original-3788-qa.json`. GitHub file and QA checked via Contents API after runner push.
+- This is a single connected open FRONT face mesh, NOT an anatomically complete head. Existing approved Laura 2 body is untouched.
+- The phone HTML viewer was generated as a private conversation artifact `Laura_3D_Interactive_Viewer.html`; preview render images `Laura_Original_3D_Front_Preview.png` and `Laura_Original_3D_Profile_Preview.png`; viewer HTML has passed JavaScript syntax validation but not a live Android device test.
+- More work needed: close head geometry, ear/back/scalp, preserve likeness, repair mouth/nose artifacts, attach to matching Laura 2 rig after visual approval.
+
 ## Next instructions
 1. Preserve one-face 3788 GLB asset in private repo (or regenerate from known-good private workflow) and retain QA manifest.
 2. Open the front/side views with owner on phone for visual approval of geometry and face alignment.
