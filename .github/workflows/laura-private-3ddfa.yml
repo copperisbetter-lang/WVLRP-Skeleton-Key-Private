@@ -38,20 +38,18 @@ jobs:
           sed -i 's/np.int\b/np.int64/g' FaceBoxes/utils/nms/cpu_nms.pyx
           (cd FaceBoxes && sh ./build_cpu_nms.sh)
 
-      - name: Fetch one publicly available Laura Harris film still for FIRST PASS
+      - name: Decode the OWNER-SUPPLIED original Laura reference (private repo only)
         working-directory: /tmp/3DDFA_V2
         run: |
-          mkdir -p examples/results examples/inputs
-          curl -fLSs --retry 2 --max-time 30 -o examples/inputs/laura.jpg \
-            'https://i.pinimg.com/736x/f7/f0/92/f7f092fb3907acc832c8659a06100a99.jpg' \
-          || curl -fLSs --retry 2 --max-time 30 -o examples/inputs/laura.jpg \
-            'https://ilarge.lisimg.com/image/14140771/960full-the-faculty-screenshot.jpg'
+          mkdir -p examples/inputs examples/results
+          base64 -d "${{ github.workspace }}/assets/private-laura/reference-3788-original.jpg.b64" > examples/inputs/laura.jpg
+          echo 'a747978764b309f3681fc05613bf50cf5381d8dc58c17d8fd80d66484acc4ea2  examples/inputs/laura.jpg' | sha256sum -c -
           python - <<'PY'
           import cv2
           im=cv2.imread('examples/inputs/laura.jpg')
-          if im is None or min(im.shape[:2]) < 200:
-              raise SystemExit('Laura reference fetch failed or image too small')
-          print('First-pass public Laura still:',im.shape)
+          if im is None or min(im.shape[:2]) < 300:
+              raise SystemExit('Owner-supplied Laura reference decode failed')
+          print('OWNER-SUPPLIED Laura still:',im.shape)
           PY
 
       - name: Force 3DDFA to reconstruct ONE face ONLY
@@ -93,7 +91,7 @@ jobs:
           out.write_bytes(trimesh.Scene(mesh).export(file_type='glb'))
           verify=trimesh.load(str(out),force='scene')
           assert len(verify.geometry)==1, 'GLB must contain one face mesh'
-          report={'subject':'Laura Harris (The Faculty)','source':'public film still, not previously uploaded user image',
+          report={'subject':'Laura Harris (The Faculty)','source':'owner-supplied original photograph 3788, private repo',
                   'single_face':True,'full_closed_head':False,'rigged':False,
                   'vertices':len(mesh.vertices),'triangles':len(mesh.faces),
                   'mesh_components':len(components),'glb_bytes':out.stat().st_size}
