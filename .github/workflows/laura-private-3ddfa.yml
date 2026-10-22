@@ -87,8 +87,8 @@ jobs:
           assert np.ptp(bounds,axis=0).min()>0, 'Degenerate mesh'
           # The output geometry remains a FRONT-FACE surface, NOT a closed head
           # or fitted/rigged body. Preserve the original RGB vertex colors.
-          colors=mesh.visual.to_color().vertex_colors
-          assert len(colors)==len(mesh.vertices), 'Vertex colors missing'
+          colors=np.asarray(mesh.visual.vertex_colors)
+          assert len(colors)==len(mesh.vertices) and colors.shape[1]>=3, 'Vertex colors missing'
           out=pathlib.Path('laura-first-pass.glb')
           out.write_bytes(trimesh.Scene(mesh).export(file_type='glb'))
           verify=trimesh.load(str(out),force='scene')
@@ -109,4 +109,5 @@ jobs:
             /tmp/3DDFA_V2/laura-first-pass.glb
             /tmp/3DDFA_V2/laura-first-pass-check.json
             /tmp/3DDFA_V2/examples/results/laura_obj.obj
+            /tmp/3DDFA_V2/examples/inputs/laura.jpg
           if-no-files-found: error
