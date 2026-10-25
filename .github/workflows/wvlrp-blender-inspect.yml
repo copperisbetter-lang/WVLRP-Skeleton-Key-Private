@@ -1,0 +1,33 @@
+name: WVLRP Blender Inspection
+on:
+  workflow_dispatch:
+    inputs:
+      model_path:
+        description: 'Path to .blend file already in repository'
+        required: true
+        default: 'models/Rob.blend'
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Blender from our existing GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/wvlrp-blender
+          gh release download blender-5.2.3-linux --pattern '*.tar.xz' --dir /tmp/wvlrp-blender
+          tar -xf /tmp/wvlrp-blender/*.tar.xz -C /tmp/wvlrp-blender
+          find /tmp/wvlrp-blender -type f -name blender -executable | head -1 > /tmp/blender_path
+          test -s /tmp/blender_path
+      - name: Inspect model
+        env:
+          MODEL_PATH: ${{ inputs.model_path }}
+        run: |
+          "$(cat /tmp/blender_path)" -b -t 2 --python tools/inspect_blend.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-inspection
+          path: inspection.json
