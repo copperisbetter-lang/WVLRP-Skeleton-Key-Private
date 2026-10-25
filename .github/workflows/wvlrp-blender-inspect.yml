@@ -26,6 +26,9 @@ jobs:
           tar -xf /tmp/wvlrp-blender/*.tar.xz -C /tmp/wvlrp-blender
           find /tmp/wvlrp-blender -type f -name blender -executable | head -1 > /tmp/blender_path
           test -s /tmp/blender_path
+      - name: Verify Blender executable
+        run: |
+          "$(cat /tmp/blender_path)" --version
       - name: Retrieve model from GitHub release if specified
         if: ${{ inputs.model_release != '' }}
         env:
@@ -37,6 +40,7 @@ jobs:
           gh release download "$MODEL_RELEASE" --pattern "$(basename "$MODEL_PATH")" --dir "$(dirname "$MODEL_PATH")"
           test -s "$MODEL_PATH"
       - name: Inspect model
+        if: ${{ inputs.model_path != '' }}
         env:
           MODEL_PATH: ${{ inputs.model_path }}
         run: |
@@ -45,3 +49,4 @@ jobs:
         with:
           name: blender-inspection
           path: inspection.json
+          if-no-files-found: warn
