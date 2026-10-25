@@ -3,9 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       model_path:
-        description: 'Path to .blend file already in repository'
+        description: 'Path to .blend in repo, or asset filename from model release'
         required: true
         default: 'models/Rob.blend'
+      model_release:
+        description: 'Optional GitHub release tag containing the model asset'
+        required: false
+        default: ''
 jobs:
   inspect:
     runs-on: ubuntu-latest
@@ -22,6 +26,16 @@ jobs:
           tar -xf /tmp/wvlrp-blender/*.tar.xz -C /tmp/wvlrp-blender
           find /tmp/wvlrp-blender -type f -name blender -executable | head -1 > /tmp/blender_path
           test -s /tmp/blender_path
+      - name: Retrieve model from GitHub release if specified
+        if: ${{ inputs.model_release != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODEL_PATH: ${{ inputs.model_path }}
+          MODEL_RELEASE: ${{ inputs.model_release }}
+        run: |
+          mkdir -p "$(dirname "$MODEL_PATH")"
+          gh release download "$MODEL_RELEASE" --pattern "$(basename "$MODEL_PATH")" --dir "$(dirname "$MODEL_PATH")"
+          test -s "$MODEL_PATH"
       - name: Inspect model
         env:
           MODEL_PATH: ${{ inputs.model_path }}
