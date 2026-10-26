@@ -1,0 +1,36 @@
+name: PRIVATE Roost overnight 20-minute evidence recording
+
+on:
+  push:
+    branches:
+      - g1/roost-emergency-20261026
+    paths:
+      - .github/workflows/roost-private-capture.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: private-roost-night-evidence-20261026
+  cancel-in-progress: false
+
+jobs:
+  private-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify recording script syntax and tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash -n scripts/roost_private_capture.sh
+          ffmpeg -version | head -1
+          gh --version | head -1
+          echo 'PRIVATE backup only: no changes to production relay or camera.'
+      - name: Record Roost to private release (5 hours)
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/roost_private_capture.sh
