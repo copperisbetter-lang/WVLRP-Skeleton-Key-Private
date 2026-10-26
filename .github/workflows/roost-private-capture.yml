@@ -26,6 +26,8 @@ jobs:
         run: |
           set -euo pipefail
           bash -n scripts/roost_private_capture.sh
+          sudo apt-get -qq update
+          sudo apt-get install -y -qq ffmpeg
           ffmpeg -version | head -1
           gh --version | head -1
           echo 'PRIVATE backup only: no changes to production relay or camera.'
