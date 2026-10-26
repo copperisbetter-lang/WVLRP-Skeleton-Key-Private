@@ -1,0 +1,90 @@
+name: G1 Blender FollicleFX Isolated Smoke
+on:
+  push:
+    branches:
+      - g1/folliclefx-runtime-smoke-20261026
+    paths:
+      - .github/workflows/g1-folliclefx-runtime-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Download the already-owned Blender 5.2.3 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/wvlrp-blender
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/wvlrp-blender
+          echo '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec  /tmp/wvlrp-blender/blender-5.2.3-linux-x64.1.tar.xz' | sha256sum -c -
+          tar -xJf /tmp/wvlrp-blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/wvlrp-blender
+          find /tmp/wvlrp-blender -type f -name blender -executable | head -1 > /tmp/blender-path
+          test -s /tmp/blender-path
+          "$(cat /tmp/blender-path)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy; print('WVLRP_BLENDER_OK',bpy.app.version_string)"
+      - name: Download official free Linux FollicleFX Community add-on
+        run: |
+          python3 -m pip install --user --quiet playwright
+          python3 -m playwright install --with-deps chromium
+          mkdir -p /tmp/folliclefx
+          python3 - <<'PY'
+          from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeout
+          from pathlib import Path
+          import json, zipfile
+          target=Path('/tmp/folliclefx/community-linux.zip')
+          with sync_playwright() as p:
+              browser=p.chromium.launch(headless=True)
+              page=browser.new_page(accept_downloads=True)
+              page.goto('https://folliclefx.com/', wait_until='domcontentloaded', timeout=60000)
+              page.wait_for_timeout(1500)
+              linux=page.get_by_role('button',name='Linux',exact=True)
+              if linux.count():
+                  linux.last.click()
+              else:
+                  print('Found buttons:', page.locator('button').all_text_contents()[:80])
+                  raise RuntimeError('Linux choice not found')
+              buttons=page.get_by_role('button',name='Download Community Edition')
+              if not buttons.count():
+                  print('Found buttons:', page.locator('button').all_text_contents()[:80])
+                  raise RuntimeError('Community download button not found')
+              with page.expect_download(timeout=90000) as di:
+                  buttons.last.click()
+              download=di.value
+              download.save_as(target)
+              browser.close()
+          with zipfile.ZipFile(target) as z:
+              names=z.namelist()
+              assert 'folliclefx/__init__.py' in names,'Not a FollicleFX archive'
+              print('Official add-on acquired:', target.stat().st_size, 'bytes')
+              print('FollicleFX entry count:',len(names))
+          PY
+      - name: Enable FollicleFX in our saved Blender build
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile
+          dest=Path.home()/'.config/blender/5.2/scripts/addons'
+          dest.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile('/tmp/folliclefx/community-linux.zip') as z:
+              for item in z.infolist():
+                  name=Path(item.filename)
+                  if '..' in name.parts or name.is_absolute():
+                      raise RuntimeError('Unsafe add-on path')
+              z.extractall(dest)
+          print('FollicleFX installed at',dest/'folliclefx')
+          PY
+          "$(cat /tmp/blender-path)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy,addon_utils,json,pathlib; mod=addon_utils.enable('folliclefx',default_set=False); assert mod is not None,'FollicleFX enable failed'; print('WVLRP_FOLLICLEFX_ENABLED',mod.bl_info.get('version'));pathlib.Path('folliclefx-smoke.json').write_text(json.dumps({'blender':bpy.app.version_string,'addon':mod.bl_info.get('name'),'version':mod.bl_info.get('version'),'enabled':True}))"
+      - name: Upload test result even on failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g1-folliclefx-blender-smoke
+          path: folliclefx-smoke.json
+          if-no-files-found: ignore
