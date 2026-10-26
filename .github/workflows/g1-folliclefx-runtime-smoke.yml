@@ -42,13 +42,13 @@ jobs:
               page=browser.new_page(accept_downloads=True)
               page.goto('https://folliclefx.com/', wait_until='domcontentloaded', timeout=60000)
               page.wait_for_timeout(1500)
-              linux=page.get_by_role('button',name='Linux',exact=True)
+              linux=page.locator('button:has-text("Linux")')
               if linux.count():
                   linux.last.click()
               else:
                   print('Found buttons:', page.locator('button').all_text_contents()[:80])
                   raise RuntimeError('Linux choice not found')
-              buttons=page.get_by_role('button',name='Download Community Edition')
+              buttons=page.locator('button:has-text("Download Community Edition")')
               if not buttons.count():
                   print('Found buttons:', page.locator('button').all_text_contents()[:80])
                   raise RuntimeError('Community download button not found')
