@@ -18,6 +18,8 @@ source_objects=list(bpy.context.scene.objects)
 print("G1_SOURCE",json.dumps([{"name":o.name,"type":o.type} for o in source_objects if o.type in {'ARMATURE','MESH'}])[:6500])
 hair_orig=[o for o in source_objects if o.type=="MESH" and "donor_long01" in o.name.lower()]
 assert len(hair_orig)==1, f"Ambiguous donor hair: {[o.name for o in hair_orig]}"
+# Never hold removed Blender RNA proxies in source collection.
+source_objects=[o for o in source_objects if o not in hair_orig]
 for ob in hair_orig: bpy.data.objects.remove(ob,do_unlink=True)
 rigs=[o for o in source_objects if o.type=="ARMATURE" and o.name in bpy.data.objects]
 headbone=None; rig=None
