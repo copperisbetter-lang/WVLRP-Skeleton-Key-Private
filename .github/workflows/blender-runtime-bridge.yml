@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/blender-runtime-bridge.yml'
+      - 'shared-tools/blender-5.2.3/bridge-request.txt'
   workflow_dispatch:
 permissions:
   contents: write

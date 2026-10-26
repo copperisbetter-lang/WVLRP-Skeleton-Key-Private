@@ -1,0 +1,1 @@
+Initial verified G2 bridge request: 2026-10-25. Update this text with a fresh timestamp to restore Blender in another session.
