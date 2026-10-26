@@ -1,0 +1,31 @@
+{
+  "status": "prototype",
+  "folliclefx_version": [
+    1,
+    5,
+    1
+  ],
+  "blender": "5.2.3 LTS",
+  "source_sha256": "ef65a29baf9e8d8e6be177d28021ef776bebdf680f108552161eda2e5e590d2b",
+  "original_source_preserved": true,
+  "guide_roots": 898,
+  "strand_ribbons": 1578,
+  "vertices": 41028,
+  "faces": 18936,
+  "head_rig": "SAV 4 adult petite character.rig_sav4",
+  "head_bone": "mixamorig:Head",
+  "fitted_object": "BROOKE_G1_HAIR_FITTED",
+  "master_object": "BROOKE_G1_HAIR_MASTER_CLONE",
+  "clone_is_independent_mesh": true,
+  "clone_materials_independent": true,
+  "master_glb_bytes": 2048444,
+  "fitted_glb_bytes": 3581060,
+  "review_glb_bytes": 31884696,
+  "not_verified": [
+    "photorealistic final appearance",
+    "phone performance",
+    "hairline fit",
+    "body motions",
+    "production deployment"
+  ]
+}
