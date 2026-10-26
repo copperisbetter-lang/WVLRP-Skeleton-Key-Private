@@ -5,9 +5,10 @@ on:
       - g1/folliclefx-runtime-smoke-20261026
     paths:
       - .github/workflows/g1-folliclefx-runtime-smoke.yml
+      - tools/build_brooke_folliclefx_master.py
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   smoke:
     runs-on: ubuntu-24.04
@@ -15,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
       - name: Download the already-owned Blender 5.2.3 release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -81,10 +82,33 @@ jobs:
           print('FollicleFX installed at',dest/'folliclefx')
           PY
           "$(cat /tmp/blender-path)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy,addon_utils,json,pathlib; mod=addon_utils.enable('folliclefx',default_set=False); assert mod is not None,'FollicleFX enable failed'; print('WVLRP_FOLLICLEFX_ENABLED',mod.bl_info.get('version'));pathlib.Path('folliclefx-smoke.json').write_text(json.dumps({'blender':bpy.app.version_string,'addon':mod.bl_info.get('name'),'version':mod.bl_info.get('version'),'enabled':True}))"
-      - name: Upload test result even on failure
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: g1-folliclefx-blender-smoke
-          path: folliclefx-smoke.json
-          if-no-files-found: ignore
+      - name: Get Brooke V5 reference clone without editing G2 branch
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            'https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/babe9515e5c559c10b02028108d405a09de89332/avatar-work/brooke/second-chance/brooke-3-1-v5-full-blonde-hair-trial.glb' \
+            --output /tmp/brooke-source.glb
+          test "$(wc -c </tmp/brooke-source.glb)" -gt 20000000
+      - name: Generate fine-strand fitted hair plus independent master clone
+        env:
+          QT_QPA_PLATFORM: offscreen
+        run: |
+          "$(cat /tmp/blender-path)" -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/build_brooke_folliclefx_master.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path("outputs/brooke-hair-g1")
+          d=json.loads((p/"qa.json").read_text())
+          assert d["clone_is_independent_mesh"] and d["clone_materials_independent"]
+          for name in ("brooke-fine-hair-master-clone.glb","brooke-fine-hair-fitted.glb","brooke-v5-fine-hair-review.glb","brooke-fine-hair-and-master.blend"):
+              assert (p/name).is_file() and (p/name).stat().st_size>1024,name
+          print("G1_GROOM_FILES_VERIFIED",json.dumps(d))
+          PY
+      - name: Save test outputs only on private isolated branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add outputs/brooke-hair-g1
+          git commit -m "Store FollicleFX hair prototype and independent reusable master [skip ci]"
+          git fetch origin g1/folliclefx-runtime-smoke-20261026
+          git rebase FETCH_HEAD
+          git push origin HEAD:g1/folliclefx-runtime-smoke-20261026
