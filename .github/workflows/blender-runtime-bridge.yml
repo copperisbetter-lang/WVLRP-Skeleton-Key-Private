@@ -1,0 +1,35 @@
+name: Blender Runtime Bridge
+on:
+  push:
+    paths:
+      - '.github/workflows/blender-runtime-bridge.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Retrieve existing private Blender release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p runtime
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir runtime
+          cd runtime
+          printf '%s  %s\n' '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec' 'blender-5.2.3-linux-x64.1.tar.xz' > SHA256SUMS
+          sha256sum --check SHA256SUMS
+      - name: Test the real executable
+        run: |
+          mkdir unpack
+          tar -xJf runtime/blender-5.2.3-linux-x64.1.tar.xz -C unpack
+          unpack/blender-5.2.3-linux-x64/blender --background --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import bpy,json,pathlib; assert bpy.app.version[:3] == (5,2,3); pathlib.Path('runtime/smoke-test.json').write_text(json.dumps({'status':'passed','blender':bpy.app.version_string,'build_hash':bpy.app.build_hash.decode(),'source':'private-github-release'}))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: blender-linux-x64-runtime
+          path: runtime/
+          compression-level: 0
+          retention-days: 30
+          if-no-files-found: error
