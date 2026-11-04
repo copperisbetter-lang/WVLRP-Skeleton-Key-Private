@@ -1,0 +1,85 @@
+name: Inspect Amber V1 Archive
+on:
+  push:
+    branches: [inspection/amber-asset-20261104]
+    paths:
+      - '.github/workflows/inspect-amber-archive.yml'
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 7z and fetch verified owner archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+          mkdir -p /tmp/amber
+          gh release download Reds --pattern 'AmberV1_Public.1.7z' --dir /tmp/amber
+          echo '6a38f24ddc056e44c8b79159a23549e6a2954b3170701bdee9aa7ec4c7b9258d  /tmp/amber/AmberV1_Public.1.7z' | sha256sum -c -
+      - name: Inspect metadata and plain text documentation only
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import subprocess,collections,pathlib,json
+          archive='/tmp/amber/AmberV1_Public.1.7z'
+          out=subprocess.check_output(['7z','l','-slt',archive],text=True,errors='replace')
+          body=out.split('----------',1)[-1]
+          items=[]
+          for block in body.split('\n\n'):
+              d={}
+              for line in block.splitlines():
+                  if ' = ' in line:
+                      k,v=line.split(' = ',1); d[k.strip()]=v.strip()
+              if 'Path' in d and d.get('Folder')!='+':items.append(d)
+          ext=collections.Counter(pathlib.PurePosixPath(i['Path']).suffix.lower() or '(none)' for i in items)
+          roots=collections.Counter(i['Path'].replace('\\','/').split('/')[0] for i in items)
+          model_ext={'.blend','.fbx','.obj','.glb','.gltf','.vrm','.pmx','.dae','.stl','.unitypackage','.usd','.usdz'}
+          hair_words=('hair','scalp','wig','bang','ponytail','braid','strand','eyebrow','eyelash')
+          garment_words=('dress','outfit','cloth','shirt','pants','skirt','swim','bikini','shoe','jacket','top','bottom','shorts','underwear')
+          license_words=('license','licence','eula','readme','credit','copyright','terms','attribution')
+          models=[i for i in items if pathlib.PurePosixPath(i['Path']).suffix.lower() in model_ext]
+          hair=[i for i in items if any(w in i['Path'].lower() for w in hair_words)]
+          clothing=[i for i in items if any(w in i['Path'].lower() for w in garment_words)]
+          docs=[i for i in items if any(w in i['Path'].lower() for w in license_words)]
+          lines=['# Amber V1 file inventory','',
+            'Source: private release Reds / AmberV1_Public.1.7z.',
+            'SHA256 verified: 6a38f24ddc056e44c8b79159a23549e6a2954b3170701bdee9aa7ec4c7b9258d.',
+            'Static file inventory only. No packed scripts or assets executed.','',
+            f'Archive file entries: {len(items)}',
+            f'Sum unpacked bytes: {sum(int(i.get("Size","0")) for i in items):,}',
+            '','## File extensions','']
+          lines.extend(f'- {k}: {v}' for k,v in ext.most_common())
+          lines+=['','## Top-level names','']
+          lines.extend(f'- {k}: {v}' for k,v in roots.most_common(70))
+          def add(title,data,limit=200):
+              lines.extend(['',f'## {title} ({len(data)})',''])
+              lines.extend(f'- {i["Path"]} ({i.get("Size","?")} bytes)' for i in data[:limit])
+              if len(data)>limit:lines.append(f'- Plus {len(data)-limit} more')
+          add('3D model files',models)
+          add('Hair-related filenames',hair)
+          add('Garment-related filenames',clothing)
+          add('License or documentation names',docs)
+          add('All archive entries',items,500)
+          pathlib.Path('reports/amber-archive-inventory.md').write_text('\n'.join(lines)+'\n')
+          docsout=[]
+          for i in docs[:20]:
+              p=i['Path']
+              if int(i.get('Size','9999999'))<=120000 and pathlib.PurePosixPath(p).suffix.lower() in {'.txt','.md','.json','.html','.xml',''}:
+                  try:
+                      c=subprocess.check_output(['7z','e','-so',archive,p],timeout=15)
+                      docsout.append('PATH: '+p+'\n'+c.decode('utf-8',errors='replace'))
+                  except Exception as e:docsout.append('Could not read '+p+': '+str(e))
+          pathlib.Path('reports/amber-documentation.txt').write_text('\n\n-----\n\n'.join(docsout) or 'No readable plain-text license/documentation identified.')
+          print(json.dumps({'count':len(items),'models':[x['Path'] for x in models][:40],'hair_files':len(hair),'garment_files':len(clothing),'docs':[x['Path'] for x in docs][:40],'types':dict(ext)}))
+          PY
+      - name: Commit findings to inspection branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/amber-archive-inventory.md reports/amber-documentation.txt
+          git diff --cached --quiet || (git commit -m 'Record Amber V1 archive inventory' && git push)
