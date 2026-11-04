@@ -1,0 +1,5691 @@
+{
+  "blender_version": "5.2.3 LTS",
+  "file": "/tmp/amber/scene/AmberV1_Public.blend",
+  "scene_names": [
+    "Scene"
+  ],
+  "collections": [
+    {
+      "name": "Amber",
+      "objects": [
+        "Amber"
+      ]
+    },
+    {
+      "name": "Amber Meshes",
+      "objects": [
+        "Amber Mesh",
+        "Amber Eye",
+        "Amber Eye Wrinkle",
+        "Amber Eyebrow",
+        "Amber Eyelashes",
+        "Amber Hair",
+        "Outrider Headband"
+      ]
+    },
+    {
+      "name": "Bikini",
+      "objects": [
+        "Bikini_Bottom",
+        "Bikini_Top"
+      ]
+    },
+    {
+      "name": "Camera and Lights",
+      "objects": [
+        "LightTrack",
+        "Area.005",
+        "Area.004",
+        "Area.006",
+        "Camera"
+      ]
+    },
+    {
+      "name": "Hidden",
+      "objects": [
+        "GZM_Circle",
+        "GZM_Ball",
+        "GZM_Cube",
+        "GZM_Cone",
+        "GZM_Jaw",
+        "GZM_Circle025",
+        "GZM_Pectoral",
+        "GZM_Tongue"
+      ]
+    },
+    {
+      "name": "Outfit",
+      "objects": [
+        "Outrider Outfit",
+        "Outrider Boot"
+      ]
+    },
+    {
+      "name": "Scene",
+      "objects": [
+        "BackDrop"
+      ]
+    },
+    {
+      "name": "WGTS_rig",
+      "objects": [
+        "WGT-rig_root",
+        "WGT-rig_Custom ",
+        "WGT-rig_Face ",
+        "WGT-rig_Face (detail) ",
+        "WGT-rig_spine_fk",
+        "WGT-rig_spine_fk.001",
+        "WGT-rig_spine_fk.002",
+        "WGT-rig_spine_fk.003",
+        "WGT-rig_spine_fk.004",
+        "WGT-rig_tweak_spine",
+        "WGT-rig_tweak_spine.001",
+        "WGT-rig_tweak_spine.002",
+        "WGT-rig_tweak_spine.003",
+        "WGT-rig_tweak_spine.004",
+        "WGT-rig_tweak_spine.005",
+        "WGT-rig_torso",
+        "WGT-rig_hips",
+        "WGT-rig_chest",
+        "WGT-rig_shoulder.L",
+        "WGT-rig_upper_arm_parent.L",
+        "WGT-rig_upper_arm_fk.L",
+        "WGT-rig_forearm_fk.L",
+        "WGT-rig_hand_fk.L",
+        "WGT-rig_upper_arm_ik.L",
+        "WGT-rig_upper_arm_ik_target.L",
+        "WGT-rig_hand_ik.L",
+        "WGT-rig_VIS_upper_arm_ik_pole.L",
+        "WGT-rig_upper_arm_tweak.L",
+        "WGT-rig_upper_arm_tweak.L.001",
+        "WGT-rig_forearm_tweak.L",
+        "WGT-rig_forearm_tweak.L.001",
+        "WGT-rig_hand_tweak.L",
+        "WGT-rig_palm.L",
+        "WGT-rig_f_index.01.L",
+        "WGT-rig_f_index.02.L",
+        "WGT-rig_f_index.03.L",
+        "WGT-rig_f_index.01.L.001",
+        "WGT-rig_f_index.01_master.L",
+        "WGT-rig_thumb.01.L",
+        "WGT-rig_thumb.02.L",
+        "WGT-rig_thumb.03.L",
+        "WGT-rig_thumb.01.L.001",
+        "WGT-rig_thumb.01_master.L",
+        "WGT-rig_f_middle.01.L",
+        "WGT-rig_f_middle.02.L",
+        "WGT-rig_f_middle.03.L",
+        "WGT-rig_f_middle.01.L.001",
+        "WGT-rig_f_middle.01_master.L",
+        "WGT-rig_f_ring.01.L",
+        "WGT-rig_f_ring.02.L",
+        "WGT-rig_f_ring.03.L",
+        "WGT-rig_f_ring.01.L.001",
+        "WGT-rig_f_ring.01_master.L",
+        "WGT-rig_f_pinky.01.L",
+        "WGT-rig_f_pinky.02.L",
+        "WGT-rig_f_pinky.03.L",
+        "WGT-rig_f_pinky.01.L.001",
+        "WGT-rig_f_pinky.01_master.L",
+        "WGT-rig_shoulder.R",
+        "WGT-rig_upper_arm_parent.R",
+        "WGT-rig_upper_arm_fk.R",
+        "WGT-rig_forearm_fk.R",
+        "WGT-rig_hand_fk.R",
+        "WGT-rig_upper_arm_ik.R",
+        "WGT-rig_upper_arm_ik_target.R",
+        "WGT-rig_hand_ik.R",
+        "WGT-rig_VIS_upper_arm_ik_pole.R",
+        "WGT-rig_upper_arm_tweak.R",
+        "WGT-rig_upper_arm_tweak.R.001",
+        "WGT-rig_forearm_tweak.R",
+        "WGT-rig_forearm_tweak.R.001",
+        "WGT-rig_hand_tweak.R",
+        "WGT-rig_palm.R",
+        "WGT-rig_f_index.01.R",
+        "WGT-rig_f_index.02.R",
+        "WGT-rig_f_index.03.R",
+        "WGT-rig_f_index.01.R.001",
+        "WGT-rig_f_index.01_master.R",
+        "WGT-rig_thumb.01.R",
+        "WGT-rig_thumb.02.R"
+      ]
+    }
+  ],
+  "objects_total": 160,
+  "object_type_counts": {
+    "ARMATURE": 2,
+    "MESH": 149,
+    "LIGHT": 3,
+    "CAMERA": 1,
+    "EMPTY": 5
+  },
+  "objects": [
+    {
+      "name": "Amber",
+      "type": "ARMATURE",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        1.17152,
+        1.60204,
+        1.98932
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.06
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "bone_count": 542,
+      "bone_names": [
+        "root",
+        "Custom ",
+        "ORG-Custom ",
+        "Face ",
+        "ORG-Face ",
+        "Face (detail) ",
+        "ORG-Face (detail) ",
+        "DEF-spine",
+        "DEF-spine.001",
+        "DEF-spine.002",
+        "DEF-spine.003",
+        "DEF-spine.004",
+        "DEF-spine.005",
+        "DEF-spine.006",
+        "DEF-spine.007",
+        "Eye Root",
+        "Left Eye",
+        "Right Eye",
+        "Amber Hair:\u982d",
+        "+HairS L C01",
+        "+HairS R C01",
+        "Back Hair Left 01",
+        "Back Hair Left 02",
+        "Back Hair Left 03",
+        "Back Hair Left 04",
+        "Back Hair Left 05",
+        "Back Hair Left 06",
+        "Back Hair Left 07",
+        "Back Hair Left 08",
+        "Back Hair Rght 01",
+        "Back Hair Rght 02",
+        "Back Hair Rght 03",
+        "Back Hair Rght 04",
+        "Back Hair Rght 05",
+        "Back Hair Rght 06",
+        "Back Hair Rght 07",
+        "Back Hair Rght 08",
+        "upperTeeth",
+        "lowerJaw",
+        "lowerTeeth",
+        "tongue01",
+        "tongue02",
+        "tongue03",
+        "tongue04",
+        "lowerFaceRig",
+        "nasolabialLower.L",
+        "nasolabialLower.R",
+        "nasolabialMouthCorner.L",
+        "nasolabialMouthCorner.R",
+        "lipCorner.L",
+        "lipLowerOuter.L",
+        "lipLowerInner.L",
+        "lipLowerMiddle",
+        "lipLowerInner.R",
+        "lipLowerOuter.R",
+        "lipCorner.R",
+        "lipBelow",
+        "chin",
+        "cheekLower.L",
+        "cheekLower.R",
+        "belowJaw",
+        "jawClench.L",
+        "jawClench.R",
+        "eye.L",
+        "eye.R",
+        "ear.L",
+        "ear.R",
+        "Outrider Headband:\u982d",
+        "+EarS R A01",
+        "+EarS R A02",
+        "+EarS L A01",
+        "+EarS L A02",
+        "upperFaceRig",
+        "browInner.R",
+        "browMid.R",
+        "browOuter.R",
+        "browInner.L",
+        "browMid.L",
+        "browOuter.L",
+        "centerBrow",
+        "eyelidInner.L",
+        "eyelidUpperInner.L",
+        "eyelidUpper.L",
+        "eyelidUpperOuter.L",
+        "eyelidOuter.L",
+        "eyelidLowerOuter.L",
+        "eyelidInner.R",
+        "eyelidUpperInner.R",
+        "eyelidUpper.R",
+        "eyelidUpperOuter.R",
+        "eyelidOuter.R",
+        "eyelidLowerOuter.R",
+        "midNoseBridge",
+        "eyelidLower.L",
+        "eyelidLowerInner.L",
+        "eyelidLower.R",
+        "eyelidLowerInner.R",
+        "squintInner.L",
+        "squintOuter.L",
+        "squintInner.R",
+        "squintOuter.R",
+        "cheekUpper.L",
+        "cheekUpper.R",
+        "nose",
+        "nostril.L",
+        "nostril.R",
+        "lipBelowNose.L",
+        "lipBelowNose.R",
+        "lipNasolabialCrease.L",
+        "lipNasolabialCrease.R",
+        "nasolabialUpper.L",
+        "nasolabialUpper.R",
+        "nasolabialMiddle.L",
+        "nasolabialMiddle.R",
+        "lipUpperMiddle",
+        "lipUpperOuter.L",
+        "lipUpperInner.L",
+        "lipUpperInner.R",
+        "lipUpperOuter.R",
+        "pectoral.L",
+        "pectoral.R",
+        "pelvis",
+        "Genitals",
+        "Anus",
+        "VIS_upper_arm_ik_pole.L",
+        "VIS_upper_arm_ik_pole.R",
+        "VIS_thigh_ik_pole.L",
+        "VIS_thigh_ik_pole.R",
+        "MCH-torso.parent",
+        "torso",
+        "hips",
+        "chest",
+        "MCH-spine",
+        "spine_fk",
+        "tweak_spine",
+        "ORG-spine",
+        "ORG-pelvis.L",
+        "DEF-pelvis.L",
+        "ORG-pelvis.R",
+        "DEF-pelvis.R",
+        "ORG-thigh.L",
+        "ORG-shin.L",
+        "ORG-foot.L",
+        "ORG-toe.L",
+        "ORG-heel.02.L",
+        "MCH-toe.L",
+        "toe.L",
+        "MCH-foot_tweak.L",
+        "foot_tweak.L",
+        "MCH-shin_tweak.L",
+        "shin_tweak.L",
+        "MCH-shin_tweak.L.001",
+        "shin_tweak.L.001",
+        "MCH-thigh_tweak.L.001",
+        "thigh_tweak.L.001",
+        "ORG-thigh.R",
+        "ORG-shin.R",
+        "ORG-foot.R",
+        "ORG-toe.R",
+        "ORG-heel.02.R",
+        "MCH-toe.R",
+        "toe.R",
+        "MCH-foot_tweak.R",
+        "foot_tweak.R",
+        "MCH-shin_tweak.R",
+        "shin_tweak.R",
+        "MCH-shin_tweak.R.001",
+        "shin_tweak.R.001",
+        "MCH-thigh_tweak.R.001",
+        "thigh_tweak.R.001",
+        "MCH-thigh_parent.L",
+        "MCH-thigh_parent_socket.L",
+        "thigh_parent.L",
+        "thigh_fk.L",
+        "shin_fk.L",
+        "MCH-foot_fk.L",
+        "foot_fk.L",
+        "thigh_ik.L",
+        "MCH-shin_ik.L",
+        "MCH-thigh_ik_stretch.L",
+        "MCH-thigh_tweak.L",
+        "thigh_tweak.L",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-shin.L",
+        "DEF-shin.L.001",
+        "DEF-foot.L",
+        "DEF-toe.L",
+        "smallToe4.L",
+        "smallToe4_2.L",
+        "smallToe3.L",
+        "smallToe3_2.L",
+        "smallToe2.L",
+        "smallToe2_2.L",
+        "smallToe1.L",
+        "smallToe1_2.L",
+        "bigToe.L",
+        "bigToe_2.L",
+        "MCH-thigh_parent.R",
+        "MCH-thigh_parent_socket.R"
+      ]
+    },
+    {
+      "name": "Amber Eye Wrinkle",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11163,
+        0.08466,
+        0.04729
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Eye Wrinkle-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 21,
+      "vertices": 50,
+      "faces": 30,
+      "triangulated_faces_approx": 60,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "browInner.R",
+        "browMid.R",
+        "browOuter.R",
+        "browInner.L",
+        "browMid.L",
+        "browOuter.L",
+        "DEF-spine.007",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Amber Eye",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11996,
+        0.09858,
+        0.07427
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Eyewhite-1",
+        "Eyeball-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 17,
+      "vertices": 1064,
+      "faces": 896,
+      "triangulated_faces_approx": 1792,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "Left Eye",
+        "Right Eye",
+        "Eye Root",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Amber Eyebrow",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.13087,
+        0.10051,
+        0.05544
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Eyebrow-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 22,
+      "vertices": 82,
+      "faces": 52,
+      "triangulated_faces_approx": 104,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "browInner.R",
+        "browMid.R",
+        "browOuter.R",
+        "browInner.L",
+        "browMid.L",
+        "browOuter.L",
+        "centerBrow",
+        "DEF-spine.007",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Amber Eyelashes",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.13838,
+        0.11922,
+        0.07131
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Eyelashes-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 26,
+      "vertices": 854,
+      "faces": 816,
+      "triangulated_faces_approx": 1632,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "eyelidInner.L",
+        "eyelidUpperInner.L",
+        "eyelidUpper.L",
+        "eyelidUpperOuter.L",
+        "eyelidOuter.L",
+        "eyelidLowerOuter.L",
+        "eyelidInner.R",
+        "eyelidUpperInner.R",
+        "eyelidUpper.R",
+        "eyelidUpperOuter.R",
+        "eyelidOuter.R",
+        "eyelidLowerOuter.R",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Amber Hair",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.80526,
+        0.57963,
+        0.59491
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Hair-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 33,
+      "vertices": 3617,
+      "faces": 3578,
+      "triangulated_faces_approx": 7156,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "Back Hair Left 08",
+        "Back Hair Rght 08",
+        "Back Hair Left 07",
+        "Back Hair Rght 07",
+        "Back Hair Left 06",
+        "Back Hair Rght 06",
+        "Back Hair Left 05",
+        "Back Hair Rght 05",
+        "Back Hair Left 04",
+        "Back Hair Rght 04",
+        "Back Hair Left 03",
+        "Back Hair Rght 03",
+        "Back Hair Left 02",
+        "Back Hair Rght 02",
+        "+HairS L C01",
+        "+HairS R C01",
+        "Back Hair Left 01",
+        "Back Hair Rght 01",
+        "Amber Hair:\u982d",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Amber Mesh",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.86535,
+        0.94271,
+        1.71114
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Torso-1",
+        "Face-1",
+        "Lips-1",
+        "Legs-1",
+        "Mouth-1",
+        "Arms-1",
+        "Fingernails-1",
+        "Toenails-1",
+        "Genitalia-1",
+        "Anus-2"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "SkinBinding",
+          "armature_object": "Amber"
+        },
+        {
+          "type": "SUBSURF",
+          "name": "Subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 171,
+      "vertices": 17595,
+      "faces": 17394,
+      "triangulated_faces_approx": 34786,
+      "shape_key_count": 86,
+      "shape_key_names": [
+        "Basic",
+        "PHMBrowCompression_HD_div2",
+        "ePHMCheekCreaseL",
+        "ePHMCheekCreaseR",
+        "PHMCheeksDimpleCreaseL_HD_div2",
+        "PHMCheeksDimpleCreaseR_HD_div2",
+        "PHMNoseCompression_HD_div2",
+        "SDM_PregnantShape01",
+        "Jaw Lower InOut",
+        "Jaw Lower InOut Assist 1",
+        "Jaw Lower InOut Assist 2",
+        "Jaw Lower InOut Assist 3",
+        "Lips Out Bottom",
+        "Lips Bottom UpDown",
+        "Lips Out Top",
+        "Lips Top UpDown",
+        "Lips Top UpDown Assist",
+        "Lips Top UpDown Assist 2",
+        "Lip Corner InOut",
+        "Lip Corner InOut Assist",
+        "Lip Corner InOut&Wide Assist",
+        "Lip Corner Height",
+        "Lip Corner Height Assist",
+        "Lip Corner Height Assist 2",
+        "Mouth Corner UpDown Assist 2B",
+        "Mouth Corner UpDown Assist 3",
+        "open height 4",
+        "Mouth Open Height Assist",
+        "Mouth Open Wide",
+        "open wide 4",
+        "Mouth Open Width Assist",
+        "Mouth Open Wide&Height Assist",
+        "Mouth Open Width&Height Assist 2",
+        "MouthFull Both",
+        "MouthFull Left",
+        "MouthFull Right",
+        "Open Height Cheek Smoother",
+        "Open Width & Wide & Height  Assist",
+        "Open Width & Wide Assist",
+        "CTRLBreastsImplants",
+        "CTRLBreastsNatural",
+        "PBMBreastsCleavage",
+        "PBMBreastsDiameter",
+        "PBMBreastsDownwardSlope",
+        "PBMBreastsGone",
+        "PBMBreastsHeavy",
+        "PBMBreastsImplantsL",
+        "PBMBreastsImplantsR",
+        "PBMBreastsNaturalL",
+        "PBMBreastsNaturalR",
+        "PBMBreastsPerkSide",
+        "PBMBreastsShape01",
+        "PBMBreastsShape02",
+        "PBMBreastsShape03",
+        "PBMBreastsShape04",
+        "PBMBreastsShape05",
+        "PBMBreastsShape06",
+        "PBMBreastsShape07",
+        "PBMBreastsShape08",
+        "PBMBreastsSize",
+        "PBMBreastsSmall",
+        "PBMBreastsUnderCurve",
+        "PBMBreastsUpwardSlope",
+        "PBMGlutesLowerDepth",
+        "PBMGlutesSize",
+        "PBMGlutesUpperDepth",
+        "PBMGlutesWidth",
+        "PBMNipplesDepth",
+        "PBMNipplesDiameter",
+        "PBMNipplesLarge",
+        "PBMNipplesSize",
+        "PBMAnusOpen",
+        "PBMAnusOpen01",
+        "PBMAnusPullOut",
+        "PBMAnusStyle01",
+        "PBMAnusStyle02",
+        "PBMAnusStyle03",
+        "PBMGensClose01",
+        "PBMGensClose02",
+        "PBMGensClose03",
+        "PBMGensOpen01",
+        "PBMGensOpen02",
+        "PBMGensOpen03",
+        "PBMGensPosition",
+        "PBMGensPullOut",
+        "PBMGensPullOutE"
+      ],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "DEF-f_index.03.L",
+        "DEF-f_middle.03.L",
+        "DEF-f_ring.03.L",
+        "DEF-f_pinky.03.L",
+        "DEF-f_index.03.R",
+        "DEF-f_middle.03.R",
+        "DEF-f_ring.03.R",
+        "DEF-f_pinky.03.R",
+        "DEF-thumb.03.L",
+        "DEF-f_index.02.L",
+        "DEF-f_middle.02.L",
+        "DEF-f_ring.02.L",
+        "DEF-f_pinky.02.L",
+        "DEF-thumb.03.R",
+        "DEF-f_index.02.R",
+        "DEF-f_middle.02.R",
+        "DEF-f_ring.02.R",
+        "DEF-f_pinky.02.R",
+        "tongue04",
+        "DEF-thumb.02.L",
+        "DEF-f_index.01.L",
+        "DEF-f_middle.01.L",
+        "DEF-f_ring.01.L",
+        "DEF-f_pinky.01.L",
+        "DEF-thumb.02.R",
+        "DEF-f_index.01.R",
+        "DEF-f_middle.01.R",
+        "DEF-f_ring.01.R",
+        "DEF-f_pinky.01.R",
+        "tongue03",
+        "DEF-thumb.01.L",
+        "DEF-palm.01.L",
+        "DEF-palm.02.L",
+        "DEF-palm.03.L",
+        "DEF-palm.04.L",
+        "DEF-thumb.01.R",
+        "DEF-palm.01.R",
+        "DEF-palm.02.R",
+        "DEF-palm.03.R",
+        "DEF-palm.04.R"
+      ]
+    },
+    {
+      "name": "Area.004",
+      "type": "LIGHT",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        -0.78186,
+        -1.14086,
+        1.21725
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "Area.005",
+      "type": "LIGHT",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.75333,
+        0.49397,
+        1.96319
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "Area.006",
+      "type": "LIGHT",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        1.0819,
+        -0.77072,
+        1.14294
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "BackDrop",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        6.0,
+        5.0,
+        3.0
+      ],
+      "location": [
+        -0.00449,
+        0.22855,
+        0.0
+      ],
+      "materials": [
+        "Plane"
+      ],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 3,
+      "triangulated_faces_approx": 6,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": []
+    },
+    {
+      "name": "Bikini_Bottom",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.23005,
+        0.22368,
+        0.23586
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Bottom_Fabric-1",
+        "Bottom_String-1",
+        "Bottom_Ring-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 16,
+      "vertices": 19682,
+      "faces": 19556,
+      "triangulated_faces_approx": 39104,
+      "shape_key_count": 5,
+      "shape_key_names": [
+        "Basic",
+        "Crotch Slide L",
+        "Crotch Slide R",
+        "Crotch Wide",
+        "SDM_PregnantShape01"
+      ],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "pelvis",
+        "DEF-spine.001",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Bikini_Top",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.26956,
+        0.27868,
+        0.3263
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Top_Fabric-1",
+        "Top_String-1",
+        "Top_Ring-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        },
+        {
+          "type": "SHRINKWRAP",
+          "name": "Shrinkwrap",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 24,
+      "vertices": 46602,
+      "faces": 46448,
+      "triangulated_faces_approx": 92884,
+      "shape_key_count": 2,
+      "shape_key_names": [
+        "Basic",
+        "Top Up2 Both"
+      ],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "DEF-spine.006",
+        "DEF-shoulder.L",
+        "DEF-shoulder.R",
+        "DEF-spine.005",
+        "DEF-spine.004",
+        "pectoral.L",
+        "pectoral.R",
+        "DEF-spine.003",
+        "DEF-spine.002",
+        "DEF-spine.001",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Camera",
+      "type": "CAMERA",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.00547,
+        -4.75749,
+        1.41645
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "GZM_Ball",
+      "type": "EMPTY",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "GZM_Circle",
+      "type": "EMPTY",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "GZM_Circle025",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.4874,
+        0.0266,
+        0.5717
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 38,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "GZM_Cone",
+      "type": "EMPTY",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "GZM_Cube",
+      "type": "EMPTY",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "GZM_Jaw",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.9481,
+        0.3037,
+        0.4325
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 16,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "GZM_Pectoral",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.2308,
+        0.0,
+        0.2308
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 16,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "GZM_Tongue",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        1.024,
+        1.0,
+        0.192
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "LightTrack",
+      "type": "EMPTY",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "location": [
+        -0.10201,
+        -0.12371,
+        1.41862
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0
+    },
+    {
+      "name": "metarig",
+      "type": "ARMATURE",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        1.12522,
+        0.13213,
+        1.54374
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "bone_count": 69,
+      "bone_names": [
+        "spine",
+        "spine.001",
+        "spine.002",
+        "spine.003",
+        "spine.004",
+        "spine.005",
+        "spine.006",
+        "spine.007",
+        "shoulder.L",
+        "upper_arm.L",
+        "forearm.L",
+        "hand.L",
+        "palm.01.L",
+        "f_index.01.L",
+        "f_index.02.L",
+        "f_index.03.L",
+        "thumb.01.L",
+        "thumb.02.L",
+        "thumb.03.L",
+        "palm.02.L",
+        "f_middle.01.L",
+        "f_middle.02.L",
+        "f_middle.03.L",
+        "palm.03.L",
+        "f_ring.01.L",
+        "f_ring.02.L",
+        "f_ring.03.L",
+        "palm.04.L",
+        "f_pinky.01.L",
+        "f_pinky.02.L",
+        "f_pinky.03.L",
+        "shoulder.R",
+        "upper_arm.R",
+        "forearm.R",
+        "hand.R",
+        "palm.01.R",
+        "f_index.01.R",
+        "f_index.02.R",
+        "f_index.03.R",
+        "thumb.01.R",
+        "thumb.02.R",
+        "thumb.03.R",
+        "palm.02.R",
+        "f_middle.01.R",
+        "f_middle.02.R",
+        "f_middle.03.R",
+        "palm.03.R",
+        "f_ring.01.R",
+        "f_ring.02.R",
+        "f_ring.03.R",
+        "palm.04.R",
+        "f_pinky.01.R",
+        "f_pinky.02.R",
+        "f_pinky.03.R",
+        "pelvis.L",
+        "pelvis.R",
+        "thigh.L",
+        "shin.L",
+        "foot.L",
+        "toe.L",
+        "heel.02.L",
+        "thigh.R",
+        "shin.R",
+        "foot.R",
+        "toe.R",
+        "heel.02.R",
+        "Face ",
+        "Face (detail) ",
+        "Custom "
+      ]
+    },
+    {
+      "name": "Outrider Boot",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.58406,
+        0.2257,
+        0.84827
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Boot-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        },
+        {
+          "type": "SHRINKWRAP",
+          "name": "Shrinkwrap",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 41,
+      "vertices": 3594,
+      "faces": 7112,
+      "triangulated_faces_approx": 7112,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "smallToe4_2.L",
+        "smallToe3_2.L",
+        "smallToe2_2.L",
+        "smallToe1_2.L",
+        "bigToe_2.L",
+        "smallToe4_2.R",
+        "smallToe3_2.R",
+        "smallToe2_2.R",
+        "smallToe1_2.R",
+        "bigToe_2.R",
+        "smallToe4.L",
+        "smallToe3.L",
+        "smallToe2.L",
+        "smallToe1.L",
+        "bigToe.L",
+        "smallToe4.R",
+        "smallToe3.R",
+        "smallToe2.R",
+        "smallToe1.R",
+        "bigToe.R",
+        "DEF-toe.L",
+        "DEF-toe.R",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "pelvis",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-shin.L",
+        "DEF-shin.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-shin.R",
+        "DEF-shin.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R"
+      ]
+    },
+    {
+      "name": "Outrider Headband",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.26627,
+        0.25719,
+        0.34767
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "\u00e5\u00a4\u00b4\u00e9\u00a5\u00b0-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        }
+      ],
+      "vertex_groups": 19,
+      "vertices": 611,
+      "faces": 580,
+      "triangulated_faces_approx": 1160,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "+EarS R A02",
+        "+EarS L A02",
+        "+EarS R A01",
+        "+EarS L A01",
+        "Outrider Headband:\u982d",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "Outrider Outfit",
+      "type": "MESH",
+      "parent": "Amber",
+      "hidden_render": true,
+      "hidden_viewport": true,
+      "dimensions": [
+        0.77722,
+        0.33922,
+        0.58064
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [
+        "Suit-1",
+        "Suit Back-1"
+      ],
+      "modifiers": [
+        {
+          "type": "ARMATURE",
+          "name": "Amber",
+          "armature_object": "Amber"
+        },
+        {
+          "type": "SHRINKWRAP",
+          "name": "Shrinkwrap",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 25,
+      "vertices": 7073,
+      "faces": 13876,
+      "triangulated_faces_approx": 13876,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 1,
+      "vertex_group_names": [
+        "DEF-spine.006",
+        "DEF-shoulder.L",
+        "DEF-shoulder.R",
+        "DEF-spine.005",
+        "DEF-spine.004",
+        "pectoral.L",
+        "pectoral.R",
+        "DEF-spine.003",
+        "DEF-spine.002",
+        "pelvis",
+        "DEF-spine.001",
+        "DEF-foot.L",
+        "DEF-foot.R",
+        "DEF-thigh.L",
+        "DEF-thigh.L.001",
+        "DEF-thigh.R",
+        "DEF-thigh.R.001",
+        "DEF-upper_arm.L",
+        "DEF-upper_arm.L.001",
+        "DEF-forearm.L",
+        "DEF-forearm.L.001",
+        "DEF-upper_arm.R",
+        "DEF-upper_arm.R.001",
+        "DEF-forearm.R",
+        "DEF-forearm.R.001"
+      ]
+    },
+    {
+      "name": "WGT-rig_chest",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.39705,
+        0.18048,
+        0.39705
+      ],
+      "location": [
+        1e-05,
+        0.00329,
+        1.25296
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_Custom ",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "location": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 30,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.01.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0203,
+        0.0,
+        0.0203
+      ],
+      "location": [
+        0.50874,
+        -0.0227,
+        0.93249
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.01.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00543,
+        0.0,
+        0.00543
+      ],
+      "location": [
+        0.55189,
+        -0.03008,
+        0.8781
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.01.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02031,
+        0.0,
+        0.02031
+      ],
+      "location": [
+        -0.50875,
+        -0.0227,
+        0.9325
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.01.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00543,
+        0.0,
+        0.00543
+      ],
+      "location": [
+        -0.55186,
+        -0.03008,
+        0.87809
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.01_master.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01211,
+        0.13321,
+        0.0
+      ],
+      "location": [
+        0.50874,
+        -0.0227,
+        0.93249
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.01_master.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01211,
+        0.13321,
+        0.0
+      ],
+      "location": [
+        -0.50875,
+        -0.0227,
+        0.9325
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.02.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01075,
+        0.0,
+        0.01075
+      ],
+      "location": [
+        0.52986,
+        -0.0273,
+        0.90647
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.02.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01075,
+        0.0,
+        0.01075
+      ],
+      "location": [
+        -0.52983,
+        -0.0273,
+        0.90643
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.03.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01086,
+        0.0,
+        0.01086
+      ],
+      "location": [
+        0.54089,
+        -0.02872,
+        0.89242
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_index.03.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01085,
+        0.0,
+        0.01085
+      ],
+      "location": [
+        -0.54088,
+        -0.02872,
+        0.89239
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02244,
+        0.0,
+        0.02244
+      ],
+      "location": [
+        0.51225,
+        -0.0052,
+        0.93143
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00566,
+        0.0,
+        0.00566
+      ],
+      "location": [
+        0.56262,
+        -0.00849,
+        0.87223
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02244,
+        0.0,
+        0.02244
+      ],
+      "location": [
+        -0.51226,
+        -0.0052,
+        0.93145
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00566,
+        0.0,
+        0.00566
+      ],
+      "location": [
+        -0.5626,
+        -0.00849,
+        0.8722
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01_master.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01346,
+        0.14811,
+        0.0
+      ],
+      "location": [
+        0.51225,
+        -0.0052,
+        0.93143
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.01_master.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01347,
+        0.14814,
+        0.0
+      ],
+      "location": [
+        -0.51226,
+        -0.0052,
+        0.93145
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.02.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.013,
+        0.0,
+        0.013
+      ],
+      "location": [
+        0.53719,
+        -0.0071,
+        0.90364
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.02.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.013,
+        0.0,
+        0.013
+      ],
+      "location": [
+        -0.53716,
+        -0.0071,
+        0.90361
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.03.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01133,
+        0.0,
+        0.01133
+      ],
+      "location": [
+        0.54975,
+        -0.0084,
+        0.88604
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_middle.03.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01133,
+        0.0,
+        0.01133
+      ],
+      "location": [
+        -0.54973,
+        -0.0084,
+        0.88602
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01437,
+        0.0,
+        0.01437
+      ],
+      "location": [
+        0.50205,
+        0.02824,
+        0.93447
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00443,
+        0.0,
+        0.00443
+      ],
+      "location": [
+        0.53642,
+        0.0344,
+        0.89439
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01436,
+        0.0,
+        0.01436
+      ],
+      "location": [
+        -0.50202,
+        0.02825,
+        0.93443
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00443,
+        0.0,
+        0.00443
+      ],
+      "location": [
+        -0.53639,
+        0.0344,
+        0.89438
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01_master.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00904,
+        0.09942,
+        0.0
+      ],
+      "location": [
+        0.50205,
+        0.02824,
+        0.93447
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.01_master.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00904,
+        0.09939,
+        0.0
+      ],
+      "location": [
+        -0.50202,
+        0.02825,
+        0.93443
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.02.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00867,
+        0.0,
+        0.00867
+      ],
+      "location": [
+        0.51745,
+        0.03092,
+        0.91633
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.02.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00866,
+        0.0,
+        0.00866
+      ],
+      "location": [
+        -0.51743,
+        0.03092,
+        0.9163
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.03.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00886,
+        0.0,
+        0.00886
+      ],
+      "location": [
+        0.5268,
+        0.03267,
+        0.90547
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_pinky.03.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00885,
+        0.0,
+        0.00885
+      ],
+      "location": [
+        -0.52679,
+        0.03267,
+        0.90544
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02075,
+        0.0,
+        0.02075
+      ],
+      "location": [
+        0.50886,
+        0.01085,
+        0.93416
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00534,
+        0.0,
+        0.00534
+      ],
+      "location": [
+        0.55425,
+        0.01437,
+        0.87951
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02076,
+        0.0,
+        0.02076
+      ],
+      "location": [
+        -0.50885,
+        0.01085,
+        0.93418
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00533,
+        0.0,
+        0.00533
+      ],
+      "location": [
+        -0.55423,
+        0.01437,
+        0.87949
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01_master.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01235,
+        0.13583,
+        0.0
+      ],
+      "location": [
+        0.50886,
+        0.01085,
+        0.93416
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.01_master.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01235,
+        0.13588,
+        0.0
+      ],
+      "location": [
+        -0.50885,
+        0.01085,
+        0.93418
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.02.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01126,
+        0.0,
+        0.01126
+      ],
+      "location": [
+        0.53097,
+        0.0129,
+        0.90765
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.02.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01126,
+        0.0,
+        0.01126
+      ],
+      "location": [
+        -0.53095,
+        0.0129,
+        0.90762
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.03.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01068,
+        0.0,
+        0.01068
+      ],
+      "location": [
+        0.54278,
+        0.01385,
+        0.8931
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_f_ring.03.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01067,
+        0.0,
+        0.01067
+      ],
+      "location": [
+        -0.54277,
+        0.01385,
+        0.89307
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_Face ",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "location": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 30,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_Face (detail) ",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.2,
+        0.2,
+        0.2
+      ],
+      "location": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 30,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_fk.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10293,
+        0.0,
+        0.10293
+      ],
+      "location": [
+        0.20241,
+        0.04825,
+        0.08212
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_fk.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10292,
+        0.0,
+        0.10292
+      ],
+      "location": [
+        -0.2024,
+        0.04825,
+        0.08211
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_heel_ik.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06288,
+        0.01514,
+        0.06288
+      ],
+      "location": [
+        0.2024,
+        0.04825,
+        0.08212
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 52,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_heel_ik.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06287,
+        0.01514,
+        0.06287
+      ],
+      "location": [
+        -0.2024,
+        0.04825,
+        0.08211
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 52,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_ik.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.18013,
+        0.22516,
+        0.0
+      ],
+      "location": [
+        0.2024,
+        0.04825,
+        0.08212
+      ],
+      "materials": [],
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "name": "subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_ik.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.18012,
+        0.22515,
+        0.0
+      ],
+      "location": [
+        -0.2024,
+        0.04825,
+        0.08211
+      ],
+      "materials": [],
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "name": "subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_spin_ik.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.04716,
+        0.04716,
+        0.01136
+      ],
+      "location": [
+        0.24076,
+        -0.03442,
+        -0.0087
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 52,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_spin_ik.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.04716,
+        0.04716,
+        0.01136
+      ],
+      "location": [
+        -0.24076,
+        -0.03442,
+        -0.0087
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 52,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_tweak.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03217,
+        0.03217,
+        0.03217
+      ],
+      "location": [
+        0.20241,
+        0.04825,
+        0.08212
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_foot_tweak.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03216,
+        0.03216,
+        0.03216
+      ],
+      "location": [
+        -0.2024,
+        0.04825,
+        0.08211
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_forearm_fk.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11534,
+        0.23068,
+        0.11534
+      ],
+      "location": [
+        0.29997,
+        0.05386,
+        1.13583
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_forearm_fk.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11533,
+        0.23066,
+        0.11533
+      ],
+      "location": [
+        -0.29997,
+        0.05386,
+        1.13578
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.05767,
+        0.05767,
+        0.05767
+      ],
+      "location": [
+        0.29997,
+        0.05386,
+        1.13583
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.05767,
+        0.05767,
+        0.05767
+      ],
+      "location": [
+        0.3811,
+        0.02844,
+        1.05789
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.05767,
+        0.05767,
+        0.05767
+      ],
+      "location": [
+        -0.29997,
+        0.05386,
+        1.13578
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_forearm_tweak.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.05767,
+        0.05767,
+        0.05767
+      ],
+      "location": [
+        -0.38109,
+        0.02843,
+        1.05785
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hand_fk.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06459,
+        0.0,
+        0.06459
+      ],
+      "location": [
+        0.46223,
+        0.00301,
+        0.97994
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hand_fk.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06459,
+        0.0,
+        0.06459
+      ],
+      "location": [
+        -0.46222,
+        0.00301,
+        0.97991
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hand_ik.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.14129,
+        0.11303
+      ],
+      "location": [
+        0.46223,
+        0.00301,
+        0.97994
+      ],
+      "materials": [],
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "name": "subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hand_ik.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.14128,
+        0.11303
+      ],
+      "location": [
+        -0.46222,
+        0.00301,
+        0.97991
+      ],
+      "materials": [],
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "name": "subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hand_tweak.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02018,
+        0.02018,
+        0.02018
+      ],
+      "location": [
+        0.46223,
+        0.00301,
+        0.97994
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hand_tweak.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02018,
+        0.02018,
+        0.02018
+      ],
+      "location": [
+        -0.46222,
+        0.00301,
+        0.97991
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_head",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03359,
+        0.0,
+        0.03359
+      ],
+      "location": [
+        -0.0,
+        0.01738,
+        1.493
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_hips",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.29779,
+        0.13536,
+        0.29779
+      ],
+      "location": [
+        1e-05,
+        -0.02707,
+        0.87692
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_neck",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.16694,
+        0.0,
+        0.16694
+      ],
+      "location": [
+        -0.0,
+        0.03259,
+        1.41093
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_palm.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01758,
+        0.05571,
+        0.04457
+      ],
+      "location": [
+        0.46935,
+        0.01736,
+        0.97824
+      ],
+      "materials": [],
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "name": "subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 0,
+      "vertices": 16,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_palm.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01759,
+        0.05573,
+        0.04458
+      ],
+      "location": [
+        -0.46934,
+        0.01735,
+        0.97823
+      ],
+      "materials": [],
+      "modifiers": [
+        {
+          "type": "SUBSURF",
+          "name": "subsurf",
+          "armature_object": null
+        }
+      ],
+      "vertex_groups": 0,
+      "vertices": 16,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_root",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        2.7751,
+        2.7751,
+        0.0
+      ],
+      "location": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shin_fk.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.20691,
+        0.41383,
+        0.20691
+      ],
+      "location": [
+        0.13792,
+        0.00399,
+        0.48849
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shin_fk.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.20692,
+        0.41384,
+        0.20692
+      ],
+      "location": [
+        -0.13793,
+        0.00399,
+        0.48849
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10346,
+        0.10346,
+        0.10346
+      ],
+      "location": [
+        0.13792,
+        0.00399,
+        0.48848
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10346,
+        0.10346,
+        0.10346
+      ],
+      "location": [
+        0.17016,
+        0.02612,
+        0.2853
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10346,
+        0.10346,
+        0.10346
+      ],
+      "location": [
+        -0.13793,
+        0.00399,
+        0.48849
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shin_tweak.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10346,
+        0.10346,
+        0.10346
+      ],
+      "location": [
+        -0.17017,
+        0.02612,
+        0.2853
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shoulder.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.08495,
+        0.08495,
+        0.04247
+      ],
+      "location": [
+        0.029,
+        0.02818,
+        1.34189
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_shoulder.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.08498,
+        0.08498,
+        0.04249
+      ],
+      "location": [
+        -0.02896,
+        0.02818,
+        1.34197
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_spine_fk",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.2569,
+        0.0,
+        0.2569
+      ],
+      "location": [
+        1e-05,
+        -0.02707,
+        1.00537
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_spine_fk.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.14906,
+        0.0,
+        0.14906
+      ],
+      "location": [
+        1e-05,
+        -0.02707,
+        1.00537
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_spine_fk.002",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.12987,
+        0.0,
+        0.12987
+      ],
+      "location": [
+        2e-05,
+        -0.0275,
+        1.0799
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_spine_fk.003",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.22571,
+        0.0,
+        0.22571
+      ],
+      "location": [
+        1e-05,
+        -0.02899,
+        1.14482
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_spine_fk.004",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.32133,
+        0.0,
+        0.32133
+      ],
+      "location": [
+        1e-05,
+        0.00329,
+        1.25296
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_fk.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.22727,
+        0.45454,
+        0.22727
+      ],
+      "location": [
+        0.07623,
+        -0.01447,
+        0.93844
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_fk.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.22724,
+        0.45447,
+        0.22724
+      ],
+      "location": [
+        -0.07621,
+        -0.01447,
+        0.93838
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.18182,
+        0.45454,
+        0.27272
+      ],
+      "location": [
+        0.07623,
+        -0.01447,
+        0.93844
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 14,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.18179,
+        0.45447,
+        0.27268
+      ],
+      "location": [
+        -0.07621,
+        -0.01447,
+        0.93838
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 14,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik_target.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10848,
+        0.10848,
+        0.10848
+      ],
+      "location": [
+        -0.11253,
+        -0.82121,
+        0.39114
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_ik_target.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.10847,
+        0.10847,
+        0.10847
+      ],
+      "location": [
+        0.11111,
+        -0.82159,
+        0.39133
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_parent.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.25571,
+        0.0,
+        0.25571
+      ],
+      "location": [
+        0.07623,
+        -0.01447,
+        0.93844
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_parent.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.25567,
+        0.0,
+        0.25567
+      ],
+      "location": [
+        -0.07621,
+        -0.01447,
+        0.93838
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11363,
+        0.11363,
+        0.11363
+      ],
+      "location": [
+        0.07623,
+        -0.01447,
+        0.93844
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11363,
+        0.11363,
+        0.11363
+      ],
+      "location": [
+        0.10707,
+        -0.00524,
+        0.71346
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11362,
+        0.11362,
+        0.11362
+      ],
+      "location": [
+        -0.07621,
+        -0.01447,
+        0.93838
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thigh_tweak.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.11362,
+        0.11362,
+        0.11362
+      ],
+      "location": [
+        -0.10707,
+        -0.00524,
+        0.71344
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.01.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0209,
+        0.0,
+        0.0209
+      ],
+      "location": [
+        0.46638,
+        -0.01031,
+        0.96686
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.01.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00732,
+        0.0,
+        0.00732
+      ],
+      "location": [
+        0.49011,
+        -0.06846,
+        0.91166
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.01.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02089,
+        0.0,
+        0.02089
+      ],
+      "location": [
+        -0.46638,
+        -0.01031,
+        0.96686
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.01.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.00732,
+        0.0,
+        0.00732
+      ],
+      "location": [
+        -0.49009,
+        -0.06845,
+        0.91164
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.01_master.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01394,
+        0.15329,
+        0.0
+      ],
+      "location": [
+        0.46638,
+        -0.01031,
+        0.96686
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.01_master.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01393,
+        0.15326,
+        0.0
+      ],
+      "location": [
+        -0.46638,
+        -0.01031,
+        0.96686
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 6,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.02.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01532,
+        0.0,
+        0.01532
+      ],
+      "location": [
+        0.47508,
+        -0.03838,
+        0.94815
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.02.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01534,
+        0.0,
+        0.01534
+      ],
+      "location": [
+        -0.47508,
+        -0.03837,
+        0.94816
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.03.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01464,
+        0.0,
+        0.01464
+      ],
+      "location": [
+        0.48242,
+        -0.05172,
+        0.92766
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_thumb.03.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.01463,
+        0.0,
+        0.01463
+      ],
+      "location": [
+        -0.4824,
+        -0.05171,
+        0.92762
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_toe.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03833,
+        0.0,
+        0.03833
+      ],
+      "location": [
+        0.24076,
+        -0.03442,
+        -0.0087
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_toe.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03833,
+        0.0,
+        0.03833
+      ],
+      "location": [
+        -0.24076,
+        -0.03442,
+        -0.0087
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 32,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_torso",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.32486,
+        0.32486,
+        0.32486
+      ],
+      "location": [
+        1e-05,
+        -0.02707,
+        0.94114
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 8,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06423,
+        0.06423,
+        0.06423
+      ],
+      "location": [
+        1e-05,
+        -0.02707,
+        0.87692
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03727,
+        0.03727,
+        0.03727
+      ],
+      "location": [
+        1e-05,
+        -0.02707,
+        1.00537
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.002",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.03247,
+        0.03247,
+        0.03247
+      ],
+      "location": [
+        2e-05,
+        -0.0275,
+        1.0799
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.003",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.05643,
+        0.05643,
+        0.05643
+      ],
+      "location": [
+        1e-05,
+        -0.02899,
+        1.14482
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.004",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.08033,
+        0.08033,
+        0.08033
+      ],
+      "location": [
+        1e-05,
+        0.00329,
+        1.25296
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.005",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02111,
+        0.02111,
+        0.02111
+      ],
+      "location": [
+        -0.0,
+        0.03259,
+        1.41093
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_tweak_spine.006",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.02066,
+        0.02066,
+        0.02066
+      ],
+      "location": [
+        -1e-05,
+        0.02332,
+        1.45211
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_fk.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.12322,
+        0.24645,
+        0.12322
+      ],
+      "location": [
+        0.12734,
+        0.04248,
+        1.31134
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_fk.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.12322,
+        0.24644,
+        0.12322
+      ],
+      "location": [
+        -0.12731,
+        0.04248,
+        1.31126
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 34,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.09858,
+        0.24645,
+        0.14787
+      ],
+      "location": [
+        0.12734,
+        0.04248,
+        1.31134
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 14,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.09858,
+        0.24644,
+        0.14786
+      ],
+      "location": [
+        -0.12731,
+        0.04248,
+        1.31126
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 14,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik_target.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0591,
+        0.0591,
+        0.0591
+      ],
+      "location": [
+        0.29341,
+        0.52247,
+        1.07339
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_ik_target.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0591,
+        0.0591,
+        0.0591
+      ],
+      "location": [
+        -0.29353,
+        0.52246,
+        1.07345
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_parent.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.13864,
+        0.0,
+        0.13864
+      ],
+      "location": [
+        0.12734,
+        0.04248,
+        1.31134
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_parent.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.13864,
+        0.0,
+        0.13864
+      ],
+      "location": [
+        -0.12731,
+        0.04248,
+        1.31126
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06161,
+        0.06161,
+        0.06161
+      ],
+      "location": [
+        0.12734,
+        0.04248,
+        1.31134
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.L.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06161,
+        0.06161,
+        0.06161
+      ],
+      "location": [
+        0.21366,
+        0.04817,
+        1.22358
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06161,
+        0.06161,
+        0.06161
+      ],
+      "location": [
+        -0.12731,
+        0.04248,
+        1.31126
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_upper_arm_tweak.R.001",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.06161,
+        0.06161,
+        0.06161
+      ],
+      "location": [
+        -0.21364,
+        0.04817,
+        1.22352
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 48,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_VIS_thigh_ik_pole.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.86784,
+        0.0
+      ],
+      "location": [
+        0.13792,
+        0.00399,
+        0.48848
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 2,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_VIS_thigh_ik_pole.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.86778,
+        0.0
+      ],
+      "location": [
+        -0.13793,
+        0.00399,
+        0.48849
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 2,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_VIS_upper_arm_ik_pole.L",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.4728,
+        0.0
+      ],
+      "location": [
+        0.29997,
+        0.05386,
+        1.13583
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 2,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    },
+    {
+      "name": "WGT-rig_VIS_upper_arm_ik_pole.R",
+      "type": "MESH",
+      "parent": null,
+      "hidden_render": false,
+      "hidden_viewport": false,
+      "dimensions": [
+        0.0,
+        0.47277,
+        0.0
+      ],
+      "location": [
+        -0.29997,
+        0.05385,
+        1.13578
+      ],
+      "materials": [],
+      "modifiers": [],
+      "vertex_groups": 0,
+      "vertices": 2,
+      "faces": 0,
+      "triangulated_faces_approx": 0,
+      "shape_key_count": 0,
+      "shape_key_names": [],
+      "uv_layers": 0,
+      "vertex_group_names": []
+    }
+  ],
+  "materials": [
+    {
+      "name": "Anus-2",
+      "uses_nodes": true,
+      "textures": [
+        "GensMapSSS_Gray.jpg",
+        "GensMapB.jpg",
+        "GensMapS.jpg",
+        "GensMapD.jpg"
+      ]
+    },
+    {
+      "name": "Arms-1",
+      "uses_nodes": true,
+      "textures": [
+        "waterdroplets.png",
+        "Amber Skin D"
+      ]
+    },
+    {
+      "name": "Boot-1",
+      "uses_nodes": true,
+      "textures": [
+        "Outfit"
+      ]
+    },
+    {
+      "name": "Bottom_Fabric-1",
+      "uses_nodes": true,
+      "textures": [
+        "Dot_Bottom_Rough",
+        "Dot_Bottom_Normal"
+      ]
+    },
+    {
+      "name": "Bottom_Ring-1",
+      "uses_nodes": true,
+      "textures": [
+        "Dot_Bottom_Normal",
+        "Dot_Bottom_Rough",
+        "Dot_Bottom_OrengeBlack"
+      ]
+    },
+    {
+      "name": "Bottom_String-1",
+      "uses_nodes": true,
+      "textures": [
+        "Dot_Bottom_Normal",
+        "Dot_Bottom_Rough",
+        "Dot_Bottom_Reflect",
+        "Bottom_WhiteColor"
+      ]
+    },
+    {
+      "name": "Eye Wrinkle-1",
+      "uses_nodes": true,
+      "textures": [
+        "Face"
+      ]
+    },
+    {
+      "name": "Eyeball-1",
+      "uses_nodes": true,
+      "textures": [
+        "Hair"
+      ]
+    },
+    {
+      "name": "Eyebrow-1",
+      "uses_nodes": true,
+      "textures": [
+        "Face"
+      ]
+    },
+    {
+      "name": "Eyelashes-1",
+      "uses_nodes": true,
+      "textures": [
+        "Face"
+      ]
+    },
+    {
+      "name": "Eyewhite-1",
+      "uses_nodes": true,
+      "textures": []
+    },
+    {
+      "name": "Face-1",
+      "uses_nodes": true,
+      "textures": [
+        "Amber Head D"
+      ]
+    },
+    {
+      "name": "Fingernails-1",
+      "uses_nodes": true,
+      "textures": []
+    },
+    {
+      "name": "Genitalia-1",
+      "uses_nodes": true,
+      "textures": [
+        "GensMapSSS_Gray.jpg",
+        "GensMapB.jpg",
+        "GensMapS.jpg",
+        "GensMapD.jpg"
+      ]
+    },
+    {
+      "name": "Hair-1",
+      "uses_nodes": true,
+      "textures": [
+        "Hair"
+      ]
+    },
+    {
+      "name": "Legs-1",
+      "uses_nodes": true,
+      "textures": [
+        "waterdroplets.png",
+        "Amber Skin D"
+      ]
+    },
+    {
+      "name": "Lips-1",
+      "uses_nodes": true,
+      "textures": [
+        "Amber Head D"
+      ]
+    },
+    {
+      "name": "Mouth-1",
+      "uses_nodes": true,
+      "textures": [
+        "MouthB.jpg",
+        "MouthD.jpg"
+      ]
+    },
+    {
+      "name": "Plane",
+      "uses_nodes": true,
+      "textures": []
+    },
+    {
+      "name": "Suit Back-1",
+      "uses_nodes": true,
+      "textures": [
+        "Outfit"
+      ]
+    },
+    {
+      "name": "Suit-1",
+      "uses_nodes": true,
+      "textures": [
+        "Outfit"
+      ]
+    },
+    {
+      "name": "Toenails-1",
+      "uses_nodes": true,
+      "textures": []
+    },
+    {
+      "name": "Top_Fabric-1",
+      "uses_nodes": true,
+      "textures": [
+        "Dot_Top_Rough",
+        "Dot_Top_Normal"
+      ]
+    },
+    {
+      "name": "Top_Ring-1",
+      "uses_nodes": true,
+      "textures": [
+        "Dot_Top_Normal",
+        "Dot_Top_Rough",
+        "Dot_Top_OrengeBlack"
+      ]
+    },
+    {
+      "name": "Top_String-1",
+      "uses_nodes": true,
+      "textures": [
+        "Dot_Top_Normal",
+        "Dot_Top_Rough",
+        "Dot_Top_Reflect",
+        "Top_WhiteColor"
+      ]
+    },
+    {
+      "name": "Torso-1",
+      "uses_nodes": true,
+      "textures": [
+        "Skin_Bump.png",
+        "waterdroplets.png",
+        "Amber Torso D1.jpg"
+      ]
+    },
+    {
+      "name": "\u00e5\u00a4\u00b4\u00e9\u00a5\u00b0-1",
+      "uses_nodes": true,
+      "textures": [
+        "Outfit"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Amber Head D",
+      "filepath": "//textures/Amber Head D.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Amber Skin D",
+      "filepath": "//textures/Amber Skin D.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Amber Torso D1.jpg",
+      "filepath": "//textures/Amber Torso D1.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Bottom_WhiteColor",
+      "filepath": "//textures/Bottom_WhiteColor.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Bottom_Normal",
+      "filepath": "//textures/Dot_Bottom_Normal.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Bottom_OrengeBlack",
+      "filepath": "//textures/Dot_Bottom_OrengeBlack.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Bottom_Reflect",
+      "filepath": "//textures/Dot_Bottom_Reflect.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Bottom_Rough",
+      "filepath": "//textures/Dot_Bottom_Rough.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Top_Normal",
+      "filepath": "//textures/Dot_Top_Normal.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Top_OrengeBlack",
+      "filepath": "//textures/Dot_Top_OrengeBlack.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Top_Reflect",
+      "filepath": "//textures/Dot_Top_Reflect.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Dot_Top_Rough",
+      "filepath": "//textures/Dot_Top_Rough.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Face",
+      "filepath": "//textures/Face.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GensMapB.jpg",
+      "filepath": "//textures/GensMapB.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GensMapD.jpg",
+      "filepath": "//textures/GensMapD.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GensMapS.jpg",
+      "filepath": "//textures/GensMapS.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "GensMapSSS_Gray.jpg",
+      "filepath": "//textures/GensMapSSS_Gray.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Hair",
+      "filepath": "//textures/Hair.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Halloween_Pumpkin_02_SSS.png",
+      "filepath": "//../../../MyModels/Disney/Rapunzel/textures/Halloween_Pumpkin_02_SSS.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "MouthB.jpg",
+      "filepath": "//textures/MouthB.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "MouthD.jpg",
+      "filepath": "//textures/MouthD.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Outfit",
+      "filepath": "//textures/Outfit.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Render Result",
+      "filepath": "",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Skin_Bump.png",
+      "filepath": "//textures/Skin_Bump.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Top_WhiteColor",
+      "filepath": "//textures/Top_WhiteColor.jpg",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "waterdroplets.png",
+      "filepath": "//textures/waterdroplets.png",
+      "packed": false,
+      "size": [
+        0,
+        0
+      ]
+    }
+  ],
+  "actions": [
+    "PoseLibAmber"
+  ],
+  "hair_naming_candidates": [
+    "Amber Eyebrow",
+    "Amber Eyelashes",
+    "Amber Hair"
+  ],
+  "clothes_naming_candidates": [
+    "Bikini_Bottom",
+    "Bikini_Top",
+    "Outrider Outfit"
+  ],
+  "particle_system_count": 0,
+  "scene_render_engine": "BLENDER_EEVEE"
+}
