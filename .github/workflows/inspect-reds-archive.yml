@@ -1,0 +1,77 @@
+name: Inventory Reds Anime Base Archive
+on:
+  push:
+    branches: [ inspection/reds-archive-20261104 ]
+    paths:
+      - '.github/workflows/inspect-reds-archive.yml'
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive listing utility
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+      - name: Download exact owner-uploaded release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/reds
+          gh release download Reds --pattern 'Reds.Anime.Base.7z' --dir /tmp/reds
+          printf '%s  %s\n' '8ec8e5dbcbb3520385cb827af27ac7a4043a49a4283e7dd8660da6fe3d9a44c8' '/tmp/reds/Reds.Anime.Base.7z' | sha256sum --check
+      - name: Generate safe inventory without extracting or executing archive files
+        run: |
+          7z l -slt /tmp/reds/Reds.Anime.Base.7z > /tmp/reds/listing.txt
+          mkdir -p reports
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          import datetime
+          text=Path('/tmp/reds/listing.txt').read_text(errors='replace')
+          sections=text.split('----------',1)
+          blocks=sections[-1].split('\n\n') if len(sections)>1 else []
+          entries=[]
+          for block in blocks:
+              fields={}
+              for line in block.splitlines():
+                  if ' = ' in line:
+                      k,v=line.split(' = ',1)
+                      fields[k.strip()]=v.strip()
+              if fields.get('Path') and fields.get('Folder')!='+':
+                  entries.append(fields)
+          ext=Counter(Path(x['Path']).suffix.lower() or '(none)' for x in entries)
+          roots=Counter(x['Path'].split('/')[0].split('\\')[0] for x in entries)
+          hair=[x for x in entries if any(k in x['Path'].lower() for k in ('hair','wig','strand','scalp','bang','ponytail','braid','blonde'))]
+          models=[x for x in entries if Path(x['Path']).suffix.lower() in ('.blend','.blend1','.fbx','.obj','.gltf','.glb','.dae','.vrm','.pmx','.stl','.mhmesh','.mhclo')]
+          docs=[x for x in entries if any(k in x['Path'].lower() for k in ('license','licence','readme','credits','terms'))]
+          total=sum(int(x.get('Size','0')) for x in entries)
+          def code(s): return str(s).replace('`','').replace('|','/')
+          out=['# Reds.Anime.Base.7z — owner asset inventory','',
+          'Inspection source: private GitHub Release `Reds`, asset `Reds.Anime.Base.7z`.',
+          'Verified SHA256: `8ec8e5dbcbb3520385cb827af27ac7a4043a49a4283e7dd8660da6fe3d9a44c8`.',
+          'Archive files are listed, NOT opened/rendered/executed. This report does not certify mesh quality, completeness, rig, or licensing.','',
+          f'Archive members: **{len(entries)}**; listed uncompressed bytes: **{total:,}**.','',
+          '## File type counts', '']
+          out.extend(f'- `{code(k)}`: {v}' for k,v in ext.most_common())
+          out += ['','## Top-level folders/files','']
+          out.extend(f'- `{code(k)}`: {v} members' for k,v in roots.most_common(60))
+          def add_section(title,items,limit=220):
+              out.extend(['',f'## {title} ({len(items)} matches)',''])
+              out.extend(f'- `{code(x["Path"])}` ({x.get("Size","?")} bytes)' for x in items[:limit])
+              if len(items)>limit: out.append(f'- … plus {len(items)-limit} further matches')
+          add_section('Hair-related filenames',hair)
+          add_section('3D model filenames',models)
+          add_section('License / documentation candidates',docs)
+          add_section('First 200 file members',entries,200)
+          Path('reports/reds-anime-base-20261104.md').write_text('\n'.join(out)+'\n')
+          print(f'Wrote inventory: files={len(entries)} hair_mentions={len(hair)} models={len(models)} docs={len(docs)}')
+          PY
+      - name: Commit inventory to inspection branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/reds-anime-base-20261104.md
+          git diff --cached --quiet || (git commit -m "Record verified Reds Anime Base 7z inventory" && git push)
