@@ -1,0 +1,40 @@
+name: Inspect Reds 3D Model
+on:
+  push:
+    branches:
+      - inspection/reds-archive-20261104
+    paths:
+      - .github/workflows/inspect-reds-model.yml
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 7z
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+      - name: Download verified original archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/reds /tmp/blender
+          gh release download Reds --pattern 'Reds.Anime.Base.7z' --dir /tmp/reds
+          echo '8ec8e5dbcbb3520385cb827af27ac7a4043a49a4283e7dd8660da6fe3d9a44c8  /tmp/reds/Reds.Anime.Base.7z' | sha256sum -c -
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender
+          mkdir /tmp/reds/scene
+          7z e -y -o/tmp/reds/scene /tmp/reds/Reds.Anime.Base.7z 'Anime Base.blend'
+          7z e -y -so /tmp/reds/Reds.Anime.Base.7z EULA.txt > /tmp/reds/license.txt
+          tar -xJf /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender
+      - name: Read model data in Blender without auto-run scripts
+        run: |
+          /tmp/blender/blender-5.2.3-linux-x64/blender --background --disable-autoexec -t 2 /tmp/reds/scene/'Anime Base.blend' --python-exit-code 1 --python tools/inspect_reds_asset.py
+      - name: Save isolated inspection reports
+        run: |
+          cp /tmp/reds/license.txt reports/reds-eula.txt
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add reports/reds-model-detail.json reports/reds-eula.txt
+          git diff --cached --quiet || (git commit -m 'Record Reds scene and license inventory' && git push)
