@@ -1,0 +1,98 @@
+{
+  "asset": {
+    "version": "2.0",
+    "generator": "Tripo"
+  },
+  "scene": 0,
+  "scenes": [
+    {
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "counts": {
+    "nodes": 1,
+    "meshes": 1,
+    "materials": 1,
+    "textures": 3,
+    "images": 3,
+    "skins": 0,
+    "animations": 0,
+    "accessors": 4,
+    "bufferViews": 7
+  },
+  "node_names": [
+    "tripo_node_7e1d129c-3af9-4e92-b548-bba526332017"
+  ],
+  "meshes": [
+    {
+      "name": "meshes[0]",
+      "primitive_count": 1,
+      "weights": null
+    }
+  ],
+  "material_names": [
+    "tripo_material_7e1d129c-3af9-4e92-b548-bba526332017"
+  ],
+  "skin_details": [],
+  "animations": [],
+  "image_names": [
+    "Nude+Gangsta+Girl+1_basecolor.jpg",
+    "Nude+Gangsta+Girl+1_rm.jpg",
+    "Nude+Gangsta+Girl+1_normal.jpg"
+  ],
+  "image_sources": [
+    {
+      "name": "Nude+Gangsta+Girl+1_basecolor.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 0
+    },
+    {
+      "name": "Nude+Gangsta+Girl+1_rm.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 1
+    },
+    {
+      "name": "Nude+Gangsta+Girl+1_normal.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 2
+    }
+  ],
+  "mesh_primitives": [
+    {
+      "mesh": "meshes[0]",
+      "primitive": 0,
+      "vertex_count": 498984,
+      "index_count": 2883600,
+      "material": "tripo_material_7e1d129c-3af9-4e92-b548-bba526332017",
+      "attributes": [
+        "NORMAL",
+        "POSITION",
+        "TEXCOORD_0"
+      ],
+      "position_bounds": {
+        "min": [
+          -0.20394136011600494,
+          0.0,
+          -0.11316678673028946
+        ],
+        "max": [
+          0.20394136011600494,
+          0.978240966796875,
+          0.11316678673028946
+        ]
+      }
+    }
+  ],
+  "extensions": [
+    "KHR_materials_volume",
+    "FB_ngon_encoding"
+  ],
+  "extensions_required": [],
+  "extras_info": [],
+  "hair_name_candidates": []
+}
