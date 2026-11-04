@@ -1,0 +1,74 @@
+name: Inspect Gangsta Girl Archive
+on:
+  push:
+    branches: [inspection/gangsta-asset-20261104]
+    paths:
+      - '.github/workflows/inspect-gangsta-girl.yml'
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified owner uploaded archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/gangsta
+          gh release download Reds --pattern 'sexy-gangsta-girl-2.1.zip' --dir /tmp/gangsta
+          echo '5f8fe3b796791c04764401e08695e5ec416225ecd058040bf34c4439cfff280b  /tmp/gangsta/sexy-gangsta-girl-2.1.zip' | sha256sum -c -
+      - name: Inventory archive, models, hair, clothes and license
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import zipfile,collections,pathlib,json,hashlib
+          archive='/tmp/gangsta/sexy-gangsta-girl-2.1.zip'
+          with zipfile.ZipFile(archive) as z:
+              entries=z.infolist()
+              files=[x for x in entries if not x.is_dir()]
+              ext=collections.Counter(pathlib.PurePosixPath(x.filename).suffix.lower() or '(none)' for x in files)
+              roots=collections.Counter(x.filename.split('/')[0] for x in files)
+              key=['hair','scalp','bang','wig','ponytail','strand','braid','haircap','hairline','blonde','redhead']
+              clothes=['cloth','outfit','dress','shirt','pants','skirt','bikini','shoe','boot','underwear','top','bottom','jeans','jacket','hoodie']
+              model_ext={'.blend','.fbx','.obj','.glb','.gltf','.vrm','.pmx','.dae','.stl','.unitypackage'}
+              model=[x for x in files if pathlib.PurePosixPath(x.filename).suffix.lower() in model_ext]
+              hair=[x for x in files if any(k in x.filename.lower() for k in key)]
+              garments=[x for x in files if any(k in x.filename.lower() for k in clothes)]
+              licenses=[x for x in files if any(k in x.filename.lower() for k in ('license','licence','eula','readme','terms','copyright','credit'))]
+              lines=['# Gangsta Girl 2.1 original archive inventory','',
+               'Source: private release Reds, sexy-gangsta-girl-2.1.zip.',
+               'SHA-256 verified: 5f8fe3b796791c04764401e08695e5ec416225ecd058040bf34c4439cfff280b.',
+               'File metadata only; archived code and assets were not executed or rendered.','',
+               'Number of files: '+str(len(files)),
+               'Total uncompressed bytes: '+format(sum(x.file_size for x in files),','),
+               '## Extensions','']
+              lines += ['- '+k+': '+str(v) for k,v in ext.most_common()]
+              lines += ['','## Root paths','']
+              lines += ['- '+k+': '+str(v) for k,v in roots.most_common(100)]
+              def section(title,items,limit=200):
+                  lines.extend(['','## '+title+' ('+str(len(items))+')',''])
+                  lines.extend('- '+x.filename+' ('+str(x.file_size)+' bytes)' for x in items[:limit])
+                  if len(items)>limit: lines.append('...additional '+str(len(items)-limit)+' entries')
+              section('3D model files',model)
+              section('Hair-related filenames',hair)
+              section('Garment-related filenames',garments)
+              section('License and documentation candidates',licenses)
+              section('All file entries',files,250)
+              pathlib.Path('reports/gangsta-girl-archive-inventory.md').write_text('\n'.join(lines)+'\n')
+              license_data=[]
+              for x in licenses[:20]:
+                  if x.file_size<=200000 and pathlib.PurePosixPath(x.filename).suffix.lower() in {'.txt','.md','.rtf','.json','.html','.xml',''}:
+                      data=z.read(x).decode('utf-8',errors='replace')
+                      license_data.append('FILE '+x.filename+'\n'+data)
+              pathlib.Path('reports/gangsta-girl-documentation.txt').write_text('\n\n======\n\n'.join(license_data) or 'No plain-text licensing/readme documentation discovered at archive listing depth.')
+              print('INVENTORY',json.dumps({'count':len(files),'models':len(model),'hair_names':len(hair),'garments':len(garments),'licenses':len(licenses),'extensions':dict(ext)}))
+          PY
+      - name: Commit inspection report on isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gangsta-girl-archive-inventory.md reports/gangsta-girl-documentation.txt
+          git diff --cached --quiet || (git commit -m 'Record Gangsta Girl archive inventory and documentation' && git push)
