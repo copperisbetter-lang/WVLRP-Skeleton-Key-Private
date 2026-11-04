@@ -1,0 +1,81 @@
+name: Analyze Gangsta Girl GLB
+on:
+  push:
+    branches: [inspection/gangsta-asset-20261104]
+    paths:
+      - '.github/workflows/analyze-gangsta-glb.yml'
+permissions:
+  contents: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and verify zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/gangsta
+          gh release download Reds --pattern 'sexy-gangsta-girl-2.1.zip' --dir /tmp/gangsta
+          echo '5f8fe3b796791c04764401e08695e5ec416225ecd058040bf34c4439cfff280b  /tmp/gangsta/sexy-gangsta-girl-2.1.zip' | sha256sum -c -
+      - name: Parse glTF binary structure safely
+        run: |
+          mkdir -p reports
+          python3 - <<'PY'
+          import zipfile,struct,json,collections,pathlib
+          z=zipfile.ZipFile('/tmp/gangsta/sexy-gangsta-girl-2.1.zip')
+          raw=z.read('source/Nude Gangsta Girl 1.glb')
+          magic,version,length=struct.unpack_from('<4sII',raw,0)
+          if magic!=b'glTF' or length!=len(raw): raise ValueError('Invalid GLB')
+          jlen,jtype=struct.unpack_from('<I4s',raw,12)
+          if jtype!=b'JSON': raise ValueError('Missing GLB JSON chunk')
+          obj=json.loads(raw[20:20+jlen].decode('utf-8'))
+          nodes=obj.get('nodes',[])
+          meshes=obj.get('meshes',[])
+          accessors=obj.get('accessors',[])
+          materials=obj.get('materials',[])
+          skins=obj.get('skins',[])
+          animations=obj.get('animations',[])
+          imgs=obj.get('images',[])
+          positions=[]
+          for mi,m in enumerate(meshes):
+              for pi,p in enumerate(m.get('primitives',[])):
+                  a=p.get('attributes',{})
+                  pidx=a.get('POSITION')
+                  position=accessors[pidx] if pidx is not None else {}
+                  vcount=position.get('count')
+                  idx=p.get('indices')
+                  icount=accessors[idx].get('count') if idx is not None else None
+                  bounds={k:position[k] for k in ('min','max') if k in position}
+                  positions.append({'mesh':m.get('name',str(mi)),'primitive':pi,'vertex_count':vcount,'index_count':icount,'material':materials[p['material']].get('name',str(p['material'])) if 'material' in p and p['material']<len(materials) else None,'attributes':sorted(a.keys()),'position_bounds':bounds})
+          def named(a):return [e.get('name','') for e in a]
+          gltf={
+           'asset':obj.get('asset',{}),
+           'scene':obj.get('scene'),
+           'scenes':obj.get('scenes',[]),
+           'counts':{key:len(obj.get(key,[])) for key in ('nodes','meshes','materials','textures','images','skins','animations','accessors','bufferViews')},
+           'node_names':named(nodes),
+           'meshes': [{'name':m.get('name',str(i)),'primitive_count':len(m.get('primitives',[])),'weights':m.get('weights')} for i,m in enumerate(meshes)],
+           'material_names':named(materials),
+           'skin_details':[{'name':s.get('name',''),'joint_count':len(s.get('joints',[])),'joints':[nodes[j].get('name',str(j)) for j in s.get('joints',[])]} for s in skins],
+           'animations':[{'name':a.get('name',''),'channel_count':len(a.get('channels',[])),'sampler_count':len(a.get('samplers',[]))} for a in animations],
+           'image_names':named(imgs),
+           'image_sources': [{'name':im.get('name',''),'mimeType':im.get('mimeType'),'uri':im.get('uri'),'bufferView':im.get('bufferView')} for im in imgs],
+           'mesh_primitives':positions[:300],
+           'extensions':obj.get('extensionsUsed',[]),
+           'extensions_required':obj.get('extensionsRequired',[]),
+           'extras_info':list(obj.get('extras',{}).keys()) if isinstance(obj.get('extras'),dict) else [],
+          }
+          words=('hair','scalp','wig','bang','braid','strand','cap','brow','lash')
+          gltf['hair_name_candidates']=[name for name in (gltf['node_names']+gltf['material_names']+[m['name'] for m in gltf['meshes']]) if any(w in name.lower() for w in words)]
+          pathlib.Path('reports/gangsta-girl-glb-analysis.json').write_text(json.dumps(gltf,indent=2)+'\n')
+          print('GLB_INSPECTION',json.dumps({'counts':gltf['counts'],'hair_name_candidates':gltf['hair_name_candidates'][:25],'materials':gltf['material_names'][:50],'animations':[a['name'] for a in gltf['animations']][:25]}))
+          PY
+      - name: Commit only analysis metadata
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gangsta-girl-glb-analysis.json
+          git diff --cached --quiet || (git commit -m 'Record Gangsta Girl GLB mesh and rig structure' && git push)
