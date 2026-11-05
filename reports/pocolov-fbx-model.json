@@ -1,0 +1,55 @@
+{
+  "source": "Pocolov Hair 06.fbx",
+  "blender_version": "5.2.3 LTS",
+  "object_count": 2,
+  "types": {
+    "MESH": 2
+  },
+  "objects": [
+    {
+      "name": "Hair_06",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.31484,
+        0.26489,
+        0.42372
+      ],
+      "vertices": 5618,
+      "triangles": 7938,
+      "materials": [
+        "Hair_Base",
+        "Hair_01",
+        "Hair_02",
+        "Hair_02.001"
+      ],
+      "vertex_groups": 0
+    },
+    {
+      "name": "Head",
+      "type": "MESH",
+      "parent": null,
+      "dimensions": [
+        0.24409,
+        0.20652,
+        0.29353
+      ],
+      "vertices": 11123,
+      "triangles": 21262,
+      "materials": [
+        "Standardmaterial"
+      ],
+      "vertex_groups": 0
+    }
+  ],
+  "actions": [],
+  "materials": [
+    "Dots Stroke",
+    "Hair_01",
+    "Hair_02",
+    "Hair_02.001",
+    "Hair_Base",
+    "Material",
+    "Standardmaterial"
+  ]
+}
