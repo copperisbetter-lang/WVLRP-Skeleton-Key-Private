@@ -1,0 +1,40 @@
+name: Inspect Pocolov Hair FBX
+on:
+  push:
+    branches: [inspection/hair-files-20261104]
+    paths: [.github/workflows/inspect-pocolov-hair.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified source and Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/pocolov /tmp/blender-runtime
+          gh release download Hair --pattern pocolov-hair-06.zip --dir /tmp/pocolov
+          echo '9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66  /tmp/pocolov/pocolov-hair-06.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,io,pathlib
+          with zipfile.ZipFile('/tmp/pocolov/pocolov-hair-06.zip') as outer:
+              inner=outer.read('source/Pocolov Hair 06.zip')
+          with zipfile.ZipFile(io.BytesIO(inner)) as z:
+              data=z.read('Pocolov Hair 06.fbx')
+              pathlib.Path('/tmp/pocolov/Pocolov Hair 06.fbx').write_bytes(data)
+          PY
+          gh release download blender-5.2.3-linux --pattern blender-5.2.3-linux-x64.1.tar.xz --dir /tmp/blender-runtime
+          tar -xJf /tmp/blender-runtime/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender-runtime
+      - name: Import FBX in isolated Blender for geometry stats
+        run: |
+          /tmp/blender-runtime/blender-5.2.3-linux-x64/blender --background --factory-startup --disable-autoexec -t 2 --python-exit-code 1 --python tools/inspect_pocolov_fbx.py
+      - name: Save model statistics
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/pocolov-fbx-model.json
+          git diff --cached --quiet || (git commit -m 'Record Pocolov FBX hairstyle geometry' && git pull --rebase origin inspection/hair-files-20261104 && git push)
