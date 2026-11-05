@@ -49,6 +49,7 @@ jobs:
           out=pathlib.Path('tests/blonde-head-01/facebuilder_stage')
           out.mkdir(parents=True,exist_ok=True)
           (out/'vendor_preflight.json').write_text(json.dumps(result,indent=2)+'\n')
+          (out/'keentools_2026.3.1_for_blender.zip').write_bytes(zfile.read_bytes())
           PY
       - name: Inspect official Blender ZIP metadata without activating 15-day trial
         run: |
@@ -70,7 +71,7 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add --sparse tests/blonde-head-01/facebuilder_stage/vendor_preflight.json
+          git add --sparse tests/blonde-head-01/facebuilder_stage/vendor_preflight.json tests/blonde-head-01/facebuilder_stage/keentools_2026.3.1_for_blender.zip
           git diff --cached --quiet && exit 0
           git commit -m "Record official FaceBuilder installer preflight for next Blonde Head 01 test"
           git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" inspection/blonde-head-facebuilder-20261104
