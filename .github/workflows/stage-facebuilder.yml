@@ -1,0 +1,77 @@
+name: Stage KeenTools FaceBuilder Trial — Blonde Head 01
+on:
+  push:
+    branches: [inspection/blonde-head-facebuilder-20261104]
+    paths: [.github/workflows/stage-facebuilder.yml]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout isolated private branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests/blonde-head-01
+      - name: Download vendor's official KeenTools Blender Pack (without starting trial)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/keentools
+          curl -fL --retry 3 --connect-timeout 15 --max-time 120 --silent --show-error \
+            'https://downloads.keentools.io/latest-keentools-for-blender' \
+            -o /tmp/keentools/keentools-blender-pack.zip
+          file /tmp/keentools/keentools-blender-pack.zip
+          sha256sum /tmp/keentools/keentools-blender-pack.zip
+          python3 - <<'PY'
+          import zipfile,os,pathlib,json,hashlib
+          zfile=pathlib.Path('/tmp/keentools/keentools-blender-pack.zip')
+          assert zipfile.is_zipfile(zfile), 'Vendor download is not ZIP'
+          with zipfile.ZipFile(zfile) as z:
+              corrupted=z.testzip()
+              assert corrupted is None, 'ZIP CRC failed: '+str(corrupted)
+              entries=z.infolist()
+              assert len(entries)>5,'Invalid vendor package'
+              print('OFFICIAL_KEENTOOLS_ZIP_OK',len(entries),zfile.stat().st_size)
+              result={
+                 'source_url':'https://downloads.keentools.io/latest-keentools-for-blender',
+                 'archive_sha256':hashlib.sha256(zfile.read_bytes()).hexdigest(),
+                 'archive_bytes':zfile.stat().st_size,
+                 'contains_files':[{'path':i.filename,'bytes':i.file_size} for i in entries[:120]],
+                 'number_of_entries':len(entries),
+                 'status':'ADDON PACKAGE OBTAINED ONLY; Core Library/FaceBuilder trial not activated',
+                 'blender_target':'5.2.3 LTS',
+                 'owner_reference':'approved Blonde Head 01 saved in Library; not copied into vendor trial before setup passes',
+                 'license_terms':'KeenTools proprietary Core Library: 15-day free trial on first use; user must review/accept EULA; generated outputs belong to owner under vendor terms'
+              }
+          out=pathlib.Path('tests/blonde-head-01/facebuilder_stage')
+          out.mkdir(parents=True,exist_ok=True)
+          (out/'vendor_preflight.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - name: Inspect official Blender ZIP metadata without activating 15-day trial
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile,re,pathlib
+          with zipfile.ZipFile('/tmp/keentools/keentools-blender-pack.zip') as z:
+            for path in z.namelist():
+              if path.endswith('blender_manifest.toml') or path.endswith('__init__.py') and 'keentools' in path:
+                if len(path)<150:
+                  print('ADDON_FILE',path)
+                  if path.endswith('blender_manifest.toml'):
+                    print(z.read(path).decode('utf-8','replace')[:4000])
+          PY
+      - name: Save exact verified installation preflight report in private branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse tests/blonde-head-01/facebuilder_stage/vendor_preflight.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Record official FaceBuilder installer preflight for next Blonde Head 01 test"
+          git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" inspection/blonde-head-facebuilder-20261104
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:inspection/blonde-head-facebuilder-20261104
