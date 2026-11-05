@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: tools
+          sparse-checkout: |\n            tools\n            reports
       - name: Download and verify Pocolov and Blender source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -50,5 +50,5 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add reports/pocolov-transfer/
+          git add --sparse reports/pocolov-transfer/
           git diff --cached --quiet || (git commit -m 'Create verified Pocolov hair motion preview export' && git pull --rebase origin inspection/hair-files-20261104 && git push)
