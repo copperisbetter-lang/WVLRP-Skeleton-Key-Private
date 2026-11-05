@@ -1,0 +1,46 @@
+{
+  "project": "The Wild",
+  "character": "Blonde Head 01",
+  "version": "KeenTools FaceBuilder V2 Photo Skin",
+  "status": "Actual textured GLB, editable Blender stage, renders and rotatable self-contained GLB viewer built; not owner-approved yet",
+  "source": "V1 native KeenTools FaceBuilder automatic photo fit, 25 pins; V1 untouched",
+  "software": {
+    "blender": "5.2.3 LTS",
+    "facebuilder": "2026.3.1",
+    "skin": "Native KeenTools Core texture_builder.build_texture"
+  },
+  "approved_original_photo": "/The Wild/Face Morphs/Blonde Head 01/Blonde_Head_01_REFERENCE_764x848.png",
+  "photo_source_sha256": "81a51507ecc31fac2c6b42e1186e85ae6dfcedc6a19a82b5633a46014a7ed185",
+  "mesh": {
+    "vertices": 18024,
+    "eye_corner_smoothing_vertices": 172,
+    "max_eye_corner_displacement": 0.00063427500674258,
+    "texture_resolution": [
+      1024,
+      1024
+    ],
+    "native_skin_from_photo": true,
+    "missing_sides_scalp_back": "skin-color extrapolated from owner-approved photo",
+    "eyes": "original photo eye UV islands selectively preserved; separate eyeball geometry not supplied"
+  },
+  "verified_outputs": {
+    "glb_sha256": "dcbac9a145cc0218e88aeb595ff41207c22b45ee5dbb31627c4b5921517bd365",
+    "blend_sha256": "7212786db73dc1b67d6c39b47b04ac48e971c971c56b8b0226702266095c5e91",
+    "clean_skin_sha256": "ac6beddfb3077d6149d97e443565023f809e5f951f66743f261521217a8b9f07",
+    "bundle_sha256": "b91d6fc309c16ce701fb879b28dec1d77320fd885bacb4a485086bf77248c0da",
+    "bundle_bytes": 13904500,
+    "viewer": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V2/Blonde_Head_01_FaceBuilder_V2_PhotoSkin_3D_Viewer.html",
+    "montage": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V2/Blonde_Head_01_FaceBuilder_V2_Four_View_Comparison.jpg",
+    "archive": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V2/Blonde_Head_01_FaceBuilder_V2_COMPLETE_PROJECT.zip"
+  },
+  "integrity": {
+    "viewer_binary_embedded": true,
+    "embedded_glb_exact_sha_verified": true,
+    "glb_materials": 2,
+    "glb_images": 2,
+    "zip_files": 26,
+    "zip_crc_ok": true
+  },
+  "backup_status": "IMPORTANT: Complete binary GLB, Blender .blend, HTML viewer, ZIP and montage remain in conversation container; persistent Library upload FAILED due storage limit. Only README_V2.txt uploaded there, while this full metadata record persists in private GitHub. User MUST download/archive ZIP. No claim that full binary is in private GitHub or Library.",
+  "production": "Nothing changed in Beverly, Gina, live The Wild, 3DDFA baseline or FaceBuilder V1"
+}
