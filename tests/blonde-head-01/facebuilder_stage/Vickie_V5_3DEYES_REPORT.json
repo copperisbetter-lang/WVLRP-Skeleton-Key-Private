@@ -1,0 +1,65 @@
+{
+  "project": "The Wild",
+  "character": "Vickie",
+  "version": "V5 — true 3D eyes",
+  "created": "2026-11-05",
+  "status": "actual Blender assets, renders and mobile HTML viewer created; owner approval pending",
+  "source_v4": "Vickie_FaceBuilder_V4_EyeTexture_Fix.blend",
+  "source_v4_sha256": "282dbd120752a9ec4c37a6cb29dd43f4d3527a8727bab6acd9be9a319f6859e9",
+  "blender": "5.2.3 LTS",
+  "source_status": "V4 source unchanged; all new work in separate V5 workspace",
+  "repair": {
+    "head_original_vertices": 18024,
+    "head_vertex_positions_preserved": true,
+    "eye_aperture_faces_removed": 177,
+    "eyes": "two independent spherical sclera objects with modeled curved iris/pupil rings and eye highlights",
+    "eye_centers": [
+      [
+        -0.276,
+        -0.807,
+        0.301
+      ],
+      [
+        0.276,
+        -0.81,
+        0.301
+      ]
+    ],
+    "radius": 0.119,
+    "original_photo_eye_projection_removed": true,
+    "skin_eye_patches_inpainted": true,
+    "note": "First large/floating trial rejected. Final V5 eye objects moved deeper beneath narrower eyelid openings."
+  },
+  "verified": {
+    "glb_sha256": "ed4ee73b8c7f9ecc5056f6437d3fd312124c63ee52bcd8a5d4e1c18222771a1a",
+    "blend_sha256": "c0417c8310364cd5ac8389f0a9880a9ed684850c0b8426b01f7d955c609e77bd",
+    "skin_png_sha256": "4b1385a3cc727a0a07588ddd7fdc20586431d549b487498aeb0403872976e2bc",
+    "html_viewer_sha256": "a9ad93e7486d342018f21079649bc59070198883e6ff0dbb2f5ba16d32b4b8a0",
+    "comparison_sha256": "44e3bc6f8682dcfac98f885afa62159668b3df55e7b997dfeb193087e814304a",
+    "zip_sha256": "2b3b76b7d7cdf6db3fbca3d12b37257aedfbbea0e47c3a8420a388e5eebabf44",
+    "zip_bytes": 8818364,
+    "zip_files": 15,
+    "zip_crc_passed": true,
+    "viewer_embeds_same_glb": true,
+    "viewer_controls_js_syntax_checked": true,
+    "viewer_controls_ids_present": true,
+    "glb_scene_geometries": 29,
+    "mobile_browser_test": "NOT confirmed: local Chromium file:// and localhost navigations blocked by administrator policy. Ask owner to test actual Android browser."
+  },
+  "deliverables": {
+    "html": "sandbox:/mnt/data/vickie_v5_eye3d/Vickie_FaceBuilder_V5_3DEyes_Viewer.html",
+    "comparison": "sandbox:/mnt/data/vickie_v5_eye3d/Vickie_V4_vs_V5_Eye_Review.jpg",
+    "zip": "sandbox:/mnt/data/vickie_v5_eye3d/Vickie_FaceBuilder_V5_COMPLETE_PROJECT.zip",
+    "glb": "sandbox:/mnt/data/vickie_v5_eye3d/Vickie_FaceBuilder_V5_True3DEyes.glb",
+    "blend": "sandbox:/mnt/data/vickie_v5_eye3d/Vickie_FaceBuilder_V5_True3DEyes.blend"
+  },
+  "qa": "Eye shape less bulging than prior trial, but still visibly squinting/stylized; no eyelid rig, blinking, approved likeness, or production game integration.",
+  "backup_warning": "Actual V5 binary GLB/BLEND/ZIP/HTML are in generated conversation artifacts only. Prior persistent Library uploads for V2-V4 failed quota; this JSON is metadata, not a binary GitHub backup. Owner should save V5 full ZIP.",
+  "unchanged": [
+    "Beverly",
+    "Gina",
+    "V4 source",
+    "3DDFA visual benchmark",
+    "The Wild production"
+  ]
+}
