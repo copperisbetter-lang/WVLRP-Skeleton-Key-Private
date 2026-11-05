@@ -1,0 +1,208 @@
+{
+  "mh_asi1.mhpkg": {
+    "name": "mh_asi1.mhpkg",
+    "bytes": 176427918,
+    "magic": "504b03042d00000800003797525d1ce8",
+    "format": "archive",
+    "members_count": 31,
+    "uncompressed_bytes": 176422506,
+    "extensions": {
+      ".uasset": 29,
+      ".json": 2
+    },
+    "members": [
+      {
+        "path": "MH_asi1.uasset",
+        "size": "111861216"
+      },
+      {
+        "path": "hb01/DF_hb1_Import/HB1_5436C696/Textures/HB1_Y0_502151_Emissive.uasset",
+        "size": "12321"
+      },
+      {
+        "path": "noki/noki.uasset",
+        "size": "9270275"
+      },
+      {
+        "path": "Head/face1.uasset",
+        "size": "8052166"
+      },
+      {
+        "path": "noki/Arms.uasset",
+        "size": "61544"
+      },
+      {
+        "path": "noki/Body.uasset",
+        "size": "61473"
+      },
+      {
+        "path": "noki/Eyelashes_Lower.uasset",
+        "size": "60256"
+      },
+      {
+        "path": "noki/Eyelashes_Upper.uasset",
+        "size": "60256"
+      },
+      {
+        "path": "noki/EyeMoisture_Left.uasset",
+        "size": "57619"
+      },
+      {
+        "path": "noki/EyeMoisture_Right.uasset",
+        "size": "57636"
+      },
+      {
+        "path": "noki/Eye_Left.uasset",
+        "size": "62900"
+      },
+      {
+        "path": "noki/Eye_Right.uasset",
+        "size": "62917"
+      },
+      {
+        "path": "noki/Fingernails.uasset",
+        "size": "61701"
+      },
+      {
+        "path": "noki/Head.uasset",
+        "size": "62664"
+      },
+      {
+        "path": "noki/Legs.uasset",
+        "size": "61475"
+      },
+      {
+        "path": "noki/Mouth.uasset",
+        "size": "61102"
+      },
+      {
+        "path": "noki/Mouth_Cavity.uasset",
+        "size": "62800"
+      },
+      {
+        "path": "noki/noki_Skeleton.uasset",
+        "size": "109444"
+      },
+      {
+        "path": "noki/Tear.uasset",
+        "size": "61991"
+      },
+      {
+        "path": "noki/Teeth.uasset",
+        "size": "61102"
+      },
+      {
+        "path": "noki/Toenails.uasset",
+        "size": "61650"
+      },
+      {
+        "path": "noki/Meigetsu_-_ArmsD.uasset",
+        "size": "6625810"
+      },
+      {
+        "path": "noki/Meigetsu_-_BodyD.uasset",
+        "size": "9191380"
+      },
+      {
+        "path": "noki/Genesis9_Eyelashes01_C.uasset",
+        "size": "2721542"
+      },
+      {
+        "path": "noki/Meigetsu_-_Eyes_set1.uasset",
+        "size": "6598672"
+      },
+      {
+        "path": "noki/Meigetsu_-_FingersD.uasset",
+        "size": "750558"
+      },
+      {
+        "path": "noki/Meigetsu_-_FaceD.uasset",
+        "size": "10633644"
+      },
+      {
+        "path": "noki/Meigetsu_-_LegsD.uasset",
+        "size": "9364872"
+      },
+      {
+        "path": "noki/G9TearOpacity.uasset",
+        "size": "247334"
+      },
+      {
+        "path": "Manifest.json",
+        "size": "2065"
+      },
+      {
+        "path": "FileList.json",
+        "size": "2121"
+      }
+    ]
+  },
+  "asi13.mhpkg": {
+    "name": "asi13.mhpkg",
+    "bytes": 223541376,
+    "magic": "504b03042d0000080000c860545d4aa2",
+    "format": "archive",
+    "members_count": 4,
+    "uncompressed_bytes": 223540672,
+    "extensions": {
+      ".uasset": 2,
+      ".json": 2
+    },
+    "members": [
+      {
+        "path": "asi13.uasset",
+        "size": "215487226"
+      },
+      {
+        "path": "Head/face1.uasset",
+        "size": "8052166"
+      },
+      {
+        "path": "Manifest.json",
+        "size": "1135"
+      },
+      {
+        "path": "FileList.json",
+        "size": "145"
+      }
+    ]
+  },
+  "asi19.mhpkg": {
+    "name": "asi19.mhpkg",
+    "bytes": 47679796,
+    "magic": "504b03042d00000800000c4a555d7b50",
+    "format": "archive",
+    "members_count": 6,
+    "uncompressed_bytes": 47678728,
+    "extensions": {
+      ".uasset": 4,
+      ".json": 2
+    },
+    "members": [
+      {
+        "path": "asi19.uasset",
+        "size": "10197377"
+      },
+      {
+        "path": "Head/4/Head_Color.uasset",
+        "size": "3600604"
+      },
+      {
+        "path": "Head/19/Head_Color.uasset",
+        "size": "6775300"
+      },
+      {
+        "path": "Head/19/Head_Normal.uasset",
+        "size": "27103938"
+      },
+      {
+        "path": "Manifest.json",
+        "size": "1210"
+      },
+      {
+        "path": "FileList.json",
+        "size": "299"
+      }
+    ]
+  }
+}
