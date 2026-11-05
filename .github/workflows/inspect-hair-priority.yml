@@ -1,0 +1,42 @@
+name: Inspect Hair Assets (Priority)
+on:
+  push:
+    branches: [inspection/hair-files-20261104]
+    paths: [.github/workflows/inspect-hair-priority.yml]
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install archive tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+      - name: Download and verify priority hair assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair-inspection
+          cd /tmp/hair-inspection
+          for filename in gb_saltrylong.mhpkg hair_f_ponytail_messywavy_01.mhpkg hair_textures.zip pocolov-hair-06.zip realistic_brown_3d_hair__game_ready.glb blender_file.zip; do
+            gh release download Hair --pattern "$filename" --clobber
+          done
+          cat > SHA256SUMS <<'EOF'
+          1332794ce8d59b32a7f6dd50e8871f7a40aa53ac6b21f2fbf8c4e1c757025ed2  gb_saltrylong.mhpkg
+          9b0aad3cc195bb3100ad6728b22a9bb2305fa4f5a155182975dfbca4f1508bb0  hair_f_ponytail_messywavy_01.mhpkg
+          cda33bff40f260df88aaffc2e36e1b8153b9f49399ad459ed8204f48c10ad2b0  hair_textures.zip
+          9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66  pocolov-hair-06.zip
+          a17ba0a115b18a05420b0a5264c1087592a6cda52be3f6f2aeb07b10fbc56807  realistic_brown_3d_hair__game_ready.glb
+          6b92aba1e17ff7cb45448a8fefe9d94cc77289f0d79a5863b42cf91baff27afa  blender_file.zip
+          EOF
+          sha256sum -c SHA256SUMS
+      - name: Inspect formats and list files without executing assets
+        run: python3 tools/inspect_hair_release.py
+      - name: Commit isolated audit reports
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hair-priority-inventory.md reports/hair-priority-inventory.json
+          git diff --cached --quiet || (git commit -m 'Document verified hair assets from Hair release' && git push)
