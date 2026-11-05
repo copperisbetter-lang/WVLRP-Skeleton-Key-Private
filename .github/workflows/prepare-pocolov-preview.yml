@@ -12,7 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: |\n            tools\n            reports
+          sparse-checkout: |
+            tools
+            reports
       - name: Download and verify Pocolov and Blender source
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,7 +45,8 @@ jobs:
           data=base64.b64encode(b).decode('ascii');chunks=[data[i:i+60000] for i in range(0,len(data),60000)]
           for i,chunk in enumerate(chunks):(output/('piece%02d.txt'%i)).write_text(chunk)
           manifest={'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'chunks':len(chunks),'b64length':len(data),'export':json.loads(pathlib.Path('/tmp/pocolov-motion/export-summary.json').read_text())}
-          (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'
+')
           print('POCOLOV_VIEWER_EXPORT',json.dumps(manifest)[:5000])
           PY
       - name: Commit segments only on isolated private branch
