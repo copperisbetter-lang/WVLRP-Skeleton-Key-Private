@@ -1,0 +1,190 @@
+{
+  "filename": "hair_f_ponytail_messy_wavy_01.zip",
+  "bytes": 54353014,
+  "sha256": "33ad4f0ae86fb8231657978f28843eda47b9c5915f9d391568c47a61d4d14929",
+  "is_zip": true,
+  "count": 14,
+  "extensions": {
+    ".tga": 1,
+    ".abc": 1,
+    ".jpg": 1,
+    ".fbx": 10,
+    ".png": 1
+  },
+  "uncompressed": 218524959,
+  "entries": [
+    {
+      "name": "fiber_Tangent.tga",
+      "size": 67108882,
+      "compressed": 5428800,
+      "extension": ".tga"
+    },
+    {
+      "name": "Hair_F_Ponytail_Messy_Wavy_01.abc",
+      "size": 136628052,
+      "compressed": 34849631,
+      "extension": ".abc"
+    },
+    {
+      "name": "Highlights_001.jpg",
+      "size": 2080335,
+      "compressed": 2037745,
+      "extension": ".jpg"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD0.fbx",
+      "size": 1325216,
+      "compressed": 1225342,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD1.fbx",
+      "size": 708576,
+      "compressed": 641494,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD2.fbx",
+      "size": 479680,
+      "compressed": 430094,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD3.fbx",
+      "size": 314784,
+      "compressed": 276597,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD4.fbx",
+      "size": 191024,
+      "compressed": 157546,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD5.fbx",
+      "size": 58704,
+      "compressed": 30347,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD6.fbx",
+      "size": 50032,
+      "compressed": 21394,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD7.fbx",
+      "size": 45648,
+      "compressed": 15749,
+      "extension": ".fbx"
+    },
+    {
+      "name": "Female_Herad_Mesh.fbx",
+      "size": 1222480,
+      "compressed": 1144757,
+      "extension": ".fbx"
+    },
+    {
+      "name": "Female_Scalp_Mesh.fbx",
+      "size": 2646560,
+      "compressed": 2480493,
+      "extension": ".fbx"
+    },
+    {
+      "name": "fiber_Attribue.png",
+      "size": 5664986,
+      "compressed": 5609909,
+      "extension": ".png"
+    }
+  ],
+  "documentation": [],
+  "models": [
+    {
+      "name": "Hair_F_Ponytail_Messy_Wavy_01.abc",
+      "size": 136628052,
+      "compressed": 34849631,
+      "extension": ".abc"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD0.fbx",
+      "size": 1325216,
+      "compressed": 1225342,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD1.fbx",
+      "size": 708576,
+      "compressed": 641494,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD2.fbx",
+      "size": 479680,
+      "compressed": 430094,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD3.fbx",
+      "size": 314784,
+      "compressed": 276597,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD4.fbx",
+      "size": 191024,
+      "compressed": 157546,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD5.fbx",
+      "size": 58704,
+      "compressed": 30347,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD6.fbx",
+      "size": 50032,
+      "compressed": 21394,
+      "extension": ".fbx"
+    },
+    {
+      "name": "LODs/Female_Adult_001_HairCard_LOD7.fbx",
+      "size": 45648,
+      "compressed": 15749,
+      "extension": ".fbx"
+    },
+    {
+      "name": "Female_Herad_Mesh.fbx",
+      "size": 1222480,
+      "compressed": 1144757,
+      "extension": ".fbx"
+    },
+    {
+      "name": "Female_Scalp_Mesh.fbx",
+      "size": 2646560,
+      "compressed": 2480493,
+      "extension": ".fbx"
+    }
+  ],
+  "textures": [
+    {
+      "name": "fiber_Tangent.tga",
+      "size": 67108882,
+      "compressed": 5428800,
+      "extension": ".tga"
+    },
+    {
+      "name": "Highlights_001.jpg",
+      "size": 2080335,
+      "compressed": 2037745,
+      "extension": ".jpg"
+    },
+    {
+      "name": "fiber_Attribue.png",
+      "size": 5664986,
+      "compressed": 5609909,
+      "extension": ".png"
+    }
+  ]
+}
