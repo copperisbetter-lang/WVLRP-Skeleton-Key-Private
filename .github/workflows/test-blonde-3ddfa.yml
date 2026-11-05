@@ -47,7 +47,7 @@ jobs:
           MPLBACKEND: Agg
           OMP_NUM_THREADS: '2'
         run: |
-          set -eux
+          set -euo pipefail
           cd /tmp/3DDFA_V2
           PYTHONPATH=. python "${GITHUB_WORKSPACE}/tests/blonde-head-01/run_3ddfa.py" "${GITHUB_WORKSPACE}/tests/blonde-head-01/input/Blonde_Head_01_original_face_test.jpg" "${GITHUB_WORKSPACE}/tests/blonde-head-01/output" | tee "${GITHUB_WORKSPACE}/tests/blonde-head-01/evaluation.log"
       - name: Verify real mesh and commit durable isolated evaluation results
