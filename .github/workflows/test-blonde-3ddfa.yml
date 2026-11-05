@@ -1,0 +1,81 @@
+name: Evaluate Blonde Head 01 with 3DDFA_V2
+on:
+  push:
+    branches: [inspection/blonde-head-3ddfa-20261104]
+    paths: [.github/workflows/test-blonde-3ddfa.yml]
+permissions:
+  contents: write
+jobs:
+  evaluate:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tests/blonde-head-01
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Reconstruct exact approved face reference and verify file integrity
+        run: |
+          set -eux
+          cd tests/blonde-head-01
+          base64 -d input/reference_small.jpg.b64 > input/Blonde_Head_01_original_face_test.jpg
+          printf '%s  %s\n' '023aa552f6ca6af4ad7945816d29a05d2e9697997e881f06e528191adb11ef13' 'input/Blonde_Head_01_original_face_test.jpg' | sha256sum -c -
+          file input/Blonde_Head_01_original_face_test.jpg
+      - name: Get official open-source 3DDFA_V2 implementation and its research model weights
+        run: |
+          git clone --depth 1 https://github.com/cleardusk/3DDFA_V2.git /tmp/3DDFA_V2
+          cd /tmp/3DDFA_V2
+          git rev-parse HEAD
+          python - <<'PY'
+          import os
+          for fn in ['configs/bfm_noneck_v3.pkl','weights/mb1_120x120.pth']:
+            assert os.path.getsize(fn)>1000000,(fn,os.path.getsize(fn))
+            print('MODEL_FILE',fn,os.path.getsize(fn))
+          PY
+          cat bfm/readme.md | head -12
+      - name: Prepare Python CPU inference
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install numpy==1.26.4 opencv-python-headless==4.10.0.84 pyyaml==6.0.2 scipy==1.14.1 matplotlib==3.9.4 trimesh==4.8.1 pillow==11.1.0
+          python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+      - name: Run actual 3D face reconstruction (evaluation only)
+        env:
+          MPLBACKEND: Agg
+          OMP_NUM_THREADS: '2'
+        run: |
+          set -eux
+          cd /tmp/3DDFA_V2
+          PYTHONPATH=. python "${GITHUB_WORKSPACE}/tests/blonde-head-01/run_3ddfa.py" "${GITHUB_WORKSPACE}/tests/blonde-head-01/input/Blonde_Head_01_original_face_test.jpg" "${GITHUB_WORKSPACE}/tests/blonde-head-01/output" | tee "${GITHUB_WORKSPACE}/tests/blonde-head-01/evaluation.log"
+      - name: Verify real mesh and commit durable isolated evaluation results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eux
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('tests/blonde-head-01/output/metrics.json')
+          m=json.loads(p.read_text())
+          assert m['mesh_vertex_count']>10000 and m['mesh_triangle_count']>10000,m
+          for name in ('Blonde_Head_01_3DDFA_V2_reconstructed.obj','Blonde_Head_01_3DDFA_V2_reconstructed.glb','three_angle_review.png'):
+             f=p.parent/name
+             assert f.exists() and f.stat().st_size>10000,(f,f.stat().st_size)
+          print('DURABLE_OUTPUT_VALIDATED',m)
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse tests/blonde-head-01/output tests/blonde-head-01/evaluation.log
+          git commit -m 'Archive actual research-only 3DDFA blonde head reconstruction and QA' || exit 0
+          git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" inspection/blonde-head-3ddfa-20261104
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:inspection/blonde-head-3ddfa-20261104
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: blonde-3ddfa-research-evaluation
+          path: |
+            tests/blonde-head-01/output
+            tests/blonde-head-01/evaluation.log
+          retention-days: 7
