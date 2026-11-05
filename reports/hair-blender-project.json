@@ -1,0 +1,489 @@
+{
+  "blender": "5.2.3 LTS",
+  "object_count": 16,
+  "object_types": {
+    "MESH": 9,
+    "ARMATURE": 1,
+    "CAMERA": 1,
+    "LIGHT": 4,
+    "EMPTY": 1
+  },
+  "objects": [
+    {
+      "name": "air_21",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.2046,
+        0.3049,
+        0.3275
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "CMI_BG_CAS_Default_Hair_01_Clip_CIN_Transparency"
+      ],
+      "vertices": 19120,
+      "triangles": 18078,
+      "vertex_groups": 3,
+      "shape_keys": 0
+    },
+    {
+      "name": "Blender file",
+      "type": "ARMATURE",
+      "hidden": false,
+      "parent": null,
+      "dimensions": [
+        1.7203,
+        1.2728,
+        1.7173
+      ],
+      "modifiers": [],
+      "materials": [],
+      "bone_count": 101,
+      "bone_names": [
+        "CC_Base_BoneRoot",
+        "CC_Base_Hip",
+        "CC_Base_Pelvis",
+        "CC_Base_L_Thigh",
+        "CC_Base_L_Calf",
+        "CC_Base_L_Foot",
+        "CC_Base_L_ToeBaseShareBone",
+        "CC_Base_L_ToeBase",
+        "CC_Base_L_PinkyToe1",
+        "CC_Base_L_RingToe1",
+        "CC_Base_L_MidToe1",
+        "CC_Base_L_IndexToe1",
+        "CC_Base_L_BigToe1",
+        "CC_Base_L_CalfTwist01",
+        "CC_Base_L_CalfTwist02",
+        "CC_Base_L_KneeShareBone",
+        "CC_Base_L_ThighTwist01",
+        "CC_Base_L_ThighTwist02",
+        "CC_Base_R_Thigh",
+        "CC_Base_R_Calf",
+        "CC_Base_R_KneeShareBone",
+        "CC_Base_R_Foot",
+        "CC_Base_R_ToeBase",
+        "CC_Base_R_BigToe1",
+        "CC_Base_R_PinkyToe1",
+        "CC_Base_R_RingToe1",
+        "CC_Base_R_IndexToe1",
+        "CC_Base_R_MidToe1",
+        "CC_Base_R_ToeBaseShareBone",
+        "CC_Base_R_CalfTwist01",
+        "CC_Base_R_CalfTwist02",
+        "CC_Base_R_ThighTwist01",
+        "CC_Base_R_ThighTwist02",
+        "CC_Base_Waist",
+        "CC_Base_Spine01",
+        "CC_Base_Spine02",
+        "CC_Base_NeckTwist01",
+        "CC_Base_NeckTwist02",
+        "CC_Base_Head",
+        "CC_Base_FacialBone",
+        "CC_Base_JawRoot",
+        "CC_Base_Tongue01",
+        "CC_Base_Tongue02",
+        "CC_Base_Tongue03",
+        "CC_Base_Teeth02",
+        "CC_Base_R_Eye",
+        "CC_Base_L_Eye",
+        "CC_Base_UpperJaw",
+        "CC_Base_Teeth01",
+        "CC_Base_L_Clavicle",
+        "CC_Base_L_Upperarm",
+        "CC_Base_L_Forearm",
+        "CC_Base_L_ForearmTwist01",
+        "CC_Base_L_ForearmTwist02",
+        "CC_Base_L_ElbowShareBone",
+        "CC_Base_L_Hand",
+        "CC_Base_L_Pinky1",
+        "CC_Base_L_Pinky2",
+        "CC_Base_L_Pinky3",
+        "CC_Base_L_Ring1",
+        "CC_Base_L_Ring2",
+        "CC_Base_L_Ring3",
+        "CC_Base_L_Mid1",
+        "CC_Base_L_Mid2",
+        "CC_Base_L_Mid3",
+        "CC_Base_L_Index1",
+        "CC_Base_L_Index2",
+        "CC_Base_L_Index3",
+        "CC_Base_L_Thumb1",
+        "CC_Base_L_Thumb2",
+        "CC_Base_L_Thumb3",
+        "CC_Base_L_UpperarmTwist01",
+        "CC_Base_L_UpperarmTwist02",
+        "CC_Base_L_RibsTwist",
+        "CC_Base_L_Breast",
+        "CC_Base_R_RibsTwist",
+        "CC_Base_R_Breast",
+        "CC_Base_R_Clavicle",
+        "CC_Base_R_Upperarm",
+        "CC_Base_R_Forearm",
+        "CC_Base_R_ElbowShareBone",
+        "CC_Base_R_ForearmTwist01",
+        "CC_Base_R_ForearmTwist02",
+        "CC_Base_R_Hand",
+        "CC_Base_R_Ring1",
+        "CC_Base_R_Ring2",
+        "CC_Base_R_Ring3",
+        "CC_Base_R_Mid1",
+        "CC_Base_R_Mid2",
+        "CC_Base_R_Mid3",
+        "CC_Base_R_Thumb1",
+        "CC_Base_R_Thumb2",
+        "CC_Base_R_Thumb3",
+        "CC_Base_R_Index1",
+        "CC_Base_R_Index2",
+        "CC_Base_R_Index3",
+        "CC_Base_R_Pinky1",
+        "CC_Base_R_Pinky2",
+        "CC_Base_R_Pinky3",
+        "CC_Base_R_UpperarmTwist01",
+        "CC_Base_R_UpperarmTwist02"
+      ]
+    },
+    {
+      "name": "Body",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        1.7224,
+        0.3027,
+        1.7964
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "Skin_Head",
+        "Skin_Body",
+        "Skin_Arm",
+        "Skin_Leg",
+        "Nails",
+        "Eyelash"
+      ],
+      "vertices": 14164,
+      "triangles": 9636,
+      "vertex_groups": 78,
+      "shape_keys": 149
+    },
+    {
+      "name": "Boxers",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        39.2421,
+        24.6348,
+        24.7625
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "Boxers"
+      ],
+      "vertices": 648,
+      "triangles": 1212,
+      "vertex_groups": 7,
+      "shape_keys": 0
+    },
+    {
+      "name": "Camera",
+      "type": "CAMERA",
+      "hidden": false,
+      "parent": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Ear_cc3iid_2530",
+      "type": "LIGHT",
+      "hidden": false,
+      "parent": "Lighting",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Eye",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.1039,
+        0.0374,
+        0.0371
+      ],
+      "modifiers": [
+        "DISPLACE",
+        "UV_WARP",
+        "DISPLACE",
+        "UV_WARP",
+        "ARMATURE"
+      ],
+      "materials": [
+        "Eye_R",
+        "Cornea_R",
+        "Eye_L",
+        "Cornea_L"
+      ],
+      "vertices": 648,
+      "triangles": 1280,
+      "vertex_groups": 4,
+      "shape_keys": 2
+    },
+    {
+      "name": "EyeOcclusion",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.1017,
+        0.0109,
+        0.013
+      ],
+      "modifiers": [
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "ARMATURE"
+      ],
+      "materials": [
+        "Eye_Occlusion_R",
+        "Eye_Occlusion_L"
+      ],
+      "vertices": 182,
+      "triangles": 288,
+      "vertex_groups": 11,
+      "shape_keys": 223
+    },
+    {
+      "name": "Key_cc3iid_2528",
+      "type": "LIGHT",
+      "hidden": false,
+      "parent": "Lighting",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Light",
+      "type": "LIGHT",
+      "hidden": true,
+      "parent": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Lighting",
+      "type": "EMPTY",
+      "hidden": false,
+      "parent": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Right_cc3iid_2529",
+      "type": "LIGHT",
+      "hidden": false,
+      "parent": "Lighting",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "materials": []
+    },
+    {
+      "name": "Scalp",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.1681,
+        0.2078,
+        0.1991
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "Scalp1_Transparency"
+      ],
+      "vertices": 624,
+      "triangles": 1148,
+      "vertex_groups": 3,
+      "shape_keys": 0
+    },
+    {
+      "name": "TearLine",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.1006,
+        0.0108,
+        0.0125
+      ],
+      "modifiers": [
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "DISPLACE",
+        "ARMATURE"
+      ],
+      "materials": [
+        "Tearline_R",
+        "Tearline_L"
+      ],
+      "vertices": 190,
+      "triangles": 272,
+      "vertex_groups": 5,
+      "shape_keys": 221
+    },
+    {
+      "name": "Teeth",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.0624,
+        0.0672,
+        0.0465
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "Upper_Teeth",
+        "Lower_Teeth"
+      ],
+      "vertices": 2642,
+      "triangles": 4842,
+      "vertex_groups": 2,
+      "shape_keys": 2
+    },
+    {
+      "name": "Tongue",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.0345,
+        0.0544,
+        0.0187
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "Tongue"
+      ],
+      "vertices": 309,
+      "triangles": 592,
+      "vertex_groups": 3,
+      "shape_keys": 38
+    }
+  ],
+  "materials": [
+    "Boxers",
+    "CMI_BG_CAS_Default_Hair_01_Clip_CIN_Transparency",
+    "Cornea_L",
+    "Cornea_R",
+    "Dots Stroke",
+    "Eye_L",
+    "Eye_Occlusion_L",
+    "Eye_Occlusion_R",
+    "Eye_R",
+    "Eyelash",
+    "Lower_Teeth",
+    "Material",
+    "Nails",
+    "Scalp1_Transparency",
+    "Skin_Arm",
+    "Skin_Body",
+    "Skin_Head",
+    "Skin_Leg",
+    "Tearline_L",
+    "Tearline_R",
+    "Tongue",
+    "Upper_Teeth"
+  ],
+  "animations": [
+    "Blender file|A|5257560239616_TempMotion",
+    "Blender file|K|Body|5257560239616_TempMotion",
+    "Blender file|K|EyeOcclusion|5257560239616_TempMotion",
+    "Blender file|K|Eye|5257560239616_TempMotion",
+    "Blender file|K|TearLine|5257560239616_TempMotion",
+    "Blender file|K|Teeth|5257560239616_TempMotion",
+    "Blender file|K|Tongue|5257560239616_TempMotion"
+  ],
+  "collections": [
+    "Collection",
+    "RigidBodyWorld"
+  ],
+  "scenes": [
+    "Scene"
+  ],
+  "hair_candidates": [
+    {
+      "name": "Scalp",
+      "type": "MESH",
+      "hidden": false,
+      "parent": "Blender file",
+      "dimensions": [
+        0.1681,
+        0.2078,
+        0.1991
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "materials": [
+        "Scalp1_Transparency"
+      ],
+      "vertices": 624,
+      "triangles": 1148,
+      "vertex_groups": 3,
+      "shape_keys": 0
+    }
+  ]
+}
