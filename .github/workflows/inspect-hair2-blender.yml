@@ -1,0 +1,44 @@
+name: Inspect Hair2 FBX LODs in Blender
+on:
+  push:
+    branches: [inspection/hair2-ponytail-20261104]
+    paths: [.github/workflows/inspect-hair2-blender.yml]
+permissions:
+  contents: write
+jobs:
+  lod:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            reports
+      - name: Verify download and extract only 8 FBX card models
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair2/LODs /tmp/blender-runtime
+          gh release download Hair2 --pattern hair_f_ponytail_messy_wavy_01.zip --dir /tmp/hair2
+          echo '33ad4f0ae86fb8231657978f28843eda47b9c5915f9d391568c47a61d4d14929  /tmp/hair2/hair_f_ponytail_messy_wavy_01.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,pathlib
+          p='/tmp/hair2/hair_f_ponytail_messy_wavy_01.zip'
+          with zipfile.ZipFile(p) as z:
+              for name in z.namelist():
+                  if name.startswith('LODs/') and name.endswith('.fbx'):
+                      (pathlib.Path('/tmp/hair2')/name).write_bytes(z.read(name))
+          PY
+          gh release download blender-5.2.3-linux --pattern blender-5.2.3-linux-x64.1.tar.xz --dir /tmp/blender-runtime
+          tar -xJf /tmp/blender-runtime/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender-runtime
+      - name: Analyze all 8 real hair-card LODs
+        run: |
+          /tmp/blender-runtime/blender-5.2.3-linux-x64/blender --background --factory-startup --disable-autoexec -t 2 --python-exit-code 1 --python tools/inspect_hair2_fbx_lods.py
+      - name: Save exact mesh metrics on isolated inspection branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse reports/hair2/hair2-blender-lods.json
+          git diff --cached --quiet || (git commit -m 'Document real hair-card LOD geometry from Hair2 ZIP' && git pull --rebase origin inspection/hair2-ponytail-20261104 && git push)
