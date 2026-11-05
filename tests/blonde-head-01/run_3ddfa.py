@@ -1,6 +1,9 @@
 """Isolated 3DDFA_V2 research evaluation for Blonde_Head_01; no commercial use."""
 import os, json, hashlib, time, pathlib, sys
 import cv2, numpy as np
+# 3DDFA_V2 pre-dates NumPy 1.24: compatibility aliases for legacy upstream code.
+for alias, value in [('long',np.int64),('int',int),('float',float),('bool',bool)]:
+ if alias not in np.__dict__:setattr(np,alias,value)
 import yaml
 from TDDFA import TDDFA
 import trimesh
