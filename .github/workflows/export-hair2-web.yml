@@ -1,0 +1,43 @@
+name: Export Hair2 LOD1 and LOD2 to Web Viewer
+on:
+  push:
+    branches: [inspection/hair2-ponytail-20261104]
+    paths: [.github/workflows/export-hair2-web.yml]
+permissions:
+  contents: write
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            reports
+      - name: Retrieve verified Hair2 FBX models and Blender 5.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair2/LODs /tmp/blender-runtime
+          gh release download Hair2 --pattern hair_f_ponytail_messy_wavy_01.zip --dir /tmp/hair2
+          echo '33ad4f0ae86fb8231657978f28843eda47b9c5915f9d391568c47a61d4d14929  /tmp/hair2/hair_f_ponytail_messy_wavy_01.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,pathlib
+          with zipfile.ZipFile('/tmp/hair2/hair_f_ponytail_messy_wavy_01.zip') as z:
+              for lod in (1,2):
+                  n='LODs/Female_Adult_001_HairCard_LOD%d.fbx' % lod
+                  (pathlib.Path('/tmp/hair2')/n).write_bytes(z.read(n))
+          PY
+          gh release download blender-5.2.3-linux --pattern blender-5.2.3-linux-x64.1.tar.xz --dir /tmp/blender-runtime
+          tar -xJf /tmp/blender-runtime/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender-runtime
+      - name: Blender FBX to GLB and compressed web viewer assets
+        run: |
+          /tmp/blender-runtime/blender-5.2.3-linux-x64/blender --background --factory-startup --disable-autoexec -t 2 --python-exit-code 1 --python tools/export_hair2_viewer.py
+      - name: Save assets in PRIVATE inspection branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse reports/hair2-viewer
+          git diff --cached --quiet || (git commit -m 'Record actual LOD1/LOD2 Hair2 web-viewer meshes' && git pull --rebase origin inspection/hair2-ponytail-20261104 && git push)
