@@ -1,0 +1,29 @@
+name: Prepare Brown Hair Web Preview Asset
+on:
+  push:
+    branches: [inspection/hair-files-20261104]
+    paths: [.github/workflows/prepare-brown-preview.yml]
+permissions:
+  contents: write
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve verified user uploaded CC BY hair model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair-viewer-brown
+          gh release download Hair --pattern realistic_brown_3d_hair__game_ready.glb --dir /tmp/hair-viewer-brown
+          echo 'a17ba0a115b18a05420b0a5264c1087592a6cda52be3f6f2aeb07b10fbc56807  /tmp/hair-viewer-brown/realistic_brown_3d_hair__game_ready.glb' | sha256sum -c -
+      - name: Generate verified data chunks and geometry bounds
+        run: python3 tools/prepare_brown_viewer_transfer.py
+      - name: Commit transfer segments to private inspection branch only
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/brown-transfer/
+          git diff --cached --quiet || (git commit -m 'Record verified brown hair viewer transfer chunks' && git pull --rebase origin inspection/hair-files-20261104 && git push)
