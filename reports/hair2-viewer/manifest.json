@@ -1,0 +1,77 @@
+{
+  "lod1": {
+    "lod": 1,
+    "source": "Female_Adult_001_HairCard_LOD1.fbx",
+    "triangles": 18000,
+    "vertices": 18960,
+    "uv_layers": 1,
+    "bounds_min": [
+      -9.933237075805664,
+      149.9767303466797,
+      -16.707870483398438
+    ],
+    "bounds_max": [
+      10.140073776245117,
+      178.05328369140625,
+      11.660384178161621
+    ],
+    "glb_bytes": 720680,
+    "gzip_bytes": 478484,
+    "gzip_sha256": "0306498a9c53ab235bb3fd337096e4304e91aa323caef81a6e21baf3b4176c36",
+    "glb_sha256": "04a193b3e39f79e66517bfd56d40b745e64f600cf590c056dbec96f63d8f42fd",
+    "base64_bytes": 637980,
+    "pieces": 11,
+    "chunk_names": [
+      "piece00",
+      "piece01",
+      "piece02",
+      "piece03",
+      "piece04",
+      "piece05",
+      "piece06",
+      "piece07",
+      "piece08",
+      "piece09",
+      "piece10"
+    ],
+    "native_hair_rig": false,
+    "native_animations": 0,
+    "note": "Original FBX hair cards, temporary trial color (no alpha cutout atlas in Hair2 ZIP), simulation only"
+  },
+  "lod2": {
+    "lod": 2,
+    "source": "Female_Adult_001_HairCard_LOD2.fbx",
+    "triangles": 11524,
+    "vertices": 12628,
+    "uv_layers": 1,
+    "bounds_min": [
+      -9.933237075805664,
+      149.9767303466797,
+      -16.707870483398438
+    ],
+    "bounds_max": [
+      10.140073776245117,
+      178.05328369140625,
+      11.595229148864746
+    ],
+    "glb_bytes": 478944,
+    "gzip_bytes": 315310,
+    "gzip_sha256": "2a87dbc569741a7cfcb8c37aaad9159e54bd744cbc331756a5348af5c70e5b9c",
+    "glb_sha256": "ad5fa96e6fb908ecab251129da8b297337460a4300a1a6a5ac85dbfc33935fdd",
+    "base64_bytes": 420416,
+    "pieces": 8,
+    "chunk_names": [
+      "piece00",
+      "piece01",
+      "piece02",
+      "piece03",
+      "piece04",
+      "piece05",
+      "piece06",
+      "piece07"
+    ],
+    "native_hair_rig": false,
+    "native_animations": 0,
+    "note": "Original FBX hair cards, temporary trial color (no alpha cutout atlas in Hair2 ZIP), simulation only"
+  }
+}
