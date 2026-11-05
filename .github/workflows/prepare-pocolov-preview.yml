@@ -1,0 +1,54 @@
+name: Prepare Pocolov Hair 06 Motion Preview
+on:
+  push:
+    branches: [inspection/hair-files-20261104]
+    paths: [.github/workflows/prepare-pocolov-preview.yml]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - name: Download and verify Pocolov and Blender source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/pocolov-motion /tmp/blender-runtime
+          gh release download Hair --pattern pocolov-hair-06.zip --dir /tmp/pocolov-motion
+          echo '9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66  /tmp/pocolov-motion/pocolov-hair-06.zip' | sha256sum -c -
+          python3 - <<'PY'
+          import zipfile,io,pathlib
+          with zipfile.ZipFile('/tmp/pocolov-motion/pocolov-hair-06.zip') as o:
+              data=o.read('source/Pocolov Hair 06.zip')
+          with zipfile.ZipFile(io.BytesIO(data)) as z:
+              z.extractall('/tmp/pocolov-motion')
+          PY
+          gh release download blender-5.2.3-linux --pattern blender-5.2.3-linux-x64.1.tar.xz --dir /tmp/blender-runtime
+          tar -xJf /tmp/blender-runtime/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender-runtime
+      - name: Export real Pocolov hair mesh to self-contained GLB
+        run: |
+          /tmp/blender-runtime/blender-5.2.3-linux-x64/blender --background --factory-startup --disable-autoexec -t 2 --python-exit-code 1 --python tools/export_pocolov_motion_glb.py
+      - name: Create transfer segments for isolated 3D preview
+        run: |
+          python3 - <<'PY'
+          import pathlib,hashlib,base64,json
+          p=pathlib.Path('/tmp/pocolov-motion/PocolovHair06-view.glb')
+          b=p.read_bytes(); assert b[:4]==b'glTF'
+          output=pathlib.Path('reports/pocolov-transfer');output.mkdir(parents=True,exist_ok=True)
+          data=base64.b64encode(b).decode('ascii');chunks=[data[i:i+60000] for i in range(0,len(data),60000)]
+          for i,chunk in enumerate(chunks):(output/('piece%02d.txt'%i)).write_text(chunk)
+          manifest={'size':len(b),'sha256':hashlib.sha256(b).hexdigest(),'chunks':len(chunks),'b64length':len(data),'export':json.loads(pathlib.Path('/tmp/pocolov-motion/export-summary.json').read_text())}
+          (output/'manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
+          print('POCOLOV_VIEWER_EXPORT',json.dumps(manifest)[:5000])
+          PY
+      - name: Commit segments only on isolated private branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/pocolov-transfer/
+          git diff --cached --quiet || (git commit -m 'Create verified Pocolov hair motion preview export' && git pull --rebase origin inspection/hair-files-20261104 && git push)
