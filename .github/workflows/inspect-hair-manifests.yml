@@ -1,0 +1,40 @@
+name: Inspect Hair Package Manifests and Nested ZIP
+on:
+  push:
+    branches: [inspection/hair-files-20261104]
+    paths: [.github/workflows/inspect-hair-manifests.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download uploaded packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair-deep
+          cd /tmp/hair-deep
+          for name in mh_asi1.mhpkg asi13.mhpkg asi19.mhpkg gb_saltrylong.mhpkg hair_f_ponytail_messywavy_01.mhpkg pocolov-hair-06.zip; do
+            gh release download Hair --pattern "$name" --clobber
+          done
+          cat > SHA256SUMS <<'EOF'
+          c6ef846b0ef55d9cd254f38fef9da29e5448e254a352f6a2e4961675962dee7e  mh_asi1.mhpkg
+          3959af0261b1b672fa7247731d7040278073160cba4434d6a703f87cd5f3748a  asi13.mhpkg
+          d3c651cb9b89f1abb958c7d3deac074bf5566d33d4685cfe32443229a95377cf  asi19.mhpkg
+          1332794ce8d59b32a7f6dd50e8871f7a40aa53ac6b21f2fbf8c4e1c757025ed2  gb_saltrylong.mhpkg
+          9b0aad3cc195bb3100ad6728b22a9bb2305fa4f5a155182975dfbca4f1508bb0  hair_f_ponytail_messywavy_01.mhpkg
+          9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66  pocolov-hair-06.zip
+          EOF
+          sha256sum -c SHA256SUMS
+      - name: List manifests and nested hair source
+        run: python3 tools/inspect_hair_manifests.py
+      - name: Save private reports
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hair-package-manifests.md reports/hair-package-manifests.json
+          git diff --cached --quiet || (git commit -m 'Record hair package manifests and nested archive entries' && git pull --rebase origin inspection/hair-files-20261104 && git push)
