@@ -1,0 +1,39 @@
+name: Inspect Hair Assets (Large MakeHuman Packages)
+on:
+  push:
+    branches: [inspection/hair-files-20261104]
+    paths: [.github/workflows/inspect-hair-mhpkg.yml]
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install 7zip
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq p7zip-full
+      - name: Download and verify owner uploaded MakeHuman packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair-inspection
+          cd /tmp/hair-inspection
+          for filename in mh_asi1.mhpkg asi13.mhpkg asi19.mhpkg; do
+            gh release download Hair --pattern "$filename" --clobber
+          done
+          cat > SHA256SUMS <<'EOF'
+          c6ef846b0ef55d9cd254f38fef9da29e5448e254a352f6a2e4961675962dee7e  mh_asi1.mhpkg
+          3959af0261b1b672fa7247731d7040278073160cba4434d6a703f87cd5f3748a  asi13.mhpkg
+          d3c651cb9b89f1abb958c7d3deac074bf5566d33d4685cfe32443229a95377cf  asi19.mhpkg
+          EOF
+          sha256sum -c SHA256SUMS
+      - name: Inspect archive entries without executing or extracting scripts
+        run: python3 tools/inspect_hair_mhpkg.py
+      - name: Commit private inventory results on isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/hair-mhpkg-packages.md reports/hair-mhpkg-packages.json
+          git diff --cached --quiet || (git commit -m 'Document three verified MakeHuman hair packages' && git push)
