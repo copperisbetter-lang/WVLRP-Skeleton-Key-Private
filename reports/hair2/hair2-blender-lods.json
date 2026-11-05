@@ -1,0 +1,158 @@
+{
+  "blender": "5.2.3 LTS",
+  "source": "owner Hair2 additional-files ZIP",
+  "lods": [
+    {
+      "file": "Female_Adult_001_HairCard_LOD0.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 35618,
+      "triangles": 37306,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD0_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD1.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 18960,
+      "triangles": 18000,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD1_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1.001"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD2.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 12628,
+      "triangles": 11524,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD2_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1.002"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD3.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 7856,
+      "triangles": 7000,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD3_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1.003"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD4.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 4312,
+      "triangles": 3768,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD4_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface3"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD5.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 383,
+      "triangles": 680,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD5_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1.004"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD6.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 235,
+      "triangles": 384,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD6_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1.005"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    },
+    {
+      "file": "Female_Adult_001_HairCard_LOD7.fbx",
+      "objects": 2,
+      "meshes": 1,
+      "arms": 0,
+      "vertices": 133,
+      "triangles": 192,
+      "object_names": [
+        "Female_Adult_001_HarCards_LOD7_geo",
+        "Female_Adult_001_LOD_grp"
+      ],
+      "materials": [
+        "standardSurface1.006"
+      ],
+      "uv_layers": 1,
+      "vertex_groups": 0,
+      "bones": 0,
+      "actions": []
+    }
+  ]
+}
