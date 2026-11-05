@@ -1,0 +1,21 @@
+{
+  "version": "Vickie FaceBuilder V4 Eye Texture Correction",
+  "source": "V3 exact clean-skin FBHead 18024 vertices",
+  "result": "Reference-photo green eyes reprojected to anatomically correct eye UV zones. Misplaced outboard eye island inpainted. V3 geometry untouched. No separate eyeball meshes added.",
+  "visualQA": "Blender 5.2.3 front / three-quarter / profile renders completed. Earlier experiment adding crude eyeball primitives rejected for unrealistic appearance; final V4 uses original FaceBuilder mesh with UV/image correction instead.",
+  "limitations": "Eye detail still mapped onto existing FaceBuilder geometry and not suitable for blinking/rigging; owner has not approved likeness; no approved character/game changed.",
+  "sha256": {
+    "glb": "2c4daa781441d0462ba3a8f6d9e52cea76e4c60df0d0ea3358fba7e0a7a18e7c",
+    "blend": "282dbd120752a9ec4c37a6cb29dd43f4d3527a8727bab6acd9be9a319f6859e9",
+    "atlas": "20a29be21d307ae31caf739a11719e41318dd020a7d100e8b5e0844965be4088",
+    "fullZip": "4135dceb6102364bf87fd400a1693861fb1f86ee3eada24bc5fa96fa35781fec"
+  },
+  "deliverables": {
+    "viewer": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V4_eye_repair/Vickie_FaceBuilder_V4_EyeTexture_3D_Viewer.html",
+    "comparison": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V4_eye_repair/Vickie_V3_vs_V4_EyeTexture_Comparison.jpg",
+    "archive": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V4_eye_repair/Vickie_FaceBuilder_V4_EYE_FIX_COMPLETE_PROJECT.zip"
+  },
+  "zipBytes": 9329696,
+  "zipFiles": 17,
+  "backup_state": "Original V3 remains in current conversation workspace, V4 source + HTML + bin are generated in sandbox. GitHub manifest and Issue 29 text are durable notes only; V4 GLB/BLEND not yet archived to GitHub; library remains at quota. Owner should download ZIP. No persistent binary backup claimed."
+}
