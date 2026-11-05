@@ -1,0 +1,84 @@
+{
+  "size": 814528,
+  "sha256": "c925f19dadae4e9ec8a21045aaedfc7efd0b23663b62c4696fb595dbb76ba2b6",
+  "chunks": 19,
+  "b64length": 1086040,
+  "export": {
+    "source": "Pocolov Hair 06.fbx",
+    "vertices": 5618,
+    "triangles": 7938,
+    "materials": [
+      {
+        "name": "Hair_Base",
+        "image_names": [
+          "Map #1838",
+          "Map #1838.002"
+        ]
+      },
+      {
+        "name": "Hair_01",
+        "image_names": [
+          "Map #1838.001",
+          "Map #1839"
+        ]
+      },
+      {
+        "name": "Hair_02",
+        "image_names": [
+          "Map #1838.001",
+          "Map #1851"
+        ]
+      },
+      {
+        "name": "Hair_02.001",
+        "image_names": [
+          "Map #1838.001",
+          "Map #1851.001"
+        ]
+      }
+    ],
+    "images": [
+      {
+        "name": "Map #1838",
+        "filepath": "/tmp/pocolov-motion/Hair_01_Gray.png",
+        "exists": true
+      },
+      {
+        "name": "Map #1838.001",
+        "filepath": "/tmp/pocolov-motion/Hair_Texture_Black.jpg",
+        "exists": true
+      },
+      {
+        "name": "Map #1838.002",
+        "filepath": "/tmp/pocolov-motion/Hair_01_Gray.png",
+        "exists": true
+      },
+      {
+        "name": "Map #1839",
+        "filepath": "/tmp/pocolov-motion/Hair_Texture_A.jpg",
+        "exists": true
+      },
+      {
+        "name": "Map #1851",
+        "filepath": "/tmp/pocolov-motion/Hair_01A1.jpg",
+        "exists": true
+      },
+      {
+        "name": "Map #1851.001",
+        "filepath": "/tmp/pocolov-motion/Hair_01A2.jpg",
+        "exists": true
+      },
+      {
+        "name": "Render Result",
+        "filepath": "",
+        "exists": true
+      },
+      {
+        "name": "Viewer Node",
+        "filepath": "",
+        "exists": true
+      }
+    ],
+    "export_bytes": 814528
+  }
+}
