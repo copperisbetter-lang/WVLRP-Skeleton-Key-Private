@@ -1,0 +1,33 @@
+name: Inspect Hair2 Additional Files
+on:
+  push:
+    branches: [inspection/hair2-ponytail-20261104]
+    paths: [.github/workflows/inspect-hair2.yml]
+permissions:
+  contents: write
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            reports
+      - name: Download new owner's Hair2 release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/hair2
+          gh release download Hair2 --pattern hair_f_ponytail_messy_wavy_01.zip --dir /tmp/hair2
+          echo '33ad4f0ae86fb8231657978f28843eda47b9c5915f9d391568c47a61d4d14929  /tmp/hair2/hair_f_ponytail_messy_wavy_01.zip' | sha256sum -c -
+      - name: Inspect original ZIP, FBX, hair card and texture file list
+        run: python3 tools/inspect_hair2_zip.py
+      - name: Save findings safely to isolated branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse reports/hair2/
+          git diff --cached --quiet || (git commit -m 'Record verified Hair2 additional files contents' && git pull --rebase origin inspection/hair2-ponytail-20261104 && git push)
