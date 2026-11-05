@@ -1,0 +1,38 @@
+{
+  "project": "The Wild",
+  "candidate": "KeenTools FaceBuilder",
+  "character": "Vickie / Blonde Head 01",
+  "version": "V3",
+  "status": "REAL TEXTURE REPAIR COMPLETED; geometry unchanged; unapproved likeness",
+  "date_utc": "2026-11-05",
+  "source": "V2 fitted FaceBuilder head and approved blonde reference photo",
+  "verified": {
+    "vertices": 18024,
+    "triangles": 35954,
+    "positions_v2_v3_exact_match": true,
+    "vertex_position_sha256": "0e3069ba893ac07149b4579240a34ddb48b09abc94e7d50990e21bbb818116f0",
+    "skin_png_sha256": "cbd9c2e08f2abc4ca054583cace9f7ae974fe682ab72318f4db407460407418d",
+    "glb_sha256": "181bee3fb4fb4137548115e979097cc4cef8f79166ec672efd33df0480824952",
+    "blend_sha256": "57a473e47b14658c370d44419c53c9d9ebb1149f6605024c6b27b4ecd1766fbb",
+    "comparison_sha256": "363f5e493431ae957db2b36c5bc7870e1a6eb09b87cc292f664d0534850f4e54",
+    "zip_sha256": "1d1c29a8ca0eab90f362521c1ac9080f80973aee5a6a11e397379a657bd27874",
+    "zip_bytes": 11236349,
+    "zip_files": 22,
+    "zip_crc_ok": true
+  },
+  "workflow": "Native Blender 5.2.3 loaded exact V2 .blend; source distorted photo texture was replaced with a new clean 1024px skin atlas from owner-approved reference skin samples. All texture nodes now use the same clean atlas, UVs unchanged; eyes remain incomplete. Exported actual editable V3 .blend and GLB. Rendered front/3quarter/profile; actual 3D viewer embeds verified exact V3 GLB.",
+  "evaluation": "The slash-like texture streaks, distorted mouth projection, scalp/ear/neck seams are removed. Skin is smoothed and visibly less textured; facial likeness and correct separate eyeballs are NOT fixed. V2 and prior benchmarks unchanged.",
+  "deliverables": {
+    "viewer": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V3/Vickie_FaceBuilder_V3_CleanSkin_3D_Viewer.html",
+    "comparison": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V3/Vickie_V2_vs_V3_Comparison.jpg",
+    "full_zip": "sandbox:/mnt/data/Blonde_Head_01/facebuilder_V3/Vickie_FaceBuilder_V3_COMPLETE_PROJECT.zip"
+  },
+  "backup": "CRITICAL: ChatGPT Library persistent upload of V3 ZIP, GLB, manifest, and script all FAILED due STORAGE LIMIT. This JSON in PRIVATE GitHub is METADATA ONLY; real V3 .blend, GLB and ZIP are still only saved in current conversation container. Owner MUST download and save ZIP, optionally upload to GitHub release. Do not claim binary already durably saved.",
+  "unchanged": [
+    "FaceBuilder V2 source",
+    "Blonde Head 01 reference",
+    "Beverly",
+    "Gina",
+    "live The Wild game"
+  ]
+}
