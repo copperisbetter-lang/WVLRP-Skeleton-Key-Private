@@ -1,0 +1,48 @@
+name: Fetch Official KeenTools Linux Core for local trial
+on:
+  push:
+    branches: [inspection/blonde-head-facebuilder-20261104]
+    paths: [.github/workflows/fetch-facebuilder-core.yml]
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tests/blonde-head-01/facebuilder_stage
+      - name: Verify retained official Blender Pack ZIP
+        run: |
+          echo '2dd4d9fd11bba69b1c9ffc346cf08e2f109f99ff203e89f6b2bdfc4df0b9e451  tests/blonde-head-01/facebuilder_stage/keentools_2026.3.1_for_blender.zip' | sha256sum -c -
+          unzip -t tests/blonde-head-01/facebuilder_stage/keentools_2026.3.1_for_blender.zip | tail -1
+      - name: Download and inspect genuine Linux KeenTools Core (not activating trial)
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/keentools
+          curl -fL --retry 3 --connect-timeout 15 --max-time 160 --silent --show-error \
+            'https://downloads.keentools.io/latest-keentools-core-linux' \
+            -o /tmp/keentools/keentools-core-linux.zip
+          file /tmp/keentools/keentools-core-linux.zip
+          sha256sum /tmp/keentools/keentools-core-linux.zip
+          unzip -t /tmp/keentools/keentools-core-linux.zip | tail -1
+          python3 - <<'PY'
+          import zipfile,json,hashlib,pathlib
+          p=pathlib.Path('/tmp/keentools/keentools-core-linux.zip')
+          assert zipfile.is_zipfile(p), 'Vendor Core is not ZIP'
+          with zipfile.ZipFile(p) as z:
+            names=z.namelist()
+            assert any('pykeentools' in n for n in names),str(names[:25])
+            result={'source':'https://downloads.keentools.io/latest-keentools-core-linux','bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'files_count':len(names),'first_filenames':names[:45]}
+          pathlib.Path('/tmp/keentools/core-manifest.json').write_text(json.dumps(result,indent=2))
+          print('OFFICIAL_CORE_VERIFIED',result)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keentools-2026.3.1-plus-linux-core-unactivated
+          path: |
+            tests/blonde-head-01/facebuilder_stage/keentools_2026.3.1_for_blender.zip
+            /tmp/keentools/keentools-core-linux.zip
+            /tmp/keentools/core-manifest.json
+          retention-days: 3
