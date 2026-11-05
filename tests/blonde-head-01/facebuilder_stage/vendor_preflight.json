@@ -1,0 +1,492 @@
+{
+  "source_url": "https://downloads.keentools.io/latest-keentools-for-blender",
+  "archive_sha256": "2dd4d9fd11bba69b1c9ffc346cf08e2f109f99ff203e89f6b2bdfc4df0b9e451",
+  "archive_bytes": 482828,
+  "contains_files": [
+    {
+      "path": "keentools/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/LICENSE.md",
+      "bytes": 34916
+    },
+    {
+      "path": "keentools/preferences/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/preferences/progress.py",
+      "bytes": 6027
+    },
+    {
+      "path": "keentools/preferences/ui.py",
+      "bytes": 49080
+    },
+    {
+      "path": "keentools/preferences/__init__.py",
+      "bytes": 2041
+    },
+    {
+      "path": "keentools/preferences/user_preferences.py",
+      "bytes": 6044
+    },
+    {
+      "path": "keentools/preferences/operators.py",
+      "bytes": 16253
+    },
+    {
+      "path": "keentools/preferences/formatting.py",
+      "bytes": 1230
+    },
+    {
+      "path": "keentools/preferences/hotkeys.py",
+      "bytes": 7454
+    },
+    {
+      "path": "keentools/facebuilder_config.py",
+      "bytes": 8993
+    },
+    {
+      "path": "keentools/logging.conf",
+      "bytes": 337
+    },
+    {
+      "path": "keentools/utils/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/utils/video.py",
+      "bytes": 8663
+    },
+    {
+      "path": "keentools/utils/icons.py",
+      "bytes": 3612
+    },
+    {
+      "path": "keentools/utils/kt_logging.py",
+      "bytes": 3912
+    },
+    {
+      "path": "keentools/utils/viewport_state.py",
+      "bytes": 6369
+    },
+    {
+      "path": "keentools/utils/rig_slider.py",
+      "bytes": 3165
+    },
+    {
+      "path": "keentools/utils/fake_context.py",
+      "bytes": 2567
+    },
+    {
+      "path": "keentools/utils/other.py",
+      "bytes": 1979
+    },
+    {
+      "path": "keentools/utils/mesh_builder.py",
+      "bytes": 3036
+    },
+    {
+      "path": "keentools/utils/fb_wireframe_image.py",
+      "bytes": 12176
+    },
+    {
+      "path": "keentools/utils/html.py",
+      "bytes": 4399
+    },
+    {
+      "path": "keentools/utils/detect_faces.py",
+      "bytes": 2736
+    },
+    {
+      "path": "keentools/utils/edges.py",
+      "bytes": 36423
+    },
+    {
+      "path": "keentools/utils/unbreak.py",
+      "bytes": 3497
+    },
+    {
+      "path": "keentools/utils/icons/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/utils/icons/rotate_head_backward.png",
+      "bytes": 534
+    },
+    {
+      "path": "keentools/utils/icons/rotate_head_forward.png",
+      "bytes": 538
+    },
+    {
+      "path": "keentools/utils/icons/align_face.png",
+      "bytes": 564
+    },
+    {
+      "path": "keentools/utils/materials.py",
+      "bytes": 8327
+    },
+    {
+      "path": "keentools/utils/images.py",
+      "bytes": 12553
+    },
+    {
+      "path": "keentools/utils/__init__.py",
+      "bytes": 815
+    },
+    {
+      "path": "keentools/utils/localview.py",
+      "bytes": 3186
+    },
+    {
+      "path": "keentools/utils/gpu_shaders.py",
+      "bytes": 36139
+    },
+    {
+      "path": "keentools/utils/grace_timer.py",
+      "bytes": 3093
+    },
+    {
+      "path": "keentools/utils/version.py",
+      "bytes": 3385
+    },
+    {
+      "path": "keentools/utils/focal_length.py",
+      "bytes": 1664
+    },
+    {
+      "path": "keentools/utils/operator_action.py",
+      "bytes": 9194
+    },
+    {
+      "path": "keentools/utils/animation.py",
+      "bytes": 13708
+    },
+    {
+      "path": "keentools/utils/base_shaders.py",
+      "bytes": 4544
+    },
+    {
+      "path": "keentools/utils/compositing.py",
+      "bytes": 8875
+    },
+    {
+      "path": "keentools/utils/points.py",
+      "bytes": 10728
+    },
+    {
+      "path": "keentools/utils/fcurve_operations.py",
+      "bytes": 4572
+    },
+    {
+      "path": "keentools/utils/coords.py",
+      "bytes": 25290
+    },
+    {
+      "path": "keentools/utils/screen_text.py",
+      "bytes": 4184
+    },
+    {
+      "path": "keentools/utils/bpy_common.py",
+      "bytes": 13579
+    },
+    {
+      "path": "keentools/utils/blendshapes.py",
+      "bytes": 18175
+    },
+    {
+      "path": "keentools/utils/polygons.py",
+      "bytes": 6934
+    },
+    {
+      "path": "keentools/utils/ui_redraw.py",
+      "bytes": 4989
+    },
+    {
+      "path": "keentools/utils/gpu_control.py",
+      "bytes": 4013
+    },
+    {
+      "path": "keentools/utils/attrs.py",
+      "bytes": 2779
+    },
+    {
+      "path": "keentools/utils/common_operators.py",
+      "bytes": 16870
+    },
+    {
+      "path": "keentools/utils/viewport.py",
+      "bytes": 11608
+    },
+    {
+      "path": "keentools/utils/manipulate.py",
+      "bytes": 7013
+    },
+    {
+      "path": "keentools/utils/warning.py",
+      "bytes": 4265
+    },
+    {
+      "path": "keentools/utils/timer.py",
+      "bytes": 4263
+    },
+    {
+      "path": "keentools/ui_strings.py",
+      "bytes": 10236
+    },
+    {
+      "path": "keentools/messages.py",
+      "bytes": 7512
+    },
+    {
+      "path": "keentools/logging_release.conf",
+      "bytes": 337
+    },
+    {
+      "path": "keentools/blender_independent_packages/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/blender_independent_packages/unit_tests/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/blender_independent_packages/unit_tests/test_pykeentools_loader.py",
+      "bytes": 2416
+    },
+    {
+      "path": "keentools/blender_independent_packages/unit_tests/__init__.py",
+      "bytes": 815
+    },
+    {
+      "path": "keentools/blender_independent_packages/__init__.py",
+      "bytes": 815
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/__init__.py",
+      "bytes": 624
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/casio.py",
+      "bytes": 1283
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/apple.py",
+      "bytes": 270
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/olympus.py",
+      "bytes": 7782
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/__init__.py",
+      "bytes": 161
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/canon.py",
+      "bytes": 22907
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/nikon.py",
+      "bytes": 7606
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/makernote/fujifilm.py",
+      "bytes": 3013
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/tags/exif.py",
+      "bytes": 13576
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/exif_log.py",
+      "bytes": 2030
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/__init__.py",
+      "bytes": 11014
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/classes.py",
+      "bytes": 23323
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/LICENSE.txt",
+      "bytes": 1536
+    },
+    {
+      "path": "keentools/blender_independent_packages/exifread/utils.py",
+      "bytes": 1888
+    },
+    {
+      "path": "keentools/blender_independent_packages/pykeentools_loader/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/blender_independent_packages/pykeentools_loader/config.py",
+      "bytes": 3731
+    },
+    {
+      "path": "keentools/blender_independent_packages/pykeentools_loader/install.py",
+      "bytes": 14171
+    },
+    {
+      "path": "keentools/blender_independent_packages/pykeentools_loader/__init__.py",
+      "bytes": 1057
+    },
+    {
+      "path": "keentools/blender_independent_packages/pykeentools_loader/keentools_core_filename_info.py",
+      "bytes": 1215
+    },
+    {
+      "path": "keentools/updater/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/updater/panels.py",
+      "bytes": 5387
+    },
+    {
+      "path": "keentools/updater/__init__.py",
+      "bytes": 1222
+    },
+    {
+      "path": "keentools/updater/utils.py",
+      "bytes": 23475
+    },
+    {
+      "path": "keentools/__init__.py",
+      "bytes": 10995
+    },
+    {
+      "path": "keentools/testing/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/testing/panels.py",
+      "bytes": 3301
+    },
+    {
+      "path": "keentools/testing/__init__.py",
+      "bytes": 2051
+    },
+    {
+      "path": "keentools/testing/operators.py",
+      "bytes": 15197
+    },
+    {
+      "path": "keentools/facetracker_config.py",
+      "bytes": 9735
+    },
+    {
+      "path": "keentools/tracker/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/tracker/class_loader.py",
+      "bytes": 3211
+    },
+    {
+      "path": "keentools/tracker/movepin.py",
+      "bytes": 14583
+    },
+    {
+      "path": "keentools/tracker/settings.py",
+      "bytes": 18338
+    },
+    {
+      "path": "keentools/tracker/tracking_blendshapes.py",
+      "bytes": 14695
+    },
+    {
+      "path": "keentools/tracker/__init__.py",
+      "bytes": 888
+    },
+    {
+      "path": "keentools/tracker/cam_input.py",
+      "bytes": 19759
+    },
+    {
+      "path": "keentools/tracker/pinmode.py",
+      "bytes": 27176
+    },
+    {
+      "path": "keentools/tracker/loader.py",
+      "bytes": 38776
+    },
+    {
+      "path": "keentools/tracker/calc_timer.py",
+      "bytes": 19959
+    },
+    {
+      "path": "keentools/facetracker/",
+      "bytes": 0
+    },
+    {
+      "path": "keentools/facetracker/callbacks.py",
+      "bytes": 27418
+    },
+    {
+      "path": "keentools/facetracker/rig.py",
+      "bytes": 11117
+    },
+    {
+      "path": "keentools/facetracker/movepin.py",
+      "bytes": 2619
+    },
+    {
+      "path": "keentools/facetracker/edges.py",
+      "bytes": 5935
+    },
+    {
+      "path": "keentools/facetracker/ui_strings.py",
+      "bytes": 19116
+    },
+    {
+      "path": "keentools/facetracker/settings.py",
+      "bytes": 22815
+    },
+    {
+      "path": "keentools/facetracker/__init__.py",
+      "bytes": 2685
+    },
+    {
+      "path": "keentools/facetracker/pinmode.py",
+      "bytes": 3681
+    },
+    {
+      "path": "keentools/facetracker/ftloader.py",
+      "bytes": 5127
+    },
+    {
+      "path": "keentools/facetracker/pick_operator.py",
+      "bytes": 15602
+    },
+    {
+      "path": "keentools/facetracker/operators.py",
+      "bytes": 57372
+    },
+    {
+      "path": "keentools/facetracker/viewport.py",
+      "bytes": 3466
+    }
+  ],
+  "number_of_entries": 202,
+  "status": "ADDON PACKAGE OBTAINED ONLY; Core Library/FaceBuilder trial not activated",
+  "blender_target": "5.2.3 LTS",
+  "owner_reference": "approved Blonde Head 01 saved in Library; not copied into vendor trial before setup passes",
+  "license_terms": "KeenTools proprietary Core Library: 15-day free trial on first use; user must review/accept EULA; generated outputs belong to owner under vendor terms"
+}
