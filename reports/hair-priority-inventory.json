@@ -1,0 +1,275 @@
+{
+  "gb_saltrylong.mhpkg": {
+    "name": "gb_saltrylong.mhpkg",
+    "bytes": 10555064,
+    "magic": "504b03042d0000080000db85f95a0db1",
+    "format": "archive",
+    "members_count": 4,
+    "uncompressed_bytes": 10554310,
+    "extensions": {
+      ".uasset": 2,
+      ".json": 2
+    },
+    "members": [
+      {
+        "path": "GB_SaltryLong.uasset",
+        "size": "7556"
+      },
+      {
+        "path": "GB_SaltryLong/GB_SaltryLong.uasset",
+        "size": "10544450"
+      },
+      {
+        "path": "Manifest.json",
+        "size": "2134"
+      },
+      {
+        "path": "FileList.json",
+        "size": "170"
+      }
+    ]
+  },
+  "hair_f_ponytail_messywavy_01.mhpkg": {
+    "name": "hair_f_ponytail_messywavy_01.mhpkg",
+    "bytes": 51058527,
+    "magic": "504b03042d00000800006055215dbdb8",
+    "format": "archive",
+    "members_count": 25,
+    "uncompressed_bytes": 51053721,
+    "extensions": {
+      ".uasset": 23,
+      ".json": 2
+    },
+    "members": [
+      {
+        "path": "GB_Hair_F_Ponytail_MessyWavy_01.uasset",
+        "size": "7244"
+      },
+      {
+        "path": "WI_Hair_F_Ponytail_MessyWavy_01.uasset",
+        "size": "7789"
+      },
+      {
+        "path": "G_Hair_F_Ponytail_MessyWavy_01.uasset",
+        "size": "31946215"
+      },
+      {
+        "path": "GroomMesh/SKM_MH_Groom_Head.uasset",
+        "size": "17925577"
+      },
+      {
+        "path": "Hair_F_Ponytail_MessyWavy_01_Thumb.uasset",
+        "size": "305232"
+      },
+      {
+        "path": "Materials/MI_Hair.uasset",
+        "size": "17034"
+      },
+      {
+        "path": "Materials/MI_Hair_Cards.uasset",
+        "size": "13079"
+      },
+      {
+        "path": "Materials/MI_Hair_Helmet.uasset",
+        "size": "11487"
+      },
+      {
+        "path": "GroomMesh/PA_MH_Groom_Head.uasset",
+        "size": "20172"
+      },
+      {
+        "path": "GroomMesh/SK_MH_Groom_Head.uasset",
+        "size": "207628"
+      },
+      {
+        "path": "Materials/M_hair_v4.uasset",
+        "size": "118474"
+      },
+      {
+        "path": "Materials/MF_HairAnisotropic.uasset",
+        "size": "65772"
+      },
+      {
+        "path": "Materials/T_TilingNoise_005.uasset",
+        "size": "166704"
+      },
+      {
+        "path": "Materials/MF_Hair_Color.uasset",
+        "size": "20182"
+      },
+      {
+        "path": "Materials/MF_Variation.uasset",
+        "size": "14737"
+      },
+      {
+        "path": "Materials/MF_Hair_ColorBlending.uasset",
+        "size": "37898"
+      },
+      {
+        "path": "Materials/MF_Hair_SaltAndPeper.uasset",
+        "size": "22740"
+      },
+      {
+        "path": "Materials/MF_Hair_SecondaryColors.uasset",
+        "size": "64907"
+      },
+      {
+        "path": "Materials/MF_RedHairBoost.uasset",
+        "size": "16721"
+      },
+      {
+        "path": "Materials/MF_RGB2YCbCr.uasset",
+        "size": "19325"
+      },
+      {
+        "path": "Materials/MF_YCbCr2RGB.uasset",
+        "size": "19627"
+      },
+      {
+        "path": "Materials/MF_YCbCrAdjustments_BoostRedness.uasset",
+        "size": "14488"
+      },
+      {
+        "path": "Materials/T_Black_Linear.uasset",
+        "size": "4576"
+      },
+      {
+        "path": "Manifest.json",
+        "size": "4211"
+      },
+      {
+        "path": "FileList.json",
+        "size": "1902"
+      }
+    ]
+  },
+  "hair_textures.zip": {
+    "name": "hair_textures.zip",
+    "bytes": 8342367,
+    "magic": "504b03040a00000000003153425c0000",
+    "format": "archive",
+    "members_count": 8,
+    "uncompressed_bytes": 100663648,
+    "extensions": {
+      ".tga": 8
+    },
+    "members": [
+      {
+        "path": "Textures/T_Hair_Alpha.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_BaseColor.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_Depth.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_Direction.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_ID.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_Normal.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_Root.tga",
+        "size": "12582956"
+      },
+      {
+        "path": "Textures/T_Hair_Translucency.tga",
+        "size": "12582956"
+      }
+    ]
+  },
+  "pocolov-hair-06.zip": {
+    "name": "pocolov-hair-06.zip",
+    "bytes": 1641732,
+    "magic": "504b030414000000000041864e4f8beb",
+    "format": "archive",
+    "members_count": 6,
+    "uncompressed_bytes": 1640940,
+    "extensions": {
+      ".zip": 1,
+      ".jpeg": 4,
+      ".png": 1
+    },
+    "members": [
+      {
+        "path": "source/Pocolov Hair 06.zip",
+        "size": "1387541"
+      },
+      {
+        "path": "textures/Hair_01A1.jpeg",
+        "size": "46864"
+      },
+      {
+        "path": "textures/Hair_Texture_A.jpeg",
+        "size": "4437"
+      },
+      {
+        "path": "textures/Hair_Texture_Black.jpeg",
+        "size": "7162"
+      },
+      {
+        "path": "textures/Hair_01A2.jpeg",
+        "size": "53425"
+      },
+      {
+        "path": "textures/Hair_01_Gray.png",
+        "size": "141511"
+      }
+    ]
+  },
+  "realistic_brown_3d_hair__game_ready.glb": {
+    "name": "realistic_brown_3d_hair__game_ready.glb",
+    "bytes": 429388,
+    "magic": "676c5446020000004c8d0600d00a0000",
+    "format": "glb",
+    "generator": "Sketchfab-16.75.0",
+    "meshes": 1,
+    "skins": 0,
+    "animations": 0,
+    "materials": [
+      "Material.001"
+    ],
+    "node_names": [
+      "Sketchfab_model",
+      "root",
+      "GLTF_SceneRootNode",
+      "NurbsPath.020_0",
+      "Object_4"
+    ],
+    "primitives": [
+      {
+        "vertices": 3340,
+        "indices": 12402,
+        "material": "Material.001"
+      }
+    ],
+    "skin_bones": []
+  },
+  "blender_file.zip": {
+    "name": "blender_file.zip",
+    "bytes": 82477681,
+    "magic": "504b03041400000008006eb9585aa20d",
+    "format": "archive",
+    "members_count": 1,
+    "uncompressed_bytes": 130886620,
+    "extensions": {
+      ".blend": 1
+    },
+    "members": [
+      {
+        "path": "blender file.blend",
+        "size": "130886620"
+      }
+    ]
+  }
+}
