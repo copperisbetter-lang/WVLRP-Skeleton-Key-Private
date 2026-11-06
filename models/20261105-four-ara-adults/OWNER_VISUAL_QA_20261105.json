@@ -1,0 +1,36 @@
+{
+  "date": "2026-11-05",
+  "reviewed_by": "owner",
+  "review_type": "actual Blender front/side rendered source models",
+  "status": "NOT_APPROVED_FOR_GAME",
+  "candidate_only": "Ara_Female18_Neutral",
+  "characters": [
+    {
+      "id": "Ara_Female18_Neutral",
+      "decision": "RETAIN_CANDIDATE",
+      "notes": "Visible original body appears potentially usable. Technical no-clothes mesh; no approval for gameplay or public nude viewer. Recheck body topology, all joint deformations, target 5 ft 4 in, bob length."
+    },
+    {
+      "id": "Ara_Female18_CropMini_PENDING",
+      "decision": "REJECT",
+      "notes": "Pelvis mesh visibly broken in source underwear/dressed-base variant. No acceptable site-native mini skirt/crop top."
+    },
+    {
+      "id": "Ara_Male23_KhakiTee",
+      "decision": "REJECT",
+      "notes": "Owner reports oversized shorts on native Ara cargo shorts export. Do not relabel as acceptable outfit."
+    },
+    {
+      "id": "Ara_Male24_SwimTrunks_PENDING",
+      "decision": "REJECT",
+      "notes": "Pelvis mesh visibly broken; site-native swimming trunks unavailable."
+    }
+  ],
+  "source_of_defect": "NOT YET PROVEN; underwear export likely implicated by comparing female clean base vs brief variant, but no geometry causation verified.",
+  "preserved": "All original GLBs and QA SHA-256 hashes remain unchanged in PRIVATE feature branch.",
+  "next_approval_gates": [
+    "Inspect only retained female clean base for hidden faces, open seams, correct pose deformation and scalp/hair from front/profile/rear",
+    "Compare official Ara bob01 and long01 hair trials for actual shoulder-length fit, changing no approved source without owner's visual go-ahead",
+    "When clothing is needed, use only real source-native fitted garment assets; do not create clothing geometry"
+  ]
+}
