@@ -1,0 +1,38 @@
+name: Private Ara adult female 3.3-foot original-rig variant
+on:
+  push:
+    branches: [feature/ara-four-adults-20261105]
+    paths:
+      - .github/workflows/ara-adult-female-3p3ft.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  derive-preserved-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout original native Ara adult GLB privately
+        uses: actions/checkout@v4
+        with:
+          ref: feature/ara-four-adults-20261105
+          persist-credentials: true
+      - name: Preserve real adult anatomy, all 69 joints and 88 animations
+        run: python3 models/20261105-four-ara-adults/derive_adult_3p3ft.py
+      - name: Commit new derived model; original remains unchanged
+        run: |
+          set -euo pipefail
+          git config user.name 'Gator Ara 3.3ft Adult Variant'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add models/20261105-four-ara-adults/out/Ara_Female18_Neutral_3p3ft_*
+          git diff --cached --quiet && { echo "No changes"; exit 0; }
+          git commit -m 'Save private 18yo 3.3ft ungarmented original Ara rig derivative [skip ci]'
+          git push origin HEAD:feature/ara-four-adults-20261105
+      - name: Keep short-lived second private copy
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ara-Female18-3point3ft-Unclothed-Private
+          path: |
+            models/20261105-four-ara-adults/out/Ara_Female18_Neutral_3p3ft_UNCLOTHED_DERIVED.glb
+            models/20261105-four-ara-adults/out/Ara_Female18_Neutral_3p3ft_DERIVED_QA.json
+          retention-days: 7
