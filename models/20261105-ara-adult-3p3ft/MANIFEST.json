@@ -13,8 +13,34 @@
   "source_repo": "olatunde85/3d-gen",
   "source_sha": "fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f",
   "technical_policy": "Adult age parameter 18; construct adult morphology directly in original Ara generator. If site's min height cannot reach 100.584 cm, scale both root mesh and rig scene nodes uniformly in private derived GLB, preserving native clip/bone bind transforms. Never scale a child base. Do not use/distribute nude public previews. No clothing or underwear in export. Keep source-native and height-corrected files separately; future garments require special fitting.",
-  "status": "source parameters locked; no model export or visual approval yet; height must be measured",
+  "status": "Generated and QA-verified technical asset; owner visual/shape and animation approval pending.",
   "source_param_file": "Ara_Adult18_3p3ft_Neutral.params.json",
   "notes": "Height 3.3 feet means 3 feet 3.6 inches (100.584 cm), not 3 feet 3 inches (99.06 cm). No native independent 'bubble butt' modifier verified; glute appearance remains visual QA dependent. Do not claim shape approved.",
-  "affected_live_game_files": []
+  "affected_live_game_files": [],
+  "generated_files": [
+    "out/Ara_Adult18_3p3ft_Neutral.glb",
+    "out/Ara_Adult18_3p3ft_Neutral_Height_3p3ft.glb",
+    "out/Ara_Adult18_3p3ft_Neutral_QA.json"
+  ],
+  "checked_build": {
+    "native_height_m": 1.0886086225509644,
+    "final_height_m": 1.00584,
+    "root_scale": 0.9239684301259616,
+    "joint_count": 69,
+    "animation_clips": 88,
+    "source_native_sha256": "d2f7bff0ed8d1b9d584661403af471066316684f801a1f5721db5232aa6a3d11",
+    "height_corrected_sha256": "0114329fbff54e198aff064878ed7a477185e57d8019425874c70f50e49440e0",
+    "material_names": [
+      "Skin",
+      "Skin details",
+      "Eyes",
+      "Eyebrows",
+      "Eyelashes",
+      "Teeth",
+      "Tongue",
+      "Hair"
+    ],
+    "blender_runtime": "5.2.3 LTS",
+    "blender_import_result": "PASS: 1 armature with 69 bones, 88 actions, 26960 body mesh vertices and 45382 body mesh polygons; no clothing/brief material"
+  }
 }
