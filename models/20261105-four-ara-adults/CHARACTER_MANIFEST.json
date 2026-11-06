@@ -74,5 +74,17 @@
       "Ara_Male24_SwimTrunks_PENDING"
     ],
     "instructions": "Retain all source files/QA/history as immutable private reference. Do not integrate rejected models into The Wild. Original Gina/Beverly and Stacey Lake untouched."
+  },
+  "current_owner_specification": {
+    "owner_update_date": "2026-11-05",
+    "active_character": "Ara_Female18_Neutral",
+    "adult_age_years": 18,
+    "height_ft_decimal": 3.3,
+    "height_m": 1.00584,
+    "garment_state": "NO CLOTHES in the private technical master",
+    "clothing_future": "Special-fit clothing to this adult model only from real, original Ara 3D Gen clothing assets. Do not fabricate/replace wardrobe.",
+    "versioning": "Keep the original 162-cm source master. Produce a separate, non-destructive scaled derivative preserving 69-joint and 88-clip rig.",
+    "production_status": "candidate_only_pending_visual_approval",
+    "public_nude_viewer": false
   }
 }
