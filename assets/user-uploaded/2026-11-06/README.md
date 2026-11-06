@@ -1,6 +1,6 @@
 # The Wild — uploaded asset intake, November 6, 2026
 
-**IMPORTANT: This repository branch currently preserves only the verified receipt, sizes, checksums, contents and provenance. The three large original binary assets are NOT YET in GitHub.**
+**IMPORTANT: This repository branch currently preserves only the verified receipt, sizes, checksums, contents and provenance. The three COMPLETE original binary assets are NOT YET in GitHub. Two verified 2-MiB chunks from the first picnic table are present.**
 
 The owner explicitly requested backing up **all three original uploads**, not just the model inventory. The source assets remain attached to the chat but need a file-capable transfer path into private GitHub. Do not mark a file `saved` or `verified` until the binary is present and its SHA-256 matches the manifest.
 
@@ -21,3 +21,10 @@ When actual binaries are saved, update `ASSET_RECEIPT.json` with verified GitHub
 ## Mobile game
 
 Original files are archival sources; mobile optimized versions must be separate. None of the three has been placed into the live game.
+
+## Partial transfer checkpoint
+
+- `chunks/picnic_table_1.glb/part-00000.bin`: verified first 2 MiB (Git blob SHA-1 `828272808228676b5b0e29836656920fa701bd25`)
+- `chunks/picnic_table_1.glb/part-00001.bin`: verified second 2 MiB (Git blob SHA-1 `0504233afe7090a7cca9b804d4d9b17bb0b71f45`)
+- Only **4,194,304 / 298,488,836 bytes** have been transferred. All three complete originals remain missing. Do not use these partial parts as game assets.
+- `reassemble_and_verify.py` refuses missing parts and SHA-256 mismatches.
