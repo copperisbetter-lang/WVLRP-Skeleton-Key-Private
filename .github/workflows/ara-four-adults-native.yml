@@ -1,0 +1,65 @@
+name: Official Ara four new adults — private source-native exports
+on:
+  push:
+    branches:
+      - feature/ara-four-adults-20261105
+    paths:
+      - .github/workflows/ara-four-adults-native.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ara-four-adults-native-20261105
+  cancel-in-progress: false
+jobs:
+  create-source-native-characters:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout isolated private character branch
+        uses: actions/checkout@v4
+        with:
+          ref: feature/ara-four-adults-20261105
+          persist-credentials: true
+      - name: Node.js version used by official Ara generator
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch precise original Ara 3D Gen source revision
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout https://github.com/olatunde85/3d-gen.git /tmp/ara3dgen
+          git -C /tmp/ara3dgen fetch --depth=1 origin fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f
+          git -C /tmp/ara3dgen checkout --detach fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f
+          test "$(git -C /tmp/ara3dgen rev-parse HEAD)" = fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f
+      - name: Install only official Ara dependencies and MakeHuman assets
+        working-directory: /tmp/ara3dgen
+        run: |
+          npm ci
+          npm run setup-assets
+      - name: Build all four authentic character bodies; verify source-native outfits and exact woman height
+        run: |
+          set -euo pipefail
+          python3 models/20261105-four-ara-adults/generate_and_audit.py
+      - name: Back up verified exports and audit to PRIVATE feature branch
+        run: |
+          set -euo pipefail
+          test -f models/20261105-four-ara-adults/out/NATIVE_CHARACTER_QA.json
+          git config user.name 'Gator Ara Character Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add models/20261105-four-ara-adults/out/*.glb
+          git add models/20261105-four-ara-adults/out/*.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Archive four new native Ara adults and SHA-256 build audit [skip ci]'
+            git push origin HEAD:feature/ara-four-adults-20261105
+          fi
+      - name: Keep a short-lived export ZIP as a second copy
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ara-4-Adults-SourceNative-20261105
+          path: |
+            models/20261105-four-ara-adults/out/*.glb
+            models/20261105-four-ara-adults/out/*.json
+          retention-days: 7
+          if-no-files-found: warn
