@@ -1,0 +1,72 @@
+{
+  "status": "BUILT / machine-checked; OWNER visual fit and deformation review pending",
+  "source": "Original pinned Ara 3D Gen",
+  "age_years": 18,
+  "target_height_m": 1.00584,
+  "native_height_m": 1.0799866914749146,
+  "final_height_m": 1.00584,
+  "uniform_mesh_and_armature_scale": 0.9313448100238587,
+  "clips": 88,
+  "joints": 69,
+  "materials": [
+    "Skin",
+    "Skin details",
+    "Eyes",
+    "Eyebrows",
+    "Eyelashes",
+    "Teeth",
+    "Tongue",
+    "Hair"
+  ],
+  "clothes": "none",
+  "underwear": false,
+  "hair": {
+    "source_geometry": "Ara long01",
+    "color": "blonde by texture-only recolor of original site hair",
+    "foreground_median_rgb": [
+      221.0,
+      194.0,
+      141.0
+    ],
+    "texture_sha256": "9bd2734e8e201d9eee6f83b5235e4d8caf3093818af841d651af55ed6d28c1c1"
+  },
+  "parameters": {
+    "weight": 0.33,
+    "hip_horiz": -0.32,
+    "upperleg_horiz": -0.2
+  },
+  "cross_sections_native_m": {
+    "v1": {
+      "0.5": 0.243619,
+      "0.54": 0.211175,
+      "0.58": 0.17885,
+      "0.62": 0.185109,
+      "0.65": 0.37766,
+      "0.68": 0.352498,
+      "0.72": 0.353095,
+      "0.75": 0.322269
+    },
+    "v2": {
+      "0.5": 0.214839,
+      "0.54": 0.184399,
+      "0.58": 0.172825,
+      "0.62": 0.186328,
+      "0.65": 0.37514,
+      "0.68": 0.351582,
+      "0.72": 0.356338,
+      "0.75": 0.32007
+    },
+    "explanation": "Central torso width estimates at normalized body heights, excluding far-out arm vertices; approximate."
+  },
+  "assets": {
+    "Ara_Adult18_3p3ft_StraightBlonde_V2.glb": {
+      "bytes": 13627960,
+      "sha256": "62d79b98b6e91f0e318d986566250b5b00e080ff4caf83ffe6ff44c0a4101013"
+    },
+    "Ara_Adult18_3p3ft_StraightBlonde_V2_Height_3p3ft.glb": {
+      "bytes": 15150476,
+      "sha256": "ae7246ca1ec51e90512eb16a1e888b86eb1697eb72c960bdd5b74a234f49c9f7"
+    }
+  },
+  "preservation": "V1 unmodified; native 69 joints/88 animation clips retained; only mesh+armature root scale and hair texture changed post-Ara export."
+}
