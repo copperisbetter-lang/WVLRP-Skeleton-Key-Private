@@ -1,0 +1,20 @@
+{
+  "project": "The Wild experimental 18-year-old adult compact neutral avatar",
+  "created_utc_date": "2026-11-06",
+  "owner_spec": {
+    "age_years": 18,
+    "height_ft_decimal": 3.3,
+    "height_cm": 100.584,
+    "chest": "flat",
+    "hip_and_glutes": "small softly rounded",
+    "wardrobe": "none; special-fit source-site clothing later"
+  },
+  "source_site": "https://ara3dgen.com/app/",
+  "source_repo": "olatunde85/3d-gen",
+  "source_sha": "fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f",
+  "technical_policy": "Adult age parameter 18; construct adult morphology directly in original Ara generator. If site's min height cannot reach 100.584 cm, scale both root mesh and rig scene nodes uniformly in private derived GLB, preserving native clip/bone bind transforms. Never scale a child base. Do not use/distribute nude public previews. No clothing or underwear in export. Keep source-native and height-corrected files separately; future garments require special fitting.",
+  "status": "source parameters locked; no model export or visual approval yet; height must be measured",
+  "source_param_file": "Ara_Adult18_3p3ft_Neutral.params.json",
+  "notes": "Height 3.3 feet means 3 feet 3.6 inches (100.584 cm), not 3 feet 3 inches (99.06 cm). No native independent 'bubble butt' modifier verified; glute appearance remains visual QA dependent. Do not claim shape approved.",
+  "affected_live_game_files": []
+}
