@@ -1,0 +1,64 @@
+{
+  "project": "The Wild — owner-supplied game asset intake",
+  "date": "2026-11-06",
+  "storage_scope": "PRIVATE GitHub asset staging; no game integration",
+  "upload_status": "MANIFEST_ONLY_BINARY_UPLOAD_NOT_COMPLETED",
+  "source_files": [
+    {
+      "name": "picnic_table (1).glb",
+      "bytes": 44025216,
+      "sha256": "86f5b53cf2a534a0f5d8ffca69e9ef6cf1d7e4c1584a64cd92e5da4bb96c4bd4",
+      "type": "model/gltf-binary",
+      "meshes": 11,
+      "triangles": 26008,
+      "materials": [
+        "Wood",
+        "Nails"
+      ],
+      "embedded_textures": 7,
+      "animations": 0
+    },
+    {
+      "name": "picnic_table.glb",
+      "bytes": 161163340,
+      "sha256": "adec8722cefb976e13a933dea3444bf35d946e298da01cad5d28fc17f071768a",
+      "type": "model/gltf-binary",
+      "meshes": 11,
+      "triangles": 26008,
+      "materials": [
+        "Wood",
+        "Nails"
+      ],
+      "embedded_textures": 6,
+      "animations": 0
+    },
+    {
+      "name": "sticktogether_free_fbx.zip",
+      "bytes": 93300280,
+      "sha256": "a13619bd94ccde4ed739eb410abe324966367ddea02b98f958ef3b0a81ce80d9",
+      "type": "application/zip",
+      "entries": 37,
+      "zip_integrity": "passed",
+      "components": [
+        "SM_Campfire",
+        "SM_TreeLog",
+        "SM_Bramble",
+        "SM_Hazel",
+        "SM_Axe",
+        "SM_ChickenLeg",
+        "SM_Steak"
+      ],
+      "textures_png": 29
+    }
+  ],
+  "transfer_method": "GitHub connector currently supports text files and content strings but not mounted binary uploads by file path; large binary assets remain in ChatGPT conversation attachments and local working container.",
+  "requirements": "Before declaring GitHub backup complete, locate each actual binary in repo or GitHub Releases/LFS, download or verify exact file, and compare SHA-256 to this manifest.",
+  "potential_destination": "assets/incoming/2026-11-06/originals/ (Git LFS or separate private GitHub release)",
+  "notes": [
+    "DO NOT rename or silently substitute optimized versions for these originals.",
+    "picnic_table.glb exceeds GitHub regular-blob 100 MB hard limit; requires Git LFS, release asset, or alternate artifact storage.",
+    "Other two binaries can be handled via LFS or release as well; direct GitHub browser upload size limit may be more restrictive than regular-blob size.",
+    "Assets have not been installed in Stacey Lake; user wanted raw archival, not placement.",
+    "Verify asset redistribution license before moving source files to a public game repo."
+  ]
+}
