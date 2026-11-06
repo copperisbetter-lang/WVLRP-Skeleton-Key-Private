@@ -1,0 +1,61 @@
+name: Ara Adult18 3.3ft V2 narrower hips long blonde hair PRIVATE
+on:
+  push:
+    branches: [fix/ara-adult18-3p3ft-straight-hips-v2-20261105]
+    paths: [.github/workflows/ara-adult18-v2-straight-hips-blonde.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ara-adult18-3p3ft-straightblonde-v2
+  cancel-in-progress: false
+jobs:
+  build-straight-blonde:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: fix/ara-adult18-3p3ft-straight-hips-v2-20261105
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fetch exact original Ara Gina source engine
+        run: |
+          set -euo pipefail
+          git clone --filter=blob:none --no-checkout https://github.com/olatunde85/3d-gen.git /tmp/ara3dgen
+          git -C /tmp/ara3dgen fetch --depth=1 origin fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f
+          git -C /tmp/ara3dgen checkout --detach fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f
+          test "$(git -C /tmp/ara3dgen rev-parse HEAD)" = fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f
+      - name: Install only original Ara generator and MakeHuman asset library
+        working-directory: /tmp/ara3dgen
+        run: |
+          npm ci
+          npm run setup-assets
+      - name: Install PNG colour-only processing
+        run: |
+          python3 -m pip install --user pillow numpy --break-system-packages
+      - name: Generate corrected original adult and color-correct native long hair to blonde
+        run: |
+          set -euo pipefail
+          python3 models/20261105-ara-adult-3p3ft-v2/build_straight_blonde_v2.py
+      - name: Back up only new revision in private branch
+        run: |
+          set -euo pipefail
+          dir=models/20261105-ara-adult-3p3ft-v2/out
+          test -s "$dir/Ara_Adult18_3p3ft_StraightBlonde_V2_Height_3p3ft.glb"
+          test -s "$dir/Ara_Adult18_3p3ft_StraightBlonde_V2_QA.json"
+          git config user.name 'Gator V2 Adult Character Builder'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add "$dir"
+          git commit -m 'Archive QA-verified adult18 V2 narrower hips, long blonde original Ara hair [skip ci]'
+          git push origin HEAD:fix/ara-adult18-3p3ft-straight-hips-v2-20261105
+      - name: Independent private V2 model artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Ara-Adult18-3p3ft-StraightBlonde-V2
+          path: models/20261105-ara-adult-3p3ft-v2/out/
+          retention-days: 7
+          if-no-files-found: warn
