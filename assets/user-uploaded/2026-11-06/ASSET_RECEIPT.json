@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "project": "The Wild WV game",
+  "received_date": "2026-11-06",
+  "status": "RECEIPT MANIFEST COMMITTED; ORIGINAL BINARY FILES NOT IN GITHUB YET",
+  "private_repository": "copperisbetter-lang/WVLRP-Skeleton-Key-Private",
+  "private_branch": "archive/the-wild-user-assets-20261106",
+  "original_files": [
+    {
+      "filename": "picnic_table (1).glb",
+      "size_bytes": 44025216,
+      "sha256": "86f5b53cf2a534a0f5d8ffca69e9ef6cf1d7e4c1584a64cd92e5da4bb96c4bd4",
+      "file_type": "model/gltf-binary",
+      "geometry": {
+        "meshes": 11,
+        "triangles": 26008,
+        "materials": 2,
+        "embedded_textures": 7
+      },
+      "source": "Fab model conversion (generator text), licensed source listing not yet confirmed",
+      "backup_state": "LOCAL_CHAT_ATTACHMENT_ONLY",
+      "in_private_github": false
+    },
+    {
+      "filename": "picnic_table.glb",
+      "size_bytes": 161163340,
+      "sha256": "adec8722cefb976e13a933dea3444bf35d946e298da01cad5d28fc17f071768a",
+      "file_type": "model/gltf-binary",
+      "geometry": {
+        "meshes": 11,
+        "triangles": 26008,
+        "materials": 2,
+        "embedded_textures": 6
+      },
+      "source": "Blender native exporter, likely higher resolution original. Fab listing not yet confirmed.",
+      "backup_state": "LOCAL_CHAT_ATTACHMENT_ONLY",
+      "in_private_github": false,
+      "github_storage_note": "GitHub limit 100 MB per regular Git blob; must use Git LFS, release assets, or split-archive parts."
+    },
+    {
+      "filename": "sticktogether_free_fbx.zip",
+      "size_bytes": 93300280,
+      "sha256": "a13619bd94ccde4ed739eb410abe324966367ddea02b98f958ef3b0a81ce80d9",
+      "file_type": "application/zip",
+      "contents": {
+        "model_files": 7,
+        "texture_files": 29,
+        "total_entries": 37
+      },
+      "publisher": "RetroStyle Games",
+      "vendor_url": "https://retrostylegames.itch.io/stick-together-free-campfire-axe-log-and-camp-food",
+      "backup_state": "LOCAL_CHAT_ATTACHMENT_ONLY",
+      "in_private_github": false
+    }
+  ],
+  "total_size_bytes": 298488836,
+  "storage_policy": "Keep both picnic variants and complete FBX pack with exact original SHA256 and names. Never replace originals with optimized exports. Do not claim files backed up until GitHub binary content is verifiably present.",
+  "license_policy": "Vendor use/redistribution terms must be checked before any public distribution or inclusion. Private asset backups only.",
+  "production": "Nothing was added to live The Wild or Stacey Lake; optimize copies separately for mobile.",
+  "remaining_blocker": "Connected GitHub API has no binary file upload-by-file_id or local container path. Container network cannot connect to GitHub. A direct Git LFS capable file transfer path is required for all three original binaries.",
+  "checked_on": "2026-11-06"
+}
