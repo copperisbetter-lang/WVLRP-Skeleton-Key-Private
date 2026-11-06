@@ -2,7 +2,7 @@
   "schema_version": 1,
   "project": "The Wild WV game",
   "received_date": "2026-11-06",
-  "status": "RECEIPT SAVED + FIRST 2 MiB OF FIRST FILE COMMITTED; ALL ORIGINALS STILL INCOMPLETE",
+  "status": "RECEIPT SAVED + FIRST 4 MiB OF FIRST FILE COMMITTED; COMPLETE ORIGINALS NOT YET BACKED UP",
   "private_repository": "copperisbetter-lang/WVLRP-Skeleton-Key-Private",
   "private_branch": "archive/the-wild-user-assets-20261106",
   "original_files": [
@@ -68,7 +68,16 @@
       "destination": "assets/user-uploaded/2026-11-06/chunks/picnic_table_1.glb/part-00000.bin",
       "git_blob_sha1": "828272808228676b5b0e29836656920fa701bd25",
       "verified_git_sha1_matches_local": true
+    },
+    {
+      "source_filename": "picnic_table (1).glb",
+      "chunk_index": 1,
+      "source_byte_offset": 2097152,
+      "bytes": 2097152,
+      "destination": "assets/user-uploaded/2026-11-06/chunks/picnic_table_1.glb/part-00001.bin",
+      "git_blob_sha1": "0504233afe7090a7cca9b804d4d9b17bb0b71f45",
+      "verified_git_sha1_matches_local": true
     }
   ],
-  "next_necessary_action": "Transfer remaining 20 chunks of smaller picnic table, 77 chunks of larger picnic table and 45 chunks of Stick Together zip. Verify all original SHA256. Do not claim complete until all are present."
+  "next_necessary_action": "Transfer remaining 19 chunks of smaller picnic table, 77 chunks of larger picnic table and 45 chunks of Stick Together ZIP, then SHA-256 verify originals. Current 4 MiB is partial, NOT a complete backup."
 }
