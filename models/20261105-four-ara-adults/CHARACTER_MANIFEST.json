@@ -1,0 +1,56 @@
+{
+  "project": "The Wild — four new adult characters",
+  "created": "2026-11-05",
+  "original_site": "https://ara3dgen.com/app/",
+  "upstream_repo": "https://github.com/olatunde85/3d-gen",
+  "upstream_sha": "fbf8a590a3c085bdb18a5ecd27554e5d0156bd4f",
+  "site_cli": "npm run export",
+  "target_female_height_m": 1.6256,
+  "age_formula": "0.1875 + ((age_years-11)/14)*0.3125 for 11<=age_years<25",
+  "identity_rule": "Both female profiles have precisely identical body, hair, face, seed, modifiers and height; only the name/underwear differ until matching source-native outfit is available",
+  "clothing_policy": "Only original Ara catalog wardrobe; no homemade or imported substitutions",
+  "source_garment_ids_verified": [
+    "oversized_tee",
+    "cargo_shorts"
+  ],
+  "source_garment_ids_missing": [
+    "mini_skirt",
+    "crop_top",
+    "swim_trunks"
+  ],
+  "private_asset_policy": "No nude/unclothed public viewer, no model changes to WVLRP game or approved Gina/Beverly",
+  "variants": [
+    {
+      "id": "Ara_Female18_CropMini_PENDING",
+      "age_years": 18,
+      "wardrobe": "blocked",
+      "wanted": "native mini skirt and cropped shirt exposing navel",
+      "actual": "site-original base with underwear only; not a dressed deliverable",
+      "shared_female_geometry": "26110518"
+    },
+    {
+      "id": "Ara_Female18_Neutral",
+      "age_years": 18,
+      "wardrobe": "ready",
+      "wanted": "no clothing",
+      "actual": "site-original adult anatomical-neutral mesh without clothes/underwear",
+      "shared_female_geometry": "26110518"
+    },
+    {
+      "id": "Ara_Male23_KhakiTee",
+      "age_years": 23,
+      "wardrobe": "ready",
+      "wanted": "khaki shorts and T-shirt",
+      "actual": "native oversized_tee + cargo_shorts patterned khaki",
+      "shared_female_geometry": null
+    },
+    {
+      "id": "Ara_Male24_SwimTrunks_PENDING",
+      "age_years": 24,
+      "wardrobe": "blocked",
+      "wanted": "native swim trunks",
+      "actual": "site-original male base wearing underwear only; not swimming trunks",
+      "shared_female_geometry": null
+    }
+  ]
+}
