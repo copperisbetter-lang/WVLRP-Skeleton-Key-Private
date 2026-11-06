@@ -119,10 +119,10 @@ pix=np.array(image,dtype=np.uint8)
 rgb=pix[:,:,:3].astype(np.float32)
 alpha=pix[:,:,3:4]
 luma=(.2126*rgb[:,:,0]+.7152*rgb[:,:,1]+.0722*rgb[:,:,2])/255
-tone=np.clip((luma-.03)/.57,0,1)**.68
+tone=np.clip((luma+.09)/.40,0,1)**.65
 # Blonde palette, from a warm shadow to sunlit golden highlights.
-lo=np.array([124.,91.,52.],dtype=np.float32)
-hi=np.array([253.,230.,169.],dtype=np.float32)
+lo=np.array([147.,113.,65.],dtype=np.float32)
+hi=np.array([255.,231.,176.],dtype=np.float32)
 blonde=np.clip(lo[None,None,:]+tone[:,:,None]*(hi-lo)[None,None,:],0,255).astype(np.uint8)
 new_img=np.concatenate((blonde,alpha),axis=2)
 with io.BytesIO() as buf:
@@ -161,7 +161,7 @@ assert checked["materials"][hair_mat_index]["pbrMetallicRoughness"]["baseColorFa
 assert checked["images"][img_index]["name"]=="hair_long01_blonde_v2.png"
 blonde_foreground=new_img[pix[:,:,3]>200,:3]
 med=np.median(blonde_foreground,axis=0).tolist()
-assert med[0]>145 and med[1]>120 and med[0]>med[1]>med[2],med
+assert med[0]>205 and med[1]>175 and med[0]>med[1]>med[2],med
 # Compare measured torso/hip widths with archived V1 for reviewer context.
 v1=HERE.parent/"20261105-ara-adult-3p3ft/out/Ara_Adult18_3p3ft_Neutral.glb"
 v1doc,v1bin=decode(v1.read_bytes())
