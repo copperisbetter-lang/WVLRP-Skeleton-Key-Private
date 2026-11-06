@@ -1,0 +1,18 @@
+{
+  "bob01": {
+    "sha256": "775cb56ca47322e3960605ad9a0f385c38729a7f1eb2460a04e051a3487d13c8",
+    "bytes": 14558124,
+    "animations": 88,
+    "joints": [
+      69
+    ]
+  },
+  "long01": {
+    "sha256": "f7074dbd565162821dbec2efffdda8521566db029d29fa0c4618d06ce2942253",
+    "bytes": 14059072,
+    "animations": 88,
+    "joints": [
+      69
+    ]
+  }
+}
