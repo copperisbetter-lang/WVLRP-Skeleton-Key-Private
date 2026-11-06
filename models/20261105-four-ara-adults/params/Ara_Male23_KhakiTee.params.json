@@ -1,0 +1,48 @@
+{
+  "seed": 26110523,
+  "gender": 1,
+  "age": 0.45535714285714285,
+  "muscle": 0.49,
+  "weight": 0.51,
+  "height": 0.52,
+  "proportions": 0.62,
+  "african": 0.1,
+  "asian": 0.1,
+  "caucasian": 0.8,
+  "skin": "auto",
+  "skinTint": "#ffffff",
+  "eyes": "brownlight",
+  "hair": "short04",
+  "hairTint": "#ffffff",
+  "hairColor": "#473329",
+  "facialHair": "none",
+  "outfit": "none",
+  "top": "oversized_tee",
+  "jacket": "none",
+  "bottom": "cargo_shorts",
+  "underwear": true,
+  "shoes": "sneakers",
+  "hat": "none",
+  "accessories": [],
+  "garmentStyles": {
+    "oversized_tee": {
+      "pattern": "jersey",
+      "color": "#e6e3dc",
+      "color2": "#e6e3dc"
+    },
+    "cargo_shorts": {
+      "pattern": "khaki",
+      "color": "#b8a17a",
+      "color2": "#8b7654"
+    }
+  },
+  "detail": "medium",
+  "rig": "game",
+  "restPose": "A",
+  "faceBones": true,
+  "animations": true,
+  "faceShapes": true,
+  "speechShapes": true,
+  "expression": "neutral",
+  "name": "Ara_Male23_KhakiTee"
+}
