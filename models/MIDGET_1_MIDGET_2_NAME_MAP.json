@@ -1,0 +1,37 @@
+{
+  "version": "2026-11-05",
+  "owner_selected_character_names": {
+    "Midget 1": {
+      "designation": "Earlier original 3.3-foot adult character (V1)",
+      "branch": "feature/ara-adult-3ft3in-20261105",
+      "primary_file": "models/20261105-ara-adult-3p3ft/out/Ara_Adult18_3p3ft_Neutral_Height_3p3ft.glb",
+      "sha256": "0114329fbff54e198aff064878ed7a477185e57d8019425874c70f50e49440e0",
+      "appearance": "Earlier wider-hip short bob adult appearance",
+      "preserve_original": true
+    },
+    "Midget 2": {
+      "designation": "Newer 3.3-foot adult character with slimmer hips and longer original-site blonde hair",
+      "branch": "fix/ara-adult18-3p3ft-straight-hips-v2-20261105",
+      "primary_file": "models/20261105-ara-adult-3p3ft-v2/out/Ara_Adult18_3p3ft_StraightBlonde_V2_Height_3p3ft.glb",
+      "sha256": "ae7246ca1ec51e90512eb16a1e888b86eb1697eb72c960bdd5b74a234f49c9f7",
+      "appearance": "Straight/narrow hips, long blonde hair, flat chest, adult 18",
+      "preserve_original": true,
+      "latest_working_revision": {
+        "revision": "V3",
+        "branch": "fix/midget2-knee-idle-natural-20261105",
+        "path": "models/20261105-ara-adult-3p3ft-v3/out/Midget2_V3_NaturalKnees_3p3ft.glb",
+        "changed": "Only Idle animation LeftLeg, RightLeg, LeftFoot and RightFoot rotations",
+        "status": "Technical QA; owner visual sign-off pending; never overwrite V2"
+      }
+    }
+  },
+  "common_specs": {
+    "age_years": 18,
+    "height_feet": 3.3,
+    "height_meters": 1.00584,
+    "clothes": "none",
+    "armature_bones": 69,
+    "clips": 88
+  },
+  "caution": "Model asset labels are owner-supplied. Both characters are fictional adults. Do not replace approved Gina, Beverly, Stacey Lake or earlier archived characters. Do not publish a public unclothed viewer."
+}
