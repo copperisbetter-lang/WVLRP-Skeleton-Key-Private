@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""WVLRP New Girl V1, derived ONLY from the owner's verified DAZ Genesis 8 source.
+"""WVLRP New Girl V2, derived ONLY from the owner's verified DAZ Genesis 8 source.
 Native DSF copy preserves DAZ nodes, geometry topology, and original SkinBinding.
 Blender is a review/export interchange, not a claim of 1:1 DAZ pose-controller parity.
 """
 import bpy, math, json, zipfile, gzip, pathlib, datetime, hashlib, os, sys
 from mathutils import Vector
-ROOT=pathlib.Path('Character-Vault/Genesis8-NewGirl/V1')
+ROOT=pathlib.Path('Character-Vault/Genesis8-NewGirl/V2')
 ROOT.mkdir(parents=True,exist_ok=True)
 Z=zipfile.ZipFile('/tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip')
 SRC='Content/data/DAZ 3D/Genesis 8/Female/Genesis8Female.dsf'
@@ -55,30 +55,30 @@ for idx,(x,y,z) in enumerate(original):
         changed.append([idx,round(dx,6),round(dy,6),round(dz,6)])
 assert len(modified)==len(original)
 native=json.loads(json.dumps(source))
-native['asset_info']['id']='/data/WVLRP/Genesis8-NewGirl/V1/Genesis8NewGirlV1.dsf'
+native['asset_info']['id']='/data/WVLRP/Genesis8-NewGirl/V2/Genesis8NewGirlV2.dsf'
 native['asset_info']['modified']=datetime.datetime.now(datetime.timezone.utc).isoformat()
 native['geometry_library'][0]['vertices']['values']=modified
 # Preserve every native figure node and the complete native skin binding verbatim.
 assert native['node_library']==source['node_library']
 assert native['modifier_library']==source['modifier_library']
-(ROOT/'Genesis8_NewGirl_V1_NATIVE_DSF.dsf').write_text(json.dumps(native,separators=(',',':')))
+(ROOT/'Genesis8_NewGirl_V2_NATIVE_DSF.dsf').write_text(json.dumps(native,separators=(',',':')))
 morph={
  'file_version':source.get('file_version','0.6.0.0'),
- 'asset_info':{'id':'/data/DAZ%203D/Genesis%208/Female/Morphs/WVLRP/NewGirl/V1/WVLRP_NewGirl_V1.dsf','type':'modifier','contributor':{'author':'WVLRP'},'revision':'1.0','modified':datetime.datetime.now(datetime.timezone.utc).isoformat()},
- 'modifier_library':[{'id':'WVLRP_NewGirl_V1','name':'WVLRP New Girl V1',
+ 'asset_info':{'id':'/data/DAZ%203D/Genesis%208/Female/Morphs/WVLRP/NewGirl/V2/WVLRP_NewGirl_V2.dsf','type':'modifier','contributor':{'author':'WVLRP'},'revision':'1.0','modified':datetime.datetime.now(datetime.timezone.utc).isoformat()},
+ 'modifier_library':[{'id':'WVLRP_NewGirl_V2','name':'WVLRP New Girl V2',
    'parent':'/data/DAZ%203D/Genesis%208/Female/Genesis8Female.dsf#geometry',
-   'presentation':{'type':'Modifier/Shape','label':'WVLRP New Girl V1','group':'/Actor/WVLRP'},
-   'channel':{'id':'value','type':'float','name':'value','label':'WVLRP New Girl V1','value':0,'min':0,'max':1,'clamped':True,'step_size':0.01},
+   'presentation':{'type':'Modifier/Shape','label':'WVLRP New Girl V2','group':'/Actor/WVLRP'},
+   'channel':{'id':'value','type':'float','name':'value','label':'WVLRP New Girl V2','value':0,'min':0,'max':1,'clamped':True,'step_size':0.01},
    'morph':{'vertex_count':16556,'deltas':{'count':len(changed),'values':changed}}}]
 }
-(ROOT/'WVLRP_NewGirl_V1_MORPH.dsf').write_text(json.dumps(morph,separators=(',',':')))
+(ROOT/'WVLRP_NewGirl_V2_MORPH.dsf').write_text(json.dumps(morph,separators=(',',':')))
 # Blender reconstruction using genuine DAZ polygon topology and 170 original bone positions/weights.
 bpy.ops.object.select_all(action='SELECT')
 bpy.ops.object.delete(use_global=False)
 mesh=bpy.data.meshes.new('GENUINE_DAZ_G8F_16556_vertex_topology')
-mesh.from_pydata([[v*0.01 for v in p] for p in modified], [],[p[2:] for p in faces])
+mesh.from_pydata([[p[0]*0.01,-p[2]*0.01,p[1]*0.01] for p in modified], [],[p[2:] for p in faces])
 mesh.update()
-obj=bpy.data.objects.new('WVLRP_NewGirl_V1_Genesis8Female',mesh)
+obj=bpy.data.objects.new('WVLRP_NewGirl_V2_Genesis8Female',mesh)
 bpy.context.collection.objects.link(obj)
 group_names=geo['polygon_material_groups']['values']
 materials=[]
@@ -97,7 +97,8 @@ for k,name in enumerate(group_names):
     bs=mat.node_tree.nodes.get('Principled BSDF')
     if bs:
         bs.inputs['Base Color'].default_value=rgba
-        bs.inputs['Roughness'].default_value=0.55
+        bs.inputs['Roughness'].default_value=0.66
+        if 'Subsurface Weight' in bs.inputs: bs.inputs['Subsurface Weight'].default_value=0.08
     mesh.materials.append(mat)
     materials.append(mat)
 for pi,p in enumerate(faces):
@@ -112,7 +113,8 @@ bpy.context.view_layer.objects.active=rig
 rig.select_set(True)
 bpy.ops.object.mode_set(mode='EDIT')
 def xyz(n,key):
-    return Vector([x.get('value',0)*0.01 for x in n[key]])
+    v=[x.get('value',0)*0.01 for x in n[key]]
+    return Vector((v[0],-v[2],v[1]))
 used={}
 for node in nodes:
     if node.get('type')!='bone':continue
@@ -150,9 +152,9 @@ obj.parent=rig
 mod=obj.modifiers.new('Genesis8_ArmatureWeights','ARMATURE')
 mod.object=rig
 # This rig is native bone names/centers + native vertex weights, but is NOT full DAZ ERC/JCM equivalence.
-bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Genesis8_NewGirl_V1_EDITABLE.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(ROOT/'Genesis8_NewGirl_V2_EDITABLE.blend'))
 try:
-    bpy.ops.export_scene.gltf(filepath=str(ROOT/'Genesis8_NewGirl_V1_RIGGED.glb'),
+    bpy.ops.export_scene.gltf(filepath=str(ROOT/'Genesis8_NewGirl_V2_RIGGED.glb'),
                               export_format='GLB',export_animations=False,
                               export_apply=False,export_skins=True)
     glb_ok=True
@@ -170,16 +172,17 @@ scene.render.resolution_x=768; scene.render.resolution_y=768
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
 scene.render.film_transparent=False
-scene.view_settings.view_transform='Standard'
+scene.view_settings.view_transform='AgX'
+scene.view_settings.exposure=-0.4
 def light(name,loc,energy,size):
     data=bpy.data.lights.new(name,'AREA');data.energy=energy;data.shape='DISK';data.size=size
     ob=bpy.data.objects.new(name,data);bpy.context.collection.objects.link(ob)
     ob.location=loc
-    direction=Vector((0,1.64,0))-ob.location
+    direction=Vector((0,0,1.65))-ob.location
     ob.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
-light('SoftboxLeft',(-1.3,2.7,2.8),330,2.5)
-light('SoftboxRight',(1.3,2.5,2.7),240,2)
-light('HairRim',(0,2.6,-1.7),400,2)
+light('SoftboxLeft',(-1.4,-1.4,2.5),75,2.5)
+light('SoftboxRight',(1.3,-1.5,2.4),60,2)
+light('HairRim',(0,0.8,2.6),80,2)
 camera_data=bpy.data.cameras.new('InspectionCamera')
 camera=bpy.data.objects.new('InspectionCamera',camera_data)
 bpy.context.collection.objects.link(camera)
@@ -191,8 +194,8 @@ def camera_to(name,location,target,scale):
     camera_data.ortho_scale=scale
     scene.render.filepath=str(ROOT/name)
     bpy.ops.render.render(write_still=True)
-camera_to('FACE_FRONT.png',(0,1.68,2.5),(0,1.68,0.04),0.39)
-camera_to('FACE_THREE_QUARTER.png',(1.20,1.70,1.9),(0,1.68,0.02),0.42)
+camera_to('FACE_FRONT.png',(0,-2.5,1.68),(0,0,1.68),0.39)
+camera_to('FACE_THREE_QUARTER.png',(1.18,-2.0,1.71),(0,0,1.68),0.42)
 report={
  'status':'first-editable-draft_NOT_OWNER_APPROVED',
  'source_asset':'Gen8 / IM00042071-01_Genesis8FemaleStarterEssentials.zip',
