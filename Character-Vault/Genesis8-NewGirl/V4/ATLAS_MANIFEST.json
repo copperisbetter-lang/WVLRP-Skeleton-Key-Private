@@ -1,0 +1,77 @@
+{
+  "created_utc": "2026-11-08T23:43:10.909343+00:00",
+  "atlas_file": "G8F_DAZ_DIFFUSE_MOBILE_ATLAS.jpg",
+  "atlas_resolution": [
+    7168,
+    1024
+  ],
+  "atlas_sha256": "b50c5e95a33a31a39382b07fbb49bfa311b6bc2b0b63834a943ca13362072013",
+  "atlas_tiles": [
+    {
+      "tile": 1001,
+      "texture": "G8FBaseFaceMapD_1001.jpg",
+      "source_resolution": [
+        4096,
+        4096
+      ],
+      "original_sha256": "4f1d92549482f53ad5878996d9c14f3def5b414c4cc40d21f4b38a3b84c8083f"
+    },
+    {
+      "tile": 1002,
+      "texture": "G8FBaseTorsoMapD_1002.jpg",
+      "source_resolution": [
+        4096,
+        4096
+      ],
+      "original_sha256": "ef6ea12deac484ae7b2853c96b8e9e13642f432d2ea2093a7ca75e744eafa8df"
+    },
+    {
+      "tile": 1003,
+      "texture": "G8FBaseLegsMapD_1003.jpg",
+      "source_resolution": [
+        4096,
+        4096
+      ],
+      "original_sha256": "159e595c3488c79d6e7fe0f57a0ab32a058d0b0928b113c526ef17f998d4bde2"
+    },
+    {
+      "tile": 1004,
+      "texture": "G8FBaseArmsMapD_1004.jpg",
+      "source_resolution": [
+        4096,
+        4096
+      ],
+      "original_sha256": "bff5a1015a7213a646333c982b85682893dc41924974076ef3cdd67ee827d1cf"
+    },
+    {
+      "tile": 1005,
+      "texture": "G8FBaseMouthMapD_1005.jpg",
+      "source_resolution": [
+        2048,
+        2048
+      ],
+      "original_sha256": "2204b2b3b3d8576cd01f5c9fdd54e8c131258253a273a22a0b897e9397b9ab1c"
+    },
+    {
+      "tile": 1006,
+      "texture": "G8FBaseEyes01_1007.jpg",
+      "source_resolution": [
+        2048,
+        2048
+      ],
+      "original_sha256": "71ff15bc2e58c483ad00d3fc3a7675ed397d28268cdd8965938341c07627f153"
+    },
+    {
+      "tile": 1007,
+      "texture": "G8FBaseEyes01_1007.jpg",
+      "source_resolution": [
+        2048,
+        2048
+      ],
+      "original_sha256": "71ff15bc2e58c483ad00d3fc3a7675ed397d28268cdd8965938341c07627f153"
+    }
+  ],
+  "uv_mapping": "DAZ Base Female original U / 7.0, V unchanged; 7 horizontal tiles",
+  "source": "Owner-owned private Gen8 release: authentic DAZ base diffuse maps",
+  "purpose": "Contiguous texture across cross-UDIM skin seam triangles; mobile width below 8192"
+}
