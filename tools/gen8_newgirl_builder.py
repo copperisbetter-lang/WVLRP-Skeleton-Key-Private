@@ -134,10 +134,13 @@ obj.select_set(True)
 bpy.context.view_layer.objects.active=obj
 assigned=0
 unmapped=[]
+bone_by_name={node.get('name'):node['id'] for node in nodes if node.get('type')=='bone'}
 for joint in skin['joints']:
-    key=joint['id']
+    key=joint.get('node','#'+joint['id']).lstrip('#')
     if key not in arm.bones:
-        unmapped.append(key); continue
+        key=bone_by_name.get(joint['id'],joint['id'])
+    if key not in arm.bones:
+        unmapped.append(joint['id']); continue
     vg=obj.vertex_groups.new(name=key)
     for i,w in joint.get('node_weights',{}).get('values',[]):
         if w>0 and 0<=i<len(modified):
