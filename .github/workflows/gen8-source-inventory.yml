@@ -50,6 +50,20 @@ jobs:
                       result[key+'_sample']=[{'id':s.get('id'),'name':s.get('name'),'type':s.get('type'),'keys':list(s.keys()),'vertices_count':s.get('vertices',{}).get('count') if isinstance(s.get('vertices'),dict) else None,'poly_count':s.get('polylist',{}).get('count') if isinstance(s.get('polylist'),dict) else None} for s in section[:8]]
               details.append(result)
           report={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_release':'Gen8','source_asset':'IM00042071-01_Genesis8FemaleStarterEssentials.zip','verified_sha256':'894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408','file_count':len(files),'dsf_count':len(dsfs),'duf_count':len(dufs),'texture_count':len(textures),'candidate_source_files':details,'selected_dsf_paths':dsfs[:60],'example_texture_paths':textures[:25],'example_duf_paths':dufs[:25],'zip_top_level':sorted(set(p.split('/')[0] for p in files))[:30]}
+          base=read_json('Content/data/DAZ 3D/Genesis 8/Female/Genesis8Female.dsf')
+          vertices=base['geometry_library'][0]['vertices']['values']
+          bones=base['node_library']
+          skin=base['modifier_library'][0].get('skin',{})
+          def samp(v):
+              return v if isinstance(v,(int,float,str,bool)) else str(v)[:280]
+          coords={'overall':{axis:[round(min(v[k] for v in vertices),3),round(max(v[k] for v in vertices),3)] for k,axis in enumerate('xyz')}}
+          for lo,hi in [(75,105),(105,120),(120,135),(135,145),(145,155),(155,165),(165,175),(175,185)]:
+              vv=[v for v in vertices if lo <= v[1] < hi]
+              if vv:
+                  coords[f'y_{lo}_{hi}']={'count':len(vv),'x':[round(min(v[0] for v in vv),2),round(max(v[0] for v in vv),2)],'z':[round(min(v[2] for v in vv),2),round(max(v[2] for v in vv),2)]}
+          notable=[b for b in bones if any(n in (b.get('name','').lower()+b.get('id','').lower()) for n in ['head','jaw','neck','eye','pectoral','chest','hip','pelvis','ear','nose','upperface','lowerface'])]
+          report['native_mesh_analysis']={'regions_cm':coords,'vertex_example':vertices[:3],'polylist_example':base['geometry_library'][0]['polylist']['values'][:3], 'skin_top_keys':list(skin.keys()),'skin_content_shapes':{k:(len(v) if isinstance(v,list) else list(v.keys()) if isinstance(v,dict) else samp(v)) for k,v in skin.items()},'skin_first_joint':(skin.get('joints') or [])[:1],'notable_bones':[{ 'id':b.get('id'),'name':b.get('name'),'center':b.get('center_point'),'end':b.get('end_point'),'parent':b.get('parent')} for b in notable[:60]]}
+          report['candidate_face_morphs']=[p for p in dsfs if '/morphs/' in p.lower() and any(key in p.lower().split('/')[-1] for key in ['head','eyes','face','lip','nose','breast','jaw','young'])][:90]
           out=pathlib.Path('Character-Vault/Genesis8-NewGirl/SOURCE_INVENTORY.json')
           out.write_text(json.dumps(report,indent=2))
           print('Inventory saved, files:',len(files),'DSFs:',len(dsfs),'Candidates:',len(candidates))
