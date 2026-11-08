@@ -14,16 +14,16 @@ jobs:
       - uses: actions/checkout@v4
       - name: Retrieve and verify original Genesis 8 release
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p /tmp/gen8
           gh release download Gen8 --pattern 'IM00042071-01_Genesis8FemaleStarterEssentials.zip' --dir /tmp/gen8
           echo '894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408  /tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip' | sha256sum --check
       - name: Restore proven Blender 5.2.3 binary
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           mkdir -p /tmp/blender
           gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender
