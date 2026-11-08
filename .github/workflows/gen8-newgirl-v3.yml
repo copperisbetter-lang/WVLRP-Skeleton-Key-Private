@@ -2,7 +2,7 @@ name: Genesis 8 New Girl V3 - private native build
 on:
   push:
     paths:
-      - '.github/workflows/gen8-newgirl-build.yml'
+      - '.github/workflows/gen8-newgirl-v3.yml'
   workflow_dispatch:
 permissions:
   contents: write
