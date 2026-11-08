@@ -160,7 +160,9 @@ except Exception as e:
 world=bpy.context.scene.world
 world.color=(0.15,0.15,0.16)
 scene=bpy.context.scene
-scene.render.engine='CYCLES' if os.environ.get('GEN8_CYCLES')=='1' else 'BLENDER_EEVEE_NEXT'
+scene.render.engine='CYCLES'
+scene.cycles.samples=16
+scene.cycles.use_denoising=True
 scene.render.resolution_x=768; scene.render.resolution_y=768
 scene.render.resolution_percentage=100
 scene.render.image_settings.file_format='PNG'
