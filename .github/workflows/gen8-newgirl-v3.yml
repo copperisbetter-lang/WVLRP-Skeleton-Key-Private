@@ -1,0 +1,82 @@
+name: Genesis 8 New Girl V3 - private native build
+on:
+  push:
+    paths:
+      - '.github/workflows/gen8-newgirl-build.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  native-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve and verify original Genesis 8 release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/gen8
+          gh release download Gen8 --pattern 'IM00042071-01_Genesis8FemaleStarterEssentials.zip' --dir /tmp/gen8
+          echo '894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408  /tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip' | sha256sum --check
+      - name: Restore proven Blender 5.2.3 binary
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/blender
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender
+          echo '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec  /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz' | sha256sum --check
+          tar -xJf /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender
+          find /tmp/blender -type f -name blender -executable | head -1 > /tmp/blender_path
+          test -s /tmp/blender_path
+      - name: Build V3 from original mesh, bones and DAZ weights
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/gen8_newgirl_v3_builder.py
+          test -s Character-Vault/Genesis8-NewGirl/V3/Genesis8_NewGirl_V3_NATIVE_DSF.dsf
+          test -s Character-Vault/Genesis8-NewGirl/V3/WVLRP_NewGirl_V3_MORPH.dsf
+          test -s Character-Vault/Genesis8-NewGirl/V3/Genesis8_NewGirl_V3_EDITABLE.blend
+          test -s Character-Vault/Genesis8-NewGirl/V3/Genesis8_NewGirl_V3_RIGGED.glb
+          test -s Character-Vault/Genesis8-NewGirl/V3/BUILD_REPORT.json
+      - name: Validate original topology and native data retention
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('Character-Vault/Genesis8-NewGirl/V3')
+          j=json.loads((p/'BUILD_REPORT.json').read_text())
+          assert j['native_vertices']==16556 and j['native_polygon_count']==16368
+          assert j['native_skin_joints']==170 and j['blender_bones']==170
+          assert j['native_fig_node_preserved'] and j['native_skin_binding_preserved']
+          assert not j['unmapped_joints'] and j['glb_exported']
+          for file in sorted(p.iterdir()):
+              if file.is_file(): print(file.name,file.stat().st_size,'bytes')
+          PY
+      - name: Verify DAZ UV maps and embedded source diffuse images
+        run: |
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('Character-Vault/Genesis8-NewGirl/V3')
+          q=json.loads((p/'BUILD_REPORT.json').read_text())
+          assert q['source_uv_count']==18332
+          assert len(q['texture_sha256'])==6
+          assert all(len(v)==64 for v in q['texture_sha256'].values())
+          assert len(list((p/'DAZ_SOURCE_TEXTURES').glob('*.jpg')))==6
+          print('V3 UV and genuine image sources verified')
+          print('UV tile exceptions',q.get('uv_outside',{}))
+          PY
+      - name: Persist ALL real model binaries in PRIVATE character vault
+        run: |
+          git config user.name "WVLRP Gen8 Builder"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Genesis8-NewGirl/V3/
+          git commit -m "Save Genesis8 New Girl V3 real DAZ textured model and original UV maps"
+          git push
+
+# Retry native V3 build with corrected Cycles preview renderer.
+
+# Retry V3 with correct DAZ node-id to skin-joint mapping.
+
+# V3 first render/camera and orientation correctness pass.
