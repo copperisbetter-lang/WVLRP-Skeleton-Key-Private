@@ -1,5 +1,5 @@
 {
-  "audited_utc": "2026-11-08T23:32:51.808156+00:00",
+  "audited_utc": "2026-11-08T23:38:55.594995+00:00",
   "uv_default": "/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female",
   "geo_group_count": 16,
   "geo_groups": [
@@ -2969,5 +2969,964 @@
       "scene_materials": 2,
       "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
     }
-  ]
+  ],
+  "per_group_uv_stats": {
+    "Torso": {
+      "loop_count": 12360,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "1": 12360
+      },
+      "observed_v_tiles": {
+        "0": 12360
+      },
+      "outside_examples": []
+    },
+    "Face": {
+      "loop_count": 6352,
+      "outside_expected": 105,
+      "observed_u_tiles": {
+        "0": 6247,
+        "1": 105
+      },
+      "observed_v_tiles": {
+        "0": 6352
+      },
+      "outside_examples": [
+        {
+          "polygon": 177,
+          "corner": 0,
+          "vertex": 770,
+          "u": 1.5057,
+          "v": 0.7375441,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 177,
+          "corner": 3,
+          "vertex": 2,
+          "u": 1.5,
+          "v": 0.736069,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 178,
+          "corner": 0,
+          "vertex": 702,
+          "u": 1.52232,
+          "v": 0.7488521,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 178,
+          "corner": 3,
+          "vertex": 775,
+          "u": 1.51203,
+          "v": 0.741217,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 179,
+          "corner": 0,
+          "vertex": 775,
+          "u": 1.51203,
+          "v": 0.741217,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 179,
+          "corner": 3,
+          "vertex": 770,
+          "u": 1.5057,
+          "v": 0.7375441,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 523,
+          "corner": 0,
+          "vertex": 771,
+          "u": 1.84214,
+          "v": 0.9490821,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 523,
+          "corner": 3,
+          "vertex": 1012,
+          "u": 1.83828,
+          "v": 0.941178,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 524,
+          "corner": 0,
+          "vertex": 701,
+          "u": 1.83055,
+          "v": 0.91069,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 524,
+          "corner": 1,
+          "vertex": 2169,
+          "u": 1.83129,
+          "v": 0.9187561,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 525,
+          "corner": 0,
+          "vertex": 591,
+          "u": 1.8328,
+          "v": 0.926208,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 525,
+          "corner": 1,
+          "vertex": 592,
+          "u": 1.83522,
+          "v": 0.9337721,
+          "expected_tile": 0
+        }
+      ]
+    },
+    "Lips": {
+      "loop_count": 680,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "0": 680
+      },
+      "observed_v_tiles": {
+        "0": 680
+      },
+      "outside_examples": []
+    },
+    "Teeth": {
+      "loop_count": 4320,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "4": 4320
+      },
+      "observed_v_tiles": {
+        "0": 4320
+      },
+      "outside_examples": []
+    },
+    "Ears": {
+      "loop_count": 1736,
+      "outside_expected": 44,
+      "observed_u_tiles": {
+        "0": 1692,
+        "1": 44
+      },
+      "observed_v_tiles": {
+        "0": 1736
+      },
+      "outside_examples": [
+        {
+          "polygon": 2858,
+          "corner": 1,
+          "vertex": 1008,
+          "u": 1.83115,
+          "v": 0.856854,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2859,
+          "corner": 1,
+          "vertex": 1011,
+          "u": 1.83446,
+          "v": 0.8544661,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2859,
+          "corner": 2,
+          "vertex": 1008,
+          "u": 1.83115,
+          "v": 0.856854,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2860,
+          "corner": 0,
+          "vertex": 643,
+          "u": 1.83516,
+          "v": 0.81274,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2860,
+          "corner": 3,
+          "vertex": 670,
+          "u": 1.83132,
+          "v": 0.807982,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2882,
+          "corner": 1,
+          "vertex": 2113,
+          "u": 1.83694,
+          "v": 0.850399,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2882,
+          "corner": 2,
+          "vertex": 1011,
+          "u": 1.83446,
+          "v": 0.8544661,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2885,
+          "corner": 0,
+          "vertex": 599,
+          "u": 1.83878,
+          "v": 0.8455151,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2885,
+          "corner": 1,
+          "vertex": 2113,
+          "u": 1.83694,
+          "v": 0.850399,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2934,
+          "corner": 0,
+          "vertex": 751,
+          "u": 1.84023,
+          "v": 0.839694,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2934,
+          "corner": 1,
+          "vertex": 599,
+          "u": 1.83878,
+          "v": 0.8455151,
+          "expected_tile": 0
+        },
+        {
+          "polygon": 2936,
+          "corner": 0,
+          "vertex": 750,
+          "u": 1.84025,
+          "v": 0.827606,
+          "expected_tile": 0
+        }
+      ]
+    },
+    "Legs": {
+      "loop_count": 13456,
+      "outside_expected": 104,
+      "observed_u_tiles": {
+        "2": 13352,
+        "1": 104
+      },
+      "observed_v_tiles": {
+        "0": 13456
+      },
+      "outside_examples": [
+        {
+          "polygon": 3898,
+          "corner": 1,
+          "vertex": 3656,
+          "u": 1.94366,
+          "v": 0.150822,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3898,
+          "corner": 2,
+          "vertex": 3657,
+          "u": 1.92524,
+          "v": 0.147515,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3900,
+          "corner": 1,
+          "vertex": 3658,
+          "u": 1.88911,
+          "v": 0.135692,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3900,
+          "corner": 2,
+          "vertex": 3659,
+          "u": 1.87085,
+          "v": 0.129655,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3902,
+          "corner": 1,
+          "vertex": 3660,
+          "u": 1.96403,
+          "v": 0.151884,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3902,
+          "corner": 2,
+          "vertex": 3656,
+          "u": 1.94366,
+          "v": 0.150822,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3904,
+          "corner": 1,
+          "vertex": 3661,
+          "u": 1.55039,
+          "v": 0.028322,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3904,
+          "corner": 2,
+          "vertex": 3660,
+          "u": 1.96403,
+          "v": 0.151884,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3906,
+          "corner": 1,
+          "vertex": 3662,
+          "u": 1.85248,
+          "v": 0.124774,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3906,
+          "corner": 2,
+          "vertex": 3663,
+          "u": 1.83376,
+          "v": 0.121278,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3908,
+          "corner": 1,
+          "vertex": 3663,
+          "u": 1.83376,
+          "v": 0.121278,
+          "expected_tile": 2
+        },
+        {
+          "polygon": 3908,
+          "corner": 2,
+          "vertex": 3664,
+          "u": 1.81536,
+          "v": 0.119359,
+          "expected_tile": 2
+        }
+      ]
+    },
+    "EyeSocket": {
+      "loop_count": 448,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "0": 448
+      },
+      "observed_v_tiles": {
+        "0": 448
+      },
+      "outside_examples": []
+    },
+    "Mouth": {
+      "loop_count": 3912,
+      "outside_expected": 68,
+      "observed_u_tiles": {
+        "4": 3844,
+        "0": 68
+      },
+      "observed_v_tiles": {
+        "0": 3912
+      },
+      "outside_examples": [
+        {
+          "polygon": 9866,
+          "corner": 2,
+          "vertex": 6191,
+          "u": 0.5474201,
+          "v": 0.252817,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9866,
+          "corner": 3,
+          "vertex": 6189,
+          "u": 0.544197,
+          "v": 0.255208,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9867,
+          "corner": 0,
+          "vertex": 6186,
+          "u": 0.519462,
+          "v": 0.264802,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9867,
+          "corner": 1,
+          "vertex": 6185,
+          "u": 0.5128369,
+          "v": 0.265347,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9868,
+          "corner": 1,
+          "vertex": 6187,
+          "u": 0.526582,
+          "v": 0.263235,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9868,
+          "corner": 2,
+          "vertex": 6186,
+          "u": 0.519462,
+          "v": 0.264802,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9869,
+          "corner": 0,
+          "vertex": 6187,
+          "u": 0.526582,
+          "v": 0.263235,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9869,
+          "corner": 3,
+          "vertex": 6190,
+          "u": 0.533599,
+          "v": 0.260879,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9870,
+          "corner": 0,
+          "vertex": 6190,
+          "u": 0.533599,
+          "v": 0.260879,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9870,
+          "corner": 3,
+          "vertex": 6192,
+          "u": 0.5395,
+          "v": 0.25781,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9871,
+          "corner": 0,
+          "vertex": 6192,
+          "u": 0.5395,
+          "v": 0.25781,
+          "expected_tile": 4
+        },
+        {
+          "polygon": 9871,
+          "corner": 3,
+          "vertex": 6189,
+          "u": 0.544197,
+          "v": 0.255208,
+          "expected_tile": 4
+        }
+      ]
+    },
+    "Arms": {
+      "loop_count": 15544,
+      "outside_expected": 102,
+      "observed_u_tiles": {
+        "3": 15442,
+        "1": 102
+      },
+      "observed_v_tiles": {
+        "0": 15544
+      },
+      "outside_examples": [
+        {
+          "polygon": 10904,
+          "corner": 1,
+          "vertex": 150,
+          "u": 1.7313,
+          "v": 0.61058,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 10904,
+          "corner": 2,
+          "vertex": 2755,
+          "u": 1.72877,
+          "v": 0.62199,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 10951,
+          "corner": 1,
+          "vertex": 2881,
+          "u": 1.72785,
+          "v": 0.5971621,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 10951,
+          "corner": 2,
+          "vertex": 150,
+          "u": 1.7313,
+          "v": 0.61058,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 10963,
+          "corner": 0,
+          "vertex": 2881,
+          "u": 1.72785,
+          "v": 0.5971621,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 10963,
+          "corner": 3,
+          "vertex": 2864,
+          "u": 1.7156,
+          "v": 0.589784,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 11409,
+          "corner": 1,
+          "vertex": 2846,
+          "u": 1.65364,
+          "v": 0.582705,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 11409,
+          "corner": 2,
+          "vertex": 4211,
+          "u": 1.66047,
+          "v": 0.580999,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 11411,
+          "corner": 0,
+          "vertex": 1890,
+          "u": 1.64485,
+          "v": 0.585627,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 11411,
+          "corner": 1,
+          "vertex": 2846,
+          "u": 1.65364,
+          "v": 0.582705,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 11413,
+          "corner": 1,
+          "vertex": 1501,
+          "u": 1.66283,
+          "v": 0.624809,
+          "expected_tile": 3
+        },
+        {
+          "polygon": 11413,
+          "corner": 2,
+          "vertex": 2843,
+          "u": 1.64951,
+          "v": 0.619885,
+          "expected_tile": 3
+        }
+      ]
+    },
+    "Pupils": {
+      "loop_count": 256,
+      "outside_expected": 256,
+      "observed_u_tiles": {
+        "5": 256
+      },
+      "observed_v_tiles": {
+        "0": 256
+      },
+      "outside_examples": [
+        {
+          "polygon": 13946,
+          "corner": 0,
+          "vertex": 15861,
+          "u": 5.73617,
+          "v": 0.253978,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13946,
+          "corner": 1,
+          "vertex": 15860,
+          "u": 5.73738,
+          "v": 0.240309,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13946,
+          "corner": 2,
+          "vertex": 15865,
+          "u": 5.7487,
+          "v": 0.23868,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13946,
+          "corner": 3,
+          "vertex": 15864,
+          "u": 5.74856,
+          "v": 0.254081,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13947,
+          "corner": 0,
+          "vertex": 15863,
+          "u": 5.76123,
+          "v": 0.253978,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13947,
+          "corner": 1,
+          "vertex": 15864,
+          "u": 5.74856,
+          "v": 0.254081,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13947,
+          "corner": 2,
+          "vertex": 15865,
+          "u": 5.7487,
+          "v": 0.23868,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13947,
+          "corner": 3,
+          "vertex": 15862,
+          "u": 5.76003,
+          "v": 0.240309,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13948,
+          "corner": 0,
+          "vertex": 15861,
+          "u": 5.73617,
+          "v": 0.253978,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13948,
+          "corner": 1,
+          "vertex": 15864,
+          "u": 5.74856,
+          "v": 0.254081,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13948,
+          "corner": 2,
+          "vertex": 15868,
+          "u": 5.7487,
+          "v": 0.26938,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 13948,
+          "corner": 3,
+          "vertex": 15866,
+          "u": 5.73738,
+          "v": 0.267751,
+          "expected_tile": 6
+        }
+      ]
+    },
+    "EyeMoisture": {
+      "loop_count": 864,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "6": 864
+      },
+      "observed_v_tiles": {
+        "0": 864
+      },
+      "outside_examples": []
+    },
+    "Fingernails": {
+      "loop_count": 2240,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "3": 2240
+      },
+      "observed_v_tiles": {
+        "0": 2240
+      },
+      "outside_examples": []
+    },
+    "Cornea": {
+      "loop_count": 256,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "6": 256
+      },
+      "observed_v_tiles": {
+        "0": 256
+      },
+      "outside_examples": []
+    },
+    "Irises": {
+      "loop_count": 384,
+      "outside_expected": 384,
+      "observed_u_tiles": {
+        "5": 384
+      },
+      "observed_v_tiles": {
+        "0": 384
+      },
+      "outside_examples": [
+        {
+          "polygon": 15126,
+          "corner": 0,
+          "vertex": 15869,
+          "u": 5.68777,
+          "v": 0.192434,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15126,
+          "corner": 1,
+          "vertex": 16176,
+          "u": 5.64241,
+          "v": 0.14928,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15126,
+          "corner": 2,
+          "vertex": 16163,
+          "u": 5.68973,
+          "v": 0.117176,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15126,
+          "corner": 3,
+          "vertex": 15870,
+          "u": 5.71434,
+          "v": 0.172571,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15127,
+          "corner": 0,
+          "vertex": 15871,
+          "u": 5.66313,
+          "v": 0.256086,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15127,
+          "corner": 1,
+          "vertex": 16171,
+          "u": 5.60114,
+          "v": 0.257719,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15127,
+          "corner": 2,
+          "vertex": 16154,
+          "u": 5.6117,
+          "v": 0.198696,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15127,
+          "corner": 3,
+          "vertex": 15872,
+          "u": 5.66956,
+          "v": 0.220814,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15128,
+          "corner": 0,
+          "vertex": 15872,
+          "u": 5.66956,
+          "v": 0.220814,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15128,
+          "corner": 1,
+          "vertex": 16154,
+          "u": 5.6117,
+          "v": 0.198696,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15128,
+          "corner": 2,
+          "vertex": 16176,
+          "u": 5.64241,
+          "v": 0.14928,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15128,
+          "corner": 3,
+          "vertex": 15869,
+          "u": 5.68777,
+          "v": 0.192434,
+          "expected_tile": 6
+        }
+      ]
+    },
+    "Sclera": {
+      "loop_count": 992,
+      "outside_expected": 992,
+      "observed_u_tiles": {
+        "5": 992
+      },
+      "observed_v_tiles": {
+        "0": 992
+      },
+      "outside_examples": [
+        {
+          "polygon": 15678,
+          "corner": 0,
+          "vertex": 16223,
+          "u": 5.53272,
+          "v": 0.659617,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15678,
+          "corner": 1,
+          "vertex": 16216,
+          "u": 5.5614,
+          "v": 0.671603,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15678,
+          "corner": 2,
+          "vertex": 16217,
+          "u": 5.54573,
+          "v": 0.749683,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15678,
+          "corner": 3,
+          "vertex": 16218,
+          "u": 5.51462,
+          "v": 0.749611,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15679,
+          "corner": 0,
+          "vertex": 16217,
+          "u": 5.54573,
+          "v": 0.749683,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15679,
+          "corner": 1,
+          "vertex": 16216,
+          "u": 5.5614,
+          "v": 0.671603,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15679,
+          "corner": 2,
+          "vertex": 16219,
+          "u": 5.58965,
+          "v": 0.683291,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15679,
+          "corner": 3,
+          "vertex": 16220,
+          "u": 5.57629,
+          "v": 0.749741,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15680,
+          "corner": 0,
+          "vertex": 16219,
+          "u": 5.58965,
+          "v": 0.683291,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15680,
+          "corner": 1,
+          "vertex": 16216,
+          "u": 5.5614,
+          "v": 0.671603,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15680,
+          "corner": 2,
+          "vertex": 16221,
+          "u": 5.60581,
+          "v": 0.605481,
+          "expected_tile": 6
+        },
+        {
+          "polygon": 15680,
+          "corner": 3,
+          "vertex": 16222,
+          "u": 5.62738,
+          "v": 0.6271291,
+          "expected_tile": 6
+        }
+      ]
+    },
+    "Toenails": {
+      "loop_count": 1672,
+      "outside_expected": 0,
+      "observed_u_tiles": {
+        "2": 1672
+      },
+      "observed_v_tiles": {
+        "0": 1672
+      },
+      "outside_examples": []
+    }
+  }
 }
