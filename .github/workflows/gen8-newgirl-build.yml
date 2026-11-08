@@ -61,3 +61,5 @@ jobs:
           git add Character-Vault/Genesis8-NewGirl/V1/
           git commit -m "Save Gen8 New Girl V1 rigged model native morph and review stills"
           git push
+
+# Retry native V1 build with corrected Cycles preview renderer.
