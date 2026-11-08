@@ -29,6 +29,31 @@ for path in (mats+othermats)[:35]:
     ml=d.get('material_library',[])
     presets.append({'path':path,'keys':list(d.keys()),'material_count':len(ml) if isinstance(ml,list) else None,'material_sample':[{'id':m.get('id'),'url':m.get('url'),'channels':list(m.keys()),'diffuse':str(m.get('diffuse',{}))[:280]} for m in ml[:4]] if isinstance(ml,list) else [],'scene_materials':len(d.get('scene',{}).get('materials',[])) if isinstance(d.get('scene',{}).get('materials',[]),list) else None,'scene_material_example':str(d.get('scene',{}).get('materials',[]))[:900]})
 report={'audited_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'uv_default':g.get('default_uv_set'),'geo_group_count':len(material_groups['values']),'geo_groups':material_groups['values'],'geo_first_poly':g['polylist']['values'][:4],'uv_sets':uv_info,'texture_total':len(tex),'texture_paths':[{'path':s,'size':z.getinfo(s).file_size} for s in tex[:240]],'material_presets':presets}
+# Per-material corner audit: identify unexpected UDIM tiles at seams.
+nativeuv=next(u for u in uv_info if u['path']=='Content/data/DAZ 3D/Genesis 8/Female/UV Sets/DAZ 3D/Base/Base Female.dsf')
+uvraw=parse(nativeuv['path'])['uv_set_library'][0]
+values=uvraw['uvs']['values']
+overrides={(int(a),int(b)):int(c) for a,b,c in uvraw['polygon_vertex_indices']}
+groups=material_groups['values']
+tiles={'Face':0,'Lips':0,'Ears':0,'EyeSocket':0,'Torso':1,'Legs':2,'Toenails':2,'Arms':3,'Fingernails':3,'Mouth':4,'Teeth':4,'Pupils':6,'Irises':6,'Sclera':6,'Cornea':6,'EyeMoisture':6}
+uv_stats={}
+for idx,poly in enumerate(g['polylist']['values']):
+    name=groups[poly[1]]
+    stat=uv_stats.setdefault(name,{'loop_count':0,'outside_expected':0,'observed_u_tiles':{},'observed_v_tiles':{},'outside_examples':[]})
+    for corner,vi in enumerate(poly[2:]):
+        ui=overrides.get((idx,corner),vi)
+        u,v=values[ui]
+        t=int(u//1)
+        vt=int(v//1)
+        stat['observed_u_tiles'][str(t)]=stat['observed_u_tiles'].get(str(t),0)+1
+        stat['observed_v_tiles'][str(vt)]=stat['observed_v_tiles'].get(str(vt),0)+1
+        stat['loop_count']+=1
+        if not 0<=u-tiles[name]<=1 or not 0<=v<=1:
+            stat['outside_expected']+=1
+            if len(stat['outside_examples'])<12:
+                stat['outside_examples'].append({'polygon':idx,'corner':corner,'vertex':vi,'u':u,'v':v,'expected_tile':tiles[name]})
+report['per_group_uv_stats']=uv_stats
+
 p=pathlib.Path('Character-Vault/Genesis8-NewGirl/MATERIAL_AUDIT.json')
 p.parent.mkdir(parents=True,exist_ok=True)
 p.write_text(json.dumps(report,indent=2))
