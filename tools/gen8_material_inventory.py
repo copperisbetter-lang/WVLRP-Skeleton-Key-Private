@@ -19,7 +19,7 @@ for path in uv_sets[:20]:
     d=parse(path)
     entries=d.get('uv_set_library',[])
     if not isinstance(entries,list):entries=[]
-    uv_info.append({'path':path,'keys':list(d.keys()),'entries':[{'id':e.get('id'),'uvs_count':e.get('uvs',{}).get('count'),'uvs_sample':e.get('uvs',{}).get('values',[])[:4],'polygon_vertex_indices':e.get('polygon_vertex_indices',{}).get('count'),'pvi_sample':e.get('polygon_vertex_indices',{}).get('values',[])[:6],'keys':list(e.keys())} for e in entries[:3]]})
+    uv_info.append({'path':path,'keys':list(d.keys()),'entries':[{'id':e.get('id'),'uvs_count':e.get('uvs',{}).get('count'),'uvs_sample':e.get('uvs',{}).get('values',[])[:4],'polygon_vertex_indices':e.get('polygon_vertex_indices',{}).get('count') if isinstance(e.get('polygon_vertex_indices',{}),dict) else len(e.get('polygon_vertex_indices',[])),'pvi_sample':(e.get('polygon_vertex_indices',{}).get('values',[]) if isinstance(e.get('polygon_vertex_indices',{}),dict) else e.get('polygon_vertex_indices',[]))[:6],'keys':list(e.keys())} for e in entries[:3]]})
 tex=[x for x in files if '/runtime/textures/' in x.lower() and x.lower().endswith(('.jpg','.jpeg','.png','.tif','.tiff'))]
 mats=[x for x in files if re.search(r'^Content/People/Genesis 8 Female/Materials/.*\.duf$',x,re.I)]
 othermats=[x for x in files if x.lower().endswith('.duf') and any(t in x.lower() for t in ('base mat','simple mat','skin','eyes','eyelashes','basic female'))]
