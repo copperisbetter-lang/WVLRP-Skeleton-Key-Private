@@ -1,0 +1,49 @@
+{
+  "status": "first-editable-draft_NOT_OWNER_APPROVED",
+  "source_asset": "Gen8 / IM00042071-01_Genesis8FemaleStarterEssentials.zip",
+  "source_sha256": "894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408",
+  "native_vertices": 16556,
+  "native_polygon_count": 16368,
+  "native_figure_bone_count": 170,
+  "native_skin_joints": 170,
+  "blender_bones": 170,
+  "native_weights_assigned": 36666,
+  "unmapped_joints": [],
+  "vertices_changed": 5868,
+  "max_morph_delta_cm": 1.8449,
+  "native_fig_node_preserved": true,
+  "native_skin_binding_preserved": true,
+  "glb_exported": true,
+  "hair": "not added per owner direction",
+  "source_uv_count": 18332,
+  "source_uv_exceptions": 3382,
+  "uv_outside": {},
+  "texture_sha256": {
+    "G8FBaseFaceMapD_1001.jpg": "4f1d92549482f53ad5878996d9c14f3def5b414c4cc40d21f4b38a3b84c8083f",
+    "G8FBaseTorsoMapD_1002.jpg": "ef6ea12deac484ae7b2853c96b8e9e13642f432d2ea2093a7ca75e744eafa8df",
+    "G8FBaseLegsMapD_1003.jpg": "159e595c3488c79d6e7fe0f57a0ab32a058d0b0928b113c526ef17f998d4bde2",
+    "G8FBaseArmsMapD_1004.jpg": "bff5a1015a7213a646333c982b85682893dc41924974076ef3cdd67ee827d1cf",
+    "G8FBaseMouthMapD_1005.jpg": "2204b2b3b3d8576cd01f5c9fdd54e8c131258253a273a22a0b897e9397b9ab1c",
+    "G8FBaseEyes01_1007.jpg": "71ff15bc2e58c483ad00d3fc3a7675ed397d28268cdd8965938341c07627f153"
+  },
+  "atlas_sha256": "98c9eaa0cc7c6637bfadbd07b413b3b1dfac9233e7eeb929ced90c79b2798c79",
+  "atlas_size_pixels": [
+    7168,
+    1024
+  ],
+  "atlas_uv": "original_U_divided_by_7_V_unchanged",
+  "skin": "Authentic G8 FemaleBase diffuse maps in mobile JPEG atlas, with nearest-color padding of black UV island backgrounds only, owner review pending",
+  "face": "V5 original source texture UV-edge bleed repair test around scalp and neck; visual owner approval pending",
+  "rig_note": "Original native rig and skin fully retained in DSF. Blender/GLB bone conversion preserves names, hierarchy, positions and vertex weights, not all DAZ ERC/JCM controllers.",
+  "paths": [
+    "ATLAS_MANIFEST.json",
+    "FACE_FRONT.png",
+    "FACE_THREE_QUARTER.png",
+    "G8F_DAZ_DIFFUSE_PADDED_MOBILE_ATLAS.jpg",
+    "Genesis8_NewGirl_V5_EDITABLE.blend",
+    "Genesis8_NewGirl_V5_NATIVE_DSF.dsf",
+    "Genesis8_NewGirl_V5_RIGGED.glb",
+    "WVLRP_NewGirl_V5_MORPH.dsf"
+  ],
+  "built_utc": "2026-11-08T23:47:34.798695+00:00"
+}
