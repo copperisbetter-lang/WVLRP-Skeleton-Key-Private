@@ -30,3 +30,5 @@ jobs:
           git commit -m "Catalog original G8 skin eye UV materials" && git push
 
 # Audit retry with DAZ UV array handling.
+
+# Add per-polygon UV seam tile audit for V4.
