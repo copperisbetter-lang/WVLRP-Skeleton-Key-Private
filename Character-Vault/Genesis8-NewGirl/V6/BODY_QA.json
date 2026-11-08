@@ -1,0 +1,100 @@
+{
+  "generated_utc": "2026-11-08T23:56:38.906018+00:00",
+  "status": "Neutral A-pose proportional inspection only; not owner-approved; no anatomy changes",
+  "model": "Genesis8_NewGirl_V6_EDITABLE.blend",
+  "mesh_vertices": 16556,
+  "native_bones": 170,
+  "global_mesh_bounds_m_xyz": [
+    [
+      -0.63084,
+      0.63084
+    ],
+    [
+      -0.14565,
+      0.12717
+    ],
+    [
+      0.00735,
+      1.8003
+    ]
+  ],
+  "regional_bounds_m_xyz": {
+    "upper_chest": {
+      "vertices": 900,
+      "bounds_m": [
+        [
+          -0.2596,
+          0.2596
+        ],
+        [
+          -0.14565,
+          0.12422
+        ],
+        [
+          1.29017,
+          1.4099
+        ]
+      ]
+    },
+    "waist": {
+      "vertices": 369,
+      "bounds_m": [
+        [
+          -0.16293,
+          0.16293
+        ],
+        [
+          -0.11988,
+          0.09199
+        ],
+        [
+          1.04047,
+          1.14874
+        ]
+      ]
+    },
+    "pelvis": {
+      "vertices": 444,
+      "bounds_m": [
+        [
+          -0.18491,
+          0.18491
+        ],
+        [
+          -0.11752,
+          0.12717
+        ],
+        [
+          0.91016,
+          1.05902
+        ]
+      ]
+    },
+    "upper_thighs": {
+      "vertices": 453,
+      "bounds_m": [
+        [
+          -0.20298,
+          0.20298
+        ],
+        [
+          -0.09945,
+          0.12281
+        ],
+        [
+          0.77108,
+          0.91865
+        ]
+      ]
+    }
+  },
+  "render_resolution": [
+    700,
+    940
+  ],
+  "images": [
+    "BODY_FRONT.png",
+    "BODY_PROFILE.png",
+    "BODY_REAR.png"
+  ]
+}
