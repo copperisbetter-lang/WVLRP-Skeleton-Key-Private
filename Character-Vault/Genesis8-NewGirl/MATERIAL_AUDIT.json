@@ -1,0 +1,2973 @@
+{
+  "audited_utc": "2026-11-08T23:32:51.808156+00:00",
+  "uv_default": "/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female",
+  "geo_group_count": 16,
+  "geo_groups": [
+    "Torso",
+    "Face",
+    "Lips",
+    "Teeth",
+    "Ears",
+    "Legs",
+    "EyeSocket",
+    "Mouth",
+    "Arms",
+    "Pupils",
+    "EyeMoisture",
+    "Fingernails",
+    "Cornea",
+    "Irises",
+    "Sclera",
+    "Toenails"
+  ],
+  "geo_first_poly": [
+    [
+      0,
+      0,
+      1594,
+      2551,
+      841,
+      1596
+    ],
+    [
+      0,
+      0,
+      1599,
+      1596,
+      841,
+      2552
+    ],
+    [
+      0,
+      0,
+      1615,
+      2553,
+      2554,
+      1613
+    ],
+    [
+      0,
+      0,
+      1611,
+      2555,
+      2556,
+      1614
+    ]
+  ],
+  "uv_sets": [
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Projection Templates/Full-Body/UV Sets/Daz 3D/Base/Base Female.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "Base Female",
+          "uvs_count": 16256,
+          "uvs_sample": [
+            [
+              1.5,
+              0.318154
+            ],
+            [
+              1.5,
+              0.112016
+            ],
+            [
+              0.499999,
+              0.005619
+            ],
+            [
+              0.499999,
+              0.867173
+            ]
+          ],
+          "polygon_vertex_indices": 2616,
+          "pvi_sample": [
+            [
+              5330,
+              2,
+              13640
+            ],
+            [
+              6739,
+              2,
+              13641
+            ],
+            [
+              6608,
+              3,
+              13642
+            ],
+            [
+              8017,
+              3,
+              13643
+            ],
+            [
+              7251,
+              4,
+              13644
+            ],
+            [
+              7252,
+              4,
+              13645
+            ]
+          ],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Projection Templates/G8 Dress Tight/UV Sets/Mada/Base/default.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "default-0xa4d6a45",
+          "uvs_count": 11240,
+          "uvs_sample": [
+            [
+              0.269111,
+              0.605986
+            ],
+            [
+              0.26913,
+              0.619629
+            ],
+            [
+              0.26915,
+              0.63336
+            ],
+            [
+              0.269168,
+              0.646261
+            ]
+          ],
+          "polygon_vertex_indices": 1523,
+          "pvi_sample": [
+            [
+              4484,
+              9,
+              10862
+            ],
+            [
+              4600,
+              9,
+              10862
+            ],
+            [
+              4487,
+              20,
+              10864
+            ],
+            [
+              4603,
+              20,
+              10864
+            ],
+            [
+              8131,
+              52,
+              11039
+            ],
+            [
+              9325,
+              52,
+              11102
+            ]
+          ],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Projection Templates/G8 Female Bodysuit Tight/UV Sets/Mada/Base/default.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "default-0xa4991b5",
+          "uvs_count": 12478,
+          "uvs_sample": [
+            [
+              0.402268,
+              0.819066
+            ],
+            [
+              0.319959,
+              0.780547
+            ],
+            [
+              0.335633,
+              0.785098
+            ],
+            [
+              0.337189,
+              0.779651
+            ]
+          ],
+          "polygon_vertex_indices": 1943,
+          "pvi_sample": [
+            [
+              10859,
+              7,
+              12369
+            ],
+            [
+              11045,
+              7,
+              12369
+            ],
+            [
+              6592,
+              25,
+              12066
+            ],
+            [
+              6594,
+              25,
+              12066
+            ],
+            [
+              6881,
+              60,
+              12091
+            ],
+            [
+              6907,
+              60,
+              12091
+            ]
+          ],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Projection Templates/Knee-Length/UV Sets/Daz 3D/Base/default.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "default",
+          "uvs_count": 7586,
+          "uvs_sample": [
+            [
+              0.013287,
+              0.4564611
+            ],
+            [
+              0.013287,
+              0.4564611
+            ],
+            [
+              0.013287,
+              0.4564611
+            ],
+            [
+              0.013287,
+              0.4564611
+            ]
+          ],
+          "polygon_vertex_indices": 755,
+          "pvi_sample": [
+            [
+              1812,
+              1100,
+              7202
+            ],
+            [
+              2756,
+              1100,
+              7202
+            ],
+            [
+              2649,
+              1101,
+              7232
+            ],
+            [
+              3593,
+              1101,
+              7309
+            ],
+            [
+              3092,
+              1116,
+              7271
+            ],
+            [
+              3372,
+              1116,
+              7271
+            ]
+          ],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Projection Templates/Short Hair/UV Sets/DAZ 3D/Base/Base Female.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "Base Female",
+          "uvs_count": 1042,
+          "uvs_sample": [
+            [
+              0.5,
+              0.867175
+            ],
+            [
+              1.92629,
+              0.809965
+            ],
+            [
+              1.88843,
+              0.718001
+            ],
+            [
+              1.89083,
+              0.731613
+            ]
+          ],
+          "polygon_vertex_indices": 205,
+          "pvi_sample": [
+            [
+              558,
+              0,
+              837
+            ],
+            [
+              723,
+              0,
+              838
+            ],
+            [
+              620,
+              1,
+              839
+            ],
+            [
+              623,
+              1,
+              840
+            ],
+            [
+              633,
+              2,
+              841
+            ],
+            [
+              633,
+              3,
+              842
+            ]
+          ],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Projection Templates/Shoulder Length Hair/UV Sets/DAZ 3D/Base/default.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "default",
+          "uvs_count": 909,
+          "uvs_sample": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "polygon_vertex_indices": 0,
+          "pvi_sample": [],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/UV Sets/DAZ 3D/Base/Base Female.dsf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "uv_set_library",
+        "scene"
+      ],
+      "entries": [
+        {
+          "id": "Base Female",
+          "uvs_count": 18332,
+          "uvs_sample": [
+            [
+              1.5,
+              0.318154
+            ],
+            [
+              1.5,
+              0.112016
+            ],
+            [
+              1.5,
+              0.736069
+            ],
+            [
+              1.87175,
+              0.988053
+            ]
+          ],
+          "polygon_vertex_indices": 3382,
+          "pvi_sample": [
+            [
+              177,
+              2,
+              17046
+            ],
+            [
+              890,
+              2,
+              17046
+            ],
+            [
+              9097,
+              3,
+              16655
+            ],
+            [
+              539,
+              3,
+              17058
+            ],
+            [
+              1252,
+              3,
+              17058
+            ],
+            [
+              8331,
+              4,
+              16618
+            ]
+          ],
+          "keys": [
+            "id",
+            "name",
+            "label",
+            "vertex_count",
+            "uvs",
+            "polygon_vertex_indices"
+          ]
+        }
+      ]
+    }
+  ],
+  "texture_total": 513,
+  "texture_paths": [
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_BoyShorts_Base_Color.jpg",
+      "size": 386228
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_BoyShorts_Height.jpg",
+      "size": 99323
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_BoyShorts_Metallic.jpg",
+      "size": 80523
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_BoyShorts_Normal_DirectX.png",
+      "size": 3653922
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_BoyShorts_Roughness.jpg",
+      "size": 512989
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Bra_Base_Color.jpg",
+      "size": 335073
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Bra_Height.jpg",
+      "size": 41810
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Bra_Metallic.jpg",
+      "size": 96687
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Bra_Normal_DirectX.png",
+      "size": 3018048
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Bra_Roughness.jpg",
+      "size": 369235
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_SportsBra_Base_Color.jpg",
+      "size": 272455
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_SportsBra_Height.jpg",
+      "size": 87922
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_SportsBra_Metallic.jpg",
+      "size": 72550
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_SportsBra_Normal_DirectX.png",
+      "size": 2242917
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_SportsBra_Roughness.jpg",
+      "size": 328517
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Tank_Base_Color.jpg",
+      "size": 374229
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Tank_Height.jpg",
+      "size": 68852
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Tank_Metallic.jpg",
+      "size": 72673
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Tank_Normal.png",
+      "size": 3196309
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Tank_Roughness.jpg",
+      "size": 482497
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Undies_Base_Color.jpg",
+      "size": 190615
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Undies_Height.jpg",
+      "size": 38355
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Undies_Metallic.jpg",
+      "size": 49160
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Undies_Normal_DirectX.png",
+      "size": 1799714
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/01_Undies_Roughness.jpg",
+      "size": 203195
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_BoyShorts_Base_Color.jpg",
+      "size": 353256
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_BoyShorts_Height.jpg",
+      "size": 34157
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_BoyShorts_Metallic.jpg",
+      "size": 80511
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_BoyShorts_Normal_DirectX.png",
+      "size": 3565397
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_BoyShorts_Roughness.jpg",
+      "size": 512966
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Bra_Base_Color.jpg",
+      "size": 250147
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Bra_Height.jpg",
+      "size": 32367
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Bra_Metallic.jpg",
+      "size": 96644
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Bra_Normal_DirectX.png",
+      "size": 2984932
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Bra_Roughness.jpg",
+      "size": 369254
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_SportsBra_Base_Color.jpg",
+      "size": 242129
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_SportsBra_Height.jpg",
+      "size": 32828
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_SportsBra_Metallic.jpg",
+      "size": 72550
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_SportsBra_Normal_DirectX.png",
+      "size": 2179069
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_SportsBra_Roughness.jpg",
+      "size": 328522
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Tank_Base_Color.jpg",
+      "size": 341329
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Tank_Height.jpg",
+      "size": 30549
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Tank_Metallic.jpg",
+      "size": 72626
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Tank_Normal.png",
+      "size": 3196309
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Tank_Roughness (1).jpg",
+      "size": 482493
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Undies_Base_Color.jpg",
+      "size": 160250
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Undies_Height.jpg",
+      "size": 38069
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Undies_Metallic.jpg",
+      "size": 49191
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Undies_Normal_DirectX.png",
+      "size": 1798476
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/02_Undies_Roughness.jpg",
+      "size": 203171
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_BoyShorts_Base_Color.jpg",
+      "size": 850857
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_BoyShorts_Height.jpg",
+      "size": 34169
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_BoyShorts_Metallic.jpg",
+      "size": 100892
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_BoyShorts_Normal_DirectX.png",
+      "size": 4093952
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_BoyShorts_Roughness.jpg",
+      "size": 646015
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Bra_Base_Color.jpg",
+      "size": 301467
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Bra_Height.jpg",
+      "size": 32367
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Bra_Metallic.jpg",
+      "size": 96676
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Bra_Normal_DirectX.png",
+      "size": 2986804
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Bra_Roughness.jpg",
+      "size": 369241
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_SportsBra_Base_Color.jpg",
+      "size": 539017
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_SportsBra_Height.jpg",
+      "size": 46141
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_SportsBra_Metallic.jpg",
+      "size": 96510
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_SportsBra_Normal_DirectX.png",
+      "size": 2455497
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_SportsBra_Roughness.jpg",
+      "size": 416472
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Tank_Base_Color.jpg",
+      "size": 874680
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Tank_Height.jpg",
+      "size": 30518
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Tank_Metallic.jpg",
+      "size": 82528
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Tank_Normal_DirectX.png",
+      "size": 3677896
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Tank_Roughness.jpg",
+      "size": 638056
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Undies_Base_Color.jpg",
+      "size": 195272
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Undies_Height.jpg",
+      "size": 39173
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Undies_Metallic.jpg",
+      "size": 49192
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Undies_Normal_DirectX.png",
+      "size": 1801652
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/03_Undies_Roughness.jpg",
+      "size": 203178
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_BoyShorts_Base_Color.jpg",
+      "size": 2155385
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_BoyShorts_Height.jpg",
+      "size": 34157
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_BoyShorts_Metallic.jpg",
+      "size": 103693
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_BoyShorts_Normal_DirectX.png",
+      "size": 4506018
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_BoyShorts_Roughness.jpg",
+      "size": 860933
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Bra_Base_Color.jpg",
+      "size": 1394407
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Bra_Height.jpg",
+      "size": 32367
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Bra_Metallic.jpg",
+      "size": 172439
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Bra_Normal.png",
+      "size": 3107670
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Bra_Roughness.jpg",
+      "size": 636559
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_SportsBra_Base_Color.jpg",
+      "size": 1292980
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_SportsBra_Height.jpg",
+      "size": 46141
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_SportsBra_Metallic.jpg",
+      "size": 94763
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_SportsBra_Normal_DirectX.png",
+      "size": 2707572
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_SportsBra_Roughness.jpg",
+      "size": 528986
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Tank_Base_Color.jpg",
+      "size": 2308347
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Tank_Height.jpg",
+      "size": 30542
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Tank_Metallic.jpg",
+      "size": 82511
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Tank_Normal_DirectX.png",
+      "size": 4151985
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Tank_Roughness.jpg",
+      "size": 845150
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Undies_Base_Color.jpg",
+      "size": 1009270
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Undies_Height.jpg",
+      "size": 39173
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Undies_Metallic.jpg",
+      "size": 89698
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Undies_Normal_DirectX.png",
+      "size": 1963968
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/04_Undies_Roughness.jpg",
+      "size": 407989
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_BoyShorts_Base_Color.jpg",
+      "size": 1346196
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_BoyShorts_Height.jpg",
+      "size": 34157
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_BoyShorts_Metallic.jpg",
+      "size": 103693
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_BoyShorts_Normal_DirectX.png",
+      "size": 4299878
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_BoyShorts_Roughness.jpg",
+      "size": 774645
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Bra_Base_Color.jpg",
+      "size": 776221
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Bra_Height.jpg",
+      "size": 32367
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Bra_Metallic.jpg",
+      "size": 75035
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Bra_Normal_DirectX.png",
+      "size": 3164796
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Bra_Roughness.jpg",
+      "size": 518937
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_SportsBra_Base_Color.jpg",
+      "size": 833394
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_SportsBra_Height.jpg",
+      "size": 46141
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_SportsBra_Metallic (1).jpg",
+      "size": 94771
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_SportsBra_Normal_DirectX.png",
+      "size": 2631421
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_SportsBra_Roughness.jpg",
+      "size": 479802
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Tank_Base_Color.jpg",
+      "size": 1410758
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Tank_Height.jpg",
+      "size": 30518
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Tank_Metallic.jpg",
+      "size": 82511
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Tank_Normal_DirectX.png",
+      "size": 4017841
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Tank_Roughness.jpg",
+      "size": 754358
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Undies_Base_Color.jpg",
+      "size": 659197
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Undies_Height.jpg",
+      "size": 39173
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Undies_Metallic.jpg",
+      "size": 89707
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Undies_Normal_DirectX.png",
+      "size": 1905961
+    },
+    {
+      "path": "Content/Runtime/Textures/ABen/BasicWear8/05_Undies_Roughness.jpg",
+      "size": 369746
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseArmsMapB_1004.jpg",
+      "size": 945093
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseArmsMapD_1004.jpg",
+      "size": 804541
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseArmsMapS_1004.jpg",
+      "size": 3306598
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseArmsMapSSS_1004.jpg",
+      "size": 747827
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseEyelashes_1006.jpg",
+      "size": 546882
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseEyes01_1007.jpg",
+      "size": 266174
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseEyesB_1007.jpg",
+      "size": 251292
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseEyesTr01_1007.jpg",
+      "size": 68946
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseEyesTr_1007.jpg",
+      "size": 126469
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseFaceMapB_1001.jpg",
+      "size": 971306
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseFaceMapD_1001.jpg",
+      "size": 905988
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseFaceMapS_1001.jpg",
+      "size": 3605713
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseFaceMapSSS_1001.jpg",
+      "size": 865128
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseLegsMapB_1003.jpg",
+      "size": 966362
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseLegsMapD_1003.jpg",
+      "size": 773721
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseLegsMapS_1003.jpg",
+      "size": 2610657
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseLegsMapSSS_1003.jpg",
+      "size": 715119
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseMouthMapB_1005.jpg",
+      "size": 285811
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseMouthMapD_1005.jpg",
+      "size": 236285
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseTorsoMapB_1002.jpg",
+      "size": 1417971
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseTorsoMapD_1002.jpg",
+      "size": 1202381
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseTorsoMapS_1002.jpg",
+      "size": 3607283
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseTorsoMapSSS_1002.jpg",
+      "size": 1141308
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1EyeIrisDepthNormal_1007.tif",
+      "size": 51072
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseBodyMapB_1003.jpg",
+      "size": 1269706
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseBodyMapD_1003.jpg",
+      "size": 1133798
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseBodyMapS_1003.jpg",
+      "size": 2840882
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseBodyMapSSS_1003.jpg",
+      "size": 1040051
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseEyes01_1007.jpg",
+      "size": 295690
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseEyesB_1007.jpg",
+      "size": 224753
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseFaceMapB_1001.jpg",
+      "size": 1557405
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseFaceMapD_1001.jpg",
+      "size": 1586259
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseFaceMapS_1001.jpg",
+      "size": 5005508
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseFaceMapSSS_1001.jpg",
+      "size": 1406038
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseHeadMapB_1002.jpg",
+      "size": 1021121
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseHeadMapD_1002.jpg",
+      "size": 993597
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseHeadMapS_1002.jpg",
+      "size": 2271758
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseHeadMapSSS_1002.jpg",
+      "size": 900555
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseMouthMapB_1006.jpg",
+      "size": 518008
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseMouthMapD_1006.jpg",
+      "size": 555383
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FEyelashesNM.jpg",
+      "size": 1043081
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FEyelashesO.jpg",
+      "size": 576258
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1Mouth_NM_1006.tif",
+      "size": 24294712
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1TearOpacity.jpg",
+      "size": 122520
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_ArmsB_1004.jpg",
+      "size": 3313185
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_ArmsD_1004.jpg",
+      "size": 3054624
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_ArmsS_1004.jpg",
+      "size": 7531678
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_ArmsSSS_1004.jpg",
+      "size": 2693605
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_BodyB_1003.jpg",
+      "size": 945916
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_BodyD_1003.jpg",
+      "size": 733855
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_BodyS_1003.jpg",
+      "size": 2084819
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_BodySSS_1003.jpg",
+      "size": 826407
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_CorneaMapTR2_1007.jpg",
+      "size": 74378
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_Eyes01D_1007.jpg",
+      "size": 141495
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_EyesB_1007.jpg",
+      "size": 430710
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_FaceB_1001.jpg",
+      "size": 1470578
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_FaceD_1001.jpg",
+      "size": 1195489
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_FaceS_1001.jpg",
+      "size": 3697091
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_FaceSSS_1001.jpg",
+      "size": 1218768
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_HeadB_1002.jpg",
+      "size": 634322
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_HeadD_1002.jpg",
+      "size": 530731
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_HeadS_1002.jpg",
+      "size": 1581344
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_HeadSSS_1002.jpg",
+      "size": 550603
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_LegsB_1003.jpg",
+      "size": 2881366
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_LegsD_1003.jpg",
+      "size": 2431016
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_LegsS_1003.jpg",
+      "size": 6344216
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/A/G8_1FBaseA_LegsSSS_1003.jpg",
+      "size": 2403782
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_ArmsB_1004.jpg",
+      "size": 2828975
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_ArmsD_1004.jpg",
+      "size": 1977441
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_ArmsS_1004.jpg",
+      "size": 5766327
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_ArmsSSS_1004.jpg",
+      "size": 1854934
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_BodyB_1003.jpg",
+      "size": 1065274
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_BodyD_1003.jpg",
+      "size": 743899
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_BodyS_1003.jpg",
+      "size": 1728015
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_BodySSS_1003.jpg",
+      "size": 805422
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_Cornea2_1007.jpg",
+      "size": 74595
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_Eyes01B_1007.jpg",
+      "size": 492734
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_Eyes01D_1007.jpg",
+      "size": 137004
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_FaceB_1001.jpg",
+      "size": 1575015
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_FaceD_1001.jpg",
+      "size": 989550
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_FaceS_1001.jpg",
+      "size": 3059615
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_FaceSSS_1001.jpg",
+      "size": 1072717
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_HeadB_1002.jpg",
+      "size": 683090
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_HeadD_1002.jpg",
+      "size": 502764
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_HeadS_1002.jpg",
+      "size": 1199848
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_HeadSSS_1002.jpg",
+      "size": 525892
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_LegsB_1003.jpg",
+      "size": 1121618
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_LegsD_1003.jpg",
+      "size": 804454
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_LegsS_1003.jpg",
+      "size": 2173356
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/B/G8_1FBaseB_LegsSSS_1003.jpg",
+      "size": 914822
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_ArmsB_1004.jpg",
+      "size": 2907593
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_ArmsD_1004.jpg",
+      "size": 1657036
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_ArmsS_1004.jpg",
+      "size": 6905561
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_ArmsSSS_1004.jpg",
+      "size": 1237790
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_BodyB_1003.jpg",
+      "size": 975196
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_BodyD_1003.jpg",
+      "size": 561769
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_BodyS_1003.jpg",
+      "size": 1848818
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_BodySSS_1003.jpg",
+      "size": 563741
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_Cornea2_1007.jpg",
+      "size": 74595
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_Eyes01D_1007.jpg",
+      "size": 134348
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_EyesB_1007.jpg",
+      "size": 773355
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_FaceB_1001.jpg",
+      "size": 1725690
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_FaceD_1001.jpg",
+      "size": 904142
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_FaceS_1001.jpg",
+      "size": 3850062
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_FaceSSS_1001.jpg",
+      "size": 747054
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_HeadB_1002.jpg",
+      "size": 764227
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_HeadD_1002.jpg",
+      "size": 479228
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_HeadS_1002.jpg",
+      "size": 1721872
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_HeadSSS_1002.jpg",
+      "size": 440876
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_LegsB_1003.jpg",
+      "size": 2734739
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_LegsD_1003.jpg",
+      "size": 1614013
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_LegsS_1003.jpg",
+      "size": 6241910
+    },
+    {
+      "path": "Content/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/C/G8_1FBaseC_LegsSSS_1003.jpg",
+      "size": 1304107
+    },
+    {
+      "path": "Content/Runtime/Textures/SWAM_Art/ToulouseHR/BlackTR.jpg",
+      "size": 1134
+    },
+    {
+      "path": "Content/Runtime/Textures/SWAM_Art/ToulouseHR/SW_Toulouse_01.jpg",
+      "size": 628928
+    }
+  ],
+  "material_presets": [
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT All Maps.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 4,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "Cornea",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "EyeMoisture-1",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        }
+      ],
+      "scene_materials": 18,
+      "scene_material_example": "[{'id': 'Torso', 'url': '/data/Age%20of%20Armour/Subsurface%20Shaders/AoA_Subsurface/AoA_Subsurface.dsf#AoA_Subsurface', 'geometry': '#geometry', 'groups': ['Torso'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color'}, 'group': '/Diffuse'}, 'transparency': {'channel': {'id': 'transparency', 'type': 'float', 'name': 'Opacity Strength', 'default_image_gamma': 0}, 'group': '/Opacity'}, 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/daz_brick'}, {'type': 'studio_material_channels', 'channels': [{'channel': {'id': 'Tags', 'type': 'string', 'label': 'Tags', 'value': ''}, 'group': '/General'}, {'channel': {'id': 'Displacement Strength', 'type': 'float', 'default_image_gamma': 0}}, {'channel': {'id': 'Bump Strength', 'type': 'float', 'default_image_gamma': 0}}, {'channel': "
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female'}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female'}]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Skin SSS 25.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Skin SSS 50.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Skin SSS 75.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Base MAT All Maps.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 18,
+      "material_sample": [
+        {
+          "id": "Torso",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 18,
+      "scene_material_example": "[{'id': 'Torso-1', 'url': '#Torso', 'geometry': '#geometry', 'groups': ['Torso'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Face-1', 'url': '#Face', 'geometry': '#geometry', 'groups': ['Face'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Lips-1', 'url': '#Lips', 'geometry': '#geometry', 'groups': ['Lips'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Teeth-1', 'url': '#Teeth', 'geometry': '#geometry', 'groups': ['Teeth'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Set"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Base MAT Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Base MAT Translucency High.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Base MAT Translucency Medium.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Base MAT All Maps A.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 17,
+      "material_sample": [
+        {
+          "id": "Body",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 17,
+      "scene_material_example": "[{'url': '#Body', 'groups': ['Body'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Face', 'groups': ['Face'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Lips', 'groups': ['Lips'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Teeth', 'groups': ['Teeth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Ears', 'groups': ['Ears'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Legs', 'groups': ['Legs'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#EyeSocket', 'groups': ['EyeSocket'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Mouth', 'groups': ['Mouth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Base MAT All Maps B.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 17,
+      "material_sample": [
+        {
+          "id": "Body",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 17,
+      "scene_material_example": "[{'url': '#Body', 'groups': ['Body'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Face', 'groups': ['Face'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Lips', 'groups': ['Lips'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Teeth', 'groups': ['Teeth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Ears', 'groups': ['Ears'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Legs', 'groups': ['Legs'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#EyeSocket', 'groups': ['EyeSocket'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Mouth', 'groups': ['Mouth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Base MAT All Maps C.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 17,
+      "material_sample": [
+        {
+          "id": "Body",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 17,
+      "scene_material_example": "[{'url': '#Body', 'groups': ['Body'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Face', 'groups': ['Face'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Lips', 'groups': ['Lips'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Teeth', 'groups': ['Teeth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Ears', 'groups': ['Ears'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Legs', 'groups': ['Legs'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#EyeSocket', 'groups': ['EyeSocket'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Mouth', 'groups': ['Mouth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Base MAT All Maps D.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 17,
+      "material_sample": [
+        {
+          "id": "Body",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 17,
+      "scene_material_example": "[{'url': '#Body', 'groups': ['Body'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Face', 'groups': ['Face'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Lips', 'groups': ['Lips'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Teeth', 'groups': ['Teeth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Ears', 'groups': ['Ears'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Legs', 'groups': ['Legs'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#EyeSocket', 'groups': ['EyeSocket'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url': '#Mouth', 'groups': ['Mouth'], 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'url"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Eyelashes Base MAT.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 1,
+      "material_sample": [
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 1,
+      "scene_material_example": "[{'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#EyelashesCollapsed', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1%20Eyelashes/UV%20Sets/DAZ%203D/Base/default.dsf#default', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Mouth Normal Maps Off.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Mouth Normal Maps On.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Genesis 8.1 Female Tear Base MAT.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 1,
+      "material_sample": [
+        {
+          "id": "Tear",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 1,
+      "scene_material_example": "[{'id': 'Tear-1', 'url': '#Tear', 'geometry': '#bs_TearProjectionShape', 'groups': ['Tear'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1%20Tear/UV%20Sets/DAZ%203D/Base/default.dsf#default', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female/Tools/Presets/Genesis 8 Female Simple MAT.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 18,
+      "material_sample": [
+        {
+          "id": "Torso",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 18,
+      "scene_material_example": "[{'id': 'Torso-1', 'url': '#Torso', 'geometry': '#geometry', 'groups': ['Torso'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Face-1', 'url': '#Face', 'geometry': '#geometry', 'groups': ['Face'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Lips-1', 'url': '#Lips', 'geometry': '#geometry', 'groups': ['Lips'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Teeth-1', 'url': '#Teeth', 'geometry': '#geometry', 'groups': ['Teeth'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Set"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female 8_1/Tools/Presets/Genesis 8.1 Female Simple MAT.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 18,
+      "material_sample": [
+        {
+          "id": "Torso",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 18,
+      "scene_material_example": "[{'id': 'Torso-1', 'url': '#Torso', 'geometry': '#geometry', 'groups': ['Torso'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Face-1', 'url': '#Face', 'geometry': '#geometry', 'groups': ['Face'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Lips-1', 'url': '#Lips', 'geometry': '#geometry', 'groups': ['Lips'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Teeth-1', 'url': '#Teeth', 'geometry': '#geometry', 'groups': ['Teeth'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Set"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female 8_1 Eyelashes/Tools/Script Loads/Genesis 8.1 Female Eyelashes Base MAT.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 1,
+      "material_sample": [
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 1,
+      "scene_material_example": "[{'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#EyelashesCollapsed', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1%20Eyelashes/UV%20Sets/DAZ%203D/Base/default.dsf#default', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female 8_1 Eyelashes/Tools/Script Loads/Genesis 8.1 Female Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 1,
+      "material_sample": [
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.4784314, 0.4784314, 0.4784314], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'map"
+        }
+      ],
+      "scene_materials": 1,
+      "scene_material_example": "[{'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#EyelashesCollapsed', 'groups': ['Eyelashes'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.4784314, 0.4784314, 0.4784314], 'image': None}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1%20Eyelashes/UV%20Sets/DAZ%203D/Base/default.dsf#default', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female 8_1 Tear/Tools/Script Loads/Genesis 8.1 Female Tear Base MAT.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 1,
+      "material_sample": [
+        {
+          "id": "Tear",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 1,
+      "scene_material_example": "[{'id': 'Tear-1', 'url': '#Tear', 'geometry': '#bs_TearProjectionShape', 'groups': ['Tear'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1%20Tear/UV%20Sets/DAZ%203D/Base/default.dsf#default', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female Eyelashes/Tools/Script Loads/Base MAT Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    },
+    {
+      "path": "Content/data/DAZ 3D/Genesis 8/Female Eyelashes/Tools/Script Loads/Genesis 8 Female Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.2705882, 0.2705882, 0.2705882], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'map"
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.2705882, 0.2705882, 0.2705882], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'map"
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.2705882, 0.2705882, 0.2705882], 'image': None}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.2705882, 0.2705882, 0.2705882], 'image': None}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', "
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Genesis 8 Basic Female.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 16,
+      "material_sample": [
+        {
+          "id": "Torso",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        }
+      ],
+      "scene_materials": 16,
+      "scene_material_example": "[{'id': 'Torso-1', 'url': '#Torso', 'geometry': '#geometry', 'groups': ['Torso'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'image_file': '/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseTorsoMapD_1002.jpg'}}, 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}, {'type': 'studio_material_channels', 'channels': [{'channel': {'id': 'Translucency Color', 'type': 'float_color', 'current_value': [0.5764706, 0.1921569, 0.1333333], 'image_file': '/Runtime/Textures/DAZ/Characters/Genesis8/FemaleBase/G8FBaseTorsoMapSSS_1002.jpg'}}, {'channel': {'id': 'Glossy Layered Weight', 'type': 'float', 'current_value': 1, 'image_file': '/Runtime/Textures/DAZ/C"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Genesis 8.1 Basic Female.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 17,
+      "material_sample": [
+        {
+          "id": "Body",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        }
+      ],
+      "scene_materials": 17,
+      "scene_material_example": "[{'id': 'Body-1', 'url': '#Body', 'geometry': '#Genesis81FemaleGeom', 'groups': ['Body'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'image_file': '/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseBodyMapD_1003.jpg'}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1/UV%20Sets/Daz%203D/Base/Base%208.1%20Female.dsf#Base%208.1%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}, {'type': 'studio_material_channels', 'channels': [{'channel': {'id': 'Translucency Color', 'type': 'float_color', 'current_value': [0.5764706, 0.1921569, 0.1333333], 'image_file': '/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FBaseBodyMapSSS_1003.jpg'}}, {'channel': {'id': 'Glossy Layered Weight', 'type': 'float', 'current_value': 1, 'image"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Anatomy/Genesis 8 Female Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0, 0, 0], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': "
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [1, 1, 1], 'image': None}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0, 0, 0], 'image': None}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', "
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Anatomy/Genesis 8.1 Female Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 1,
+      "material_sample": [
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.08235295, 0.07058824, 0.0627451], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'm"
+        }
+      ],
+      "scene_materials": 1,
+      "scene_material_example": "[{'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#EyelashesCollapsed', 'groups': ['Eyelashes'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'current_value': [0.08235295, 0.07058824, 0.0627451], 'image': None}}, 'uv_set': '/data/Daz%203D/Genesis%208/Female%208_1%20Eyelashes/UV%20Sets/DAZ%203D/Base/default.dsf#default', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}, {'type': 'studio_material_channels', 'channels': [{'channel': {'id': 'Normal Map', 'type': 'float', 'current_value': 1, 'image_file': '/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FEyelashesNM.jpg'}}, {'channel': {'id': 'Cutout Opacity', 'type': 'float', 'current_value': 1, 'image_file': '/Runtime/Textures/DAZ/Characters/Genesis8_1/FemaleBase/G8_1FEyelashesO.jpg'}}]}]}]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT All Maps.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 4,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "Cornea",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "EyeMoisture-1",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        }
+      ],
+      "scene_materials": 18,
+      "scene_material_example": "[{'id': 'Torso', 'url': '/data/Age%20of%20Armour/Subsurface%20Shaders/AoA_Subsurface/AoA_Subsurface.dsf#AoA_Subsurface', 'geometry': '#geometry', 'groups': ['Torso'], 'diffuse': {'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color'}, 'group': '/Diffuse'}, 'transparency': {'channel': {'id': 'transparency', 'type': 'float', 'name': 'Opacity Strength', 'default_image_gamma': 0}, 'group': '/Opacity'}, 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/daz_brick'}, {'type': 'studio_material_channels', 'channels': [{'channel': {'id': 'Tags', 'type': 'string', 'label': 'Tags', 'value': ''}, 'group': '/General'}, {'channel': {'id': 'Displacement Strength', 'type': 'float', 'default_image_gamma': 0}}, {'channel': {'id': 'Bump Strength', 'type': 'float', 'default_image_gamma': 0}}, {'channel': "
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "type",
+            "diffuse",
+            "diffuse_strength",
+            "specular",
+            "specular_strength",
+            "glossiness",
+            "ambient",
+            "ambient_strength",
+            "reflection",
+            "reflection_strength",
+            "refraction",
+            "refraction_strength",
+            "ior",
+            "bump",
+            "bump_min",
+            "bump_max",
+            "displacement",
+            "displacement_min",
+            "displacement_max",
+            "transparency",
+            "normal",
+            "u_offset",
+            "u_scale",
+            "v_offset",
+            "v_scale",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'color', 'name': 'Diffuse Color', 'label': 'Diffuse Color', 'value': [1, 1, 1], 'min': 0, 'max': 1, 'clamped': True, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Diffuse'}"
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female'}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female'}]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Skin SSS 25.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Skin SSS 50.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/3Delight/Base MAT Skin SSS 75.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "scene"
+      ],
+      "material_count": 0,
+      "material_sample": [],
+      "scene_materials": 0,
+      "scene_material_example": "[]"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Base MAT All Maps.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 18,
+      "material_sample": [
+        {
+          "id": "Torso",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Face",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Lips",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Teeth",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 18,
+      "scene_material_example": "[{'id': 'Torso-1', 'url': '#Torso', 'geometry': '#geometry', 'groups': ['Torso'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Face-1', 'url': '#Face', 'geometry': '#geometry', 'groups': ['Face'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Lips-1', 'url': '#Lips', 'geometry': '#geometry', 'groups': ['Lips'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Sets/DAZ%203D/Base/Base%20Female.dsf#Base%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Teeth-1', 'url': '#Teeth', 'geometry': '#geometry', 'groups': ['Teeth'], 'uv_set': '/data/DAZ%203D/Genesis%208/Female/UV%20Set"
+    },
+    {
+      "path": "Content/People/Genesis 8 Female/Materials/Base Materials/Iray/Base MAT Eyelashes.duf",
+      "keys": [
+        "file_version",
+        "asset_info",
+        "image_library",
+        "material_library",
+        "scene"
+      ],
+      "material_count": 2,
+      "material_sample": [
+        {
+          "id": "EyeMoisture",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        },
+        {
+          "id": "Eyelashes",
+          "url": null,
+          "channels": [
+            "id",
+            "diffuse",
+            "extra"
+          ],
+          "diffuse": "{'channel': {'id': 'diffuse', 'type': 'float_color', 'name': 'Diffuse Color', 'label': 'Base Color', 'value': [0.7529412, 0.7529412, 0.7529412], 'min': 0, 'max': 1, 'clamped': True, 'step_size': 1, 'default_image_gamma': 0, 'mappable': True}, 'group': '/Base/Diffuse/Reflection', "
+        }
+      ],
+      "scene_materials": 2,
+      "scene_material_example": "[{'id': 'EyeMoisture-1', 'url': '#EyeMoisture', 'geometry': '#Lashes', 'groups': ['EyeMoisture'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}, {'id': 'Eyelashes-1', 'url': '#Eyelashes', 'geometry': '#Lashes', 'groups': ['Eyelashes'], 'uv_set': '/data/Daz%203D/Genesis%208/Female%20Eyelashes/UV%20Sets/DAZ%203D/Base/Basic%20Female.dsf#Basic%20Female', 'extra': [{'type': 'studio/material/uber_iray', 'version': '1.1.0.0'}]}]"
+    }
+  ]
+}
