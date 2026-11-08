@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-08T23:10:10.485042+00:00",
+  "checked_utc": "2026-11-08T23:12:00.802731+00:00",
   "source_release": "Gen8",
   "source_asset": "IM00042071-01_Genesis8FemaleStarterEssentials.zip",
   "verified_sha256": "894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408",
@@ -3796,5 +3796,4256 @@
     "Content",
     "Manifest.dsx",
     "Supplement.dsx"
+  ],
+  "native_mesh_analysis": {
+    "regions_cm": {
+      "overall": {
+        "x": [
+          -63.084,
+          63.084
+        ],
+        "y": [
+          0.735,
+          180.03
+        ],
+        "z": [
+          -12.476,
+          13.542
+        ]
+      },
+      "y_75_105": {
+        "count": 3684,
+        "x": [
+          -63.08,
+          63.08
+        ],
+        "z": [
+          -12.48,
+          11.75
+        ]
+      },
+      "y_105_120": {
+        "count": 1238,
+        "x": [
+          -56.76,
+          56.76
+        ],
+        "z": [
+          -8.69,
+          11.99
+        ]
+      },
+      "y_120_135": {
+        "count": 1227,
+        "x": [
+          -43.29,
+          43.29
+        ],
+        "z": [
+          -11.44,
+          13.54
+        ]
+      },
+      "y_135_145": {
+        "count": 729,
+        "x": [
+          -28.35,
+          28.35
+        ],
+        "z": [
+          -12.42,
+          12.83
+        ]
+      },
+      "y_145_155": {
+        "count": 451,
+        "x": [
+          -21.43,
+          21.43
+        ],
+        "z": [
+          -11.75,
+          4.85
+        ]
+      },
+      "y_155_165": {
+        "count": 3240,
+        "x": [
+          -8.14,
+          8.14
+        ],
+        "z": [
+          -8.54,
+          11.43
+        ]
+      },
+      "y_165_175": {
+        "count": 2253,
+        "x": [
+          -9.14,
+          9.14
+        ],
+        "z": [
+          -11.27,
+          11.33
+        ]
+      },
+      "y_175_185": {
+        "count": 154,
+        "x": [
+          -7.24,
+          7.24
+        ],
+        "z": [
+          -9.45,
+          8.5
+        ]
+      }
+    },
+    "vertex_example": [
+      [
+        0,
+        111.993,
+        11.0073
+      ],
+      [
+        0,
+        89.4124,
+        6.35777
+      ],
+      [
+        0,
+        156.582,
+        3.03147
+      ]
+    ],
+    "polylist_example": [
+      [
+        0,
+        0,
+        1594,
+        2551,
+        841,
+        1596
+      ],
+      [
+        0,
+        0,
+        1599,
+        1596,
+        841,
+        2552
+      ],
+      [
+        0,
+        0,
+        1615,
+        2553,
+        2554,
+        1613
+      ]
+    ],
+    "skin_top_keys": [
+      "node",
+      "geometry",
+      "vertex_count",
+      "joints",
+      "selection_map"
+    ],
+    "skin_content_shapes": {
+      "node": "#Genesis8Female",
+      "geometry": "#geometry",
+      "vertex_count": 16556,
+      "joints": 170,
+      "selection_map": 1
+    },
+    "skin_first_joint": [
+      {
+        "id": "lIndex3",
+        "node": "#lIndex3",
+        "node_weights": {
+          "count": 152,
+          "values": [
+            [
+              1016,
+              0.5418784
+            ],
+            [
+              1017,
+              0.5181506
+            ],
+            [
+              1018,
+              0.4904402
+            ],
+            [
+              1021,
+              0.2113527
+            ],
+            [
+              1022,
+              0.2225681
+            ],
+            [
+              1023,
+              0.2030365
+            ],
+            [
+              1026,
+              0.5506371
+            ],
+            [
+              1027,
+              0.5444877
+            ],
+            [
+              1030,
+              0.1875334
+            ],
+            [
+              1031,
+              0.1928283
+            ],
+            [
+              1053,
+              0.5506523
+            ],
+            [
+              1054,
+              0.4995041
+            ],
+            [
+              1055,
+              0.4710765
+            ],
+            [
+              1058,
+              0.1607385
+            ],
+            [
+              1059,
+              0.1532311
+            ],
+            [
+              1060,
+              0.1903868
+            ],
+            [
+              1063,
+              0.5517357
+            ],
+            [
+              1064,
+              0.5501793
+            ],
+            [
+              1067,
+              0.1830014
+            ],
+            [
+              1068,
+              0.1758297
+            ],
+            [
+              4987,
+              0.9750973
+            ],
+            [
+              4988,
+              0.9946288
+            ],
+            [
+              4989,
+              1
+            ],
+            [
+              4990,
+              0.9768673
+            ],
+            [
+              4991,
+              0.9970245
+            ],
+            [
+              4992,
+              1
+            ],
+            [
+              4993,
+              1
+            ],
+            [
+              5018,
+              1
+            ],
+            [
+              5055,
+              0.9970397
+            ],
+            [
+              5056,
+              1
+            ],
+            [
+              5057,
+              1
+            ],
+            [
+              5058,
+              0.9997559
+            ],
+            [
+              5059,
+              0.9974365
+            ],
+            [
+              5060,
+              1
+            ],
+            [
+              5061,
+              1
+            ],
+            [
+              5062,
+              1
+            ],
+            [
+              5063,
+              1
+            ],
+            [
+              5064,
+              1
+            ],
+            [
+              5077,
+              1
+            ],
+            [
+              5078,
+              1
+            ],
+            [
+              5079,
+              1
+            ],
+            [
+              5080,
+              1
+            ],
+            [
+              5081,
+              1
+            ],
+            [
+              5082,
+              1
+            ],
+            [
+              5083,
+              1
+            ],
+            [
+              5084,
+              0.9956817
+            ],
+            [
+              5085,
+              0.9956207
+            ],
+            [
+              5086,
+              1
+            ],
+            [
+              5087,
+              0.9993286
+            ],
+            [
+              5088,
+              1
+            ],
+            [
+              5149,
+              0.9547112
+            ],
+            [
+              5150,
+              0.9527733
+            ],
+            [
+              5151,
+              0.9214771
+            ],
+            [
+              5152,
+              0.8836652
+            ],
+            [
+              5153,
+              0.8535745
+            ],
+            [
+              5154,
+              0.8251011
+            ],
+            [
+              5155,
+              0.8191806
+            ],
+            [
+              5156,
+              0.8688639
+            ],
+            [
+              5157,
+              0.911284
+            ],
+            [
+              5158,
+              0.9563897
+            ],
+            [
+              14252,
+              1
+            ],
+            [
+              14253,
+              1
+            ],
+            [
+              14254,
+              1
+            ],
+            [
+              14255,
+              1
+            ],
+            [
+              14256,
+              1
+            ],
+            [
+              14257,
+              1
+            ],
+            [
+              14258,
+              1
+            ],
+            [
+              14259,
+              1
+            ],
+            [
+              14260,
+              1
+            ],
+            [
+              14261,
+              1
+            ],
+            [
+              14262,
+              1
+            ],
+            [
+              14263,
+              1
+            ],
+            [
+              14264,
+              1
+            ],
+            [
+              14265,
+              1
+            ],
+            [
+              14266,
+              1
+            ],
+            [
+              14267,
+              1
+            ],
+            [
+              14268,
+              1
+            ],
+            [
+              14269,
+              1
+            ],
+            [
+              14270,
+              1
+            ],
+            [
+              14271,
+              1
+            ],
+            [
+              14272,
+              1
+            ],
+            [
+              14273,
+              1
+            ],
+            [
+              14274,
+              1
+            ],
+            [
+              14275,
+              1
+            ],
+            [
+              14276,
+              1
+            ],
+            [
+              14277,
+              1
+            ],
+            [
+              14278,
+              1
+            ],
+            [
+              14279,
+              1
+            ],
+            [
+              14280,
+              1
+            ],
+            [
+              14281,
+              1
+            ],
+            [
+              14282,
+              1
+            ],
+            [
+              14283,
+              1
+            ],
+            [
+              14284,
+              1
+            ],
+            [
+              14285,
+              1
+            ],
+            [
+              14286,
+              1
+            ],
+            [
+              14287,
+              1
+            ],
+            [
+              14288,
+              1
+            ],
+            [
+              14289,
+              1
+            ],
+            [
+              14290,
+              1
+            ],
+            [
+              14291,
+              1
+            ],
+            [
+              14292,
+              1
+            ],
+            [
+              14293,
+              1
+            ],
+            [
+              14294,
+              1
+            ],
+            [
+              14295,
+              1
+            ],
+            [
+              14296,
+              1
+            ],
+            [
+              14297,
+              1
+            ],
+            [
+              14298,
+              1
+            ],
+            [
+              14299,
+              1
+            ],
+            [
+              14300,
+              1
+            ],
+            [
+              14301,
+              1
+            ],
+            [
+              14302,
+              1
+            ],
+            [
+              14303,
+              1
+            ],
+            [
+              14304,
+              1
+            ],
+            [
+              14305,
+              1
+            ],
+            [
+              14306,
+              1
+            ],
+            [
+              14307,
+              1
+            ],
+            [
+              14308,
+              1
+            ],
+            [
+              14309,
+              1
+            ],
+            [
+              14310,
+              1
+            ],
+            [
+              14311,
+              1
+            ],
+            [
+              14312,
+              1
+            ],
+            [
+              14313,
+              1
+            ],
+            [
+              14314,
+              1
+            ],
+            [
+              14315,
+              1
+            ],
+            [
+              14316,
+              1
+            ],
+            [
+              14317,
+              1
+            ],
+            [
+              14318,
+              1
+            ],
+            [
+              14319,
+              1
+            ],
+            [
+              14320,
+              1
+            ],
+            [
+              14321,
+              1
+            ],
+            [
+              14322,
+              1
+            ],
+            [
+              14323,
+              1
+            ],
+            [
+              14324,
+              1
+            ],
+            [
+              14325,
+              1
+            ],
+            [
+              14326,
+              1
+            ],
+            [
+              14327,
+              1
+            ],
+            [
+              14328,
+              1
+            ],
+            [
+              14329,
+              1
+            ],
+            [
+              14330,
+              1
+            ],
+            [
+              14331,
+              1
+            ],
+            [
+              14332,
+              1
+            ],
+            [
+              14333,
+              1
+            ],
+            [
+              14334,
+              1
+            ],
+            [
+              14335,
+              1
+            ],
+            [
+              14336,
+              1
+            ],
+            [
+              14337,
+              1
+            ],
+            [
+              14338,
+              1
+            ],
+            [
+              14339,
+              1
+            ],
+            [
+              14340,
+              1
+            ],
+            [
+              14341,
+              1
+            ],
+            [
+              14342,
+              1
+            ],
+            [
+              14343,
+              1
+            ]
+          ]
+        }
+      }
+    ],
+    "notable_bones": [
+      {
+        "id": "hip",
+        "name": "hip",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 105.1781,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 1.824816,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 88.82034,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 0.02407765,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#Genesis8Female"
+      },
+      {
+        "id": "pelvis",
+        "name": "pelvis",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 107.0423,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 1.873485,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 88.0048,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 1.555934,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#hip"
+      },
+      {
+        "id": "chest",
+        "name": "chestLower",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 123,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 1.138297,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 143.7313,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 1.202407,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#abdomen2"
+      },
+      {
+        "id": "chest_2",
+        "name": "chestUpper",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 136.0765,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -2.479732,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 149.5166,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -2.438965,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#chest"
+      },
+      {
+        "id": "lForeArm",
+        "name": "lForearmBend",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 32.85266,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 126.2099,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -4.923763,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 41.25117,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 118.0638,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -1.4356,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#lShldrTwist"
+      },
+      {
+        "id": "lWrist",
+        "name": "lForearmTwist",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 41.20532,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 118.1169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -1.487801,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 51.15399,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 108.4553,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 2.49912,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#lForeArm"
+      },
+      {
+        "id": "rForeArm",
+        "name": "rForearmBend",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -32.85266,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 126.2099,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -4.923763,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -41.25117,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 118.0638,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -1.4356,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#rShldrTwist"
+      },
+      {
+        "id": "rWrist",
+        "name": "rForearmTwist",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -41.20532,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 118.1169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -1.487801,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -51.15399,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 108.4553,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 2.49912,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#rForeArm"
+      },
+      {
+        "id": "neck",
+        "name": "neckLower",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 154.33,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -3.98,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 157.69,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -2.93,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#chest_2"
+      },
+      {
+        "id": "neck_2",
+        "name": "neckUpper",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 157.61,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -2,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 162.59,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -1.53,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#neck"
+      },
+      {
+        "id": "head",
+        "name": "head",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 162.5502,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -1.840575,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 165.8927,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -1.77677,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#neck_2"
+      },
+      {
+        "id": "upperJaw",
+        "name": "upperTeeth",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 162.6658,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 5.914668,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 162.6625,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 6.998552,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "lowerJaw",
+        "name": "lowerJaw",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 164.1132,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 0.09420407,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 160.9067,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.457417,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "lowerFaceRig",
+        "name": "lowerFaceRig",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 164.1132,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 0.09420407,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 161.0237,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.171402,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#lowerJaw"
+      },
+      {
+        "id": "BelowJaw",
+        "name": "BelowJaw",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 157.1052,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 4.735023,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 157.0961,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 5.929609,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#lowerFaceRig"
+      },
+      {
+        "id": "lJawClench",
+        "name": "lJawClench",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 6.070787,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 161.7958,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 0.7882266,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 6.049245,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 161.7779,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 1.978136,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#lowerFaceRig"
+      },
+      {
+        "id": "rJawClench",
+        "name": "rJawClench",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -6.070787,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 161.7958,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 0.7882266,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -6.049245,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 161.7779,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 1.978136,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#lowerFaceRig"
+      },
+      {
+        "id": "upperFaceRig",
+        "name": "upperFaceRig",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 162.5502,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -1.840575,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 165.8927,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -1.77677,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "MidNoseBridge",
+        "name": "MidNoseBridge",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.34,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 9,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.3436,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 9.913671,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidInner",
+        "name": "lEyelidInner",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.265177,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.229174,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 1.802441,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.889934,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidUpperInner",
+        "name": "lEyelidUpperInner",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.260104,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.635,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.243627,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.216003,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 169.0578,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 8.074774,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidTop",
+        "name": "lEyelidUpper",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.635,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.243627,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 169.0435,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 8.074774,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidUpperOuter",
+        "name": "lEyelidUpperOuter",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.319767,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.635,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.243627,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.367531,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 169.0494,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 8.074774,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidOuter",
+        "name": "lEyelidOuter",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.31101,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.23,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 4.778837,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidLowerOuter",
+        "name": "lEyelidLowerOuter",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.318757,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.601,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.242318,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.406563,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 167.9549,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.964937,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidLower",
+        "name": "lEyelidLower",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.601,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.242318,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 167.9414,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.996017,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEyelidLower_2",
+        "name": "lEyelidLowerInner",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.260896,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.601,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.242318,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.179546,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 167.9491,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.996017,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidInner",
+        "name": "rEyelidInner",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.265177,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.229174,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -1.802441,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.889934,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidUpperInner",
+        "name": "rEyelidUpperInner",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.260104,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.635,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.243627,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.216003,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 169.0578,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 8.074774,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidUpper",
+        "name": "rEyelidUpper",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.635,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.243627,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 169.0435,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 8.074774,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidUpperOuter",
+        "name": "rEyelidUpperOuter",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.319767,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.635,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.243627,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.367531,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 169.0494,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 8.074774,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidOuter",
+        "name": "rEyelidOuter",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.31101,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.23,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -4.778837,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.6169,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidLowerOuter",
+        "name": "rEyelidLowerOuter",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.318757,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.601,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.242318,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.406563,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 167.9549,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.964937,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidLower",
+        "name": "rEyelidLower",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.601,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.242318,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.290639,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 167.9414,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.996017,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rEyelidLowerInner",
+        "name": "rEyelidLowerInner",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.260896,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.601,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.242318,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.179546,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 167.9491,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.996017,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "Nose",
+        "name": "Nose",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 164.8733,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 10.35309,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 0,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 164.8613,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 11.40171,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lLipBelowNose",
+        "name": "lLipBelowNose",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 1.258494,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 163.3366,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 8.593252,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 1.266338,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 163.3372,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 9.654034,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "rLipBelowNose",
+        "name": "rLipBelowNose",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -1.258494,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 163.3366,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 8.593252,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -1.266338,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 163.3372,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 9.654034,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lNoseBirdge",
+        "name": "lNasolabialUpper",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 1.685855,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 166.3484,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 8.593252,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 1.69011,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 166.3361,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 9.475029,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#upperFaceRig"
+      },
+      {
+        "id": "lEye",
+        "name": "lEye",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.290832,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.6187,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.201231,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 3.290693,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.6188,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.924307,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "rEye",
+        "name": "rEye",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.290832,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 168.6187,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": 6.201231,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -3.290693,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 168.6188,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 7.924307,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "lEar",
+        "name": "lEar",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 6.89126,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 166.6339,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -1.281856,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 8.589582,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 166.5146,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -4.197512,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "rEar",
+        "name": "rEar",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -6.89126,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 166.6339,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -1.281856,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -8.589582,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 166.5146,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": -4.197512,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#head"
+      },
+      {
+        "id": "lPectoral",
+        "name": "lPectoral",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": 3.121763,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 131.7603,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -7.454938,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": 10.76093,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 135.1547,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 12.01135,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#chest"
+      },
+      {
+        "id": "rPectoral",
+        "name": "rPectoral",
+        "center": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xOrigin",
+            "label": "X Origin",
+            "visible": false,
+            "value": -3.121763,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yOrigin",
+            "label": "Y Origin",
+            "visible": false,
+            "value": 131.7603,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zOrigin",
+            "label": "Z Origin",
+            "visible": false,
+            "value": -7.454938,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "end": [
+          {
+            "id": "x",
+            "type": "float",
+            "name": "xEnd",
+            "label": "X End",
+            "visible": false,
+            "value": -10.76093,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "y",
+            "type": "float",
+            "name": "yEnd",
+            "label": "Y End",
+            "visible": false,
+            "value": 135.1547,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          },
+          {
+            "id": "z",
+            "type": "float",
+            "name": "zEnd",
+            "label": "Z End",
+            "visible": false,
+            "value": 12.01135,
+            "min": -10000,
+            "max": 10000,
+            "step_size": 0.01
+          }
+        ],
+        "parent": "#chest"
+      }
+    ]
+  },
+  "candidate_face_morphs": [
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base/SCLPropagatingHead.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Correctives/pJCMHeadBack_27.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Correctives/pJCMHeadFwd_25.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/alias_head_pCTRLNeckHeadBend.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/alias_head_pCTRLNeckHeadSide-Side.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/alias_head_pCTRLNeckHeadTwist.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLBreastsFlatten.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLBreastsHangForward.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLBreastsIn-Out.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLBreastsSide-Side.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLBreastsUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLlBreastSide-Side.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLlBreastUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLNeckHeadBend.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLNeckHeadSide-Side.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLNeckHeadTwist.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLrBreastSide-Side.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pCTRLrBreastUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pPBMlBreastsFlatten.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pPBMlBreastsHangForward.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pPBMrBreastsFlatten.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose/pPBMrBreastsHangForward.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_CTRLCheeksDimpleCreaseHD.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowInnerUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowInnerUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowInnerUp-DownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowOuterUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowOuterUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowOuterUp-DownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowSqueeze.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowSqueezeL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowSqueezeR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLBrowUp-DownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekCrease.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekEyeFlex.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekEyeFlexL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekEyeFlexR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekFlex-Slack.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekFlex-SlackL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheekFlex-SlackR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheeksBalloon-SuckIn.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheeksBalloon-SuckInL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheeksBalloon-SuckInR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLCheeksBalloonPucker.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyelidsLowerUpDown.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyelidsLowerUpDownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyelidsLowerUpDownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyelidsUpperUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyelidsUpperUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyelidsUpperUp-DownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesClosed.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesClosedL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesClosedR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesCrossed.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesRelax.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesRelaxL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesRelaxR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesSideSide.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesSquint-Widen.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesSquint-WidenL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesSquint-WidenR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLEyesUpDown.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLJawOut-In.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLJawSide-Side.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipBottomOut-In.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipBottomOut-InL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipBottomOut-InR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipBottomUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipBottomUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipBottomUp-DownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipsClosed-BareTeeth.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipsPart.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipsPartCenter.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipsPucker-Pressed.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipsPuckerWide.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipTopOut-In.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipTopOut-InL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipTopOut-InR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipTopUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipTopUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLLipTopUp-DownR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthClosed.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthCornerForward-Back.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthCornerForward-BackL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthCornerForward-BackR.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthCornerUp-Down.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthCornerUp-DownL.dsf",
+    "Content/data/DAZ 3D/Genesis 8/Female/Morphs/DAZ 3D/Base Pose Head/alias_head_eCTRLMouthCornerUp-DownR.dsf"
   ]
 }
