@@ -1,0 +1,36 @@
+# Genesis 8 New Girl — CURRENT WORKING BUILD
+
+**Current technical working version: V6 (2026-11-08). Owner appearance approval NOT recorded.**
+README is only index. Actual model binaries, original source textures, renders are committed in V6.
+
+## Permanent artifacts
+- Complete actual binary vault: [V6](./V6/)
+- Authentic owner-uploaded 499,551,838-byte source ZIP: [private release Gen8](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/Gen8).
+- ZIP SHA256: 894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408
+- Editable Blender: [Genesis8_NewGirl_V6_EDITABLE.blend](./V6/Genesis8_NewGirl_V6_EDITABLE.blend)
+- Native DAZ rig and topology: [Genesis8_NewGirl_V6_NATIVE_DSF.dsf](./V6/Genesis8_NewGirl_V6_NATIVE_DSF.dsf)
+- Separate morph: [WVLRP_NewGirl_V6_MORPH.dsf](./V6/WVLRP_NewGirl_V6_MORPH.dsf)
+- Rigged GLB: [Genesis8_NewGirl_V6_RIGGED.glb](./V6/Genesis8_NewGirl_V6_RIGGED.glb)
+- Six genuine source maps: [DAZ_SOURCE_TEXTURES](./V6/DAZ_SOURCE_TEXTURES/)
+- Verified build report: [BUILD_REPORT.json](./V6/BUILD_REPORT.json)
+
+## Completed visual inspection files
+- Face: [front](./V6/FACE_FRONT.png), [three-quarter](./V6/FACE_THREE_QUARTER.png)
+- Full-body: [front](./V6/BODY_FRONT.png), [profile](./V6/BODY_PROFILE.png), [rear](./V6/BODY_REAR.png)
+- Body measurement report: [BODY_QA.json](./V6/BODY_QA.json)
+
+## Critical DAZ UV parser correction — V6
+DSON polygon_vertex_indices triples are [polygon_index, actual geometry_vertex_index, uv_index], NOT polygon-corner indices. Earlier V1–V5 incorrectly used corner offsets, leaving hundreds of visible dark texture seams. V6 correctly applies 3,382/3,382 polygon-vertex UV overrides and has no material UV out-of-tile errors. Front and three-quarter face were manually inspected; the dark scalp, neck, and shoulder artifacts are visually eliminated. Prior versions remain archived and untouched.
+
+## Current technical status
+- Confirmed: Original DAZ Genesis 8 Female topology 16,556 vertices / 16,368 polygons, 170 bone positions/names and original native DAZ skin binding preserved; 36,666 Blender weight assignments; 5,868 custom morph deltas.
+- Confirmed previously on V3 using same 170-bone setup: head, shoulders L/R, thighs L/R passed basic Blender mesh pose/deformation test. V6 full animation tests still pending.
+- Not confirmed: precise DAZ ERC/JCM/controller equivalence, 2700+ animation set, actual phone FPS, final dark long hair, game integration, owner appearance approval.
+
+## Owner direction
+New adult female age 18 with soft attractive realistic face, light almost pale skin, fuller naturally weighted bust, rounded glutes. Face and body first, long dark sourced hair later. No homemade/template clothing.
+
+## Next step
+Review face and body renders for owner proportions and face quality, keep V6 unchanged. Adjust only a new version after approval or concrete change request. Then source finished authentic long dark hair and test walking, running, sitting, crawling, facial expression and mobile gameplay separately.
+
+Coordination: https://github.com/copperisbetter-lang/Wvlrp/issues/29
