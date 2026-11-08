@@ -1,4 +1,4 @@
-name: Genesis 8 New Girl V1 - private native build
+name: Genesis 8 New Girl V2 - private native build
 on:
   push:
     paths:
@@ -31,21 +31,21 @@ jobs:
           tar -xJf /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender
           find /tmp/blender -type f -name blender -executable | head -1 > /tmp/blender_path
           test -s /tmp/blender_path
-      - name: Build V1 from original mesh, bones and DAZ weights
+      - name: Build V2 from original mesh, bones and DAZ weights
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
           "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/gen8_newgirl_builder.py
-          test -s Character-Vault/Genesis8-NewGirl/V1/Genesis8_NewGirl_V1_NATIVE_DSF.dsf
-          test -s Character-Vault/Genesis8-NewGirl/V1/WVLRP_NewGirl_V1_MORPH.dsf
-          test -s Character-Vault/Genesis8-NewGirl/V1/Genesis8_NewGirl_V1_EDITABLE.blend
-          test -s Character-Vault/Genesis8-NewGirl/V1/Genesis8_NewGirl_V1_RIGGED.glb
-          test -s Character-Vault/Genesis8-NewGirl/V1/BUILD_REPORT.json
+          test -s Character-Vault/Genesis8-NewGirl/V2/Genesis8_NewGirl_V2_NATIVE_DSF.dsf
+          test -s Character-Vault/Genesis8-NewGirl/V2/WVLRP_NewGirl_V2_MORPH.dsf
+          test -s Character-Vault/Genesis8-NewGirl/V2/Genesis8_NewGirl_V2_EDITABLE.blend
+          test -s Character-Vault/Genesis8-NewGirl/V2/Genesis8_NewGirl_V2_RIGGED.glb
+          test -s Character-Vault/Genesis8-NewGirl/V2/BUILD_REPORT.json
       - name: Validate original topology and native data retention
         run: |
           python3 - <<'PY'
           import json,pathlib
-          p=pathlib.Path('Character-Vault/Genesis8-NewGirl/V1')
+          p=pathlib.Path('Character-Vault/Genesis8-NewGirl/V2')
           j=json.loads((p/'BUILD_REPORT.json').read_text())
           assert j['native_vertices']==16556 and j['native_polygon_count']==16368
           assert j['native_skin_joints']==170 and j['blender_bones']==170
@@ -58,10 +58,12 @@ jobs:
         run: |
           git config user.name "WVLRP Gen8 Builder"
           git config user.email "actions@users.noreply.github.com"
-          git add Character-Vault/Genesis8-NewGirl/V1/
-          git commit -m "Save Gen8 New Girl V1 rigged model native morph and review stills"
+          git add Character-Vault/Genesis8-NewGirl/V2/
+          git commit -m "Save Gen8 New Girl V2 rigged model native morph and review stills"
           git push
 
-# Retry native V1 build with corrected Cycles preview renderer.
+# Retry native V2 build with corrected Cycles preview renderer.
 
-# Retry V1 with correct DAZ node-id to skin-joint mapping.
+# Retry V2 with correct DAZ node-id to skin-joint mapping.
+
+# V2 first render/camera and orientation correctness pass.
