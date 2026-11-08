@@ -28,3 +28,5 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add Character-Vault/Genesis8-NewGirl/MATERIAL_AUDIT.json
           git commit -m "Catalog original G8 skin eye UV materials" && git push
+
+# Audit retry with DAZ UV array handling.
