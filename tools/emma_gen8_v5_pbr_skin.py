@@ -7,8 +7,6 @@ figure and separate authentic DAZ garments remain editable. Freckles are removed
 only from the new V5; old version remains backed up.
 """
 import bpy, pathlib, json, zipfile, math, hashlib, datetime, io
-import numpy as np
-from PIL import Image
 from mathutils import Vector
 
 ROOT=pathlib.Path("Character-Vault/Emma-Gen8/V5")
@@ -52,54 +50,29 @@ input_hash={}
 maps={}
 def image_digest(data):return hashlib.sha256(data).hexdigest()
 
-# Original DAZ diffuse maps remain packed inside the V3 .blend; add real source
-# B (micro-height), S (specular), and SSS maps for detailed finished skin shading.
+# Original DAZ diffuse maps remain packed inside the V3 Blender source.
+# The authentic DAZ B/S/SSS maps and derived normal/roughness textures have
+# already been prepared by the SYSTEM Python preprocessor. Here Blender
+# consumes them as real image nodes, rather than relying on unavailable PIL.
+prep_path=ROOT/"MAP_PREP_REPORT.json"
+assert prep_path.exists(),"Image maps must be prepared before Blender"
+prepped=json.loads(prep_path.read_text())
+assert len(prepped["authentic_image_sha256"])==12
 for region,prefix in spec.items():
     tile=tiles[region]
-    files={}
     for variant in ("B","S","SSS"):
         name=f"{prefix}{variant}_{tile}.jpg"
-        raw=zf.read(SOURCE+name)
-        (original_dir/name).write_bytes(raw)
-        input_hash[name]=image_digest(raw)
-        files[variant]=(name,raw)
-
-    # Derive proper tangent-space tangent normals from owner's authentic
-    # DAZ grayscale B map; keep skin relief subtle and non-plastic.
-    raw=files["B"][1]
-    height=Image.open(io.BytesIO(raw)).convert("L")
-    limit=1536
-    if max(height.size)>limit:
-        ratio=limit/max(height.size)
-        height=height.resize((round(height.width*ratio),round(height.height*ratio)),Image.Resampling.LANCZOS)
-    h=np.asarray(height,dtype=np.float32)/255.0
-    dy,dx=np.gradient(h)
-    strength=2.4
-    nx=-dx*strength
-    ny=-dy*strength
-    nz=np.ones_like(h)
-    length=np.sqrt(nx*nx+ny*ny+nz*nz)
-    packed=np.stack((nx/length,ny/length,nz/length),axis=2)
-    normal=(np.clip((packed*.5+.5)*255,0,255)).astype("uint8")
-    normal_name=f"EmmaG8_{region}_SourceHeightDerivedNormal.png"
-    normal_path=normal_dir/normal_name
-    Image.fromarray(normal,"RGB").save(normal_path,optimize=True,compress_level=6)
-
-    # Roughness derives from the original specularity map, keeping skin
-    # matte overall with fine real regional reflectivity (not glossy wax).
-    img=Image.open(io.BytesIO(files["S"][1])).convert("L")
-    if max(img.size)>limit:
-        k=limit/max(img.size)
-        img=img.resize((round(img.width*k),round(img.height*k)),Image.Resampling.LANCZOS)
-    v=np.asarray(img,dtype=np.float32)/255.
-    rough=np.clip(.61-(v-.45)*.17,.47,.71)
-    rough_name=f"EmmaG8_{region}_RealSpecDerivedRoughness.png"
-    rough_path=normal_dir/rough_name
-    Image.fromarray((rough*255).astype("uint8"),"L").save(rough_path,optimize=True,compress_level=6)
-    maps[region]={"normal":normal_path,"roughness":rough_path,
-                  "sss":original_dir/files["SSS"][0],
-                  "source_b":original_dir/files["B"][0],
-                  "source_s":original_dir/files["S"][0]}
+        path=original_dir/name
+        b=path.read_bytes()
+        sha=hashlib.sha256(b).hexdigest()
+        assert sha==prepped["authentic_image_sha256"][name],name
+        input_hash[name]=sha
+    maps[region]={
+       "normal":normal_dir/f"EmmaG8_{region}_SourceHeightDerivedNormal.png",
+       "roughness":normal_dir/f"EmmaG8_{region}_RealSpecDerivedRoughness.png",
+       "sss":original_dir/f"{prefix}SSS_{tile}.jpg"
+    }
+    assert all(p.exists() for p in maps[region].values()),region
 
 def tex_node(tree,filepath,noncolor=True,label=""):
     im=bpy.data.images.load(str(filepath.resolve()),check_existing=True)
