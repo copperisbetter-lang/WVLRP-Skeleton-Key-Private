@@ -1,0 +1,66 @@
+name: Genesis8 V10 genuine walking mocap retarget QA
+on:
+  push:
+    paths:
+      - '.github/workflows/baby-ruth-v10-natural-walk-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert-real-walk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download genuine CMU 02-01 walking BVH, verify source git object
+        run: |
+          dir=Character-Vault/Genesis8-NewGirl/V10-NaturalWalkQA
+          mkdir -p "$dir"
+          curl --fail --location --retry 4 --connect-timeout 20 --max-time 90 \
+            'https://raw.githubusercontent.com/una-dinosauria/cmu-mocap/master/data/002/02_01.bvh' \
+            -o "$dir/CMU_02_01_GENUINE_WALK.bvh"
+          test "$(git hash-object "$dir/CMU_02_01_GENUINE_WALK.bvh")" = '5c5661c84c581711d3daa69d87c25b6a92ec4342'
+          head -n 2 "$dir/CMU_02_01_GENUINE_WALK.bvh"
+      - name: Retrieve existing private Blender 5.2.3 runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/blender
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender
+          echo '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec  /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz' | sha256sum --check
+          tar -xJf /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender
+          find /tmp/blender -type f -executable -name blender | head -1 >/tmp/blender_path
+          test -s /tmp/blender_path
+      - name: Retarget actual 344-frame source walking motion to V6 skeleton and render sample poses
+        run: |
+          LIBGL_ALWAYS_SOFTWARE=1 "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/baby_ruth_v10_natural_walk_retarget.py
+      - name: Verify true multi-frame animation, real root movement and original rig
+        run: |
+          python3 - <<'PY'
+          import json,pathlib,math
+          p=pathlib.Path('Character-Vault/Genesis8-NewGirl/V10-NaturalWalkQA')
+          j=json.loads((p/'V10_NATURAL_WALK_QA.json').read_text())
+          assert j['source_frames']==344 and j['source_fps']>100
+          assert j['skipped_source_calibration_frame']==0 and j['first_actual_motion_frame']==1
+          assert 'V7' in j['pose_calibration'] and 'Walking B' in j['pose_calibration']
+          assert all(v<-0.15 for v in j['baseline_hand_height_vs_shoulder_m'].values())
+          assert j['sample_frames']>80 and j['output_fps']==30
+          assert j['matched_target_bones_count']>=17
+          assert j['glb_animation_channels']>=30 and max(j['glb_skin_joint_counts'])>=150
+          assert len(j['render_proof_images'])==3
+          assert (p/'Genesis8_NewGirl_V10_NATURAL_CMU_WALK.glb').stat().st_size>5000000
+          a=j['motion_sample_root_positions'][0]['root_translation_m_xyz']
+          b=j['motion_sample_root_positions'][-1]['root_translation_m_xyz']
+          assert math.dist(a,b)>1.0,'Root is walking in place rather than translating'
+          assert all((p/f).stat().st_size>20000 for f in j['render_proof_images'])
+          print('REAL WALK SOURCE AND OUTPUT VERIFIED',json.dumps({'source_frames':j['source_frames'],'output_frames':j['sample_frames'],'root_displacement_m':math.dist(a,b),'bone_mappings':j['matched_target_bones_count'],'glb_tracks':j['glb_animation_channels']}))
+          PY
+      - name: Save REAL authored walking motion, experimental rigged GLB, Blender, previews and provenance
+        run: |
+          git config user.name "WVLRP Gen8 Motion QA"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Genesis8-NewGirl/V10-NaturalWalkQA/
+          git commit -m "Archive Baby Ruth V10 corrected walking retarget anchored to approved DAZ pose"
+          git pull --rebase origin main
+          git push
