@@ -1,0 +1,84 @@
+name: Emma G8F V9 - real DAZ hair, adjustable adult soft face private viewer
+on:
+  push:
+    paths:
+      - '.github/workflows/emma-gen8-v9-real-hair-viewer.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check authentic G8 topology and 35K author original DAZ hair in glTF before viewer
+        run: |
+          python3 - <<'PY'
+          import json,struct,pathlib
+          p=pathlib.Path('Character-Vault/Emma-Gen8/V9-RealHair')
+          r=json.loads((p/'BUILD_REPORT.json').read_text())
+          assert r['native_rig_bones']==170 and r['body_original_vertex_count']==16556
+          assert r['real_hair_vertices']==35228 and r['real_hair_polygons']==26088
+          assert r['soft_face_morph']>=.98
+          assert r['hair_vertices_weighted']==35228
+          assert not r['outfit_baked'] and r['previous_homemade_hair_count']==0
+          b=(p/'Emma_G8F_V9_SoftFace_Authentic_Toulouse_Hair_RIGGED.glb').read_bytes()
+          assert b[:4]==b'glTF' and struct.unpack('<I',b[8:12])[0]==len(b)
+          n,t=struct.unpack('<II',b[12:20]);assert t==0x4e4f534a
+          d=json.loads(b[20:20+n])
+          nodes=[x.get('name','') for x in d['nodes']]
+          assert any('EmmaHair_ActualDAZ_ToulouseHR' in x for x in nodes)
+          assert not any('EmmaHair_V7_' in x or 'EmmaHair_V3_' in x for x in nodes)
+          assert d['skins'] and max(len(x['joints']) for x in d['skins'])>=160
+          assert len(d.get('images',[]))>=6
+          print('Real hair, adult Genesis8, source alpha cards verified',len(b),'bytes')
+          PY
+      - name: Bundle Three.js and real original G8 3D viewer into one file
+        run: |
+          npm install --no-save --no-audit --no-fund three@0.186.1 esbuild@0.25.12 playwright@1.56.1
+          npx esbuild tools/emma_v9_true_daz_hair_soft_face_viewer.js --bundle --format=iife --platform=browser --target=es2020 --minify --outfile=/tmp/packed-gen8-viewer.js
+          python3 tools/pack_emma_v9_real_daz_hair_viewer.py
+          test -s Character-Vault/Emma-Gen8/V9-RealHair/Emma_G8F_V9_Real_DAZ_Hair_Soft_Face_Viewer.html
+      - name: Install Chromium browser for local-only WebGL file test
+        run: npx playwright install --with-deps chromium
+      - name: Test genuine DAZ hair loads, face slider morphs and independent original DAZ outfit buttons
+        run: |
+          node tools/test_emma_v9_hair_face_viewer.cjs
+          test -s Character-Vault/Emma-Gen8/V9-RealHair/VIEWER_BROWSER_QA.json
+      - name: Persist actual tested HTML viewer and SHA QA in PRIVATE vault with branch race retry
+        run: |
+          git config user.name 'WVLRP Emma Real Hair Viewer QA'
+          git config user.email 'actions@users.noreply.github.com'
+          git add Character-Vault/Emma-Gen8/V9-RealHair/Emma_G8F_V9_Real_DAZ_Hair_Soft_Face_Viewer.html
+          git add Character-Vault/Emma-Gen8/V9-RealHair/VIEWER_*.json
+          git commit -m "Persist Emma authentic source Toulouse hair V9 soft adult face offline Chrome 3D viewer"
+          pushed=0
+          for i in $(seq 1 25); do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then pushed=1;break;fi
+            sleep 2
+          done
+          test "$pushed" -eq 1
+      - name: Publish private one-click HTML download asset and verify byte match
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          file=Character-Vault/Emma-Gen8/V9-RealHair/Emma_G8F_V9_Real_DAZ_Hair_Soft_Face_Viewer.html
+          tag=emma-gen8-v9-genuine-hair-soft-face
+          if gh release view "$tag" >/dev/null 2>&1;then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" --target main \
+              --title "Emma V9 - Real DAZ Hair and Softer Adult Face - Private Chrome Viewer" \
+              --notes "Genuine Genesis 8 Female 4-foot original owner source, softly rounded adult 19-year-old face morph, actual finished DAZ Toulouse Hair 35,228 vertices with original hair card UV/alpha maps; genuine DAZ PBR skin and removable owner Basic Wear clothing. Real offline 3D model, editable private backup, face-strength slider 0–100. Owner aesthetic approval pending; Toulouse is short layered hair."
+          fi
+          mkdir -p /tmp/v9-check
+          gh release download "$tag" --pattern 'Emma_G8F_V9_Real_DAZ_Hair_Soft_Face_Viewer.html' --dir /tmp/v9-check
+          cmp "$file" /tmp/v9-check/Emma_G8F_V9_Real_DAZ_Hair_Soft_Face_Viewer.html
+          sha256sum "$file"
