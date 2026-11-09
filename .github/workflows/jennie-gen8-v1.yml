@@ -1,4 +1,5 @@
 name: Jennie Genesis 8 V1 private character build
+# Retry Jennie V1 preview render on Cycles CPU, avoiding unavailable libEGL.
 # Retry after Blender 5.2 render enum correction.
 on:
   push:
