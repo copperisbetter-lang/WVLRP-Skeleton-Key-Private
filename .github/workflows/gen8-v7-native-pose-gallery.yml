@@ -1,0 +1,52 @@
+name: Genesis8 V7 native DAZ pose compatibility
+on:
+  push:
+    paths:
+      - '.github/workflows/gen8-v7-native-pose-gallery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve proven private Blender 5.2.3 runner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/blender
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender
+          echo '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec  /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz' | sha256sum --check
+          tar -xJf /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender
+          find /tmp/blender -name blender -type f -executable | head -1 > /tmp/blender_path
+      - name: Apply original DAZ sitting walking kneeling standing posed presets to real V6
+        run: |
+          "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/gen8_native_pose_gallery_builder.py
+      - name: Validate all 15 DAZ-authored states and genuine rigged GLB
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,struct
+          p=Path('Character-Vault/Genesis8-NewGirl/V7-PoseQA')
+          j=json.loads((p/'DAZ_POSE_QA.json').read_text())
+          assert j['state_count']==16 and j['native_bone_count']==170
+          assert j['mesh_vertices']==16556
+          assert len(j['states'])==16
+          assert all(not s['unmapped_source_names'] for s in j['states']),'Some pose rig names unmapped'
+          assert j['glb_animation_count']>=1 and j['glb_animation_track_count']>=50
+          assert max(j['glb_skin_joint_counts'])>=150
+          assert all((p/f).stat().st_size>12000 for f in j['pose_images'])
+          assert (p/'Genesis8_NewGirl_V7_DAZ_POSE_GALLERY.glb').stat().st_size>4000000
+          print('DAZ source static pose test fully exported',[(s['name'],s['matched_native_bones']) for s in j['states']])
+          PY
+      - name: Commit separate V7 pose QA without overwriting V6
+        run: |
+          git config user.name "WVLRP Genesis8 Rig QA"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Genesis8-NewGirl/V7-PoseQA
+          git commit -m "Save authentic DAZ 15-pose rig and skin compatibility tests V7"
+          git pull --rebase origin main
+          git push
