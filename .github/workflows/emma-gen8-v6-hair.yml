@@ -65,5 +65,17 @@ jobs:
           git config user.email 'actions@users.noreply.github.com'
           git add Character-Vault/Emma-Gen8/V6/
           git commit -m "Preserve authentic Genesis8 Emma V6 full scalp coverage and refined auburn ponytail"
-          git pull --rebase origin main
-          git push
+          # Other authorized GitHub jobs also update main. Retry safely
+          # after each concurrent ref update; never force-push any branch.
+          pushed=0
+          for attempt in $(seq 1 18); do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Concurrent branch update; rebasing and retrying (${attempt}/18)"
+            sleep 2
+          done
+          test "$pushed" -eq 1
