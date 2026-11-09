@@ -198,8 +198,8 @@ def shot(filename,at,look,zoom):
     scene.render.filepath=str(ROOT/filename)
     bpy.ops.render.render(write_still=True)
 # Always keep V1 owner preview clothed/cropped until genuine sourced clothing is fitted.
-shot("FACE_FRONT.png",(0,-1.65,1.13),(0,0,1.11),.38)
-shot("FACE_THREE_QUARTER.png",(.95,-1.60,1.13),(0,0,1.11),.42)
+shot("FACE_FRONT.png",(0,-1.65,1.155),(0,0,1.155),.20)
+shot("FACE_THREE_QUARTER.png",(.60,-1.60,1.155),(0,0,1.155),.21)
 # Remove source-specific cameras from exports, retain face cameras in Blender working file.
 bpy.ops.file.pack_all()
 bpy.ops.wm.save_as_mainfile(filepath=str((ROOT/"EmmaInspired_Gen8_4ft_V1_EDITABLE.blend").resolve()))
