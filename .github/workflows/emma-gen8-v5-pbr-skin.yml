@@ -33,6 +33,10 @@ jobs:
           test -s /tmp/blender_path
       - name: Install standard image math and texture processing for REAL DAZ skin maps
         run: python3 -m pip install --break-system-packages --quiet pillow numpy
+      - name: Precompute true Genesis8 PBR normal and roughness maps in system Python
+        run: |
+          python3 tools/emma_gen8_v5_map_prep.py
+          test -s Character-Vault/Emma-Gen8/V5/MAP_PREP_REPORT.json
       - name: Build original adult Emma V5 skin shaders, source PBR textures and rigged GLB
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
