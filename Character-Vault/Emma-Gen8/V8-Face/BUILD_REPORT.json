@@ -1,0 +1,52 @@
+{
+  "status": "original real Genesis 8, reversible gentle 19-year-old ADULT face shape",
+  "source": "Character-Vault/Emma-Gen8/V5/Emma_G8F_4ft_V5_PBR_SKIN_EDITABLE.blend",
+  "native_body_verts": 16556,
+  "native_rig_bones": 170,
+  "standing_height_m": 1.2192,
+  "original_shape_retained": true,
+  "morph_name": "EmmaAdult_SoftFaceV8",
+  "morph_strength": 1.0,
+  "face_vertices_changed": 4457,
+  "max_face_delta_m": 0.0054032,
+  "vertex_regions_modified": {
+    "cheeks": 3799,
+    "jaw": 2977,
+    "chin": 2872,
+    "lips": 999,
+    "nose": 1885,
+    "brow": 376,
+    "eyelids": 1422
+  },
+  "real_original_daz_pbr_skin": true,
+  "artificial_freckles_removed": true,
+  "native_daz_garments_preserved": [
+    "EmmaOutfit_Authentic_DAZ_BasicWear_Shorts_SEPARATE",
+    "EmmaOutfit_Authentic_DAZ_BasicWear_TankTop_SEPARATE"
+  ],
+  "hair_status": "none in V8 FACE-ONLY QA; genuine Toulouse source in separate intake audit",
+  "animation_status": "not tested",
+  "created_utc": "2026-11-09T01:58:10.121423+00:00",
+  "outputs": {
+    "Emma_G8F_V8_Adult_SoftFace_RIGGED.glb": {
+      "size": 20798168,
+      "sha256": "a6cbd86a312698005d3abc42317844e1be80ddca5b3378128caa2ff2aabe1959"
+    },
+    "SOFT_FACE_FRONT.png": {
+      "size": 645735,
+      "sha256": "4ee5bd8e95e91015538f0fb3cc78ae3592fe552af7d03ffb02597f9c1e0880c5"
+    },
+    "SOFT_FACE_PROFILE.png": {
+      "size": 621700,
+      "sha256": "30f0b038eb3e18e5d50cbd04113ceee8b703fa5e1dd2f10d22aa5c76cc9125b4"
+    },
+    "SOFT_FACE_THREE_QUARTER.png": {
+      "size": 645971,
+      "sha256": "f61fd3b6b10d812d6db24618b02474e11d0d0cf1628920d038f1062e573d3c9a"
+    },
+    "Emma_G8F_V8_Adult_SoftFace_EDITABLE.blend": {
+      "size": 19652601,
+      "sha256": "e5ce1b3a863d054a386a0d6f1b4c6303a9061d270c617036726cba9d6d05216d"
+    }
+  }
+}
