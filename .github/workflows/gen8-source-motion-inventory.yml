@@ -1,0 +1,85 @@
+name: Genesis 8 source motions genuine inventory
+on:
+  push:
+    paths:
+      - '.github/workflows/gen8-source-motion-inventory.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  motion-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read and verify owner's real Genesis 8 source once
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/gen8
+          gh release download Gen8 --pattern 'IM00042071-01_Genesis8FemaleStarterEssentials.zip' --dir /tmp/gen8
+          echo '894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408  /tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip' | sha256sum --check
+      - name: Inventory actual packaged motion assets and inspect native motion data
+        run: |
+          python3 - <<'PY'
+          import zipfile,collections,re,json,gzip,pathlib,datetime,os
+          z=zipfile.ZipFile('/tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip')
+          info=z.infolist()
+          files=[i.filename for i in info if not i.is_dir()]
+          extensions=collections.Counter((pathlib.PurePosixPath(p).suffix.lower() or '[none]') for p in files)
+          first_dirs=collections.Counter('/'.join(p.split('/')[:4]) for p in files)
+          animation_paths=[p for p in files if any(k in p.lower() for k in ['/aniblocks/','/animations/','/animation/','/poses/','/pose/','/motion/','walk','run','crawl','sit','idle','dance','facial','swim'])]
+          motion_extension=collections.Counter((pathlib.PurePosixPath(p).suffix.lower() or '[none]') for p in animation_paths)
+          sample_dson=[]
+          sample_other=[]
+          native_anims=[]
+          for p in animation_paths:
+              i=z.getinfo(p)
+              suffix=pathlib.PurePosixPath(p).suffix.lower()
+              if suffix in ('.jpg','.png','.jpeg','.tip','.dsx','.svg','.gif','.webp'):continue
+              if suffix in ('.duf','.dsf') and i.file_size<1200000 and len(sample_dson)<65:
+                  raw=z.read(p)
+                  try:
+                      if raw[:2]==b'\x1f\x8b':raw=gzip.decompress(raw)
+                      data=json.loads(raw)
+                      scene=data.get('scene',{})
+                      channels=scene.get('animations',[])
+                      if isinstance(channels,list) and len(channels):
+                          native_anims.append({'path':p,'count':len(channels),'first':[{'url':c.get('url'),'keys':list(c.keys()),'keys_count':len(c.get('keys',[]))} for c in channels[:4]]})
+                      sample_dson.append({'path':p,'size':i.file_size,'root_keys':list(data.keys()),'scene_keys':list(scene.keys()),'scene_animation_count':len(channels) if isinstance(channels,list) else -1,'extra':str(data.get('asset_info',{}))[:160]})
+                  except Exception as e: sample_dson.append({'path':p,'parse_error':str(e)[:100]})
+              elif suffix not in ('.duf','.dsf') and i.file_size<5000000 and len(sample_other)<55:
+                  head=z.read(p)[:100]
+                  sample_other.append({'path':p,'size':i.file_size,'header_ascii':''.join(chr(b) if 32<=b<127 else '.' for b in head),'header_hex':head[:24].hex()})
+          keywords={}
+          for k in ['walk','run','crawl','sit','stand','idle','dance','swim','facial','talk','jump']:
+              p=[x for x in animation_paths if k in x.lower() and not x.lower().endswith(('.png','.jpg','.tip','.jpeg','.gif'))]
+              keywords[k]={'count':len(p),'examples':p[:22]}
+          report={
+            'verified_on_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+            'original_asset':'IM00042071-01_Genesis8FemaleStarterEssentials.zip',
+            'source_sha256':'894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408',
+            'total_entries':len(files),'extension_counts':dict(extensions.most_common()),
+            'common_directory_counts':dict(first_dirs.most_common(45)),
+            'animation_name_matches_count':len(animation_paths),
+            'animation_name_matches_extension_counts':dict(motion_extension),
+            'animation_candidate_paths':animation_paths[:600],
+            'motion_keywords':keywords,
+            'dson_scene_samples':sample_dson,
+            'native_dson_animation_previews':native_anims[:25],
+            'non_dson_motion_samples':sample_other,
+            'license_note':'Use only from the authorized user-provided DAZ package. Do not distribute model or motion files publicly.',
+          }
+          out=pathlib.Path('Character-Vault/Genesis8-NewGirl/MOTION_SOURCE_AUDIT.json')
+          out.write_text(json.dumps(report,indent=2))
+          print('GEN8 SOURCE MOTION INVENTORY',json.dumps({'total_entries':len(files),'named_motion_candidates':len(animation_paths),'extensions':dict(extensions.most_common(25)),'keyword_counts':{k:v['count'] for k,v in keywords.items()},'genuine_animated_dson_files':len(native_anims)},indent=2))
+          PY
+      - name: Save authoritative source animation inventory in private vault
+        run: |
+          git config user.name "WVLRP Motion QA"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Genesis8-NewGirl/MOTION_SOURCE_AUDIT.json
+          git commit -m "Inventory actual G8 source motion assets without inventing clips"
+          git pull --rebase origin main
+          git push
