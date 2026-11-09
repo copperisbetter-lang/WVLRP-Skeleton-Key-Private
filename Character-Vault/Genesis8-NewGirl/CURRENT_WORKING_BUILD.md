@@ -3,6 +3,14 @@
 **Current technical working version: V6 (2026-11-08). Owner appearance approval NOT recorded.**
 README is only index. Actual model binaries, original source textures, renders are committed in V6.
 
+## Character identity — named by owner (2026-11-08)
+
+- **Official name: Baby Ruth**
+- **Everyday name: Ruth**
+- Refers to the real Genesis 8 Female character whose current source model is V6, whose 15 static poses were approved in V7, and whose experimental walk is V8.
+- Preserve existing asset/version filenames and previous backups to avoid breaking links; use **Baby Ruth (Ruth)** in all new documentation, viewer labels and future character versions.
+- Origin: playful name selected by owner after joking about the V8 "HEY YOUUU GUUUYYYYSSS!" walk. **The V8 walking motion is not approved yet.**
+
 ## Permanent artifacts
 - Complete actual binary vault: [V6](./V6/)
 - Authentic owner-uploaded 499,551,838-byte source ZIP: [private release Gen8](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/Gen8).
