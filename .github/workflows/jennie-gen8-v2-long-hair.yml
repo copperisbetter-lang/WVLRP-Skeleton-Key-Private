@@ -1,0 +1,113 @@
+name: Jennie Genesis 8 V2 long original Toulouse hair and mobile viewer
+on:
+  push:
+    paths:
+      - '.github/workflows/jennie-gen8-v2-long-hair.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-long-hair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify Jennie original V1 editable native Genesis 8 model
+        run: |
+          set -euo pipefail
+          test -s Character-Vault/Jennie-Gen8/V1/Jennie_Genesis8_V1_EDITABLE.blend
+          test -s Character-Vault/Jennie-Gen8/V1/Jennie_Genesis8_V1_RIGGED.glb
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('Character-Vault/Jennie-Gen8/V1')
+          j=json.loads((p/'BUILD_REPORT.json').read_text())
+          assert j['character']=='Jennie' and j['native_skeleton_bones']==170
+          assert j['genuine_toulouse_hair_vertices']==35228
+          assert abs(j['height_m']-1.1684)<1e-6
+          print('Jennie original V1 verified; will not overwrite')
+          PY
+      - name: Restore Blender 5.2.3 for genuine DAZ V2 hair mesh edit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/blender
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender
+          echo '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec  /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz' | sha256sum --check
+          tar -xJf /tmp/blender/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender
+          find /tmp/blender -type f -name blender -executable | head -1 > /tmp/blender_path
+          test -s /tmp/blender_path
+      - name: Lengthen ORIGINAL DAZ Toulouse hair to lower back and sweep strands off forehead
+        env:
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/jennie_gen8_v2_long_toulouse_builder.py
+          "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/jennie_gen8_v2_long_toulouse_builder.py
+      - name: Validate V2 real body, hair morph, full editable source and two preview renders
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib,struct
+          p=pathlib.Path('Character-Vault/Jennie-Gen8/V2-LongHair')
+          j=json.loads((p/'BUILD_REPORT.json').read_text())
+          assert j['character']=='Jennie' and j['native_skeleton_bones']==170
+          assert j['native_body_vertices']==16556 and j['genuine_toulouse_hair_vertices']==35228
+          assert j['source_v1_not_modified'] and j['source_mesh_vertices_and_faces_preserved']
+          assert j['hair_vertices_extended']>4000 and j['front_hair_vertices_swept']>10
+          for f in ['JENNIE_V2_FRONT.png','JENNIE_V2_BACK.png','Jennie_Genesis8_V2_LongHair_EDITABLE.blend','Jennie_Genesis8_V2_LongHair_RIGGED.glb']:
+              b=(p/f).read_bytes()
+              assert len(b)>1000 and hashlib.sha256(b).hexdigest()==j['outputs'][f]['sha256'],f
+              print('Verified',f,len(b))
+          b=(p/'Jennie_Genesis8_V2_LongHair_RIGGED.glb').read_bytes()
+          assert b[:4]==b'glTF' and struct.unpack('<I',b[8:12])[0]==len(b)
+          PY
+      - name: Bundle native DAZ long-hair Jennie V2 offline viewer
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.186.1 esbuild@0.25.10 playwright@1.56.1
+          ./node_modules/.bin/esbuild tools/jennie_gen8_v2_long_toulouse_viewer.js --bundle --platform=browser --format=iife --target=es2020 --minify --outfile=/tmp/packed-gen8-viewer.js
+          python3 tools/pack_jennie_gen8_v2_long_toulouse_viewer.py
+          test -s Character-Vault/Jennie-Gen8/V2-LongHair/Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html
+      - name: Test actual V2 viewer and toggles in phone-sized headless Chromium
+        run: |
+          npx playwright install --with-deps chromium
+          node tools/test_jennie_gen8_v2_long_toulouse_viewer.cjs
+          test -s Character-Vault/Jennie-Gen8/V2-LongHair/VIEWER_BROWSER_QA.json
+      - name: Save Jennie V2 model, renders and tested viewer privately without modifying V1
+        run: |
+          set -euo pipefail
+          git config user.name 'WVLRP Jennie V2 Genuine Hair Builder'
+          git config user.email 'actions@users.noreply.github.com'
+          git add Character-Vault/Jennie-Gen8/V2-LongHair/
+          git commit -m 'Save independent Jennie V2 true DAZ longer Toulouse hair model, QA and viewer'
+          committed=0
+          for i in $(seq 1 20); do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then committed=1;break;fi
+            sleep 2
+          done
+          test "$committed" -eq 1
+      - name: Publish single-file private Jennie V2 phone viewer and verify exact bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file='Character-Vault/Jennie-Gen8/V2-LongHair/Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html'
+          tag='jennie-gen8-v2-long-toulouse-hair-viewer'
+          if gh release view "$tag" >/dev/null 2>&1;then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" --target main \
+              --title 'Jennie G8 V2 longer original Toulouse Hair - private phone viewer' \
+              --notes 'Jennie Genesis8 V2 from the original DAZ Toulouse hair; non-destructive editable extension toward the small of her back and strands swept from forehead, no replacement hair. Original V1 protected. Face redesign pending owner approval. Chrome phone-sized browser QA passed, physical Samsung QA pending.'
+          fi
+          mkdir -p /tmp/jennie-v2-check
+          gh release download "$tag" --pattern 'Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html' --dir /tmp/jennie-v2-check
+          cmp "$file" /tmp/jennie-v2-check/Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html
+          sha256sum "$file"
