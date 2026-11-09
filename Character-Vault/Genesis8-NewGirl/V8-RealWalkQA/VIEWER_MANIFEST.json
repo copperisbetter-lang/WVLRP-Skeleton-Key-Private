@@ -1,0 +1,31 @@
+{
+  "file": "Genesis8_NewGirl_V8_REAL_WALK_Chrome_Viewer.html",
+  "model_source": "Genesis8_NewGirl_V8_REAL_CMU_WALK.glb",
+  "private": true,
+  "no_external_network": true,
+  "size_bytes": 8137471,
+  "glb_size_bytes": 5569828,
+  "glb_sha256": "1bcafc3b66b818c9df0803881d9bdc5482327cf64b8d80cda0dd58c2135ae476",
+  "viewer_sha256": "0b205c02c8a216d3cf2f64d0c63e8fecc352c43e55d282d789110a44a81c6a5e",
+  "renderer": "Three.js 0.186.1 GLTFLoader + OrbitControls bundled inline with esbuild",
+  "platform": "Samsung Android Chrome, WebGL-enabled browser",
+  "controls": [
+    "Autoplay authentic moving walk",
+    "Pause",
+    "Replay",
+    "speed 0.5x-1.5x",
+    "Follow camera toggle",
+    "drag rotate",
+    "pinch zoom",
+    "two-finger pan",
+    "front",
+    "side",
+    "back",
+    "face",
+    "full body",
+    "reset",
+    "fullscreen",
+    "background"
+  ],
+  "notes": "Actual V8 GLB; offline, single file, no ZIP/CDN/account once downloaded; static pose, no fabricated animations."
+}
