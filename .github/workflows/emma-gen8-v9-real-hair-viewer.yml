@@ -1,4 +1,5 @@
 name: Emma G8F V9 - real DAZ hair, adjustable adult soft face private viewer
+# glTF hair is exported as a Group of genuine source DAZ skinned mesh nodes.
 # Diagnose actual offline Android Chrome loader before release
 on:
   push:
