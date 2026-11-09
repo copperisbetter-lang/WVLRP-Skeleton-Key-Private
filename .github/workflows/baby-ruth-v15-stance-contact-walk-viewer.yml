@@ -1,8 +1,9 @@
-name: Baby Ruth V15 natural genuine mocap walk offline phone viewer
+name: Baby Ruth V15 experimental world-contact mocap walk offline phone viewer
 on:
   push:
     paths:
       - 'Character-Vault/Genesis8-NewGirl/V15-AnatomicalIKQA/Genesis8_NewGirl_V15_ANATOMICAL_IK_WALK.glb'
+      - '.github/workflows/baby-ruth-v15-stance-contact-walk-viewer.yml'
   workflow_dispatch:
 permissions:
   contents: write
