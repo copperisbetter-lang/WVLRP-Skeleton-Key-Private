@@ -70,3 +70,5 @@ jobs:
 # V14 arm-corrected real GLB has now been committed; rerun viewer with verified saved asset.
 
 # Build actual V14 model after verified 170-bone GLB committed and all IK numeric tests passed.
+
+# Re-test real V14 motion with frame-rate-independent headless Chromium thresholds.
