@@ -47,6 +47,13 @@ DSON polygon_vertex_indices triples are [polygon_index, actual geometry_vertex_i
 - [Real Android-size Chromium viewer QA](./V7-PoseQA/POSE_VIEWER_BROWSER_QA.json) and [rest pose screenshot](./V7-PoseQA/POSE_VIEWER_REST_PROOF.png) / [Sitting A screenshot](./V7-PoseQA/POSE_VIEWER_SITTING_PROOF.png). GLB animation begins **1/30 sec**, not 0, and exact pose seek fixes off-by-one preset error; Sitting A now visually matches DAZ original. Full-body camera fit and face bone tracking verified.
 - [Viewer build pass](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/42540781775). Actual HTML, screenshot proofs and SHA checks committed in **private** repository, no public WVLRP distribution.
 
+## Owner visual approval recorded — V7 DAZ static poses (2026-11-08)
+
+- The owner tested the V7 viewer on phone and reported **"All poses look good"**.
+- **Approved:** All 15 authentic DAZ static pose presets as seen in the V7 viewer. Preserve these shapes and files, including both the original V6 basis and V7 pose QA files. [Record in Issue #29](https://github.com/copperisbetter-lang/Wvlrp/issues/29#issuecomment-6729512424).
+- **Not implied by this approval:** Final character face/body, hair, continuous movement, root translation, DAZ JCM/ERC, or mobile-game performance.
+- **Next:** real native G8F moving animation, beginning with walking. Inspect original aniMate `.gfa` format and conversion paths; do not substitute repeated static poses or claim the 2,764-BVH archive is available without verified bytes.
+
 ## Owner direction
 New adult female age 18 with soft attractive realistic face, light almost pale skin, fuller naturally weighted bust, rounded glutes. Face and body first, long dark sourced hair later. No homemade/template clothing.
 
