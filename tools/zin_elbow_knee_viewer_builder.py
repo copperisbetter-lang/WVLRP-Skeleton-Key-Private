@@ -95,9 +95,9 @@ camera.position.set(0,1,3.7);controls.update();
 let root=null, skelHelper=null, auto=false, t0=0;
 const boneByID={};const baseQuat={};const inputIDs=['le','re','lk','rk'];
 const findBone=(bones,side,part)=>{
-  const exact=part==='elbow' ? (side==='l'?'lForearmBend':'rForearmBend') : (side==='l'?'lShin':'rShin');
+  const exact=part==='elbow' ? (side==='l'?'lForeArm':'rForeArm') : (side==='l'?'lShin':'rShin');
   return bones.find(b=>b.name===exact) || bones.find(b=>b.name.toLowerCase()===exact.toLowerCase()) ||
-    bones.find(b=>{let n=b.name.toLowerCase().replace(/[^a-z0-9]/g,'');return (n.startsWith(side)||n.includes(side==='l'?'left':'right')) && (part==='elbow'? /forearmbend|lowerarm|elbow/.test(n) : /shin|calf|lowerleg/.test(n));});
+    bones.find(b=>{let n=b.name.toLowerCase().replace(/[^a-z0-9]/g,'');return (n.startsWith(side)||n.includes(side==='l'?'left':'right')) && (part==='elbow'? /forearm|lowerarm|elbow/.test(n) : /shin|calf|lowerleg/.test(n));});
 };
 const axes={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Vector3(0,0,1)};
 function pose(){
