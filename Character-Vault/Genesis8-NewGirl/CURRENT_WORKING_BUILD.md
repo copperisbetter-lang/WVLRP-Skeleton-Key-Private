@@ -27,6 +27,16 @@ DSON polygon_vertex_indices triples are [polygon_index, actual geometry_vertex_i
 - Confirmed previously on V3 using same 170-bone setup: head, shoulders L/R, thighs L/R passed basic Blender mesh pose/deformation test. V6 full animation tests still pending.
 - Not confirmed: precise DAZ ERC/JCM/controller equivalence, 2700+ animation set, actual phone FPS, final dark long hair, game integration, owner appearance approval.
 
+## One-file offline Chrome mobile 3D viewer — VERIFIED, saved 2026-11-08
+- **Direct authenticated download (PRIVATE repo, user must be signed into GitHub):** [Genesis8_NewGirl_V6_Chrome_Viewer.html](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/gen8-v6-private-viewer/Genesis8_NewGirl_V6_Chrome_Viewer.html)
+- [Private release page](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/gen8-v6-private-viewer) if direct asset download needs sign-in.
+- Single 7,910,851-byte offline standalone HTML file with FULL V6 rigged GLB 5,413,824 bytes and Three.js engine embedded. No ZIP, CDN or web hosting needed after download. Open saved file using Chrome from Samsung Downloads/My Files.
+- Mobile touch: one-finger orbit, two-finger pan, pinch zoom; Front, Side, Back, Face, Full body, Rotate, Reset, Fullscreen, Background.
+- [Actual mobile-browser screenshot](./V6/VIEWER_MOBILE_PROOF.png), [face close-up screenshot](./V6/VIEWER_FACE_PROOF.png), [real browser QA report](./V6/VIEWER_BROWSER_QA.json), [viewer SHA manifest](./V6/VIEWER_MANIFEST.json).
+- Browser test PASSED: loaded as a local file URL with NO server in Chromium at 412x915 Android-emulated dimensions; actual V6 GLB parsed, rendered; no page errors; controls active. [Action run](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/42538342466).
+- Exact original V6 character is NOT published to public WVLRP repository. Private repo and private release require GitHub account authorization to download.
+- Viewer shows static model; NO fabricated animation. Full DAZ animation verification remains pending.
+
 ## Owner direction
 New adult female age 18 with soft attractive realistic face, light almost pale skin, fuller naturally weighted bust, rounded glutes. Face and body first, long dark sourced hair later. No homemade/template clothing.
 
