@@ -121,8 +121,17 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
       let target;
       let radius;
       if(mode==='face') {
-        target=new THREE.Vector3(center.x,box.min.y+height*0.89,center.z);
-        radius=Math.max(height*0.42,0.5);
+        // DAZ reclining/sitting poses shift the whole-body bounding box away from the face.
+        // Focus on the actual animated native HEAD BONE instead of the box centroid.
+        const headBone=figure.getObjectByName('head');
+        if(headBone){
+          headBone.updateWorldMatrix(true,false);
+          target=headBone.getWorldPosition(new THREE.Vector3());
+          target.y+=0.07;
+        }else{
+          target=new THREE.Vector3(center.x,box.min.y+height*0.89,center.z);
+        }
+        radius=Math.max(height*0.52,0.72);
       } else {
         target=center.clone();
         radius=dist;
