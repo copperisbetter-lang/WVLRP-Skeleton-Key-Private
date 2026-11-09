@@ -78,15 +78,7 @@ assert abs(native_dt-1/120)<0.001
 # Respect owner's V7-approved genuine DAZ Walking B pose as neutral walking reference.
 # Original CMU motion frame zero is a calibration/rest pose, NOT a gait frame.
 bpy.ops.wm.open_mainfile(filepath=str((V7/'Genesis8_NewGirl_V7_DAZ_POSE_GALLERY.blend').resolve()),load_ui=False)
-# Cache owner-approved DAZ Standing B arm angles, then restore approved Walking B legs.
-bpy.context.scene.frame_set(241)
-bpy.context.view_layer.update()
 rig=bpy.data.objects['Genesis8Female_170_native_bones']
-_arm_parts=('lCollar','rCollar','lShldrBend','rShldrBend','lShldrTwist','rShldrTwist',
-            'lForearmBend','rForearmBend','lForearmTwist','rForearmTwist','lHand','rHand')
-standing_arm_baseline={name:rig.pose.bones[name].rotation_quaternion.copy() for name in _arm_parts}
-bpy.context.scene.frame_set(301)
-bpy.context.view_layer.update()
 mesh=bpy.data.objects['WVLRP_NewGirl_V6_Genesis8Female']
 assert len(rig.data.bones)==170 and len(mesh.data.vertices)==16556
 data=json.loads((V6/'Genesis8_NewGirl_V6_NATIVE_DSF.dsf').read_text())
@@ -96,6 +88,18 @@ aliases.update({n['id']:n['id'] for n in native_nodes})
 def actual(s):
     v=aliases.get(s,s)
     return v if v in rig.pose.bones else None
+# DAZ DSON node names (lShldrBend) can differ from actual skin bone IDs (lShldr).
+# Resolve against original verified source aliases, never guess blender bone names.
+_arm_names=('lCollar','rCollar','lShldrBend','rShldrBend','lShldrTwist','rShldrTwist',
+            'lForearmBend','rForearmBend','lForearmTwist','rForearmTwist','lHand','rHand')
+_arm_parts=tuple(dict.fromkeys(actual(name) for name in _arm_names if actual(name) is not None))
+assert len(_arm_parts)>=8, ('Original DAZ aliases failed',_arm_parts)
+bpy.context.scene.frame_set(241)
+bpy.context.view_layer.update()
+standing_arm_baseline={name:rig.pose.bones[name].rotation_quaternion.copy() for name in _arm_parts}
+bpy.context.scene.frame_set(301)
+bpy.context.view_layer.update()
+
 # Source CMU BVH names and anatomical equivalents on ORIGINAL G8F skeleton.
 mapping=[
  ('Hips','hip'),
@@ -197,6 +201,8 @@ def reset():
 # Leg correction uses each REAL BVH sample; no invented walking animation.
 # Preserve root path, actual motion timing, and V7 Walking B reference unchanged.
 def world_head(key):
+    key=actual(key)
+    if key is None: raise ValueError('Missing actual G8 bone alias')
     return rig.matrix_world @ rig.pose.bones[key].head
 def lateral_limit(foot_x,hip_x,side):
     return max(-0.035,min(0.30,foot_x-hip_x)) if side=='l' else max(-0.30,min(0.035,foot_x-hip_x))
@@ -246,6 +252,9 @@ first_pitch={side:source_arm_pitch(side,first_quats) for side in ('l','r')}
 def wrap_angle(v):
     return math.atan2(math.sin(v),math.cos(v))
 def apply_segment_aim(bone_name, next_name, target):
+    bone_name=actual(bone_name)
+    next_name=actual(next_name)
+    if bone_name is None or next_name is None: raise ValueError('Missing shoulder/forearm bone')
     pb=rig.pose.bones[bone_name]
     # Aim currently posed real bone segment to world-space anatomical direction;
     # preserve native twist from owner-approved DAZ static arm reference.
