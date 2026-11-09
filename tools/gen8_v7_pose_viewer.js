@@ -83,7 +83,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
     function setPose(index){
       const i=Number(index);
       if(!Number.isInteger(i)||i<0||i>=poseLabels.length)return;
-      const t=Math.min(clip.duration,(i*20)/30);
+      const t=Math.min(clip.duration,(1+i*20)/30+0.002);
       mixer.setTime(t);
       mixer.update(0);
       figure.updateMatrixWorld(true);
@@ -91,7 +91,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
       center=box.getCenter(new THREE.Vector3());
       const sz=box.getSize(new THREE.Vector3());
       height=sz.y;
-      dist=Math.max(sz.y*1.45,sz.x*1.7,2.05);
+      dist=Math.max(sz.y*2.0,sz.x*1.9,2.6);
       aim(0,'full');
       pick.value=String(i);
       setText('V7: '+poseLabels[i]+' — original DAZ single-frame preset, not a moving animation.');
