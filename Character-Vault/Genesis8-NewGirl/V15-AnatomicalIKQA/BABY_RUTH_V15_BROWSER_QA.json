@@ -1,0 +1,17 @@
+{
+  "platform": "Chromium Android-size 412x915, DPR1.5",
+  "path": "file:// local HTML",
+  "browser_errors": [],
+  "real_glb_animation_channels": 510,
+  "original_cmu_bvh_frames": 344,
+  "glb_moving_duration_seconds": 2.9000000953674316,
+  "autoplay_start_time": 0.047733333333327514,
+  "autoplay_after_950ms": 0.46993333333333914,
+  "native_hip_movement_m_after_950ms": 0.4816,
+  "pause_verified": true,
+  "replay_verified": true,
+  "speed_control_verified": true,
+  "follow_control_verified": true,
+  "proof": "V15_WALK_MOBILE_AUTOPLAY_PROOF.png",
+  "status": "PASS: TRUE source captured motion, moving rig, real root displacement, phone Chrome offline"
+}
