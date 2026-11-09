@@ -1,0 +1,26 @@
+{
+  "result": "PASS",
+  "tested": "actual V5 textured Genesis8 GLB in local file:// mobile sized Chromium WebGL",
+  "viewport": [
+    412,
+    915
+  ],
+  "actual_physical_samsung_tested": false,
+  "authentic_maps": "verified in BUILD_REPORT.json and original G8 source",
+  "independent_outfit_hidden_on_open": true,
+  "independent_outfit_toggle": true,
+  "freckles": "artificial freckle geometry removed in new V5, older V3 preserved",
+  "run_status": {
+    "live": true,
+    "webgl": true,
+    "initial": {
+      "outfit": "off",
+      "meshCount": 2,
+      "fitMorphs": 16
+    },
+    "changed": "on",
+    "restored": "off",
+    "status": "Emma Genesis 8 V5 loaded. Authentic DAZ PBR skin loaded. Outfit off; drag to rotate."
+  },
+  "errors": []
+}

@@ -1,0 +1,27 @@
+{
+  "file": "Emma_G8F_4ft_V5_PBR_Skin_Viewer.html",
+  "model_source": "Emma_G8F_4ft_V5_TEXTURED_RIGGED.glb",
+  "private": true,
+  "no_external_network": true,
+  "size_bytes": 38380092,
+  "glb_size_bytes": 28107416,
+  "glb_sha256": "1568485ae3741079e93d48e0a154c9be94d8572be16f86855fe5010b534f787a",
+  "viewer_sha256": "94efc62e580c3db90f74324d2b757929998c4d36df320aebd49630eaa422f535",
+  "renderer": "Three.js 0.186.1 GLTFLoader + OrbitControls bundled inline with esbuild",
+  "platform": "Samsung Android Chrome, WebGL-enabled browser",
+  "controls": [
+    "drag to orbit",
+    "pinch zoom",
+    "two-finger pan",
+    "front",
+    "side",
+    "back",
+    "face",
+    "full body",
+    "rotate",
+    "reset",
+    "fullscreen",
+    "background"
+  ],
+  "notes": "Actual clothed Emma V5 GLB; offline, single file, no ZIP/CDN/account once downloaded; static pose, no fabricated animations."
+}
