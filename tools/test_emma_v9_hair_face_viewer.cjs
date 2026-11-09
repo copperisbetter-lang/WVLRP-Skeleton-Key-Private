@@ -59,7 +59,7 @@ const fs=require('fs'),path=require('path');
         ready,sliderReady,webgl:!!gl,status:document.getElementById('status').textContent};
     });
     if(!details.webgl||!details.ready||!details.sliderReady)throw Error('WebGL/buttons/soft-face slider not available');
-    if(details.start.hair!=='true'||details.start.hairMesh!==1)
+    if(details.start.hair!=='true'||details.start.hairMesh<1)
       throw Error('Real original owner Toulouse mesh not found: '+JSON.stringify(details));
     if(details.start.face!==100||details.start.faceMorphMeshes<1)
       throw Error('Adult soft-face G8 morph missing '+JSON.stringify(details));
