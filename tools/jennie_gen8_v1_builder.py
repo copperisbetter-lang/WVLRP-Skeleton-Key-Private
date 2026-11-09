@@ -103,7 +103,7 @@ assert abs(raw_height*scale-target_height)<1e-6
 for o in outfits:o.hide_render=False
 # Real full-body preview and face preview; retain editable project and GLB.
 scene=bpy.context.scene
-scene.render.engine="BLENDER_EEVEE_NEXT"
+scene.render.engine="BLENDER_EEVEE"
 scene.render.resolution_x=580;scene.render.resolution_y=750
 scene.render.resolution_percentage=100
 cam=bpy.data.objects.get("EmmaCamera")
