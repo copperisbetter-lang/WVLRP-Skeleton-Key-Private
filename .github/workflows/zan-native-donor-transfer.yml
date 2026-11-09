@@ -1,0 +1,39 @@
+name: Zan native G8F donor read-only artifact transfer
+on:
+  push:
+    paths:
+      - '.github/workflows/zan-native-donor-transfer.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  transfer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package immutable reference bytes for Zan analysis
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile, hashlib, json
+          root=Path('Character-Vault/Genesis8-NewGirl/V6')
+          names=['Genesis8_NewGirl_V6_RIGGED.glb','Genesis8_NewGirl_V6_NATIVE_DSF.dsf','WVLRP_NewGirl_V6_MORPH.dsf']
+          manifest={}
+          with zipfile.ZipFile('zan-native-reference.zip','w',zipfile.ZIP_STORED) as out:
+              for name in names:
+                  path=root/name
+                  assert path.is_file(), 'missing read-only reference '+str(path)
+                  b=path.read_bytes()
+                  manifest[name]={'size':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+                  out.writestr(name,b)
+              out.writestr('reference_manifest.json',json.dumps(manifest,indent=2))
+          print(json.dumps(manifest,indent=2))
+          PY
+      - name: Transfer only private reference package
+        uses: actions/upload-artifact@v4
+        with:
+          name: zan-native-genesis8-reference
+          path: zan-native-reference.zip
+          retention-days: 2
+          if-no-files-found: error
