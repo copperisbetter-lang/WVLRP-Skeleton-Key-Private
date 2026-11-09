@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/baby-ruth-v15-stance-contact-qa.yml'
+      - 'tools/baby_ruth_v15_stance_contact_retarget.py'
   workflow_dispatch:
 permissions:
   contents: write
