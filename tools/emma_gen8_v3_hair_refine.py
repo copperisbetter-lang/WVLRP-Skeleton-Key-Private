@@ -13,6 +13,26 @@ body=bpy.data.objects["EmmaInspired_G8F_OriginalBody_16556"]
 rig=bpy.data.objects["EmmaInspired_G8F_NativeRig_170"]
 outfits=[o for o in bpy.data.objects if o.type=="MESH" and o.name.startswith("EmmaOutfit_Authentic_DAZ_BasicWear_")]
 assert len(outfits)==2 and len(rig.data.bones)==170
+# Source V2 inspection: genuine tank top physically intersected fuller G8 bust.
+# Use a REVERSIBLE mesh shape key, not deleting/changing the original body, so
+# switching to a swim outfit can set the fit key back to 0.
+def gauss(v,mu,s):return math.exp(-.5*((v-mu)/s)**2)
+if body.data.shape_keys:
+    assert not any(k.name=="EmmaTankTopFit" for k in body.data.shape_keys.key_blocks)
+body.shape_key_add(name="Original_Unchanged_Body",from_mix=False)
+fit=body.shape_key_add(name="EmmaTankTopFit",from_mix=False)
+moved=0
+for i,v in enumerate(body.data.vertices):
+    x,y,z=v.co
+    if not (1.225<z<1.445 and y<-.025):
+        continue
+    factor=gauss(abs(x),.103,.048)*gauss(z,1.349,.064)*gauss(y,-.120,.079)
+    delta=.046*factor
+    if delta>.0001:
+        fit.data[i].co.y+=delta
+        moved+=1
+fit.value=1.0
+print("V3 REVERSIBLE CLOTHING FIT BODY VERTICES",moved)
 # Completely replace poor first hair; preserve originals untouched in V1/V2.
 for ob in list(bpy.data.objects):
     if ob.name.startswith("EmmaHair_"):
@@ -164,6 +184,7 @@ report={"status":"genuine Genesis8 V3, separate authentic DAZ garments, reworked
   "full_swept_strands":1040,"side_lock_strands":180,
   "parts":[cap.name]+[x.name for x in strand_objs]+[tie.name]},
  "animation_status":"native skeleton included; full motion QA pending",
+ "reversible_fit_key":"EmmaTankTopFit", "fit_adjusted_body_vertices":moved,
  "created_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()}
 for p in ROOT.iterdir():
     if p.is_file():report.setdefault("files",{})[p.name]={"size":p.stat().st_size,"sha256":hashlib.sha256(p.read_bytes()).hexdigest()}
