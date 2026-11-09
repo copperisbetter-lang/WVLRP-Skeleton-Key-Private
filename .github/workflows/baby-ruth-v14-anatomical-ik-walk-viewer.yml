@@ -68,3 +68,5 @@ jobs:
 # Re-run timed V14 shader-warmup replay playback test.
 
 # V14 arm-corrected real GLB has now been committed; rerun viewer with verified saved asset.
+
+# Build actual V14 model after verified 170-bone GLB committed and all IK numeric tests passed.
