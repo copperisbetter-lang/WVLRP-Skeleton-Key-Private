@@ -1,0 +1,59 @@
+name: Emma Gen8 V4 private outfit-off anatomy inspection viewer
+on:
+  push:
+    paths:
+      - '.github/workflows/emma-gen8-v4-anatomy-viewer.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  pack-test-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Bundle offline Three.js renderer and controls
+        run: |
+          npm install --no-save --no-audit --no-fund three@0.186.1 esbuild@0.25.12 playwright@1.56.1
+          npx esbuild tools/emma_v4_anatomy_viewer.js --bundle --format=iife --platform=browser --target=es2020 --minify --outfile=/tmp/packed-gen8-viewer.js
+      - name: Preserve original complete G8 model and pack V4 private single-file viewer
+        run: |
+          python3 tools/pack_emma_v4_anatomy_viewer.py
+          test -s Character-Vault/Emma-Gen8/V4/Emma_Gen8_4ft_V4_Anatomy_Viewer.html
+          test -s Character-Vault/Emma-Gen8/V4/VIEWER_MANIFEST.json
+      - name: Install Chromium for authentic offline WebGL and Android-size UI validation
+        run: npx playwright install --with-deps chromium
+      - name: Verify actual GLB loads with clothing and freckles OFF, reversible UI toggles work
+        run: |
+          node tools/test_emma_v4_anatomy_viewer.cjs
+          test -s Character-Vault/Emma-Gen8/V4/VIEWER_BROWSER_QA.json
+      - name: Commit true private HTML viewer, manifest and mobile QA
+        run: |
+          git config user.name 'WVLRP Emma Character Builder'
+          git config user.email 'actions@users.noreply.github.com'
+          git add Character-Vault/Emma-Gen8/V4/Emma_Gen8_4ft_V4_Anatomy_Viewer.html
+          git add Character-Vault/Emma-Gen8/V4/VIEWER_*.json
+          git commit -m "Save Emma adult Genesis 8 V4 private outfit-off freckle-off anatomy viewer"
+          git pull --rebase origin main
+          git push
+      - name: Publish actual working HTML as a private release and verify bytes round trip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          file=Character-Vault/Emma-Gen8/V4/Emma_Gen8_4ft_V4_Anatomy_Viewer.html
+          tag=emma-gen8-v4-private-review
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" --target main \
+              --title "Emma Genesis 8 V4 - Private Adult Anatomy Review" \
+              --notes "Owner character, age 19, 4 ft stature. Genuine original 170-joint Genesis 8 GLB; default outfit OFF and freckles OFF. Original clothing mesh remains included and toggleable; original V3 source retained. No face or hair approval implied. Private, one standalone offline HTML."
+          fi
+          mkdir -p /tmp/emma-v4-readback
+          gh release download "$tag" --pattern 'Emma_Gen8_4ft_V4_Anatomy_Viewer.html' --dir /tmp/emma-v4-readback
+          cmp "$file" /tmp/emma-v4-readback/Emma_Gen8_4ft_V4_Anatomy_Viewer.html
+          sha256sum "$file"
