@@ -1,0 +1,25 @@
+name: Zin - elbow and knee pose rig diagnostics
+on:
+  push:
+    paths:
+      - '.github/workflows/zin-elbows-knees-pose-diagnostics.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect untouched real Zin Genesis 8 bone hierarchy
+        run: |
+          python3 tools/zin_elbows_knees_pose_diagnostics.py
+      - name: Save rig reference without touching original Zin
+        run: |
+          git config user.name "WVLRP Character Archive"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Zin/ZIN_POSE_SKELETON_DIAGNOSTICS.json
+          git commit -m "Record Zin original native elbow/knee ground pose rig hierarchy" || echo "Already recorded"
+          git pull --rebase origin main
+          git push origin main
