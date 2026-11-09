@@ -16,7 +16,7 @@ const path = require('path');
     page.on('pageerror',e=>errors.push(String(e.message)));
     page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
     await page.goto('file://'+file,{waitUntil:'load'});
-    await page.waitForFunction(()=>document.querySelector('#status')?.textContent?.includes('Original V6 Rest Pose'),null,{timeout:90000});
+    await page.waitForFunction(()=>document.querySelector('#status')?.textContent?.includes('Genesis 8 V7 loaded:'),null,{timeout:90000});
     const status=await page.locator('#status').innerText();
     if(await page.locator('#full').isDisabled())throw Error('Viewer controls did not enable');
     if(errors.length)throw Error('Browser errors: '+errors.slice(0,5).join('; '));
