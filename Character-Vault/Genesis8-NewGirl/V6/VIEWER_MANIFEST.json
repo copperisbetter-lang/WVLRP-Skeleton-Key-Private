@@ -1,0 +1,27 @@
+{
+  "file": "Genesis8_NewGirl_V6_Chrome_Viewer.html",
+  "model_source": "Genesis8_NewGirl_V6_RIGGED.glb",
+  "private": true,
+  "no_external_network": true,
+  "size_bytes": 7910851,
+  "glb_size_bytes": 5413824,
+  "glb_sha256": "c0bc22e5acad19c949dce8c26eebc1dcac77872893f2e875a30a8e0189000450",
+  "viewer_sha256": "91cc4a3c6b5a7fed7a566a637c9fd6c31be91a0a2ac817fd0b7cfa06bcab627f",
+  "renderer": "Three.js 0.186.1 GLTFLoader + OrbitControls bundled inline with esbuild",
+  "platform": "Samsung Android Chrome, WebGL-enabled browser",
+  "controls": [
+    "drag to orbit",
+    "pinch zoom",
+    "two-finger pan",
+    "front",
+    "side",
+    "back",
+    "face",
+    "full body",
+    "rotate",
+    "reset",
+    "fullscreen",
+    "background"
+  ],
+  "notes": "Actual V6 GLB; offline, single file, no ZIP/CDN/account once downloaded; static pose, no fabricated animations."
+}
