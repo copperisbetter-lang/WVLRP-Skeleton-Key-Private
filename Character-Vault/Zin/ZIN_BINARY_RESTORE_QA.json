@@ -1,0 +1,16 @@
+{
+  "character": "Zin",
+  "status": "PERSISTED_PRIVATE_GITHUB_VERIFIED",
+  "viewer": "Character-Vault/Zin/Zin_G8F_Chrome_Viewer.html",
+  "viewer_bytes": 10615168,
+  "viewer_sha256": "387012c47a2729f7122719a5c90dacf63ad7b2a6c72892f1f51674ff4aaaa841",
+  "rigged_glb": "Character-Vault/Zin/Zin_G8F_Rigged_Model.glb",
+  "rigged_glb_bytes": 7428060,
+  "rigged_glb_sha256": "6f7f43b937bff8eb6a3824cffd850319a4288411ba1e1beffe7d9eaf657115be",
+  "skeleton": "original Genesis 8 Female native rig, 170 joints",
+  "source": "DY Jia head and body morphs, own original skin textures",
+  "hair": "not included",
+  "clothes": "not included",
+  "genital_attachment": "not included in source package",
+  "source_zip_still_needed": "Original 114700007-byte DaYin preset ZIP has not yet been copied into this private GitHub vault; this reconstruction preserves viewer/model/skin."
+}
