@@ -40,7 +40,7 @@ def theta_limit(phi):
     back=max(0,math.sin(phi))
     side=max(0,abs(math.cos(phi)))
     wave=.013*math.cos(7*phi+.5)+.008*math.sin(3*phi+1.2)
-    return 1.32*front+1.68*back+1.49*side+wave
+    return (1.32*front+1.68*back+1.49*side)/(front+back+side)+wave
 def head_surface(phi,theta,offset=.002):
     global hits,fallback
     theta=max(.002,min(2.22,theta))
