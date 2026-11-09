@@ -14,8 +14,25 @@ const fs=require('fs'),path=require('path');
     page.on('pageerror',e=>errors.push(String(e.message)));
     page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
     await page.goto('file://'+file,{waitUntil:'load'});
-    await page.waitForFunction(()=>document.getElementById('status')?.textContent?.includes('loaded.'),
-      null,{timeout:120000});
+    // Fast-fail on actual 3D loader errors, never silently wait two minutes
+    // because the status isn't the success string.
+    await page.waitForFunction(()=>{
+      const status=document.getElementById('status')?.textContent||'';
+      return status.includes('loaded.')||status.startsWith('Viewer error:');
+    },null,{timeout:45000}).catch(async err=>{
+      const state=await page.evaluate(()=>({
+        status:document.getElementById('status')?.textContent,
+        loading:document.getElementById('loading')?.textContent,
+        progressHidden:document.getElementById('loading')?.hidden,
+        helpVisible:!document.getElementById('help')?.hidden,
+        softSlider:!!document.getElementById('faceStrength')
+      }));
+      throw Error('V9 viewer loader stalled: '+JSON.stringify(state)+' Chrome errors='+errors.join('; '));
+    });
+    const immediateStatus=await page.locator('#status').textContent();
+    if(immediateStatus.startsWith('Viewer error:')){
+      throw Error('V9 Chrome viewer has real loader error: '+immediateStatus+'; console='+errors.join('; '));
+    }
     const details=await page.evaluate(()=>{
       const d=document.body.dataset;
       const buttons=['front','side','back','face','full','spin','reset','outfit'];
