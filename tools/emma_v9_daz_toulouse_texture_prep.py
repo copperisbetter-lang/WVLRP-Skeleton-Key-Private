@@ -49,6 +49,25 @@ for name in (selected,"SW_Toulouse_TR1.jpg","SW_ToulouseT_Base_TR.jpg",
     raw=ZF.read(PREFIX+name)
     (TEX/name).write_bytes(raw)
     sha[name]=hashlib.sha256(raw).hexdigest()
+# The author-supplied hair uses original transparency cutout bitmaps.
+# Make image-mapped RGBA from exactly these DAZ maps, not geometrical hair
+# strands or an improvised faux haircut. Three.js glTF then uses alpha correctly.
+color=Image.open(TEX/selected).convert("RGB")
+alpha_info={}
+for name,maskname in [("Toulouse_ActualHair_Cutout.png","SW_Toulouse_TR1.jpg"),
+                      ("Toulouse_ActualBase_Cutout.png","SW_ToulouseT_Base_TR.jpg")]:
+    a=Image.open(TEX/maskname).convert("L")
+    if a.size!=color.size:
+        a=a.resize(color.size,Image.Resampling.LANCZOS)
+    rgba=color.copy().convert("RGBA")
+    rgba.putalpha(a)
+    target=TEX/name
+    rgba.save(target,optimize=True,compress_level=5)
+    sha[name]=hashlib.sha256(target.read_bytes()).hexdigest()
+    alpha_info[name]={"author_transparency_source":maskname,
+       "dimensions":list(rgba.size),"bytes":target.stat().st_size,
+       "sha256":sha[name]}
+    print("REAL ORIGINAL DAZ HAIR ALPHA TEXTURE",name,target.stat().st_size)
 audit={"source_zip_sha256":"894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408",
  "asset":"Daz Originals / SWAM_Art Toulouse Hair for Genesis 8 Female",
  "source_mesh":"Content/data/DAZ 3D/Genesis 8 Female Starter Essentials/Toulouse Hair/ToulouseHR.dsf",
@@ -58,6 +77,7 @@ audit={"source_zip_sha256":"894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e5
  "selected_original_texture_sha256":{x:sha[x] for x in
     (selected,"SW_Toulouse_TR1.jpg","SW_ToulouseT_Base_TR.jpg","SW_Toulouse_BUM.jpg")},
  "color_provenance":"original DAZ author hair color, NOT new procedurally manufactured hair",
+ "alpha_cutout_images":alpha_info,
  "alpha_and_bump_maps":"original Daz hair strand + base transparency and bump"}
 (ROOT/"DAZ_Toulouse_ColorSource_Audit.json").write_text(json.dumps(audit,indent=2))
 print("EMMA TRUE SOURCE TOULOUSE COLOR SELECTED",index,selected,"RGB",entries[index-1]["mean_rgb_visible"])
