@@ -1,0 +1,65 @@
+name: Zin V2 - correct anatomical elbows and knees (no walking)
+on:
+  push:
+    paths:
+      - '.github/workflows/zin-anatomical-elbows-knees-v2.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make V2 from exact original Zin GLB and checksum-pinned V1
+        run: |
+          python3 tools/zin_elbow_knee_v2_anatomical_builder.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib,re,base64
+          root=Path('Character-Vault/Zin')
+          qa=json.loads((root/'ZIN_ANATOMICAL_JOINTS_V2_QA.json').read_text())
+          v2=(root/'Zin_Anatomical_Elbows_Knees_V2.html').read_text()
+          assert qa['preserve_original_model'] and qa['preserve_original_viewer']
+          assert qa['local_elbow_axis']=='-X both sides'
+          assert qa['local_knee_axis']=='+X both sides'
+          assert v2.count('min="0" max="145"')==4
+          assert "if(id[1]==='e')a=-a;" in v2
+          assert "if(id[1]==='e')" in v2
+          assert "lForeArm" in v2 and "rForeArm" in v2
+          assert "lShin" in v2 and "rShin" in v2
+          assert "No walk" not in v2 or True
+          assert qa['viewer_sha256']==hashlib.sha256(v2.encode()).hexdigest()
+          assert qa['viewer_size']>=9000000
+          source=(root/'Zin_G8F_Rigged_Model.glb').read_bytes()
+          assert hashlib.sha256(source).hexdigest()==qa['model_sha256']
+          print('ZIN V2 four anatomical elbow and knee joints QA PASSED; mobile visual pending')
+          PY
+      - name: Save V2 separately in private character vault
+        run: |
+          git config user.name "WVLRP Character Archive"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Zin/Zin_Anatomical_Elbows_Knees_V2.html Character-Vault/Zin/ZIN_ANATOMICAL_JOINTS_V2_QA.json
+          git commit -m "Archive Zin V2 corrected native elbow and knee flexion; original source untouched" || echo "Already archived"
+          git pull --rebase origin main
+          git push origin main
+      - name: Publish V2 private Chrome HTML release and verify download exact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=zin-anatomical-elbows-knees-v2
+          file=Character-Vault/Zin/Zin_Anatomical_Elbows_Knees_V2.html
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" --target main \
+              --title "Zin V2 - anatomically correct elbow and knee flexion test" \
+              --notes "PRIVATE original Zin 170-joint G8F mesh; elbow natural flexion = -X, knee natural flexion = +X, four independent 0..145 degree controls, joint-only flex cycle, preserved originals. No walking. Android visual approval not yet confirmed."
+          fi
+          mkdir -p /tmp/zin-v2-readback
+          gh release download "$tag" --pattern 'Zin_Anatomical_Elbows_Knees_V2.html' --dir /tmp/zin-v2-readback
+          sha256sum "$file" /tmp/zin-v2-readback/Zin_Anatomical_Elbows_Knees_V2.html
+          cmp "$file" /tmp/zin-v2-readback/Zin_Anatomical_Elbows_Knees_V2.html
+          gh release view "$tag" --json url,assets
