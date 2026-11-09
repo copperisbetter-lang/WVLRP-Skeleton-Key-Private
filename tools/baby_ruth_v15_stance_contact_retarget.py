@@ -295,10 +295,17 @@ foot_raw={};foot_ground={};foot_contact={};foot_target={};stance_intervals={}
 for side in ('l','r'):
     key='LeftFoot' if side=='l' else 'RightFoot'
     first=first_positions[key]
-    path=[base_foot_world[side]+(C@(p[key]-first))*leg_scale[side] for p in sample_positions]
-    offset_z=base_foot_world[side].z-min(v.z for v in path)
+    # A grounded step MUST be placed relative to the captured source pelvis,
+    # not DAZ Standing B's arbitrary left/right foot offset. Standing B has one
+    # foot behind the direction of travel; anchoring it to mocap first frame
+    # made the planted ankle unreachable by >32 cm midway through stance.
+    # Root travel and source foot positions now share one body scale.
+    base_hip_world=raw_world('hip')
+    path=[base_hip_world+(C@(p[key]-first_root))*scale for p in sample_positions]
+    floor_ankle=base_toe_ground+0.085
+    offset_z=floor_ankle-min(v.z for v in path)
     path=[Vector((v.x,v.y,v.z+offset_z)) for v in path]
-    ground=base_foot_world[side].z
+    ground=floor_ankle
     foot_ground[side]=ground;foot_raw[side]=path
     dt=1/30
     vel=[]
