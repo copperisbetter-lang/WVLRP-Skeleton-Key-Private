@@ -1,0 +1,97 @@
+{
+  "name": "Zin_G8F_Chrome_Viewer.html",
+  "bytes": 10615168,
+  "sha256": "387012c47a2729f7122719a5c90dacf63ad7b2a6c72892f1f51674ff4aaaa841",
+  "parts": [
+    {
+      "index": 0,
+      "file": "viewer_000.txt",
+      "sha": "41d03f89ae98f3a2294b4b2dc6d547b722be02b7",
+      "bytes": 721691
+    },
+    {
+      "index": 1,
+      "file": "viewer_001.txt",
+      "sha": "bd6b106d710893eb6623aaec92e055f8ec85285c",
+      "bytes": 725000
+    },
+    {
+      "index": 2,
+      "file": "viewer_002.txt",
+      "sha": "1d00a2442bd5f6f0d289e4a8866a4cc887457217",
+      "bytes": 725000
+    },
+    {
+      "index": 3,
+      "file": "viewer_003.txt",
+      "sha": "141848effa50fc4f5a428afcaac517f2a4c84b77",
+      "bytes": 725000
+    },
+    {
+      "index": 4,
+      "file": "viewer_004.txt",
+      "sha": "cf5868c6f180e00e6167d049bea4d56fe2a1e6ea",
+      "bytes": 725000
+    },
+    {
+      "index": 5,
+      "file": "viewer_005.txt",
+      "sha": "6bd4c824a35146dbfe21e2a674ebee1316498676",
+      "bytes": 725000
+    },
+    {
+      "index": 6,
+      "file": "viewer_006.txt",
+      "sha": "0d48ecf46c06b4cc1eac47e606d57919d64448d7",
+      "bytes": 725000
+    },
+    {
+      "index": 7,
+      "file": "viewer_007.txt",
+      "sha": "199632a8c6c6d67e334bda1cf17b1daaa3f92e91",
+      "bytes": 725000
+    },
+    {
+      "index": 8,
+      "file": "viewer_008.txt",
+      "sha": "2029e8aa7f14dfaf52082dd9ba259f464ab679f3",
+      "bytes": 725000
+    },
+    {
+      "index": 9,
+      "file": "viewer_009.txt",
+      "sha": "04e4f4d5b3b3a03b3b30c796905c9a0081b5c38a",
+      "bytes": 725000
+    },
+    {
+      "index": 10,
+      "file": "viewer_010.txt",
+      "sha": "0c81d2bbbeaf1f804c76ff5d1691528b17841389",
+      "bytes": 725000
+    },
+    {
+      "index": 11,
+      "file": "viewer_011.txt",
+      "sha": "0d7fe86de3286b6559947e0f05aaa334b80778c5",
+      "bytes": 725000
+    },
+    {
+      "index": 12,
+      "file": "viewer_012.txt",
+      "sha": "9b0f1164a4ea59c81c4eccb66a31c5205ba0d8de",
+      "bytes": 725000
+    },
+    {
+      "index": 13,
+      "file": "viewer_013.txt",
+      "sha": "82764c45e6cf3bfe74e2e7e0a20215ba66993476",
+      "bytes": 820004
+    },
+    {
+      "index": 14,
+      "file": "viewer_014.txt",
+      "sha": "c62f80e7e599ef6426231076109b118fb31d3708",
+      "bytes": 373473
+    }
+  ]
+}
