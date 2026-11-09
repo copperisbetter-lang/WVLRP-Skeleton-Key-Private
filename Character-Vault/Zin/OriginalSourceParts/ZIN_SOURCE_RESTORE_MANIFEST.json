@@ -1,0 +1,340 @@
+{
+  "character": "Zin",
+  "source": "user-uploaded dy jia for g8f.zip, original complete bytes",
+  "sourceZipBytes": 114700007,
+  "sourceZipSha256": "3cb141287c304c3d3c291f4f1605b8367bb2a86a3e27c4335a859fd0f0571101",
+  "chunkBytes": 2097152,
+  "partCount": 55,
+  "parts": [
+    {
+      "index": 0,
+      "sha": "5be8e39ece7143b03fdfe3ce87cc3d2e7793c650",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_000.bin"
+    },
+    {
+      "index": 1,
+      "sha": "5e620bb6f3347b08989b5b1ac498234774e46dbc",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_001.bin"
+    },
+    {
+      "index": 2,
+      "sha": "bf81786b3d327e945a78f404e69ff502d15342d2",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_002.bin"
+    },
+    {
+      "index": 3,
+      "sha": "8276aef0f20cd1342f2ffedab85a68eec4f9da78",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_003.bin"
+    },
+    {
+      "index": 4,
+      "sha": "d369d4da72f52b1a68eada5117b5a4472ab1499c",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_004.bin"
+    },
+    {
+      "index": 5,
+      "sha": "396160fa362cf108d2f3dca6dce0f72bd7adf663",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_005.bin"
+    },
+    {
+      "index": 6,
+      "sha": "bd38929279027164cfa66bf3085dfbe64a36b3e7",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_006.bin"
+    },
+    {
+      "index": 7,
+      "sha": "8b09f8a1e847de811cfddfb3dfae74beca6c38b9",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_007.bin"
+    },
+    {
+      "index": 8,
+      "sha": "0764ae6a0b023e2ed68aa010c53dcf1d8a5ca54e",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_008.bin"
+    },
+    {
+      "index": 9,
+      "sha": "99eeb6a0563e953ef2b675fe59f9ece1f0fce876",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_009.bin"
+    },
+    {
+      "index": 10,
+      "sha": "011e55174ad458a5eba9ca88b1bf992ff491a5f5",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_010.bin"
+    },
+    {
+      "index": 11,
+      "sha": "da29cdacf873e7167514d0416a1141f05b4188aa",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_011.bin"
+    },
+    {
+      "index": 12,
+      "sha": "87288bf94004a89606877d640b73934a4f678ff6",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_012.bin"
+    },
+    {
+      "index": 13,
+      "sha": "9c1ce8d323b36b37fe6ea4f68622bd59aed36322",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_013.bin"
+    },
+    {
+      "index": 14,
+      "sha": "40ef2e0810a3be56c06ce9ae1dd78017a7bde63d",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_014.bin"
+    },
+    {
+      "index": 15,
+      "sha": "95cc32cbe65ec4b9727f24e3d5736c90431b0c02",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_015.bin"
+    },
+    {
+      "index": 16,
+      "sha": "e83b4353644074dbfe1919165b48fb0b593df641",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_016.bin"
+    },
+    {
+      "index": 17,
+      "sha": "f7023a624f370498d1e77016c885cc94832b2d58",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_017.bin"
+    },
+    {
+      "index": 18,
+      "sha": "e165857c6acb37760c9d646f3639ccb6f67059d4",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_018.bin"
+    },
+    {
+      "index": 19,
+      "sha": "60681b278d079111704af9c972f21a80da25304e",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_019.bin"
+    },
+    {
+      "index": 20,
+      "sha": "fee3dd3a44eed3e55ac2fc623b2f0fff37d16a28",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_020.bin"
+    },
+    {
+      "index": 21,
+      "sha": "15d15365cfa0cfc1245f8479c0dc5d3f3476a8fd",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_021.bin"
+    },
+    {
+      "index": 22,
+      "sha": "9e56f0d0ee95fb7e1e6ad2476f1d1a00f111b2f1",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_022.bin"
+    },
+    {
+      "index": 23,
+      "sha": "32c3ed9af6ee51074e7c602554208fe883de72a5",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_023.bin"
+    },
+    {
+      "index": 24,
+      "sha": "983d7d7f76b26d6c3406b8755cc18a30d73ce109",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_024.bin"
+    },
+    {
+      "index": 25,
+      "sha": "aceeef5b0b886124f813cbeaa1fec103435b9243",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_025.bin"
+    },
+    {
+      "index": 26,
+      "sha": "143f85fd3c81f2f6911cf0a3bf66fdcffcd422bb",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_026.bin"
+    },
+    {
+      "index": 27,
+      "sha": "74ede95b106fb7b18c3379ca971df63d59b5f136",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_027.bin"
+    },
+    {
+      "index": 28,
+      "sha": "c7ca32fafc72b7ada8b9f223ddceb5258220252e",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_028.bin"
+    },
+    {
+      "index": 29,
+      "sha": "fbd4aa6c9cf0c37a5eaac4199c1f93070b6de0bf",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_029.bin"
+    },
+    {
+      "index": 30,
+      "sha": "8e051ecaa369bfb0bdb52bc1deddfb78cc863db5",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_030.bin"
+    },
+    {
+      "index": 31,
+      "sha": "224d97f13367ea784c20290255cb5f1bdb6b6acc",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_031.bin"
+    },
+    {
+      "index": 32,
+      "sha": "29eaee74e7c9e5df3771e7be65c43f5ce62e5624",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_032.bin"
+    },
+    {
+      "index": 33,
+      "sha": "76da43e698db750d62acae9d496805ae53573415",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_033.bin"
+    },
+    {
+      "index": 34,
+      "sha": "6db38ec39c7274e3f45d0b3eda24b72240043421",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_034.bin"
+    },
+    {
+      "index": 35,
+      "sha": "14659cde3bcea01d8a35e1b08197d9ee83831bf2",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_035.bin"
+    },
+    {
+      "index": 36,
+      "sha": "bb5c02b2d957daa48dd3d34087a84ffd26736235",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_036.bin"
+    },
+    {
+      "index": 37,
+      "sha": "3de24b2ee68577af2329039a4cdee62e335d03f8",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_037.bin"
+    },
+    {
+      "index": 38,
+      "sha": "a94ec15b378d9ce8d798cac34f54e2cb689df095",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_038.bin"
+    },
+    {
+      "index": 39,
+      "sha": "c968dce0c810ded4ca0559fedcc18c76d4d99528",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_039.bin"
+    },
+    {
+      "index": 40,
+      "sha": "9962a8c21c20d0c06a045e5f79a39c6f4195f433",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_040.bin"
+    },
+    {
+      "index": 41,
+      "sha": "a8f8d1dc47f1307d4cd99f2851019720422f56c5",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_041.bin"
+    },
+    {
+      "index": 42,
+      "sha": "44c9569aa10becf3e05f25048d776f5ec17b2505",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_042.bin"
+    },
+    {
+      "index": 43,
+      "sha": "38fedfce8919efe6c9040c37b23493056f1f6127",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_043.bin"
+    },
+    {
+      "index": 44,
+      "sha": "6e9907a8a8d9f9e2fbee2d8e06a05555f3bb6635",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_044.bin"
+    },
+    {
+      "index": 45,
+      "sha": "289cc300d5cc8d7aa5bfb19dadd7912fbb2ff890",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_045.bin"
+    },
+    {
+      "index": 46,
+      "sha": "ef1b80773498977f2445691dd232757274db76c9",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_046.bin"
+    },
+    {
+      "index": 47,
+      "sha": "8e7fce457cbcc3bad38718acd395a8076cc4ab9c",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_047.bin"
+    },
+    {
+      "index": 48,
+      "sha": "b1a242b9fbe64c88f06da0c2a1270fc603721c63",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_048.bin"
+    },
+    {
+      "index": 49,
+      "sha": "f000b49a40403296cbdc978721677f55b1046e28",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_049.bin"
+    },
+    {
+      "index": 50,
+      "sha": "7513e5931f009c7e6d4bc27a8f257b5013187413",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_050.bin"
+    },
+    {
+      "index": 51,
+      "sha": "84731a1478bd3ccf7e4deff3be7a8dfb75dacaaf",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_051.bin"
+    },
+    {
+      "index": 52,
+      "sha": "ec3883d9a9d382d0301e00a9b8cef3f9b2d3f316",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_052.bin"
+    },
+    {
+      "index": 53,
+      "sha": "9915f4dcf36542ad6fa849cd084ecc0970951bb4",
+      "bytes": 2097152,
+      "path": "OriginalSourceParts/zin_original_053.bin"
+    },
+    {
+      "index": 54,
+      "sha": "ec309e1664aa392b90d96b8cf05ace58dcafecc2",
+      "bytes": 1453799,
+      "path": "OriginalSourceParts/zin_original_054.bin"
+    }
+  ]
+}
