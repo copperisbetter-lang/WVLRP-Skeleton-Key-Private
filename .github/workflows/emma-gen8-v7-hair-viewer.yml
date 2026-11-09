@@ -1,4 +1,5 @@
 name: Emma Gen8 V7 raised natural auburn hairline and ponytail - private offline Android Chrome viewer
+# Source V7 real rigged GLB and four face/hair views saved and read back from GitHub.
 on:
   push:
     paths:
