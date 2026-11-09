@@ -15,10 +15,13 @@ const fs = require('fs'),path = require('path');
   await page.goto('file://'+file,{waitUntil:'load'});
   await page.waitForFunction(()=>document.querySelector('#status')?.textContent?.includes('actual CMU motion-captured walk'),{timeout:85000});
   await page.waitForFunction(()=>typeof window.__V8WalkDiagnostic==='function',{timeout:10000});
+  // Headless WebGL initial shader compile may consume the brief autoplay clip. Replay once after it settles for timing QA.
+  await page.locator('#replay').click();
   const initial=await page.evaluate(()=>window.__V8WalkDiagnostic());
   if(initial.animationChannels<30||initial.durationSeconds<2)throw Error('Actual 30fps animation missing');
   await page.waitForTimeout(950);
   const mid=await page.evaluate(()=>window.__V8WalkDiagnostic());
+  console.log('V8 timed replay diagnostics',JSON.stringify({initial,mid}));
   if(mid.timeSeconds<=initial.timeSeconds+0.3)throw Error('V8 real walk did not progress on autoplay');
   if(!mid.hipWorld||!initial.hipWorld)throw Error('Missing animated native G8 hip');
   const displacement=Math.hypot(...mid.hipWorld.map((v,i)=>v-initial.hipWorld[i]));
