@@ -66,3 +66,5 @@ jobs:
           cmp "$file" /tmp/gen8-viewer-confirmed/Baby_Ruth_V12_Natural_Arms_Walk_Viewer.html
 
 # Re-run timed V12 shader-warmup replay playback test.
+
+# V12 arm-corrected real GLB has now been committed; rerun viewer with verified saved asset.
