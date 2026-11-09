@@ -1,0 +1,793 @@
+{
+  "model_sha256": "6f7f43b937bff8eb6a3824cffd850319a4288411ba1e1beffe7d9eaf657115be",
+  "source_untouched": true,
+  "gltf_meshes": 1,
+  "gltf_skins": 1,
+  "materials": [
+    {
+      "id": 0,
+      "name": "DAZ_G8F_Authentic_Torso",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 0
+    },
+    {
+      "id": 1,
+      "name": "DAZ_G8F_Authentic_Face",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 1
+    },
+    {
+      "id": 2,
+      "name": "DAZ_G8F_Authentic_Lips",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 2
+    },
+    {
+      "id": 3,
+      "name": "DAZ_G8F_Authentic_Teeth",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 3
+    },
+    {
+      "id": 4,
+      "name": "DAZ_G8F_Authentic_Ears",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 4
+    },
+    {
+      "id": 5,
+      "name": "DAZ_G8F_Authentic_Legs",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 5
+    },
+    {
+      "id": 6,
+      "name": "DAZ_G8F_Authentic_EyeSocket",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 6
+    },
+    {
+      "id": 7,
+      "name": "DAZ_G8F_Authentic_Mouth",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 7
+    },
+    {
+      "id": 8,
+      "name": "DAZ_G8F_Authentic_Arms",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 8
+    },
+    {
+      "id": 9,
+      "name": "DAZ_G8F_Authentic_Pupils",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 9
+    },
+    {
+      "id": 10,
+      "name": "DAZ_G8F_Authentic_EyeMoisture",
+      "alphaMode": "MASK",
+      "baseColorTexture": null
+    },
+    {
+      "id": 11,
+      "name": "DAZ_G8F_Authentic_Fingernails",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 10
+    },
+    {
+      "id": 12,
+      "name": "DAZ_G8F_Authentic_Cornea",
+      "alphaMode": "MASK",
+      "baseColorTexture": null
+    },
+    {
+      "id": 13,
+      "name": "DAZ_G8F_Authentic_Irises",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 11
+    },
+    {
+      "id": 14,
+      "name": "DAZ_G8F_Authentic_Sclera",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 12
+    },
+    {
+      "id": 15,
+      "name": "DAZ_G8F_Authentic_Toenails",
+      "alphaMode": "OPAQUE",
+      "baseColorTexture": 13
+    }
+  ],
+  "nodes_with_mesh": [
+    {
+      "name": "WVLRP_NewGirl_V6_Genesis8Female",
+      "mesh_index": 0,
+      "skin": 0
+    }
+  ],
+  "primitives": [
+    {
+      "mesh": 0,
+      "primitive": 0,
+      "material": "DAZ_G8F_Authentic_Torso",
+      "vertices": 3288,
+      "triangles": 6180,
+      "vertexBoundsMin": [
+        -0.21574625372886658,
+        0.8259946703910828,
+        -0.13131505250930786
+      ],
+      "vertexBoundsMax": [
+        0.215624138712883,
+        1.801305890083313,
+        0.15809017419815063
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 1,
+      "largest_component_vertex_counts": [
+        3175
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 1,
+      "material": "DAZ_G8F_Authentic_Face",
+      "vertices": 1667,
+      "triangles": 3176,
+      "vertexBoundsMin": [
+        -0.0776049792766571,
+        1.573633074760437,
+        -0.013998028822243214
+      ],
+      "vertexBoundsMax": [
+        0.07750082015991211,
+        1.7944631576538086,
+        0.10370927304029465
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 1,
+      "largest_component_vertex_counts": [
+        1667
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 2,
+      "material": "DAZ_G8F_Authentic_Lips",
+      "vertices": 204,
+      "triangles": 340,
+      "vertexBoundsMin": [
+        -0.0211185272783041,
+        1.6045384407043457,
+        0.06974688917398453
+      ],
+      "vertexBoundsMax": [
+        0.021824588999152184,
+        1.6247533559799194,
+        0.0940631851553917
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 1,
+      "largest_component_vertex_counts": [
+        204
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 3,
+      "material": "DAZ_G8F_Authentic_Teeth",
+      "vertices": 1454,
+      "triangles": 2160,
+      "vertexBoundsMin": [
+        -0.028027724474668503,
+        1.605265736579895,
+        0.02922062948346138
+      ],
+      "vertexBoundsMax": [
+        0.028079697862267494,
+        1.6311631202697754,
+        0.08493956923484802
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 32,
+      "largest_component_vertex_counts": [
+        52,
+        52,
+        52,
+        52,
+        51,
+        51,
+        42,
+        42,
+        42,
+        42
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 4,
+      "material": "DAZ_G8F_Authentic_Ears",
+      "vertices": 458,
+      "triangles": 868,
+      "vertexBoundsMin": [
+        -0.09195418655872345,
+        1.6322113275527954,
+        -0.037401486188173294
+      ],
+      "vertexBoundsMax": [
+        0.09184803813695908,
+        1.695912480354309,
+        0.0035341400653123856
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        229,
+        229
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 5,
+      "material": "DAZ_G8F_Authentic_Legs",
+      "vertices": 3736,
+      "triangles": 6728,
+      "vertexBoundsMin": [
+        -0.2902093231678009,
+        0.00921531580388546,
+        -0.10776755213737488
+      ],
+      "vertexBoundsMax": [
+        0.2902267277240753,
+        0.8714873790740967,
+        0.13653665781021118
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        1717,
+        1717
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 6,
+      "material": "DAZ_G8F_Authentic_EyeSocket",
+      "vertices": 142,
+      "triangles": 224,
+      "vertexBoundsMin": [
+        -0.04833812266588211,
+        1.6749826669692993,
+        0.0635591596364975
+      ],
+      "vertexBoundsMax": [
+        0.04807013273239136,
+        1.6969164609909058,
+        0.0770605206489563
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        70,
+        70
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 7,
+      "material": "DAZ_G8F_Authentic_Mouth",
+      "vertices": 1061,
+      "triangles": 1956,
+      "vertexBoundsMin": [
+        -0.031144674867391586,
+        1.5986469984054565,
+        0.005529095884412527
+      ],
+      "vertexBoundsMax": [
+        0.03112979047000408,
+        1.6339225769042969,
+        0.08582320064306259
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 1,
+      "largest_component_vertex_counts": [
+        996
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 8,
+      "material": "DAZ_G8F_Authentic_Arms",
+      "vertices": 4332,
+      "triangles": 7772,
+      "vertexBoundsMin": [
+        -0.631045937538147,
+        0.9375069737434387,
+        -0.09130262583494186
+      ],
+      "vertexBoundsMax": [
+        0.631045937538147,
+        1.4389636516571045,
+        0.10471297800540924
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        1987,
+        1987
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 9,
+      "material": "DAZ_G8F_Authentic_Pupils",
+      "vertices": 82,
+      "triangles": 128,
+      "vertexBoundsMin": [
+        -0.034196048974990845,
+        1.6841590404510498,
+        0.07713325321674347
+      ],
+      "vertexBoundsMax": [
+        0.034038010984659195,
+        1.689686894416809,
+        0.07785153388977051
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        41,
+        41
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 10,
+      "material": "DAZ_G8F_Authentic_EyeMoisture",
+      "vertices": 266,
+      "triangles": 432,
+      "vertexBoundsMin": [
+        -0.050080835819244385,
+        1.667437195777893,
+        0.04733724147081375
+      ],
+      "vertexBoundsMax": [
+        0.049790505319833755,
+        1.7065234184265137,
+        0.07879508286714554
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        117,
+        117
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 11,
+      "material": "DAZ_G8F_Authentic_Fingernails",
+      "vertices": 680,
+      "triangles": 1120,
+      "vertexBoundsMin": [
+        -0.6313685774803162,
+        0.9405955076217651,
+        -0.014489755965769291
+      ],
+      "vertexBoundsMax": [
+        0.6313696503639221,
+        0.9989651441574097,
+        0.1053900271654129
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 10,
+      "largest_component_vertex_counts": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 12,
+      "material": "DAZ_G8F_Authentic_Cornea",
+      "vertices": 82,
+      "triangles": 128,
+      "vertexBoundsMin": [
+        -0.03800239786505699,
+        1.6803104877471924,
+        0.0780150517821312
+      ],
+      "vertexBoundsMax": [
+        0.03780513256788254,
+        1.6935843229293823,
+        0.07984959334135056
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        41,
+        41
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 13,
+      "material": "DAZ_G8F_Authentic_Irises",
+      "vertices": 128,
+      "triangles": 192,
+      "vertexBoundsMin": [
+        -0.03822343423962593,
+        1.6800782680511475,
+        0.07740356773138046
+      ],
+      "vertexBoundsMax": [
+        0.03803049772977829,
+        1.6938140392303467,
+        0.07830715924501419
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        64,
+        64
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 14,
+      "material": "DAZ_G8F_Authentic_Sclera",
+      "vertices": 298,
+      "triangles": 496,
+      "vertexBoundsMin": [
+        -0.050009049475193024,
+        1.6675561666488647,
+        0.04757052659988403
+      ],
+      "vertexBoundsMax": [
+        0.0497194267809391,
+        1.7063994407653809,
+        0.07838120311498642
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 2,
+      "largest_component_vertex_counts": [
+        133,
+        133
+      ]
+    },
+    {
+      "mesh": 0,
+      "primitive": 15,
+      "material": "DAZ_G8F_Authentic_Toenails",
+      "vertices": 520,
+      "triangles": 836,
+      "vertexBoundsMin": [
+        -0.2877955436706543,
+        0.025229986757040024,
+        0.0796973928809166
+      ],
+      "vertexBoundsMax": [
+        0.2878255248069763,
+        0.034124381840229034,
+        0.13464350998401642
+      ],
+      "attributes": [
+        "POSITION",
+        "NORMAL",
+        "TEXCOORD_0",
+        "JOINTS_0",
+        "WEIGHTS_0"
+      ],
+      "component_count": 10,
+      "largest_component_vertex_counts": [
+        56,
+        56,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46,
+        46
+      ]
+    }
+  ],
+  "named_genital_or_outer_inner_mesh_material_node": [
+    {
+      "kind": "node",
+      "name": "lCheekLowerInner"
+    },
+    {
+      "kind": "node",
+      "name": "lLipLowerInner"
+    },
+    {
+      "kind": "node",
+      "name": "lLipLowerOuter"
+    },
+    {
+      "kind": "node",
+      "name": "lNasolabialLower"
+    },
+    {
+      "kind": "node",
+      "name": "lNasolabialMouthCorner"
+    },
+    {
+      "kind": "node",
+      "name": "rCheekLowerInner"
+    },
+    {
+      "kind": "node",
+      "name": "rLipLowerInner"
+    },
+    {
+      "kind": "node",
+      "name": "rLipLowerOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rNasolabialLower"
+    },
+    {
+      "kind": "node",
+      "name": "rNasolabialMouthCorner"
+    },
+    {
+      "kind": "node",
+      "name": "lBrowInner"
+    },
+    {
+      "kind": "node",
+      "name": "lBrowOuter"
+    },
+    {
+      "kind": "node",
+      "name": "lCheekUpperInner"
+    },
+    {
+      "kind": "node",
+      "name": "lEyelidInner"
+    },
+    {
+      "kind": "node",
+      "name": "lEyelidLowerOuter"
+    },
+    {
+      "kind": "node",
+      "name": "lEyelidOuter"
+    },
+    {
+      "kind": "node",
+      "name": "lEyelidUpperInner"
+    },
+    {
+      "kind": "node",
+      "name": "lEyelidUpperOuter"
+    },
+    {
+      "kind": "node",
+      "name": "lLipNasolabialCrease"
+    },
+    {
+      "kind": "node",
+      "name": "lLipUpperInner"
+    },
+    {
+      "kind": "node",
+      "name": "lLipUpperOuter"
+    },
+    {
+      "kind": "node",
+      "name": "lNasolabialMiddle"
+    },
+    {
+      "kind": "node",
+      "name": "lSquintInner"
+    },
+    {
+      "kind": "node",
+      "name": "lSquintOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rBrowInner"
+    },
+    {
+      "kind": "node",
+      "name": "rBrowOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rCheekUpperInner"
+    },
+    {
+      "kind": "node",
+      "name": "rEyelidInner"
+    },
+    {
+      "kind": "node",
+      "name": "rEyelidLowerInner"
+    },
+    {
+      "kind": "node",
+      "name": "rEyelidLowerOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rEyelidOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rEyelidUpperInner"
+    },
+    {
+      "kind": "node",
+      "name": "rEyelidUpperOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rLipNasolabialCrease"
+    },
+    {
+      "kind": "node",
+      "name": "rLipUpperInner"
+    },
+    {
+      "kind": "node",
+      "name": "rLipUpperOuter"
+    },
+    {
+      "kind": "node",
+      "name": "rNasolabialMiddle"
+    },
+    {
+      "kind": "node",
+      "name": "rNasolabialUpper"
+    },
+    {
+      "kind": "node",
+      "name": "rSquintInner"
+    },
+    {
+      "kind": "node",
+      "name": "rSquintOuter"
+    }
+  ],
+  "texture_count": 14,
+  "images": [
+    {
+      "name": "DY_Jia_Torso_Original_Map",
+      "mimeType": "image/jpeg",
+      "bufferView": 103
+    },
+    {
+      "name": "DY_Jia_Face_Original_Map",
+      "mimeType": "image/jpeg",
+      "bufferView": 104
+    },
+    {
+      "name": "DY_Jia_Mouth_Original_Map",
+      "mimeType": "image/jpeg",
+      "bufferView": 105
+    },
+    {
+      "name": "DY_Jia_Legs_Original_Map",
+      "mimeType": "image/jpeg",
+      "bufferView": 106
+    },
+    {
+      "name": "DY_Jia_Arms_Original_Map",
+      "mimeType": "image/jpeg",
+      "bufferView": 107
+    },
+    {
+      "name": "DY_Jia_Eyes_Original_Map",
+      "mimeType": "image/jpeg",
+      "bufferView": 108
+    }
+  ],
+  "interpretation": "Counts/labels alone do not prove inner versus outer relief; surface topology and localized vertex heights require additional spatial inspection."
+}
