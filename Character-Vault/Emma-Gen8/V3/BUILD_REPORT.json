@@ -1,0 +1,86 @@
+{
+  "status": "genuine Genesis8 V3, separate authentic DAZ garments, reworked smooth auburn hair; visual owner QA pending",
+  "height_m": 1.2192,
+  "body_vertices": 16556,
+  "bones": 170,
+  "garments": {
+    "TankTop": {
+      "source": "Content/data/Bobbie25/Basic Wear/B25BWTankTop/TankTop_23221.dsf",
+      "real_vertices": 23221,
+      "real_polygons": 22904,
+      "source_has_skin": true,
+      "weight_mode": "native_daz+nearest_original_G8_weights_for_unmapped",
+      "weights_assigned": 43042,
+      "vertices_weighted": 23221,
+      "figure_local_height_bounds": [
+        0.9531348943710327,
+        1.5295989513397217
+      ],
+      "separate_object": "EmmaOutfit_Authentic_DAZ_BasicWear_TankTop_SEPARATE"
+    },
+    "Shorts": {
+      "source": "Content/data/Bobbie25/Basic Wear/B25BWShorts/Shorts_19407.dsf",
+      "real_vertices": 19407,
+      "real_polygons": 19128,
+      "source_has_skin": true,
+      "weight_mode": "native_daz",
+      "weights_assigned": 44115,
+      "vertices_weighted": 19407,
+      "figure_local_height_bounds": [
+        0.8243677020072937,
+        1.078024983406067
+      ],
+      "separate_object": "EmmaOutfit_Authentic_DAZ_BasicWear_Shorts_SEPARATE"
+    }
+  },
+  "clothes_baked_into_body": false,
+  "originals_preserved": [
+    "V1",
+    "V2",
+    "Genesis8-NewGirl/V6"
+  ],
+  "v3_hair": {
+    "scalp_cap": "smooth 80x20 quad shell; head-bound separately",
+    "full_swept_strands": 1040,
+    "side_lock_strands": 180,
+    "parts": [
+      "EmmaHair_V3_SmoothScalpCap_SEPARATE",
+      "EmmaHair_V3_SweptAuburn_0",
+      "EmmaHair_V3_SweptAuburn_1",
+      "EmmaHair_V3_SweptAuburn_2",
+      "EmmaHair_V3_LooseSide_Left",
+      "EmmaHair_V3_LooseSide_Right",
+      "EmmaHair_V3_RedTie_SEPARATE"
+    ]
+  },
+  "animation_status": "native skeleton included; full motion QA pending",
+  "reversible_fit_key": "EmmaTankTopFit",
+  "fit_adjusted_body_vertices": 636,
+  "created_utc": "2026-11-09T00:45:04.623641+00:00",
+  "files": {
+    "Emma_G8F_4ft_V3_RIGGED_CLOTHED_HAIR.glb": {
+      "size": 15692212,
+      "sha256": "7e92f2d94cd0f8d88d9f60964bbe8e3e673216eb0c4a78556986fe35a9bbfcd2"
+    },
+    "FACE_THREE_QUARTER.png": {
+      "size": 858735,
+      "sha256": "bdbc18280393c185c298a6699184e7ca1449cab2a2e320a304ade9b8268b9642"
+    },
+    "Emma_G8F_4ft_V3_EDITABLE.blend": {
+      "size": 9870021,
+      "sha256": "ee2ddc37f024bb82e29b312ece1671b0fcdafffba59a4cc407cfffe929969bae"
+    },
+    "BODY_FRONT.png": {
+      "size": 572508,
+      "sha256": "d0da989dc102e859572d1d5a4392635bf9def64822bb20bfdcd06f8301726516"
+    },
+    "FACE_FRONT.png": {
+      "size": 831366,
+      "sha256": "84638e4413ca0ec576c4307a6725b393ac7dafcf2d6e0989d4b83693fef83547"
+    },
+    "BODY_BACK.png": {
+      "size": 575167,
+      "sha256": "ca9ba7f1522f10a65cbb36c8dad78cbe6619d6c7c52f38bcd6a5932c7f5b8fdc"
+    }
+  }
+}
