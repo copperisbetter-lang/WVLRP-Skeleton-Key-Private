@@ -3,10 +3,10 @@
   "model_source": "Genesis8_NewGirl_V7_DAZ_POSE_GALLERY.glb",
   "private": true,
   "no_external_network": true,
-  "size_bytes": 8692898,
+  "size_bytes": 8692903,
   "glb_size_bytes": 5984492,
   "glb_sha256": "ef911df6c6686da1c1135e4bfcebdadc8e6a6bf36a1c434d547626dc1eb3ae6f",
-  "viewer_sha256": "1071d6aff53c2c7803b3f5b559506fee1b1e309c129543062791869786fbe966",
+  "viewer_sha256": "afcfca412fe2322d45dcf26c34911992727a0f6e648672a70850d1ecbcd8dcc7",
   "renderer": "Three.js 0.186.1 GLTFLoader + OrbitControls bundled inline with esbuild",
   "platform": "Samsung Android Chrome, WebGL-enabled browser",
   "controls": [
