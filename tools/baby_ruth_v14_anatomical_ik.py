@@ -364,8 +364,17 @@ def solve_frame_ik(idx,rots,root,frame):
         # Wrist must remain on its own side of the torso; avoid arm crossing and sideways bow.
         desired.x=outward*max(0.04,min(0.14,outward*desired.x))
         if desired.length<0.05:desired=Vector((outward*0.07,0,-1))
-        # Keep elbow nearly extended while preserving source CMU wrist direction and timing.
-        target=S+desired.normalized()*(reach*0.958)
+        # Keep elbow nearly extended while preserving real CMU wrist swing direction.
+        # Normalize to correct target limb reach, then cap lateral wrist travel
+        # AFTER normalization; otherwise scaling can undo the lateral safety bound.
+        reach_target=reach*0.958
+        vec=desired.normalized()*reach_target
+        lateral=outward*max(0.03,min(0.14,outward*vec.x))
+        sagittal=Vector((0.0,vec.y,vec.z))
+        if sagittal.length<0.01:sagittal=Vector((0,0,-1))
+        sagittal.normalize()
+        sagittal*=math.sqrt(max(0.001,reach_target**2-lateral**2))
+        target=S+Vector((lateral,sagittal.y,sagittal.z))
         # Elbows fold BEHIND the arm, not OUTWARD; forward axis is Blender -Y.
         pole=Vector((outward*0.025,0.997,-0.015))
         r[side+'Arm']=two_bone_ik(side+'Shldr',side+'ForeArm',side+'Hand',target,pole,'arm',frame)
