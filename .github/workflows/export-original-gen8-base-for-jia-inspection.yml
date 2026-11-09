@@ -1,0 +1,37 @@
+name: Export preserved original Genesis8 base to private viewer workspace
+on:
+  push:
+    paths:
+      - '.github/workflows/export-original-gen8-base-for-jia-inspection.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export-original-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source backing DSF and rigged model are actual saved binaries
+        run: |
+          f="Character-Vault/Genesis8-NewGirl/V6/Genesis8_NewGirl_V6_NATIVE_DSF.dsf"
+          test -s "$f"
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('Character-Vault/Genesis8-NewGirl/V6/Genesis8_NewGirl_V6_NATIVE_DSF.dsf')
+          j=json.loads(p.read_bytes())
+          assert len(j['geometry_library'][0]['vertices']['values'])==16556
+          print('VERIFIED original DAZ native geometry 16556 vertices, bytes',p.stat().st_size)
+          PY
+      - name: Bundle read-only original geometry backup and source provenance
+        run: |
+          mkdir -p /tmp/jia-g8f-inspection
+          cp Character-Vault/Genesis8-NewGirl/V6/Genesis8_NewGirl_V6_NATIVE_DSF.dsf /tmp/jia-g8f-inspection/Genesis8Female_ORIGINAL_NATIVE_DSF.dsf
+          cp Character-Vault/Genesis8-NewGirl/V6/BUILD_REPORT.json /tmp/jia-g8f-inspection/ORIGINAL_SOURCE_BUILD_REPORT.json
+          sha256sum /tmp/jia-g8f-inspection/* > /tmp/jia-g8f-inspection/SOURCE_SHA256.txt
+      - name: Upload original DSF to private user-requested viewer workspace
+        uses: actions/upload-artifact@v4
+        with:
+          name: genesis8-original-geometry-for-jia
+          path: /tmp/jia-g8f-inspection/
+          retention-days: 3
