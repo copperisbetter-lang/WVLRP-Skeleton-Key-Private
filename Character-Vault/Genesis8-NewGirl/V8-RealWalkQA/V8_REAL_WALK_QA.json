@@ -1,0 +1,200 @@
+{
+  "built_utc": "2026-11-09T00:55:23.479560+00:00",
+  "status": "REAL_MOCAP_RETARGET_PROTOTYPE_NOT_YET_OWNER_APPROVED",
+  "original_skeleton": "authentic V6 170-bone DAZ Genesis 8 Female (V7 approved static pose baseline preserved untouched)",
+  "source_name": "CMU Graphics Lab Motion Capture 02_01 walk, converted BVH by Bruce Hahne, GitHub una-dinosauria/cmu-mocap",
+  "source_url": "https://github.com/una-dinosauria/cmu-mocap/blob/master/data/002/02_01.bvh",
+  "source_license": "CMU free for use including commercial projects; may not resell dataset as standalone, even converted",
+  "source_bytes": 260091,
+  "source_sha256": "cf56db43157acc3d200b3d4215523f54d354a8926bea67e1f6c8031bd335ba7e",
+  "source_frames": 344,
+  "source_fps": 120.0005,
+  "sample_frames": 87,
+  "output_fps": 30,
+  "source_duration_seconds": 2.858,
+  "root_translation_start_xyz": [
+    10.4194,
+    16.7048,
+    -30.1003
+  ],
+  "root_translation_end_xyz": [
+    11.0237,
+    17.502,
+    29.4538
+  ],
+  "scale_m_per_source_unit": 0.0569957,
+  "source_skeleton_joint_count": 31,
+  "matched_target_bones_count": 23,
+  "source_to_target_bones": {
+    "hip": "Hips",
+    "abdomenLower": "LowerBack",
+    "abdomen2": "Spine",
+    "chest_2": "Spine1",
+    "neck": "Neck",
+    "neck_2": "Neck1",
+    "head": "Head",
+    "lCollar": "LeftShoulder",
+    "rCollar": "RightShoulder",
+    "lShldr": "LeftArm",
+    "rShldr": "RightArm",
+    "lForeArm": "LeftForeArm",
+    "rForeArm": "RightForeArm",
+    "lHand": "LeftHand",
+    "rHand": "RightHand",
+    "lThigh": "LeftUpLeg",
+    "rThigh": "RightUpLeg",
+    "lShin": "LeftLeg",
+    "rShin": "RightLeg",
+    "lFoot": "LeftFoot",
+    "rFoot": "RightFoot",
+    "lToe": "LeftToeBase",
+    "rToe": "RightToeBase"
+  },
+  "unmatched_optional_nodes": [],
+  "motion_sample_root_positions": [
+    {
+      "sample_frame": 1,
+      "mocap_frame": 0,
+      "root_translation_m_xyz": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "root_rotation_degrees_xyz": [
+        0.0,
+        -0.0,
+        0.0
+      ]
+    },
+    {
+      "sample_frame": 23,
+      "mocap_frame": 88,
+      "root_translation_m_xyz": [
+        -0.0478,
+        -0.8611,
+        0.0075
+      ],
+      "root_rotation_degrees_xyz": [
+        -3.8,
+        -3.17,
+        1.1
+      ]
+    },
+    {
+      "sample_frame": 45,
+      "mocap_frame": 176,
+      "root_translation_m_xyz": [
+        -0.0204,
+        -1.7102,
+        0.043
+      ],
+      "root_rotation_degrees_xyz": [
+        -5.27,
+        1.01,
+        -2.53
+      ]
+    },
+    {
+      "sample_frame": 66,
+      "mocap_frame": 260,
+      "root_translation_m_xyz": [
+        -0.0151,
+        -2.5499,
+        0.0489
+      ],
+      "root_rotation_degrees_xyz": [
+        -3.21,
+        6.77,
+        2.35
+      ]
+    },
+    {
+      "sample_frame": 87,
+      "mocap_frame": 343,
+      "root_translation_m_xyz": [
+        0.0344,
+        -3.3943,
+        0.0454
+      ],
+      "root_rotation_degrees_xyz": [
+        -4.74,
+        -6.39,
+        2.85
+      ]
+    }
+  ],
+  "glb_bytes": 5569828,
+  "glb_skin_joint_counts": [
+    170
+  ],
+  "glb_animation_count": 1,
+  "glb_animation_channels": 510,
+  "glb_animation_sampler_times": [
+    {
+      "count": 87,
+      "min": [
+        0.03333333333333333
+      ],
+      "max": [
+        2.9
+      ],
+      "interpolation": "LINEAR"
+    },
+    {
+      "count": 87,
+      "min": [
+        0.03333333333333333
+      ],
+      "max": [
+        2.9
+      ],
+      "interpolation": "LINEAR"
+    },
+    {
+      "count": 2,
+      "min": [
+        0.03333333333333333
+      ],
+      "max": [
+        2.9
+      ],
+      "interpolation": "STEP"
+    },
+    {
+      "count": 2,
+      "min": [
+        0.03333333333333333
+      ],
+      "max": [
+        2.9
+      ],
+      "interpolation": "STEP"
+    },
+    {
+      "count": 87,
+      "min": [
+        0.03333333333333333
+      ],
+      "max": [
+        2.9
+      ],
+      "interpolation": "LINEAR"
+    },
+    {
+      "count": 2,
+      "min": [
+        0.03333333333333333
+      ],
+      "max": [
+        2.9
+      ],
+      "interpolation": "STEP"
+    }
+  ],
+  "render_proof_images": [
+    "REAL_WALK_START.png",
+    "REAL_WALK_MID.png",
+    "REAL_WALK_END.png"
+  ],
+  "limitations": "Experimental direction-based full-limb retarget. No invented pose cycle or arbitrarily reduced angles. Full IK, foot-lock contact, hand twist and source DAZ ERC/JCM not yet verified; visual QA mandatory. No claim original GFA walk decoded. Root translation preserved. Do not overwrite V6 or owner-approved V7 static poses."
+}
