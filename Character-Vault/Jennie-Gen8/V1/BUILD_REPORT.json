@@ -1,0 +1,55 @@
+{
+  "character": "Jennie",
+  "game": "The Wild",
+  "version": "V1",
+  "age": "adult (19+)",
+  "height_ft_in": "3ft 10in",
+  "height_m": 1.1684,
+  "build": "original G8F 16556-vertex native body; independent copy; original 170-bone native skeleton",
+  "source_repo_release": "Gen8",
+  "source_zip_sha256": "894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408",
+  "source_zip_crc": "PASS",
+  "native_body_vertices": 16556,
+  "native_skeleton_bones": 170,
+  "genuine_toulouse_hair_vertices": 35228,
+  "hair_source_diffuse": "SW_Toulouse_11.jpg",
+  "hair_target": "sandy blonde using closest source-authored palette",
+  "eye_color": "light blue iris tint",
+  "independent_daz_outfit_meshes": [
+    "JennieOutfit_Authentic_DAZ_BasicWear_1",
+    "JennieOutfit_Authentic_DAZ_BasicWear_2"
+  ],
+  "unique_editable_morph": "JennieV1_NarrowStraightHip_SoftFace",
+  "hip_vertices_affected": 1176,
+  "face_vertices_affected": 4272,
+  "prior_Emma_original_and_Ruth_untouched": true,
+  "animations": "not tested",
+  "user_aesthetic_approval": false,
+  "built_utc": "2026-11-09T20:54:41.669217+00:00",
+  "outputs": {
+    "JENNIE_V1_FACE.png": {
+      "bytes": 477571,
+      "sha256": "5c7e54bb390b904a2dfcd061e397445348717254987cd029fcae70d79b600da6"
+    },
+    "JENNIE_V1_FULL_BODY.png": {
+      "bytes": 410773,
+      "sha256": "6fa6f81d6f14ba6e97c13f4921bcc49c7076dcd9fbfe8526b28a49ff6f370550"
+    },
+    "Jennie_Genesis8_V1_EDITABLE.blend": {
+      "bytes": 29038195,
+      "sha256": "0e548b5cac22e31a5714e0492d6a55ad6efc380bf90ced237bd5e27dba051e88"
+    },
+    "Jennie_Genesis8_V1_RIGGED.glb": {
+      "bytes": 31374016,
+      "sha256": "10d26b92f07ad37c5a553c620bcc773c3cb1b21dd2861327f19503488ae107b8"
+    },
+    "Original_DAZ_Toulouse_Hair_Color/Jennie_SandyBlonde_Base.png": {
+      "bytes": 3911674,
+      "sha256": "8ed354f4149aba4eae7853443740e9d1292c3a596a358d1b2fe0e3183a6d9fca"
+    },
+    "Original_DAZ_Toulouse_Hair_Color/Jennie_SandyBlonde_Hair.png": {
+      "bytes": 4209007,
+      "sha256": "4d73b1c457931a217fd4bd26dc9137e3fff43efaa3acfbf21c274a29a3c9352a"
+    }
+  }
+}
