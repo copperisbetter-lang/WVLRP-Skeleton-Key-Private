@@ -1,0 +1,58 @@
+name: Zin V4 - wide hip anatomy geometry inspection viewer
+on:
+  push:
+    paths:
+      - '.github/workflows/zin-wide-leg-inspection-v4.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build original Zin wide-abduction elbow/knee inspection viewer
+        run: |
+          python3 tools/zin_wide_leg_geometry_inspection_v4.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          root=Path('Character-Vault/Zin')
+          qa=json.loads((root/'ZIN_WIDE_LEG_GEOMETRY_V4_QA.json').read_text())
+          h=(root/'Zin_Wide_Leg_Geometry_Inspection_V4.html').read_text()
+          assert qa['preserves_original'] and qa['output_sha256']==hashlib.sha256(h.encode()).hexdigest()
+          assert qa['output_bytes']>9500000
+          assert hashlib.sha256((root/'Zin_G8F_Rigged_Model.glb').read_bytes()).hexdigest()==qa['source_original_glb_sha256']
+          for x in ['id="spread"','max="80"','id="lowrear"','id="clay"','id="wire"','id="color"',
+                    'function showMaterial(mode)','function frame(which)']:
+            assert x in h,x
+          print("PASS V4 source-backed gray/wireframe and hip abduction UI; original unchanged")
+          PY
+      - name: Archive versioned private viewer and checksum QA
+        run: |
+          git config user.name "WVLRP Character Archive"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Zin/Zin_Wide_Leg_Geometry_Inspection_V4.html Character-Vault/Zin/ZIN_WIDE_LEG_GEOMETRY_V4_QA.json
+          git commit -m "Save separate Zin V4 wide-leg gray-wireframe anatomy inspection" || echo "Already saved"
+          git pull --rebase origin main
+          git push origin main
+      - name: Publish private one-file Chrome viewer and verify download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=zin-wide-hip-geometry-inspection-v4
+          file=Character-Vault/Zin/Zin_Wide_Leg_Geometry_Inspection_V4.html
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$file" --clobber
+          else
+            gh release create "$tag" "$file" --target main \
+              --title "Zin V4 - wide hip inspection in gray mesh and wireframe" \
+              --notes "Private versioned original Genesis8 character inspection, wide-open hips while on elbows/knees; no source edits; contact and anatomical visual QA pending. Side, rear, low rear, front; wireframe/gray/texture."
+          fi
+          mkdir -p /tmp/zin-v4-readback
+          gh release download "$tag" --pattern 'Zin_Wide_Leg_Geometry_Inspection_V4.html' --dir /tmp/zin-v4-readback
+          sha256sum "$file" /tmp/zin-v4-readback/Zin_Wide_Leg_Geometry_Inspection_V4.html
+          cmp "$file" /tmp/zin-v4-readback/Zin_Wide_Leg_Geometry_Inspection_V4.html
+          gh release view "$tag" --json url,assets
