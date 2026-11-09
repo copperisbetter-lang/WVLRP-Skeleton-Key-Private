@@ -24,7 +24,7 @@ jobs:
           parts=sorted((d/'ViewerParts').glob('Zan_G8F_Chrome_Viewer.html.part*'))
           assert len(parts)==21, (len(parts),'need 21 real viewer chunks')
           contents=b''.join(p.read_bytes() for p in parts)
-          expected_size=10108369
+          expected_size=10108387
           expected_sha='8b1231204f4719ca1555a0c505b5e175d5df7ea6513e5409a3e1b0f5a5be665b'
           assert len(contents)==expected_size,(len(contents),expected_size)
           assert hashlib.sha256(contents).hexdigest()==expected_sha,'viewer source SHA mismatched'
