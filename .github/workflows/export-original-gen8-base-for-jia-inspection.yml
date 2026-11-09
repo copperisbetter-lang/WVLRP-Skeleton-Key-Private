@@ -28,6 +28,7 @@ jobs:
           mkdir -p /tmp/jia-g8f-inspection
           cp Character-Vault/Genesis8-NewGirl/V6/Genesis8_NewGirl_V6_NATIVE_DSF.dsf /tmp/jia-g8f-inspection/Genesis8Female_ORIGINAL_NATIVE_DSF.dsf
           cp Character-Vault/Genesis8-NewGirl/V6/BUILD_REPORT.json /tmp/jia-g8f-inspection/ORIGINAL_SOURCE_BUILD_REPORT.json
+          cp Character-Vault/Genesis8-NewGirl/V6/Genesis8_NewGirl_V6_Chrome_Viewer.html /tmp/jia-g8f-inspection/ORIGINAL_VIEWER_SHELL_FOR_TECHNICAL_REUSE.html
           sha256sum /tmp/jia-g8f-inspection/* > /tmp/jia-g8f-inspection/SOURCE_SHA256.txt
       - name: Upload original DSF to private user-requested viewer workspace
         uses: actions/upload-artifact@v4
