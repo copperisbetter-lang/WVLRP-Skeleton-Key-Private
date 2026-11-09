@@ -37,6 +37,16 @@ DSON polygon_vertex_indices triples are [polygon_index, actual geometry_vertex_i
 - Exact original V6 character is NOT published to public WVLRP repository. Private repo and private release require GitHub account authorization to download.
 - Viewer shows static model; NO fabricated animation. Full DAZ animation verification remains pending.
 
+## V7 original-DAZ static pose viewer (separate from preserved V6)
+
+- **[Download the tested one-file V7 DAZ pose viewer](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/gen8-v7-pose-viewer/Genesis8_NewGirl_V7_DAZ_POSE_VIEWER.html)**. Private release, GitHub sign-in for first download; after download open with Android Chrome, no server, no ZIP, no CDN.
+- [V7 private release page](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/gen8-v7-pose-viewer). Offline HTML 8,692,903 bytes embeds actual V7 rigged GLB 5,984,492 bytes and rendering engine.
+- V7 is a pose QA experiment, **not approved final model**: 16 distinct switchable states = unmodified V6 rest pose + all 15 verified authentic DAZ Genesis 8 pose presets (3 kneeling, 3 laying, leaning, 3 sitting, 3 standing, 2 walking-position). These single-key native pose presets are NOT moving walk/run/crawl clips. Original V6 untouched.
+- Original Genesis 8 Starter Essentials contains 39 time-varying aniMate `.gfa` blocks plus 39 `.ds` launchers (proprietary aniMate, bake to timeline required), distinct from separately uploaded 2,764-BVH archive in a prior ChatGPT conversation. Archive BVH bytes are NOT currently established in this private repo or accessible Library; DO NOT claim 2,764 clips installed.
+- [Authentic starter motion inventory](./MOTION_SOURCE_AUDIT.json), [15 extracted source pose DUFs](./DAZ_NATIVE_POSES), [V7 actual Blender/GLB](./V7-PoseQA/), [V7 pose report](./V7-PoseQA/DAZ_POSE_QA.json), [GLB timeline offset audit](./V7-PoseQA/GLB_POSE_TIMES.json).
+- [Real Android-size Chromium viewer QA](./V7-PoseQA/POSE_VIEWER_BROWSER_QA.json) and [rest pose screenshot](./V7-PoseQA/POSE_VIEWER_REST_PROOF.png) / [Sitting A screenshot](./V7-PoseQA/POSE_VIEWER_SITTING_PROOF.png). GLB animation begins **1/30 sec**, not 0, and exact pose seek fixes off-by-one preset error; Sitting A now visually matches DAZ original. Full-body camera fit and face bone tracking verified.
+- [Viewer build pass](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/42540781775). Actual HTML, screenshot proofs and SHA checks committed in **private** repository, no public WVLRP distribution.
+
 ## Owner direction
 New adult female age 18 with soft attractive realistic face, light almost pale skin, fuller naturally weighted bust, rounded glutes. Face and body first, long dark sourced hair later. No homemade/template clothing.
 
