@@ -1,0 +1,73 @@
+name: Zan + Charm Hair exact originals - restore and private release (Zin method)
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore-verify-upload:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject partial transfers; restore both genuine owner ZIPs byte-for-byte
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,zipfile
+          from pathlib import Path
+          root=Path('Character-Vault/Zan/OriginalSourceParts')
+          m=json.loads((root/'ZAN_CHARM_ORIGINALS_PENDING_TRANSFER_MANIFEST.json').read_text())
+          output={}
+          for spec in m['files']:
+            folder=Path(spec['parts_dir'])
+            paths=[folder/f"{spec['part_prefix']}{i:03d}.bin" for i in range(spec['part_count'])]
+            missing=[str(p) for p in paths if not p.is_file()]
+            assert not missing, "UNSAFE: missing actual original binary parts: "+', '.join(missing[:12])
+            target=Path('/tmp')/spec['release_name']
+            digest=hashlib.sha256();size=0
+            with target.open('wb') as out:
+              for i,p in enumerate(paths):
+                chunk=p.read_bytes()
+                expected=2097152 if i<len(paths)-1 else None
+                assert len(chunk)==expected if expected is not None else 0<len(chunk)<=2097152, ("PART SIZE",str(p),len(chunk))
+                digest.update(chunk);size+=len(chunk);out.write(chunk)
+            assert size==spec['size_bytes'],('wrong size',size,spec['size_bytes'])
+            assert digest.hexdigest()==spec['sha256'],('wrong original SHA256',digest.hexdigest(),spec['sha256'])
+            with zipfile.ZipFile(target) as z:
+              bad=z.testzip()
+              assert bad is None,('ZIP CRC damaged',bad)
+              members=len(z.namelist())
+            output[spec['release_name']]={'size_bytes':size,'sha256':digest.hexdigest(),'zip_member_count':members,'original_restored_byte_for_byte':True}
+            print('EXACT ORIGINAL RESTORE PASS',spec['name'],size,digest.hexdigest(),'zip entries',members)
+          Path('/tmp/zan_source_restore_qa.json').write_text(json.dumps(output,indent=2)+'\n')
+          PY
+      - name: Upload both exact originals to private GitHub Releases and independently verify download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euxo pipefail
+          publish() {
+            tag="$1"; file="$2"; src="/tmp/$file"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              gh release upload "$tag" "$src" --clobber
+            else
+              gh release create "$tag" "$src" --target main \
+                --title "Zan authentic owner-uploaded original source: $file" \
+                --notes "PRIVATE original owner-uploaded ZIP; restored from actual 2MB binary Git objects with exact SHA256 verification and ZIP CRC; do not alter."
+            fi
+            mkdir -p "/tmp/verify_release_$tag"
+            gh release download "$tag" --pattern "$file" --dir "/tmp/verify_release_$tag"
+            cmp "$src" "/tmp/verify_release_$tag/$file"
+            sha256sum "$src" "/tmp/verify_release_$tag/$file"
+          }
+          publish "zan-original-dygu-source" "Zan_Original_DY_Gu_For_G8F.zip"
+          publish "zan-charm-hair-16164-original" "Charm_Hair_16164_Original_Mac_Installer.zip"
+      - name: Save exact successful source backup proof ONLY after both releases pass readback
+        run: |
+          cp /tmp/zan_source_restore_qa.json Character-Vault/Zan/OriginalSourceParts/ZAN_CHARM_GITHUB_SOURCE_BACKUP_VERIFIED.json
+          git config user.name "WVLRP Character Archive"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Zan/OriginalSourceParts/ZAN_CHARM_GITHUB_SOURCE_BACKUP_VERIFIED.json
+          git commit -m "Verify both original Zan and Charm Hair zip archives released and independently restored" || echo "Already committed"
+          git pull --rebase origin main
+          git push origin main
