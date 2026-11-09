@@ -32,8 +32,8 @@ jobs:
         env:
           LIBGL_ALWAYS_SOFTWARE: '1'
         run: |
-          python3 -m py_compile tools/emma_gen8_v7_hair_rebuild.py
-          "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/emma_gen8_v7_hair_rebuild.py
+          python3 -m py_compile tools/emma_gen8_v7_hairline_refinement.py
+          "$(cat /tmp/blender_path)" --background --factory-startup --disable-autoexec --python-exit-code 1 --python tools/emma_gen8_v7_hairline_refinement.py
       - name: Verify original rig, finished PBR skin and separate hair plus wardrobe binaries
         run: |
           python3 - <<'PY'
