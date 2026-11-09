@@ -1,0 +1,41 @@
+const { chromium, devices } = require('playwright');
+const fs = require('fs');
+const path = require('path');
+(async () => {
+  const root=path.resolve('Character-Vault/Emma-Gen8/V2');
+  const file=path.join(root,'Emma_Gen8_4ft_V2_Chrome_Viewer.html');
+  if(!fs.existsSync(file))throw Error('Missing actual packed viewer');
+  const browser=await chromium.launch({
+    headless:true,
+    args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--no-sandbox']
+  });
+  try {
+    const context=await browser.newContext({viewport:{width:412,height:915},deviceScaleFactor:1.5,hasTouch:true,isMobile:true});
+    const page=await context.newPage();
+    const errors=[];
+    page.on('pageerror',e=>errors.push(String(e.message)));
+    page.on('console',m=>{if(m.type()==='error') errors.push(m.text());});
+    await page.goto('file://'+file,{waitUntil:'load'});
+    await page.waitForFunction(()=>document.querySelector('#status')?.textContent?.includes('loaded.'),null,{timeout:90000});
+    const status=await page.locator('#status').innerText();
+    if(await page.locator('#full').isDisabled())throw Error('Viewer controls did not enable');
+    if(errors.length)throw Error('Browser errors: '+errors.slice(0,5).join('; '));
+    await page.screenshot({path:path.join(root,'VIEWER_MOBILE_PROOF.png'),fullPage:true});
+    await page.locator('#face').click();
+    await page.waitForTimeout(1000);
+    await page.screenshot({path:path.join(root,'VIEWER_FACE_PROOF.png'),fullPage:true});
+    await page.locator('#back').click();
+    await page.waitForTimeout(500);
+    await page.locator('#full').click();
+    fs.writeFileSync(path.join(root,'VIEWER_BROWSER_QA.json'),JSON.stringify({
+      browser:'Chromium headless/Android phone emulation',
+      viewport:[412,915],deviceScaleFactor:1.5,
+      opened_as:'file:// local HTML without web server',
+      status,errors,
+      all_controls_enabled:true,
+      proof_images:['VIEWER_MOBILE_PROOF.png','VIEWER_FACE_PROOF.png'],
+      result:'PASS real embedded Emma V2 GLB parsed and rendered'
+    },null,2));
+    console.log('EMMA GEN8 V2 OFFLINE VIEWER CHROME SMOKE TEST PASSED',status);
+  } finally {await browser.close();}
+})().catch(e=>{console.error('CHROME VIEWER TEST FAILED',e);process.exit(1)});
