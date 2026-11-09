@@ -1,0 +1,74 @@
+name: Zin V4 - Chrome material and wide-hip smoke QA
+on:
+  push:
+    paths:
+      - '.github/workflows/zin-wide-hip-v4-browser-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare browser
+        run: |
+          python3 -m pip install --quiet playwright
+          command -v google-chrome || python3 -m playwright install chromium
+      - name: Test actual Zin pose and material switches in Chrome
+        run: |
+          python3 - <<'PY'
+          import asyncio,json,hashlib,os
+          from pathlib import Path
+          from playwright.async_api import async_playwright
+          root=Path('Character-Vault/Zin')
+          html=(root/'Zin_Wide_Leg_Geometry_Inspection_V4.html').resolve()
+          manifest=json.loads((root/'ZIN_WIDE_LEG_GEOMETRY_V4_QA.json').read_text())
+          assert hashlib.sha256(html.read_bytes()).hexdigest()==manifest['output_sha256']
+          async def run():
+            async with async_playwright() as p:
+              args=['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']
+              opts={'headless':True,'args':args}
+              if os.path.isfile('/usr/bin/google-chrome'):opts['executable_path']='/usr/bin/google-chrome'
+              browser=await p.chromium.launch(**opts)
+              page=await browser.new_page(viewport={'width':709,'height':1536},device_scale_factor=1)
+              errors=[]
+              page.on('pageerror',lambda e:errors.append(str(e)))
+              page.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
+              await page.goto(html.as_uri(),wait_until='domcontentloaded',timeout=45000)
+              await page.wait_for_function("document.querySelector('#status').textContent.includes('elbows & knees')",timeout=60000)
+              assert await page.locator('#spread').input_value()=='70'
+              assert await page.locator('#clay').evaluate("(e)=>e.classList.contains('active')")
+              clay=hashlib.sha256(await page.locator('canvas').screenshot()).hexdigest()
+              await page.locator('#color').click()
+              color=hashlib.sha256(await page.locator('canvas').screenshot()).hexdigest()
+              await page.locator('#wire').click()
+              wire=hashlib.sha256(await page.locator('canvas').screenshot()).hexdigest()
+              assert len({clay,color,wire})==3, 'Material modes did not visibly change rendered canvas'
+              await page.locator('#maxspread').click()
+              assert await page.locator('#spread').input_value()=='80'
+              await page.locator('#lowrear').click()
+              await page.locator('#front').click()
+              await page.locator('#side').click()
+              assert not errors,errors
+              result={'character':'Zin','viewer_version':'V4','verified_original_source_sha256':manifest['source_original_glb_sha256'],
+               'browser':'Chromium / Chrome WebGL','viewer_loaded':True,
+               'started_on_elbows_knees':True,'default_hip_abduction_per_side':70,'maximum_hip_abduction_per_side':80,
+               'three_render_modes_distinct_on_canvas':True,'camera_controls_tested':['lowrear','front','side'],
+               'browser_script_errors':errors,
+               'screenshots_material_sha256':{'gray':clay,'texture':color,'wireframe':wire},
+               'owner_android_visual_validation':'PENDING'}
+              (root/'ZIN_WIDE_LEG_BROWSER_V4_QA.json').write_text(json.dumps(result,indent=2)+'\n')
+              print('ZIN V4 CHROME SMOKE PASS',json.dumps(result))
+              await browser.close()
+          asyncio.run(run())
+          PY
+      - name: Save browser QA proof in private repo
+        run: |
+          git config user.name "WVLRP Character Archive"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Zin/ZIN_WIDE_LEG_BROWSER_V4_QA.json
+          git commit -m "QA Zin V4 wide-hip and three real WebGL material views in Chrome" || echo "No QA changes"
+          git pull --rebase origin main
+          git push origin main
