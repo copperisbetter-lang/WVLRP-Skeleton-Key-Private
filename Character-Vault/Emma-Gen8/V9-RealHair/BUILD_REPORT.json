@@ -1,0 +1,99 @@
+{
+  "status": "original auth DAZ Toulouse finished hair, true G8F V8 adult-soft-face morphology; owner review pending",
+  "orig_zip_sha256": "894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408",
+  "source_hair_dsf": "Content/data/DAZ 3D/Genesis 8 Female Starter Essentials/Toulouse Hair/ToulouseHR.dsf",
+  "real_hair_vertices": 35228,
+  "real_hair_polygons": 26088,
+  "hair_source_material_groups": [
+    "Hair",
+    "Strands",
+    "Base"
+  ],
+  "original_uv_count": 35229,
+  "original_uv_exception_count": 1,
+  "original_uv_overrides_applied": 1,
+  "outlier_uv_count": 0,
+  "real_original_rig_hair_joints": [
+    "lEar",
+    "rEar",
+    "head"
+  ],
+  "hair_skin_weights_written": 37739,
+  "hair_vertices_weighted": 35228,
+  "hair_alpha": "author original Toulouse color, cutout transparency from real DAZ source converted to RGBA for glTF",
+  "source_hair_original_palette": "SW_Toulouse_13.jpg",
+  "hair_author": "Daz Originals/SWAM from original owner-supplied Genesis 8 package",
+  "soft_face_morph": 1.0,
+  "body_original_vertex_count": 16556,
+  "native_rig_bones": 170,
+  "exact_height_m": 1.2192,
+  "body_proportions_unchanged": true,
+  "source_skin_materials": "real V5 photoreal DAZ source PBR mats",
+  "artificial_freckles": false,
+  "genuine_independent_daz_clothing": [
+    "EmmaOutfit_Authentic_DAZ_BasicWear_Shorts_SEPARATE",
+    "EmmaOutfit_Authentic_DAZ_BasicWear_TankTop_SEPARATE"
+  ],
+  "outfit_baked": false,
+  "previous_homemade_hair_count": 0,
+  "animation_status": "not tested",
+  "created_utc": "2026-11-09T02:03:46.994227+00:00",
+  "outputs": {
+    "REAL_HAIR_SOFT_FACE_BACK.png": {
+      "size": 669176,
+      "sha256": "233f32dd6e68f5ade00394a50112ec3cfdaa5ddfe6dc37b667d3649a7066cd38"
+    },
+    "DAZ_Toulouse_ColorSource_Audit.json": {
+      "size": 5603,
+      "sha256": "088cddaacbf18fb843bf9173c10ac64b8ef141cc92a7f32c98934ed228dc02cb"
+    },
+    "REAL_HAIR_SOFT_FACE_3QUARTER.png": {
+      "size": 693502,
+      "sha256": "2eeb89b61ac796cd64ec9e13d523d1481334fca50e1d7f59c98230d0e712a0bd"
+    },
+    "REAL_HAIR_SOFT_FACE_SIDE.png": {
+      "size": 670062,
+      "sha256": "447d6a28897efe30796943224a7ac7b5ccdf5aee0764c7b4f4ca80a01deb2f85"
+    },
+    "Emma_G8F_V9_SoftFace_Authentic_Toulouse_Hair_RIGGED.glb": {
+      "size": 31687232,
+      "sha256": "a010ee9431e3db96e61ec6910eadcfeec08b6f3fb3310c8b0a38417b0f364030"
+    },
+    "TOULOUSE_ORIGINAL_16_COLORS_CONTACT_SHEET.jpg": {
+      "size": 83959,
+      "sha256": "245539a37216a068db003a8c0e4008f8b8e80dbb15f45b6dea9365573a4decca"
+    },
+    "REAL_HAIR_SOFT_FACE_FRONT.png": {
+      "size": 690179,
+      "sha256": "5f352481634eb9e881109c52a105073723b580ed058cc0341444a992ea40ae1a"
+    },
+    "Emma_G8F_V9_SoftFace_Authentic_Toulouse_Hair_EDITABLE.blend": {
+      "size": 29638846,
+      "sha256": "aa821143f13212d2f2d963713d5cc95cd3a07ad1a9fe3dbf5f7ead816a106e35"
+    },
+    "Genuine_Toulouse_DAZ_Hair_Textures/SW_Toulouse_13.jpg": {
+      "size": 771999,
+      "sha256": "532a60ba3a2ba32044e802195574e8231aa909ede1fbbb68e0c4d87097cbcca8"
+    },
+    "Genuine_Toulouse_DAZ_Hair_Textures/SW_Toulouse_TR1.jpg": {
+      "size": 778676,
+      "sha256": "f5fa2d7d36a47662543d5235a6a4b630dc6bbf71f6cea8c1c583f1cdc623f358"
+    },
+    "Genuine_Toulouse_DAZ_Hair_Textures/Toulouse_ActualHair_Cutout.png": {
+      "size": 4420482,
+      "sha256": "7a6a5bd7d7fa90424203b60868e89a950a67f108f2ce73a73f59844328350b5b"
+    },
+    "Genuine_Toulouse_DAZ_Hair_Textures/SW_Toulouse_BUM.jpg": {
+      "size": 1164688,
+      "sha256": "49d360893f917257edb0e91ff3706d1c69fc6c3d0709e0d85b1c3fbc7f535753"
+    },
+    "Genuine_Toulouse_DAZ_Hair_Textures/SW_ToulouseT_Base_TR.jpg": {
+      "size": 262510,
+      "sha256": "7b86493545d70fecc446436b71c95cec360367da4b80ff36527fd931d6cba236"
+    },
+    "Genuine_Toulouse_DAZ_Hair_Textures/Toulouse_ActualBase_Cutout.png": {
+      "size": 4318835,
+      "sha256": "a3ae0a0a237eb8603f1b171ef5f4e8dbed1dbb3c29f4f86db392337b8157f480"
+    }
+  }
+}
