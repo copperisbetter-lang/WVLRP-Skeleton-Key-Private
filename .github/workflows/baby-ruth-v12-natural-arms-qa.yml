@@ -70,3 +70,5 @@ jobs:
           git commit -m "Save V12 natural downward arm aiming with original sampled CMU walking motion and independent arm QA"
           git pull --rebase origin main
           git push
+
+# Rerun after original DAZ to Blender arm-bone alias resolution fix.
