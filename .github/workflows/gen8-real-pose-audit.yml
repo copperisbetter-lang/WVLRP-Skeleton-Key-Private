@@ -1,0 +1,70 @@
+name: Genesis8 authentic DAZ pose channel schema
+on:
+  push:
+    paths:
+      - '.github/workflows/gen8-real-pose-audit.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch authentic source and verify checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/gen8
+          gh release download Gen8 --pattern 'IM00042071-01_Genesis8FemaleStarterEssentials.zip' --dir /tmp/gen8
+          echo '894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408  /tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip' | sha256sum --check
+      - name: Extract 15 real pose presets and inspect native channel representation
+        run: |
+          python3 - <<'PY'
+          import zipfile,json,gzip,collections,hashlib,re,pathlib,datetime,os
+          z=zipfile.ZipFile('/tmp/gen8/IM00042071-01_Genesis8FemaleStarterEssentials.zip')
+          root=pathlib.Path('Character-Vault/Genesis8-NewGirl/DAZ_NATIVE_POSES')
+          root.mkdir(parents=True,exist_ok=True)
+          poses=[x for x in z.namelist() if x.startswith('Content/People/Genesis 8 Female/Poses/Base Poses/') and x.endswith('.duf')]
+          def decode(path):
+              data=z.read(path)
+              if data[:2]==b'\x1f\x8b':data=gzip.decompress(data)
+              return json.loads(data),data
+          previews=[]
+          for source_path in sorted(poses):
+              j,data=decode(source_path)
+              out=root/pathlib.PurePosixPath(source_path).name
+              out.write_bytes(data)
+              tracks=j['scene'].get('animations',[])
+              matched={}
+              example=[]
+              for t in tracks:
+                  url=t.get('url','')
+                  for bone in ('hip','pelvis','abdomenLower','chestUpper','head','lThighBend','lThigh','lShldrBend','lShldr','rThighBend','rShldrBend','lFoot'):
+                      if '/'+bone+':' in url and ('rotation/' in url or 'translation/' in url):
+                          matched.setdefault(bone,[]).append({'url':url,'keys':t.get('keys',[])[:3]})
+                  if len(example)<5 and any(s in url for s in ('rotation/x/value','translation/y/value')):
+                      example.append({'url':url,'keys':t.get('keys',[])[:2]})
+              sample={k:v[:12] for k,v in matched.items()}
+              previews.append({'name':out.name,'source_path':source_path,'file_sha256':hashlib.sha256(data).hexdigest(),'track_count':len(tracks),'example_tracks':example,'selected_bone_tracks':sample,
+              'number_multikey_channels':sum(len(t.get('keys',[]))>1 for t in tracks)})
+          native_path='Content/data/DAZ 3D/Genesis 8/Female/Genesis8Female.dsf'
+          dsf,_=decode(native_path)
+          nodes=dsf['node_library']
+          bone_list=[{'id':n.get('id'),'name':n.get('name'),'rotation_order':n.get('rotation_order'),'orientation':n.get('orientation'),'rotation':n.get('rotation'),'center':n.get('center_point'),'parent':n.get('parent'),'keys':list(n.keys())} for n in nodes if n.get('type')=='bone']
+          report={'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_sha256':'894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408','authentic_pose_count':len(poses),'poses':previews,'native_bone_examples':bone_list[:28],
+          'source_asset':'Genesis 8 Female Starter Essentials; DAZ pose presets are static keyframe channel states, not time-varying motion clips.',
+          'format_note':'One key per channel is a DAZ static pose (not an animated walk/run cycle), must not advertise 15 posed presets as 15 genuine time-varying clips.'}
+          (root/'DAZ_NATIVE_POSE_AUDIT.json').write_text(json.dumps(report,indent=2))
+          print('POSING DATA',json.dumps({'files':len(poses),'poses':[{'name':p['name'],'tracks':p['track_count'],'multikey':p['number_multikey_channels']} for p in previews],'bone0':bone_list[:2]},indent=2))
+          PY
+      - name: Persist original DAZ pose data and audit to private GitHub
+        run: |
+          git config user.name "WVLRP Motion QA"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Genesis8-NewGirl/DAZ_NATIVE_POSES/
+          git commit -m "Archive genuine Genesis8 pose keys and native bone rotation schema"
+          git pull --rebase origin main
+          git push
