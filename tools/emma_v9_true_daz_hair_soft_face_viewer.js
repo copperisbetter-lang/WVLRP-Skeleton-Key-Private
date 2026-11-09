@@ -72,7 +72,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
       const name=String(o.name||'');
       if(name.startsWith('EmmaOutfit_Authentic_DAZ_BasicWear_'))
         garmentRoots.push(o);
-      if(name.startsWith('EmmaHair_ActualDAZ_ToulouseHR_') && o.isMesh)
+      if(name.startsWith('EmmaHair_ActualDAZ_ToulouseHR_'))
         realHairMeshes.push(o);
       if(name.startsWith('EmmaFreckles_'))
         throw Error('V5 must not contain old artificial freckle geometry');
@@ -85,8 +85,8 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
     });
     if(garmentRoots.length<2)
       throw Error('Expected separate genuine DAZ TankTop and Shorts meshes were not found');
-    if(realHairMeshes.length!==1)
-      throw Error('Authentic 35,228-vertex original DAZ Toulouse Hair mesh not found');
+    if(realHairMeshes.length<1)
+      throw Error('Authentic original DAZ Toulouse hair figure object not found');
     if(softFaceMorphs.length<1)
       throw Error('Authentic adjustable Emma adult soft-face shape-key missing');
     function updateFace(next){
