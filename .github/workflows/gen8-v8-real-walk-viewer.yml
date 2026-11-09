@@ -64,3 +64,5 @@ jobs:
           gh release download "$tag" --pattern 'Genesis8_NewGirl_V8_REAL_WALK_Chrome_Viewer.html' --dir /tmp/gen8-viewer-confirmed
           sha256sum "$file" /tmp/gen8-viewer-confirmed/Genesis8_NewGirl_V8_REAL_WALK_Chrome_Viewer.html
           cmp "$file" /tmp/gen8-viewer-confirmed/Genesis8_NewGirl_V8_REAL_WALK_Chrome_Viewer.html
+
+# Re-run timed V8 shader-warmup replay playback test.
