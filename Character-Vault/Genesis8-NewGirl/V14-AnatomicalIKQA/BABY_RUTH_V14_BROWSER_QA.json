@@ -12,6 +12,6 @@
   "replay_verified": true,
   "speed_control_verified": true,
   "follow_control_verified": true,
-  "proof": "V14_WALK_MOBILE_AUTOPLAY_PROOF.png",
+  "proof": "BABY_RUTH_V14_AUTOPLAY_PROOF.png",
   "status": "PASS: TRUE source captured motion, moving rig, real root displacement, phone Chrome offline"
 }
