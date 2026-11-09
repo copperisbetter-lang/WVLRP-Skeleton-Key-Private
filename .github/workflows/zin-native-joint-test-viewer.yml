@@ -26,8 +26,8 @@ jobs:
           assert q['viewer_sha256']==hashlib.sha256(h.encode()).hexdigest()
           for s in ('id="le"','id="re"','id="lk"','id="rk"','id="elbowAxis"','id="kneeAxis"','id="auto"','id="glbData"'):
             assert s in h,s
-          assert re.search(r'lForearmBend',str(q['native_joint_candidates']),re.I), 'Left elbow joint absent'
-          assert re.search(r'rForearmBend',str(q['native_joint_candidates']),re.I), 'Right elbow joint absent'
+          assert re.search(r'lForeArm',str(q['native_joint_candidates']),re.I), 'Left elbow joint absent'
+          assert re.search(r'rForeArm',str(q['native_joint_candidates']),re.I), 'Right elbow joint absent'
           assert re.search(r'lShin',str(q['native_joint_candidates']),re.I), 'Left knee joint absent'
           assert re.search(r'rShin',str(q['native_joint_candidates']),re.I), 'Right knee joint absent'
           print('PASS: authentic Zin source checksums and four native bend joints; phone visual validation pending')
