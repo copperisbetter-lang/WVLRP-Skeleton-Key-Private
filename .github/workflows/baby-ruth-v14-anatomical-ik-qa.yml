@@ -77,3 +77,5 @@ jobs:
           git push
 
 # Rerun after original DAZ to Blender arm-bone alias resolution fix.
+
+# V14 retest: lateral wrist x bounded AFTER reach normalization, preserve true arm swing.
