@@ -54,6 +54,15 @@ DSON polygon_vertex_indices triples are [polygon_index, actual geometry_vertex_i
 - **Not implied by this approval:** Final character face/body, hair, continuous movement, root translation, DAZ JCM/ERC, or mobile-game performance.
 - **Next:** real native G8F moving animation, beginning with walking. Inspect original aniMate `.gfa` format and conversion paths; do not substitute repeated static poses or claim the 2,764-BVH archive is available without verified bytes.
 
+## V8 REAL WALK / MOVING MOCAP TEST — separate from original V6 and approved V7
+
+- **[Download verified private phone V8 moving-walk viewer (one 8.1 MB HTML, no ZIP)](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/gen8-v8-real-walk-viewer/Genesis8_NewGirl_V8_REAL_WALK_Chrome_Viewer.html)**; [private release page](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/gen8-v8-real-walk-viewer). Open in Chrome on Samsung after initial private GitHub authentication.
+- V8 uses an **actual independent CMU walking BVH** `CMU 02_01.bvh` — this is **NOT** the original owner's DAZ `.gfa` aniBlock and **NOT** the separately earlier-uploaded 2,764 BVHs. Original 39 source `.gfa` files are backed up [here](./DAZ_GFA_ORIGINALS/), including original `forward_(1_cycle)-g8f.gfa` (not yet converted).
+- Real source CMU walking capture 344 frames at 120 fps, retargeted to 87 real samples at 30 fps, 23 native body bones mapped, original V6 170-bone skeleton, 170 glTF joints and 510 animation channels. Actual root translation ~3.4m. No fabricated/static-pose loop.
+- [All REAL V8 binary files and previews](./V8-RealWalkQA/): `.blend`, `.glb`, original CMU BVH, 3 inspection frames, [technical provenance](./V8-RealWalkQA/V8_REAL_WALK_QA.json), [mobile Chromium autoplay QA](./V8-RealWalkQA/V8_WALK_CHROME_QA.json), [actual mobile viewer screenshot](./V8-RealWalkQA/V8_WALK_MOBILE_AUTOPLAY_PROOF.png).
+- **Mobile test passed** in Chromium Android-size 412×915 offline via `file://`: 510 real keyframe tracks, 0.3616m native hip movement during test, autoplay/replay/pause/speed/camera-follow all verified; no browser errors. [Successful Actions build](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/42543161341).
+- **WARNING — WALK NOT OWNER APPROVED**: visible feet crossover, hand/arm stiffness and missing foot locking may need correction. Full DAZ JCM/ERC and game FPS unverified. Do not modify approved V7 pose baseline. Next is owner phone visual feedback for moving V8 test, then target full gait/foot contact correction.
+
 ## Owner direction
 New adult female age 18 with soft attractive realistic face, light almost pale skin, fuller naturally weighted bust, rounded glutes. Face and body first, long dark sourced hair later. No homemade/template clothing.
 
