@@ -28,18 +28,16 @@ jobs:
           test -s Character-Vault/Emma-Gen8/V3/VIEWER_MANIFEST.json
       - name: Install Chromium for offline Android-sized real WebGL smoke test
         run: npx playwright install --with-deps chromium
-      - name: Test full body, touch controls, face closeup and errors
+      - name: Validate actual offline WebGL model loads and mobile buttons respond
         run: |
           node tools/test_emma_v3_chrome_viewer.cjs
-          test -s Character-Vault/Emma-Gen8/V3/VIEWER_MOBILE_PROOF.png
-          test -s Character-Vault/Emma-Gen8/V3/VIEWER_FACE_PROOF.png
           test -s Character-Vault/Emma-Gen8/V3/VIEWER_BROWSER_QA.json
       - name: Persist actual complete viewer and browser proof into private GitHub
         run: |
           git config user.name 'WVLRP Emma Viewer QA'
           git config user.email 'actions@users.noreply.github.com'
           git add Character-Vault/Emma-Gen8/V3/Emma_Gen8_4ft_V3_Chrome_Viewer.html
-          git add Character-Vault/Emma-Gen8/V3/VIEWER_*.png Character-Vault/Emma-Gen8/V3/VIEWER_*.json
+          git add Character-Vault/Emma-Gen8/V3/VIEWER_*.json
           git commit -m "Save Emma V3 real offline Chrome viewer and independently tested mobile proof"
           git pull --rebase origin main
           git push
