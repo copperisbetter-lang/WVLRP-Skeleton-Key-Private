@@ -1,5 +1,10 @@
 # Genesis 8 New Girl — CURRENT WORKING BUILD
 
+## ⏸️ OWNER PAUSE — BABY RUTH (2026-11-08 EST)
+
+**Baby Ruth is PAUSED by owner. V15 experimental walk is visually REJECTED as still very awkward. No further Ruth editing, model/rig changes, animation testing, exports, deployment or autonomous work until the owner EXPLICITLY resumes.** V6 actual full body, morph, textures, native skeleton/DSF and original user-provided Gen8 ZIP, all V7-approved static DAZ poses, original 39 .gfa aniBlocks and every experimental version through V15 remain preserved. [FULL ORIGINAL BODY + ASSET RECOVERY CHECKPOINT](./BABY_RUTH_PAUSED_MASTER_CHECKPOINT_2026-11-08.md). The V7 poses are approved; the character appearance and moving gait are NOT. Do not infer completion from technical QA PASS.
+
+
 **Current technical working version: V6 (2026-11-08). Owner appearance approval NOT recorded.**
 README is only index. Actual model binaries, original source textures, renders are committed in V6.
 
