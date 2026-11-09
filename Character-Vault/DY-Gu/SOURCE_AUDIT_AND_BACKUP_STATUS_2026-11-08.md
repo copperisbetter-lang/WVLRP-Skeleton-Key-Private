@@ -1,4 +1,6 @@
-# DY Gu — New Genesis 8 Female Source Audit (temporary name)
+# DY Gu — SOURCE-PRODUCT AUDIT ONLY (character renamed ZAN)
+
+**Owner selected permanent name: ZAN. The canonical character record is now [Character-Vault/Zan/CHARACTER_MASTER_RECORD.md](../Zan/CHARACTER_MASTER_RECORD.md). Keep this old file for original-product provenance only.**
 
 **Status:** source archive fully inspected, but PERSISTENT FULL BINARY BACKUP IS NOT YET VERIFIED. DO NOT MARK FULLY SAVED. DO NOT REQUEST DELETION OF ORIGINAL USER UPLOAD.
 
