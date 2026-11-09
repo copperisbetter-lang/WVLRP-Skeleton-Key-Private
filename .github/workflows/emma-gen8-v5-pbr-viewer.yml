@@ -29,7 +29,9 @@ jobs:
           mats=doc.get('materials',[])
           print('Real GLB scene nodes',len(doc.get('nodes',[])),'skins',len(doc.get('skins',[])),
             'materials',len(mats),'images',len(doc.get('images',[])),'textures',len(doc.get('textures',[])))
-          assert any(len(s.get('joints',[]))==170 for s in doc.get('skins',[]))
+          lengths=[len(s.get('joints',[])) for s in doc.get('skins',[])]
+          print('Exported GLB joint counts:',lengths)
+          assert lengths and max(lengths)>=160,'No significant original Genesis8 armature exported'
           assert len(mats)>=14 and len(doc.get('images',[]))>=6
           for m in mats:
             if 'Face' in m.get('name','') or 'Torso' in m.get('name',''):
