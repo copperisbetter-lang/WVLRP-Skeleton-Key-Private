@@ -1,0 +1,148 @@
+{
+  "status": "REAL Genesis8 separate V5 PBR skin materials, owner visual approval pending",
+  "model_source": "Character-Vault/Emma-Gen8/V3/Emma_G8F_4ft_V3_EDITABLE.blend",
+  "source_zip_sha256": "894a39be272f7274d6095a22f08a72cdd838198f5c79053c22e58313e4c9d408",
+  "height_m": 1.2192,
+  "body_vertices": 16556,
+  "bone_count": 170,
+  "skin_material_groups_modified": {
+    "Arms": "Arms",
+    "Ears": "Face",
+    "EyeSocket": "Face",
+    "Face": "Face",
+    "Fingernails": "Arms",
+    "Legs": "Legs",
+    "Lips": "Face",
+    "Toenails": "Legs",
+    "Torso": "Torso"
+  },
+  "photo_diffuse_source": "Owner's DAZ Genesis8FemaleStarterEssentials authentic source diffuse, original UVs retained",
+  "additional_authentic_maps": "Owner's DAZ source original B/S/SSS for Face/Torso/Arms/Legs",
+  "original_map_sha256": {
+    "G8FBaseFaceMapB_1001.jpg": "8a1cc7362162479b616f5c1b16e1ec7ac76d9ba60371feed34ac756fa0a458f5",
+    "G8FBaseFaceMapS_1001.jpg": "0f7cc1b3ac0e467bcf994f51952fb3839d9a9090e17ae5f692b366c007ba2b9f",
+    "G8FBaseFaceMapSSS_1001.jpg": "7d8c75a48b3ddad83f9bc005b3c01595f46e250708a818b9fd38d12b1bd8c3ac",
+    "G8FBaseTorsoMapB_1002.jpg": "960721c6b942dfde207d06efabfff8f1a1ae1aefe71900615f6df0cab7d90b65",
+    "G8FBaseTorsoMapS_1002.jpg": "25d8a4ccb71cbf70c04498e9d8d88fb667eaf362bdba83d541356d60ee0784b1",
+    "G8FBaseTorsoMapSSS_1002.jpg": "00814fc6afd1dc6bc5d15b7b925ab5bd6c2d7b22fa248563e97062d46fe7a3f4",
+    "G8FBaseArmsMapB_1004.jpg": "cb4693faeb8a69a07374f3794a6eb658d85c01660e0b1160548edc6ec098ee72",
+    "G8FBaseArmsMapS_1004.jpg": "d06b052fc9a913ed8498cf22fade976ce83b6f61f6ea85c540b814ada98ec860",
+    "G8FBaseArmsMapSSS_1004.jpg": "237756527ed42106e5365591af1b4c99a0132705931dd200dcd510b5ccedaceb",
+    "G8FBaseLegsMapB_1003.jpg": "e24b151178073d6ead18e0b2e0c04a8cdf9816fd1dba1c74650d30b2ebe2b1f7",
+    "G8FBaseLegsMapS_1003.jpg": "3a32dbde40bf186f27cc23e56a63dfae723b4ec546fd136f7629bbd2a6769e4a",
+    "G8FBaseLegsMapSSS_1003.jpg": "4376ca9ff06152ba5613ac5caa91957fe4591bcc5b177577f2c3cb748db94d7d"
+  },
+  "derived_tangent_normal_maps": true,
+  "derived_roughness_from_original_specular": true,
+  "subsurface_source_maps": true,
+  "skin_shade": "natural warm fair/near-pale, photographed skin color with restrained micro-surface relief",
+  "freckles": "artificial spot objects removed in V5 (V1/V2/V3 unchanged)",
+  "clothes": "Genuine independently skinned DAZ TankTop and Shorts retained and not baked",
+  "wardrobe_toggle": "enabled in follow-up private V5 viewer; clothes off by default",
+  "hair": "Original V3 separate auburn geometry retained; hair aesthetics still pending refinement",
+  "rig_note": "Native 170 DAZ G8 joint names, 16556 mesh topology and original G8 weights retained; no claim full DAZ ERC/JCM equivalence",
+  "animations": "not tested",
+  "created_utc": "2026-11-09T01:09:43.916325+00:00",
+  "files": {
+    "SKIN_FACE_THREE_QUARTER.png": {
+      "size": 827249,
+      "sha256": "96058cf7e5a3711ec3847c06c427fcf742a32f80121bd8beb6f6dc2d716298ec"
+    },
+    "Emma_G8F_4ft_V5_PBR_SKIN_EDITABLE.blend": {
+      "size": 22828652,
+      "sha256": "455423f58059a31332f7a3f733decc9677b0f4eb64ee95713c4feaf6c4d2d6b2"
+    },
+    "Emma_G8F_4ft_V5_TEXTURED_RIGGED.glb": {
+      "size": 28107416,
+      "sha256": "1568485ae3741079e93d48e0a154c9be94d8572be16f86855fe5010b534f787a"
+    },
+    "SKIN_FACE_FRONT.png": {
+      "size": 788629,
+      "sha256": "bd7fcce63222cfd6139030bda772d96507d368012e30efc3e60de646c1ebaac4"
+    },
+    "MAP_PREP_REPORT.json": {
+      "size": 1566,
+      "sha256": "0cefcd6d302c74b20d82ca5bfcc7b6cf987d3c81750505ac9779336360cb27a1"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Face_RealSpecDerivedRoughness.png": {
+      "size": 854403,
+      "sha256": "121968cdcfe51aebd968381f044c0386e787b421ffbbfb6043b1409dcb851d0d"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Arms_SourceHeightDerivedNormal.png": {
+      "size": 1913866,
+      "sha256": "d07fb06877431d0a3db342371929c13786714be32a3c4e08ecdabbad607f72c4"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Legs_SourceHeightDerivedNormal.png": {
+      "size": 1882614,
+      "sha256": "e13e593299b0eab26cd585135af0ce5eff2dc0da6888bb1b8f21644d48f2504b"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Face_SourceHeightDerivedNormal.png": {
+      "size": 1968985,
+      "sha256": "b36da3ec52825c654d90b697d7d2072cbb40b26291d17f4c727437b22bff535f"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Torso_SourceHeightDerivedNormal.png": {
+      "size": 1604882,
+      "sha256": "84f331c3cf7c3c555a8915b61c16889e54a02f667992ce0cddf7dcb1bba541b0"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Legs_RealSpecDerivedRoughness.png": {
+      "size": 610831,
+      "sha256": "72c226a758014d94faf89d5ae33bdcf9360c0090cf06c7216f178765d30ec049"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Torso_RealSpecDerivedRoughness.png": {
+      "size": 514674,
+      "sha256": "87df6f4f94bc3f7309ee860b256415bfe44123c4baecff30d75101476e570a63"
+    },
+    "PBR_DERIVED_MAPS/EmmaG8_Arms_RealSpecDerivedRoughness.png": {
+      "size": 700094,
+      "sha256": "01ad02fb0d5c94933b19c94d849b5d48d08b02b3b1c6649c7dd3d775dc2f7943"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseFaceMapB_1001.jpg": {
+      "size": 971306,
+      "sha256": "8a1cc7362162479b616f5c1b16e1ec7ac76d9ba60371feed34ac756fa0a458f5"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseArmsMapS_1004.jpg": {
+      "size": 3306598,
+      "sha256": "d06b052fc9a913ed8498cf22fade976ce83b6f61f6ea85c540b814ada98ec860"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseFaceMapSSS_1001.jpg": {
+      "size": 865128,
+      "sha256": "7d8c75a48b3ddad83f9bc005b3c01595f46e250708a818b9fd38d12b1bd8c3ac"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseLegsMapS_1003.jpg": {
+      "size": 2610657,
+      "sha256": "3a32dbde40bf186f27cc23e56a63dfae723b4ec546fd136f7629bbd2a6769e4a"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseLegsMapSSS_1003.jpg": {
+      "size": 715119,
+      "sha256": "4376ca9ff06152ba5613ac5caa91957fe4591bcc5b177577f2c3cb748db94d7d"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseArmsMapSSS_1004.jpg": {
+      "size": 747827,
+      "sha256": "237756527ed42106e5365591af1b4c99a0132705931dd200dcd510b5ccedaceb"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseTorsoMapS_1002.jpg": {
+      "size": 3607283,
+      "sha256": "25d8a4ccb71cbf70c04498e9d8d88fb667eaf362bdba83d541356d60ee0784b1"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseFaceMapS_1001.jpg": {
+      "size": 3605713,
+      "sha256": "0f7cc1b3ac0e467bcf994f51952fb3839d9a9090e17ae5f692b366c007ba2b9f"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseArmsMapB_1004.jpg": {
+      "size": 945093,
+      "sha256": "cb4693faeb8a69a07374f3794a6eb658d85c01660e0b1160548edc6ec098ee72"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseLegsMapB_1003.jpg": {
+      "size": 966362,
+      "sha256": "e24b151178073d6ead18e0b2e0c04a8cdf9816fd1dba1c74650d30b2ebe2b1f7"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseTorsoMapB_1002.jpg": {
+      "size": 1417971,
+      "sha256": "960721c6b942dfde207d06efabfff8f1a1ae1aefe71900615f6df0cab7d90b65"
+    },
+    "DAZ_ORIGINAL_SKIN_MAPS/G8FBaseTorsoMapSSS_1002.jpg": {
+      "size": 1141308,
+      "sha256": "00814fc6afd1dc6bc5d15b7b925ab5bd6c2d7b22fa248563e97062d46fe7a3f4"
+    }
+  }
+}
