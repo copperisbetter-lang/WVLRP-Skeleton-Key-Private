@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - '.github/workflows/emma-gen8-v6-hair-viewer.yml'
+      - 'Character-Vault/Emma-Gen8/V6/BUILD_REPORT.json'
   workflow_dispatch:
 permissions:
   contents: write
