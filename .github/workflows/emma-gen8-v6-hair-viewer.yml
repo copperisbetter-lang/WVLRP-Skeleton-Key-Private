@@ -61,8 +61,20 @@ jobs:
           git add Character-Vault/Emma-Gen8/V6/Emma_G8F_4ft_V6_Hair_Fixed_Viewer.html
           git add Character-Vault/Emma-Gen8/V6/VIEWER_*.json
           git commit -m "Save real Emma G8 V6 hair-corrected offline Chrome viewer and WebGL mobile QA"
-          git pull --rebase origin main
-          git push
+          # Other authorized GitHub jobs also update main. Retry safely
+          # after each concurrent ref update; never force-push any branch.
+          pushed=0
+          for attempt in $(seq 1 18); do
+            git fetch origin main
+            git rebase origin/main
+            if git push origin HEAD:main; then
+              pushed=1
+              break
+            fi
+            echo "Concurrent branch update; rebasing and retrying (${attempt}/18)"
+            sleep 2
+          done
+          test "$pushed" -eq 1
       - name: Publish private direct HTML download, verify release asset exact bytes
         env:
           GH_TOKEN: ${{ github.token }}
