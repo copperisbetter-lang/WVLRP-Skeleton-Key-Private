@@ -1,0 +1,29 @@
+{
+  "file": "Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html",
+  "model_source": "Jennie_Genesis8_V2_LongHair_RIGGED.glb",
+  "private": true,
+  "no_external_network": true,
+  "size_bytes": 43904404,
+  "glb_size_bytes": 32220912,
+  "glb_sha256": "1d43be8fb0bc34f4e450f5470c245b826f3d8e7068bbc78fcfe06e0554716403",
+  "viewer_sha256": "c3a9d7f4c5ab1d814618e8b4f3c6fb2fd630b19c198e09bace52319cd4682b30",
+  "renderer": "Three.js 0.186.1 GLTFLoader + OrbitControls bundled inline with esbuild",
+  "platform": "Samsung Android Chrome, WebGL-enabled browser",
+  "controls": [
+    "drag to orbit",
+    "pinch zoom",
+    "two-finger pan",
+    "front",
+    "side",
+    "back",
+    "face",
+    "full body",
+    "rotate",
+    "reset",
+    "fullscreen",
+    "background",
+    "adjustable soft-face morph 0-100%",
+    "independent outfit toggle"
+  ],
+  "notes": "Real Genesis8 Jennie V2 Long Hair adult face morph plus actual owner-owned DAZ Toulouse 35,228-vertex hair lengthened through an editable shape key, no bangs, down to the small of the back with original color alpha maps. One offline HTML, no CDN; outfits separate. Static rig, no animations tested."
+}

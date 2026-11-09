@@ -1,0 +1,34 @@
+{
+  "result": "PASS",
+  "actual_source": "owner Genesis8 Essentials real Toulouse Hair 35,228 vertices + original 170-bone G8 rig and independent Jennie face",
+  "platform": "Chromium 141 WebGL, local file:// no network",
+  "viewport": [
+    412,
+    915
+  ],
+  "physical_samsung_tested": false,
+  "hair_original_finished_asset_present": true,
+  "no_fabricated_hair_meshes": true,
+  "adult_soft_face_morph_reversible_0_100": true,
+  "outfits_retained_and_togglable": true,
+  "real_scene_loaded": "Jennie Genesis 8 V2 long hair loaded. Genuine DAZ Toulouse Hair lengthened to lower back, no bangs, and softer adult face. Outfit off; drag to rotate.",
+  "evidence": {
+    "start": {
+      "hair": "true",
+      "hairMesh": 1,
+      "face": 100,
+      "faceMorphMeshes": 16,
+      "outfit": "off",
+      "outfitMeshes": 2
+    },
+    "firstFace": 0,
+    "secondFace": 100,
+    "outfitOn": "on",
+    "outfitOff": "off",
+    "ready": true,
+    "sliderReady": true,
+    "webgl": true,
+    "status": "Jennie Genesis 8 V2 long hair loaded. Genuine DAZ Toulouse Hair lengthened to lower back, no bangs, and softer adult face. Outfit off; drag to rotate."
+  },
+  "browser_errors": []
+}

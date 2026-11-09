@@ -1,0 +1,45 @@
+{
+  "character": "Jennie",
+  "version": "V2 long Toulouse hair",
+  "height_ft_in": "3ft 10in",
+  "height_m": 1.1684,
+  "native_body_vertices": 16556,
+  "native_skeleton_bones": 170,
+  "genuine_toulouse_hair_vertices": 35228,
+  "source_version": "V1",
+  "source_v1_blend": "Character-Vault/Jennie-Gen8/V1/Jennie_Genesis8_V1_EDITABLE.blend",
+  "source_mesh_vertices_and_faces_preserved": true,
+  "source_daz_uvs_materials_original_skin_weights_preserved": true,
+  "source_v1_not_modified": true,
+  "hair_morph": "JennieV2_LongToulouse_LowerBack_ClearForehead",
+  "hair_morph_value": 1.0,
+  "target_hair_length": "small of back, no bangs, forehead clear",
+  "original_hair_low_z": 1.5697200298309326,
+  "target_lower_back_z": 0.9755414278432728,
+  "hair_root_high_z": 1.8264689445495605,
+  "raw_body_height_m": 1.792953422293067,
+  "original_hair_extension_model_units": 0.5941786019876598,
+  "hair_vertices_extended": 35205,
+  "front_hair_vertices_swept": 1707,
+  "aesthetic_approval": false,
+  "physical_samsung_tested": false,
+  "built_utc": "2026-11-09T21:27:12.516200+00:00",
+  "outputs": {
+    "JENNIE_V2_BACK.png": {
+      "bytes": 421474,
+      "sha256": "2245b69f0b469ab4e70bcfba87fdc251eab1da2056ce7baae4a5ada83df65f00"
+    },
+    "JENNIE_V2_FRONT.png": {
+      "bytes": 416148,
+      "sha256": "9e7a5386292bb2aa21b87ba07ee0049a595a1f5cabd85e3f2dab9b8131347c12"
+    },
+    "Jennie_Genesis8_V2_LongHair_EDITABLE.blend": {
+      "bytes": 29553986,
+      "sha256": "bd936b27b0cf324b171c57644ff80fa875c37b558a7178a1a23381209ebefd62"
+    },
+    "Jennie_Genesis8_V2_LongHair_RIGGED.glb": {
+      "bytes": 32220912,
+      "sha256": "1d43be8fb0bc34f4e450f5470c245b826f3d8e7068bbc78fcfe06e0554716403"
+    }
+  }
+}
