@@ -64,3 +64,5 @@ jobs:
           gh release download "$tag" --pattern 'Genesis8_NewGirl_V7_DAZ_POSE_VIEWER.html' --dir /tmp/gen8-viewer-confirmed
           sha256sum "$file" /tmp/gen8-viewer-confirmed/Genesis8_NewGirl_V7_DAZ_POSE_VIEWER.html
           cmp "$file" /tmp/gen8-viewer-confirmed/Genesis8_NewGirl_V7_DAZ_POSE_VIEWER.html
+
+# V7 UI QA refresh: focus face camera on the native DAZ head bone during sitting and kneeling.
