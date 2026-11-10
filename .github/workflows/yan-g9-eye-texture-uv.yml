@@ -1,0 +1,51 @@
+name: Yan G9 original grey iris and eye UV file
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-eye-texture-uv.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Download exact private original 1of3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/original
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/original
+      - name: Copy real Genesis 9 Eyes UV and Grey Iris 07 presets
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile,json
+          src=Path('/tmp/original/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          h=hashlib.sha256()
+          with src.open('rb') as f:
+            for b in iter(lambda:f.read(2**21),b''):h.update(b)
+          assert src.stat().st_size==975849996 and h.hexdigest()=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          dest=Path('/tmp/yan-g9-eye-assets')
+          with zipfile.ZipFile(src) as z:
+            assert z.testzip() is None
+            names=z.namelist()
+            chosen=[n for n in names if ('/genesis 9 eyes/uv sets/' in n.lower() and n.lower().endswith('.dsf')) or ('g9 iris 07 grey.duf' in n.lower()) or ('g9 iris 14 freckled grey.duf' in n.lower())]
+            for n in chosen:
+              target=dest/n
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(z.read(n))
+              print('YAN_ORIGINAL_EYE',n,len(z.read(n)))
+            assert any(n.endswith('default.dsf') for n in chosen)
+          Path('/tmp/yan-g9-eye-uv-index.json').write_text(json.dumps({'source_sha256':h.hexdigest(),'selected':chosen},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-g9-authentic-eyes-uv-grey-iris
+          path: |
+            /tmp/yan-g9-eye-assets
+            /tmp/yan-g9-eye-uv-index.json
+          retention-days: 30
+          if-no-files-found: error
