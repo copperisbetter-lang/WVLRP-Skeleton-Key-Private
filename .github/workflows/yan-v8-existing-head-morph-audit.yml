@@ -1,0 +1,71 @@
+name: Yan V8 verify every original Genesis 9 head morph and extract real source deltas
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v8-existing-head-morph-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Retrieve private original Genesis9 Starter Essentials Part1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/original /tmp/yanv8
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/original
+      - name: Verify original package and extract existing Genesis9 head shapemorphs
+        run: |
+          python3 - <<'PY'
+          import zipfile,hashlib,os,json,re,shutil
+          from pathlib import Path
+          src=Path('/tmp/original/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          assert src.stat().st_size==975849996
+          expected='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          h=hashlib.sha256()
+          with open(src,'rb') as f:
+            for b in iter(lambda:f.read(1048576),b''):h.update(b)
+          assert h.hexdigest()==expected
+          report={'original_package_size':src.stat().st_size,'original_package_sha256':expected,'verified_crc':False,'main_genesis9_base_morph_files':[],'all_main_g9_head_morphs':[],'all_main_g9_character_morphs':[],'named_laura_kat_amala_in_archive':[],'extracted_paths':[],'other_named_head_modifiers':[]}
+          out=Path('/tmp/yanv8')
+          with zipfile.ZipFile(src) as z:
+            assert z.testzip() is None
+            report['verified_crc']=True
+            for info in z.infolist():
+              p=info.filename
+              low=p.lower()
+              if any(w in low for w in ('laura','amala','kat_','/kat/','kat9','briana','april','victoria9')):
+                report['named_laura_kat_amala_in_archive'].append(p)
+              if not p.lower().endswith('.dsf'):continue
+              if '/data/daz 3d/genesis 9/base/morphs/' not in low:continue
+              report['main_genesis9_base_morph_files'].append({'path':p,'bytes':info.file_size})
+              name=Path(p).name
+              if 'head' in name.lower() or 'face' in name.lower() or 'character' in name.lower():
+                report['all_main_g9_head_morphs'].append({'path':p,'bytes':info.file_size})
+                if not name.startswith(('facs_', 'FACS_', 'ctrl_', 'CTRL_')) and info.file_size>7000:
+                  report['other_named_head_modifiers'].append({'path':p,'bytes':info.file_size})
+              if 'character' in low:report['all_main_g9_character_morphs'].append({'path':p,'bytes':info.file_size})
+              # Extract head/character shape (all candidate deltas below 10 MB each) 
+              if ('head' in name.lower() or 'face' in name.lower() or 'character' in name.lower()) and info.file_size<10_000_000:
+                dest=out/p
+                dest.parent.mkdir(parents=True,exist_ok=True)
+                with z.open(info) as inp,open(dest,'wb') as f:shutil.copyfileobj(inp,f)
+                report['extracted_paths'].append(p)
+            (out/'original-source-morph-audit.json').write_text(json.dumps(report,indent=2))
+          print('SOURCE_VERIFIED',src.stat().st_size,h.hexdigest(),flush=True)
+          for k in ('main_genesis9_base_morph_files','all_main_g9_head_morphs','all_main_g9_character_morphs','named_laura_kat_amala_in_archive','extracted_paths'):
+            print('TOTAL',k,len(report[k]),flush=True)
+          for x in report['other_named_head_modifiers'][:170]:print('ORIGINAL_G9_HEAD_MORPH',x['bytes'],x['path'],flush=True)
+          for x in report['named_laura_kat_amala_in_archive'][:40]:print('NAMED_CHARACTER',x,flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-v8-authentic-g9-head-morphs-complete-original-inventory
+          path: /tmp/yanv8/
+          retention-days: 30
+          if-no-files-found: error
