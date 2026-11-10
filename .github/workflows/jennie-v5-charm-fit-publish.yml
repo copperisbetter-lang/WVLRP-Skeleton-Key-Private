@@ -1,0 +1,74 @@
+name: Jennie V5 - reproduce and privately preserve genuine Charm Hair fit
+on:
+  push:
+    paths:
+      - .github/workflows/jennie-v5-charm-fit-publish.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original-source geometry and texture decoders
+        run: python -m pip install numpy pillow
+      - name: Independently download and hash-check authentic original inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/jennie-repro-inputs
+          gh release download jennie-gen8-v2-long-toulouse-hair-viewer --dir /tmp/jennie-repro-inputs --pattern Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html
+          gh release download charm-hair-16164-authentic-daz-extracted --dir /tmp/jennie-repro-inputs --pattern CharmHair_16164_Genuine_DAZ_Content_Extracted.zip
+          cp /tmp/jennie-repro-inputs/Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html /tmp/Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html
+          cp /tmp/jennie-repro-inputs/CharmHair_16164_Genuine_DAZ_Content_Extracted.zip /tmp/CharmHair_16164_Genuine_DAZ_Content_Extracted.zip
+          python - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile,re,base64
+          v2=Path('/tmp/Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html')
+          charm=Path('/tmp/CharmHair_16164_Genuine_DAZ_Content_Extracted.zip')
+          assert v2.stat().st_size==43904404
+          assert hashlib.sha256(v2.read_bytes()).hexdigest()=='c3a9d7f4c5ab1d814618e8b4f3c6fb2fd630b19c198e09bace52319cd4682b30'
+          with zipfile.ZipFile(charm) as z:
+            assert z.testzip() is None
+            assert len(z.namelist())==120
+          embedded=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\n\r]+)\s*</script>',v2.read_text())
+          assert embedded
+          p=Path('/tmp/jennie_v2_source.glb')
+          p.write_bytes(base64.b64decode(''.join(embedded.group(1).split())))
+          assert p.read_bytes()[:4]==b'glTF'
+          print('INPUTS_VERIFIED: DAZ source + genuine original Genesis 8')
+          PY
+      - name: Build original-source-based authentic DAZ Charm Hair Genesis8 Jennie V5 viewer
+        run: |
+          set -euo pipefail
+          python Character-Vault/Jennie/build_jennie_v5_charm_repro.py
+      - name: Preserve as new immutable private GitHub release and independent read-back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='jennie-g8-v5-charm-hair-authentic-fit'
+          glb='/tmp/Jennie_Genesis8_V5_Authentic_CharmHair_FitTest.glb'
+          html='/tmp/Jennie_Genesis8_V5_Authentic_CharmHair_Chrome_Viewer.html'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "V5 release exists: refuse to overwrite an existing version" >&2
+            exit 1
+          fi
+          gh release create "$tag" "$glb" "$html" --target "$GITHUB_SHA" --latest=false \
+            --title "Jennie V5 - authentic DAZ 16164 Charm Hair - Genesis8 fit test (PRIVATE)" \
+            --notes "Built reproducibly from private original Jennie V2 and authentic recovered DAZ Charm Hair source. Original G2 hair has 24,302 genuine vertices, genuine Platinum texture/transparency, original DAZ morphs. Full G2-to-G8 skin retarget NOT complete; owner Samsung QA still pending. All previous versions preserved."
+          mkdir -p /tmp/jennie-v5-release-readback
+          gh release download "$tag" --dir /tmp/jennie-v5-release-readback \
+            --pattern 'Jennie_Genesis8_V5_Authentic_CharmHair*'
+          cmp "$glb" /tmp/jennie-v5-release-readback/Jennie_Genesis8_V5_Authentic_CharmHair_FitTest.glb
+          cmp "$html" /tmp/jennie-v5-release-readback/Jennie_Genesis8_V5_Authentic_CharmHair_Chrome_Viewer.html
+          sha256sum "$glb" "$html"
+          echo "V5_PRIVATE_RELEASE_INDEPENDENT_READBACK_PASS"
