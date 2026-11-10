@@ -27,8 +27,8 @@ jobs:
           mkdir -p /tmp/yan-v3-source/{base,skin,eyes,eyeuv,facs}
           gh run download 42750781594 --name gen9-first-original-native-intake --dir /tmp/yan-v3-source/base
           gh run download 42753291135 --name yan-g9-v1-original-skin-uv-assets --dir /tmp/yan-v3-source/skin
-          gh run download 42753823785 --name yan-g9-eye-assets --dir /tmp/yan-v3-source/eyes
-          gh run download 42754014301 --name yan-g9-native-eyeuv-grey-iris --dir /tmp/yan-v3-source/eyeuv
+          gh run download 42753823785 --name yan-g9-eyes-original-candidate-geometry --dir /tmp/yan-v3-source/eyes
+          gh run download 42754014301 --name yan-g9-authentic-eyes-uv-grey-iris --dir /tmp/yan-v3-source/eyeuv
           gh run download 42756616832 --name yan-g9-v3-native-facs-morphs --dir /tmp/yan-v3-source/facs
           mkdir -p /tmp/yan-v3-inputs
           gh release download jennie-g8-v5-charm-hair-authentic-fit \
