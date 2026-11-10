@@ -1,0 +1,196 @@
+name: Archive Yan G9 V6-V9 all models viewers source in private GitHub release
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v6-v9-permanent-private-release.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  archive:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install native source tools
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow numpy trimesh
+          sudo mkdir -p /mnt/data && sudo chown "$(id -u):$(id -g)" /mnt/data
+          mkdir -p /tmp/g9 /tmp/skins /tmp/morphs /tmp/hair
+      - name: Restore verified original owner sources and prior archived V4
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-genesis9-v4-authentic-brows-lashes-preview \
+            --pattern Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb \
+            --pattern Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html \
+            --dir /mnt/data
+          printf '%s  %s\n' c426f5fbdc03d3b075a235dbe3cce6159f3594c291cd08f52a36411c71559d34 /mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb | sha256sum -c
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/g9
+          gh run download 42763828609 --name yan-v5-real-feminine-4-skins-and-game-hair --dir /tmp/skins
+          gh run download 42771823147 --name yan-v8-authentic-g9-head-morphs-complete-original-inventory --dir /tmp/morphs
+          gh run download 42767732003 --name yan-v7-pocolov-original-source-converted-GLB --dir /tmp/hair
+      - name: Verify source integrity, recover scripts from their private GitHub records and prepare exact original content packages
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile,hashlib,base64,json,shutil
+          from pathlib import Path
+          r=Path('/mnt/data')
+          g=Path('/tmp/g9/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          assert g.stat().st_size==975849996
+          h=hashlib.sha256()
+          with open(g,'rb') as f:
+            for b in iter(lambda:f.read(1048576),b''):h.update(b)
+          assert h.hexdigest()=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          with zipfile.ZipFile(g) as z:
+            assert z.testzip() is None
+            selections={
+              'G9_First_Real_Base_Figure_Source_Inspection.zip':['/Base/Genesis9.dsf','BaseFeminine_head_bs_Head.dsf','BaseFeminine_body_bs_Body.dsf'],
+              'Yan_G9_Original_DAZ_SkinUV_Assets.zip':['Base Multi UDIM.dsf']
+            }
+            for target,suffixes in selections.items():
+              with zipfile.ZipFile(r/target,'w',compression=zipfile.ZIP_DEFLATED) as out:
+                for suffix in suffixes:
+                  matches=[n for n in z.namelist() if n.endswith(suffix)]
+                  assert len(matches)==1,(suffix,matches)
+                  out.writestr(matches[0],z.read(matches[0]))
+                  print('VERIFIED_TRUE_DAZ_ORIGINAL',matches[0],flush=True)
+          skins=Path('/tmp/skins')
+          record=json.loads((skins/'SOURCE_AUDIT.json').read_text())
+          assert record['owner_original_part2_sha256']=='531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371'
+          assert len(record['processed'])==56
+          for p in record['processed']:
+            f=skins/p['name']
+            assert f.is_file() and hashlib.sha256(f.read_bytes()).hexdigest()==p['derived_sha256']
+          assert hashlib.sha256((skins/'realistic_brown_3d_hair__game_ready.glb').read_bytes()).hexdigest()=='a17ba0a115b18a05420b0a5264c1087592a6cda52be3f6f2aeb07b10fbc56807'
+          with zipfile.ZipFile(r/'Yan_V5_Genuine_4Skin_DAZ_Hair_Assets.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+            for p in sorted(skins.iterdir()):
+              if p.is_file():out.write(p,p.name)
+          with zipfile.ZipFile(r/'Yan_V8_Verified_Original_G9_Head_Morphs.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as out:
+            for p in sorted(Path('/tmp/morphs').rglob('*')):
+              if p.is_file():out.write(p,p.relative_to('/tmp/morphs'))
+          hair=Path('/tmp/hair/hairdst/Pocolov06_source.glb')
+          assert hair.is_file() and hair.read_bytes()[:4]==b'glTF'
+          assert hashlib.sha256(hair.read_bytes()).hexdigest()=='da996dd8d770cca631253aa216e44bcba56e36d59a7c9ca8fbaf0873066c2a69'
+          shutil.copy2(hair,r/'Yan_V7_Pocolov06_Source.glb')
+          with zipfile.ZipFile(r/'Yan_V7_PocolovHair06_GLTF_Source.zip','w',zipfile.ZIP_DEFLATED) as out:
+            for p in sorted(Path('/tmp/hair').rglob('*')):
+              if p.is_file():out.write(p,p.relative_to('/tmp/hair'))
+          names={6:'build_yan_g9_v6_seamfix.py',7:'build_yan_g9_v7_pocolov_hair.py',8:'build_yan_g9_v8_authentic_head_morphs.py',9:'build_yan_g9_v9_full_feminine_head.py'}
+          for version,name in names.items():
+            f=Path(f'Character-Vault/Yan/Rebuild/V{version}/{name}.b64')
+            assert f.is_file(),f
+            code=base64.b64decode(f.read_text().strip())
+            assert code.startswith(b'#!/usr/bin/env python3')
+            (r/name).write_bytes(code)
+            print('PRIVATE_GIT_SOURCE_RECOVERED',version,name,len(code),flush=True)
+          (r/'YAN_SOURCE_BACKUP_POLICY.md').write_text(Path('Character-Vault/Yan/YAN_FACE_PROJECT_CHECKPOINT_2026-11-10.md').read_text())
+          print('ALL_PRIVATE_ORIGINAL_ASSETS_VERIFIED',flush=True)
+          PY
+      - name: Rebuild all four G9 model+viewer versions from preserved scripts
+        run: |
+          set -euo pipefail
+          for source in \
+            build_yan_g9_v6_seamfix.py \
+            build_yan_g9_v7_pocolov_hair.py \
+            build_yan_g9_v8_authentic_head_morphs.py \
+            build_yan_g9_v9_full_feminine_head.py; do
+            echo "REBUILDING $source"
+            python3 -m py_compile "/mnt/data/$source"
+            python3 "/mnt/data/$source"
+          done
+      - name: Confirm each standalone viewer embeds its exact source 3D GLB, 138 bones, and photographic skin options
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64,struct,json,re,hashlib
+          r=Path('/mnt/data')
+          paths={
+            6:('Yan_Genesis9_V6_RealSkins_SeamFix_HairRefit.glb','Yan_Genesis9_V6_RealSkins_SeamFix_HairRefit_ChromeViewer.html'),
+            7:('Yan_Genesis9_V7_RealSkins_NewHair_LashCorrection.glb','Yan_Genesis9_V7_RealSkins_NewHair_LashCorrection_ChromeViewer.html'),
+            8:('Yan_Genesis9_V8_Three_Genuine_DAZ_Head_Morphs.glb','Yan_Genesis9_V8_Three_Genuine_DAZ_Head_Morphs_Viewer.html'),
+            9:('Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb','Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html')}
+          for v,(model,viewer) in paths.items():
+            glb=(r/model).read_bytes();html=(r/viewer).read_text()
+            assert glb[:4]==b'glTF'
+            n,t=struct.unpack_from('<II',glb,12)
+            assert t==0x4e4f534a
+            j=json.loads(glb[20:20+n])
+            assert len(j['skins'][0]['joints'])==138
+            match=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html)
+            assert match,(v,'missing standalone embedded glb')
+            assert base64.b64decode(''.join(match.group(1).split()))==glb,(v,'viewer/model mismatch')
+            assert all(f'yanSkin{x}' in html for x in (1,2,3,4))
+            print(f'YAN_V{v}_VIEWER_AND_GLTF_VERIFIED',len(glb),len(html),hashlib.sha256(glb).hexdigest(),hashlib.sha256(html.encode()).hexdigest(),flush=True)
+          PY
+      - name: Make immutable complete version archive and source manifest
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,json
+          r=Path('/mnt/data')
+          keep=[
+            'Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb',
+            'Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html',
+            'Yan_V5_Genuine_4Skin_DAZ_Hair_Assets.zip',
+            'Yan_V7_PocolovHair06_GLTF_Source.zip',
+            'Yan_V8_Verified_Original_G9_Head_Morphs.zip',
+            'G9_First_Real_Base_Figure_Source_Inspection.zip',
+            'Yan_G9_Original_DAZ_SkinUV_Assets.zip',
+            'YAN_SOURCE_BACKUP_POLICY.md',
+          ]
+          for v in [6,7,8,9]:
+            keep += [x.name for x in r.glob(f'Yan_Genesis9_V{v}_*.glb')]
+            keep += [x.name for x in r.glob(f'Yan_Genesis9_V{v}_*.html')]
+            keep += [x.name for x in r.glob(f'Yan_Genesis9_V{v}_*.json')]
+            keep += [x.name for x in r.glob(f'build_yan_g9_v{v}_*.py')]
+          keep=sorted(set(keep))
+          assert all((r/p).is_file() for p in keep)
+          manifest={'archive_type':'Yan Genesis9 permanent private verified rebuild','generated_on':'2026-11-10','user_approved_faces':False,'files':[{'name':p,'sha256':hashlib.sha256((r/p).read_bytes()).hexdigest(),'bytes':(r/p).stat().st_size} for p in keep]}
+          (r/'YAN_V1_V9_ARCHIVE_MANIFEST.json').write_text(json.dumps(manifest,indent=2))
+          out=r/'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip'
+          with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6,allowZip64=True) as z:
+            for p in keep:z.write(r/p,p)
+            z.write(r/'YAN_V1_V9_ARCHIVE_MANIFEST.json','YAN_V1_V9_ARCHIVE_MANIFEST.json')
+          with zipfile.ZipFile(out) as z:
+            assert z.testzip() is None
+            assert len(z.namelist())==len(keep)+1
+          print('PERMANENT_YAN_ARCHIVE_CREATED',out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest(),len(keep),flush=True)
+          PY
+      - name: Release all derived work privately, then independently download and compare byte-for-byte
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='yan-g9-v1-v9-full-rebuild-backup-2026-11-10'
+          src=/mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Release already exists; do not overwrite' >&2;exit 1
+          fi
+          gh release create "$tag" "$src" \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Yan Genesis9 V1–V9 permanent private backup (V6–V9 full rebuilt models, viewers, Python scripts)' \
+            --notes 'Private owner asset preservation. From original verified DAZ Genesis9 and hair source: rebuild all V6 V7 V8 V9 standalone HTML viewers, actual GLB meshes, source scripts, photo skins and original morph subset in one versioned ZIP. All faces NOT user approved. Original DAZ Starter Essentials remains in Dazgen9, original hair in Hair, prior V1–V5 preserved in other releases. Verified on source runner and independently read back.'
+          mkdir -p /tmp/readback
+          gh release download "$tag" --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /tmp/readback
+          cmp "$src" /tmp/readback/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip
+          printf 'SOURCE '; sha256sum "$src"
+          printf 'READBACK ';sha256sum /tmp/readback/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip
+          python3 - <<'PY'
+          import zipfile,json,hashlib
+          p='/tmp/readback/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            m=json.loads(z.read('YAN_V1_V9_ARCHIVE_MANIFEST.json'))
+            for x in m['files']:
+              assert hashlib.sha256(z.read(x['name'])).hexdigest()==x['sha256']
+          print('YAN_ALL_V1_TO_V9_PERMANENT_PRIVATE_RELEASE_INDEPENDENT_READBACK_PASS',len(m['files']))
+          PY
