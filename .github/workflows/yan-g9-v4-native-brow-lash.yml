@@ -44,7 +44,7 @@ jobs:
             for n in content:
               s=n.lower()
               if not n.endswith(('.duf','.dsf','.png','.jpg','.jpeg','.tif','.ds','dsa')):continue
-              if ('/eyebrows card/' in s or '/eyelashes/' in s or '/eyebrow/' in s):
+              if ('/eyebrows card/' in s or '/g9 eyebrows card style ' in s or '/genesis 9 eyelashes/' in s or '/eyelashes/' in s or '/eyebrow/' in s):
                 selected.append(n)
               if s.endswith('genesis 9 eyelashes.duf') or s.endswith('genesis 9 eyebrows.duf'):
                 selected.append(n)
