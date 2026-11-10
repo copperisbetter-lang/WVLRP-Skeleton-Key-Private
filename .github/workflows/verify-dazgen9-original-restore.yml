@@ -1,0 +1,60 @@
+name: Verify Dazgen9 uploaded originals by independent private release download
+on:
+  push:
+    paths:
+      - .github/workflows/verify-dazgen9-original-restore.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-source-restores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Download original ZIP files from the private GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dazgen9-private-restores
+          gh release download Dazgen9 --dir /tmp/dazgen9-private-restores \
+            --pattern '16164_CharmHair_1.0_trx.zip' \
+            --pattern 'dy.gu.for.g8f.zip'
+          ls -lh /tmp/dazgen9-private-restores
+      - name: Independently hash-verify and CRC-test downloaded original archives
+        run: |
+          python3 - <<'PY'
+          import json, hashlib, zipfile, datetime
+          from pathlib import Path
+          folder=Path('/tmp/dazgen9-private-restores')
+          expected=[
+            ('16164_CharmHair_1.0_trx.zip',42055931,'8fa48875448d01817583041d2faa68e02ea4b98de31f2e2684b8f614812c9dbd'),
+            ('dy.gu.for.g8f.zip',106054561,'94f8d96227df4a20bbcb68a81334ddc4f431aed9d95d750435d473309545dc8f')
+          ]
+          result={'release':'Dazgen9','repository':'copperisbetter-lang/WVLRP-Skeleton-Key-Private','verified_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'proof_method':'Independent download of actual private GitHub Release ZIP bytes to GitHub-hosted Linux runner; exact byte count+local SHA-256+ZIP CRC','files':{}}
+          for name,wanted_size,wanted_sha in expected:
+            path=folder/name
+            assert path.is_file(), 'Original absent in downloaded release: '+name
+            actual_size=path.stat().st_size
+            assert actual_size==wanted_size, (name,'size mismatch',actual_size,wanted_size)
+            digest=hashlib.sha256()
+            with path.open('rb') as file:
+              for block in iter(lambda:file.read(1024*1024),b''): digest.update(block)
+            actual_sha=digest.hexdigest()
+            assert actual_sha==wanted_sha, (name,'SHA256 mismatch',actual_sha,wanted_sha)
+            with zipfile.ZipFile(path) as z:
+              error=z.testzip()
+              assert error is None,(name,'ZIP CRC FAILED',error)
+              members=len(z.infolist())
+            result['files'][name]={'size_bytes':actual_size,'sha256':actual_sha,'zip_entries':members,'zip_crc':'PASS','verified_private_release_download':True}
+            print('INDEPENDENT PRIVATE RELEASE RESTORE VERIFIED',name,actual_size,actual_sha,'ZIP members',members,flush=True)
+          Path('dazgen9-original-restore-proof.json').write_text(json.dumps(result,indent=2)+'\n')
+          PY
+      - name: Upload metadata-only verification report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dazgen9-original-restore-proof
+          path: dazgen9-original-restore-proof.json
+          if-no-files-found: error
+          retention-days: 30
