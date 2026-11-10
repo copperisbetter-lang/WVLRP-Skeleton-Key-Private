@@ -1,0 +1,53 @@
+name: Verify original Genesis9 Starter Essentials 1of3 archive before model work
+on:
+  push:
+    paths:
+      - .github/workflows/gen9-first-source-verify.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-original-and-inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download owner original 1-of-3 from PRIVATE GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gen9-source
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/gen9-source
+      - name: Independent checksum, size, full ZIP CRC and metadata-only inventory
+        run: |
+          python3 - <<'PY'
+          import json,hashlib,zipfile,datetime
+          from pathlib import Path
+          file=Path('/tmp/gen9-source/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          size=file.stat().st_size
+          assert size==975849996,('SIZE_MISMATCH',size)
+          sh=hashlib.sha256()
+          with file.open('rb') as f:
+            for b in iter(lambda:f.read(2*1024*1024),b''):sh.update(b)
+          dig=sh.hexdigest()
+          assert dig=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745',('SHA_MISMATCH',dig)
+          with zipfile.ZipFile(file) as z:
+            bad=z.testzip()
+            assert bad is None,('CRC_FAILED',bad)
+            names=z.namelist()
+            subset=[n for n in names if any(word in n.lower() for word in ['genesis 9','genesis9','female','figure','base figure','skin','materials','morphs','uv sets','geometries','textures'])]
+            important=[{'name':x.filename,'bytes':x.file_size} for x in z.infolist() if x.filename.lower().endswith(('.duf','.dsf','.daz','.cr2','.png','.jpg','.jpeg','.obj')) and any(word in x.filename.lower() for word in ['genesis 9','genesis9'])]
+          result={'name':file.name,'size_bytes':size,'sha256':dig,'crc_test':'PASS','entries':len(names),'asset_inventory_important':important[:1200],'matching_paths':subset[:1500],'all_paths':names[:2000],'source_release':'Dazgen9','verified_at_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'dependency_caution':'This is the owner-uploaded original 1Of3 only. Parts 2Of3/3Of3 not yet present or verified.'}
+          Path('/tmp/gen9-original-qa.json').write_text(json.dumps(result,indent=2)+'\n')
+          print('GEN9_ORIGINAL_PRIVATE_RESTORE_VERIFY_PASS',size,dig,'ZIP_ENTRIES',len(names),flush=True)
+          print('MATCHING_PATHS',len(subset),'IMPORTANT_DAZ_FILE_COUNT',len(important),flush=True)
+          for x in subset[:60]:print('GEN9_PATH',x,flush=True)
+          PY
+      - name: Upload verified inventory and backup proof (no source binaries duplicated)
+        uses: actions/upload-artifact@v4
+        with:
+          name: gen9-owner-original-1of3-private-restoration-proof
+          path: /tmp/gen9-original-qa.json
+          retention-days: 30
+          if-no-files-found: error
