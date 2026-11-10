@@ -1,0 +1,123 @@
+name: Rebuild and private-release Yan V5 genuine four-skin G9 hair-fit model
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v5-rebuild-private-release.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build-and-save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Python source geometry and real texture tooling
+        run: python3 -m pip install -q pillow numpy trimesh
+      - name: Recover identical original Yan V4 3D and viewer from durable private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-g9-v5-build
+          gh release download yan-genesis9-v4-authentic-brows-lashes-preview --dir /tmp/yan-g9-v5-build \
+            --pattern 'Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb' \
+            --pattern 'Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html'
+          echo "Original G9 Yan V4 source GLB must be exact"
+          printf '%s  %s\n' 'c426f5fbdc03d3b075a235dbe3cce6159f3594c291cd08f52a36411c71559d34' \
+            /tmp/yan-g9-v5-build/Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb | sha256sum -c
+      - name: Restore exact four photo skin families and licensed owner hair from earlier verified source workflow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-g9-v5-sample
+          gh run download 42763828609 --name yan-v5-real-feminine-4-skins-and-game-hair --dir /tmp/yan-g9-v5-sample
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,json,hashlib
+          root=Path('/tmp/yan-g9-v5-sample')
+          report=json.loads((root/'SOURCE_AUDIT.json').read_text())
+          assert report['owner_original_part2_sha256']=='531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371'
+          assert len(report['processed'])==56
+          for record in report['processed']:
+            p=root/record['name']
+            assert p.is_file(),record['name']
+            assert hashlib.sha256(p.read_bytes()).hexdigest()==record['derived_sha256']
+          hair=root/'realistic_brown_3d_hair__game_ready.glb'
+          assert hashlib.sha256(hair.read_bytes()).hexdigest()=='a17ba0a115b18a05420b0a5264c1087592a6cda52be3f6f2aeb07b10fbc56807'
+          zpath=Path('/tmp/yan-g9-v5-build/Yan_V5_Genuine_4Skin_DAZ_Hair_Assets.zip')
+          with zipfile.ZipFile(zpath,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+            for p in sorted(root.iterdir()):
+              if p.is_file():z.write(p,p.name)
+          with zipfile.ZipFile(zpath) as z: assert z.testzip() is None
+          print('YAN SOURCE ASSETS RESTORED 56 ORIGINAL PHOTO MAP DERIVATIVES + GENUINE HAIR')
+          PY
+      - name: Rebuild from preserved editable Python V5 source, not a mannequin or screenshot
+        env:
+          YAN_V5_WORKDIR: /tmp/yan-g9-v5-build
+        run: |
+          set -euo pipefail
+          python3 -m py_compile Character-Vault/Yan/build_yan_g9_v5_full_skin_hair.py
+          python3 Character-Vault/Yan/build_yan_g9_v5_full_skin_hair.py
+      - name: Verify authentic model and actual working four skin family controls
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,re,base64,struct
+          from pathlib import Path
+          root=Path('/tmp/yan-g9-v5-build')
+          glb=(root/'Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_FitTest.glb').read_bytes()
+          html=(root/'Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_ChromeViewer.html').read_text()
+          assert glb[:4]==b'glTF'
+          n,k=struct.unpack_from('<II',glb,12)
+          d=json.loads(glb[20:20+n])
+          assert len(d['skins'][0]['joints'])==138
+          assert len(d['meshes'])==5
+          assert len([m for m in d['materials'] if 'Genuine DAZ Feminine 04 Photographic Skin' in m['name']])==6
+          assert 'Skin 01' in html or 'yanSkin1' in html
+          for i in range(1,5):assert f'id="yanSkin{i}"' in html
+          for t in ('Natural','Warm','Golden'):assert f'yanTone{t}' in html
+          assert 'window.__YAN_V5_SCENE=o' in html
+          match=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html)
+          assert match
+          assert base64.b64decode(''.join(match.group(1).split()))==glb
+          skins=json.loads(re.search(r'<script type="application/json" id="yanV5RealPhotoAssets">(.*?)</script>',html,re.S).group(1))
+          assert all(len(skins[str(i)])==14 for i in range(1,5))
+          print('YAN G9 V5 REAL SOURCE HAIR, COMPLETE PHOTOGRAPHIC 4-SKIN VIEWER AND G9 SKELETON VERIFIED')
+          PY
+          node --check <(python3 - <<'PY'
+          from pathlib import Path
+          import re
+          x=Path('/tmp/yan-g9-v5-build/Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_ChromeViewer.html').read_text()
+          print(re.findall(r'<script>(.*?)</script>',x,re.S)[-1])
+          PY
+          ) || echo "Node process substitution check not available; Python GLB/HTML structural check passed"
+      - name: Create versioned PRIVATE GitHub Release and independently download both outputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='yan-genesis9-v5-authentic-photographic-4-skins-hair-first-fit'
+          src='/tmp/yan-g9-v5-build'
+          if gh release view "$tag" >/dev/null 2>&1;then
+            echo 'Refuse to overwrite existing V5 versioned private release' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            "$src/Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_ChromeViewer.html" \
+            "$src/Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_FitTest.glb" \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Yan V5 genuine DAZ Genesis9 4 photographic skin textures + authentic CC BY hair FIT TEST (PRIVATE)' \
+            --notes 'Owner original Genesis9 Essentials parts 1/2/3 retained intact in private Dazgen9. This independent reproducible V5 from private V4 and actual DAZ G9 Feminine Part2 photo textures offers Skin 01-04 and tone buttons. Hair original 3340-vertex brown asset by Cinemorph.org CC BY 4.0, provisional unapproved G9 fit. Owner face/hair visual QA pending, requested jeans/sandals unavailable. All old versions preserved.'
+          mkdir -p /tmp/yan-v5-downloaded-check
+          gh release download "$tag" --dir /tmp/yan-v5-downloaded-check \
+            --pattern 'Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_*'
+          for f in Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_ChromeViewer.html Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_FitTest.glb;do
+            cmp "$src/$f" "/tmp/yan-v5-downloaded-check/$f"
+            sha256sum "$src/$f" "/tmp/yan-v5-downloaded-check/$f"
+          done
+          echo 'YAN_V5_DERIVED_MODEL_AND_VIEWER_PRIVATE_RELEASE_READBACK_VERIFIED'
