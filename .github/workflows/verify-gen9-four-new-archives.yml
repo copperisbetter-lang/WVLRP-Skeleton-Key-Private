@@ -1,0 +1,126 @@
+name: Verify and inventory four new DAZ Genesis9 source ZIP assets
+on:
+  push:
+    paths:
+      - .github/workflows/verify-gen9-four-new-archives.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit-four-new-originals:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Download four owner-uploaded originals from private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gen9-four
+          for file in \
+            IM00086958-02_Genesis9StarterEssentials2Of3.zip \
+            IM00086958-03_Genesis9StarterEssentials3Of3.zip \
+            Templates_86958_Genesis9.zip \
+            Templates_86958_Genesis9Toon.zip; do
+            gh release download Dazgen9 --pattern "$file" --dir /tmp/gen9-four
+          done
+          ls -lh /tmp/gen9-four
+      - name: Independently verify SHA256, byte counts and full ZIP CRC; inspect actual archive manifests and textures
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from collections import Counter
+          import zipfile,hashlib,json,datetime,re,io,os
+          specs={
+            "IM00086958-02_Genesis9StarterEssentials2Of3.zip":(729723847,"531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371"),
+            "IM00086958-03_Genesis9StarterEssentials3Of3.zip":(132966907,"6dfc4683b792884cf352a6b9a9cfb90b44964bed757e39eace08a6277c4d0185"),
+            "Templates_86958_Genesis9.zip":(40455853,"59cbfb6c2f90828de10e6efdfa4ae6db7a9bdd42f28060d5e53ce7bb8a39b3d6"),
+            "Templates_86958_Genesis9Toon.zip":(3315312,"8776f903064dc397a1617aacf70e65225e08f847be6bf9aac0fbbabe13e47177")
+          }
+          folder=Path('/tmp/gen9-four')
+          verified={}
+          for name,(wanted_size,wanted_sha) in specs.items():
+            f=folder/name
+            assert f.is_file(),('MISSING_DOWNLOAD',name)
+            assert f.stat().st_size==wanted_size,('SIZE_MISMATCH',name,f.stat().st_size,wanted_size)
+            dig=hashlib.sha256()
+            with f.open('rb') as stream:
+              for block in iter(lambda:stream.read(2**21),b''):
+                dig.update(block)
+            assert dig.hexdigest()==wanted_sha,('SHA_MISMATCH',name,dig.hexdigest(),wanted_sha)
+            with zipfile.ZipFile(f) as z:
+              bad=z.testzip()
+              assert bad is None,('ZIP_CRC_FAILED',name,bad)
+            verified[name]={'size_bytes':wanted_size,'sha256':wanted_sha,'zip_crc':'PASS'}
+            print('ORIGINAL_INDEPENDENT_GITHUB_RELEASE_RESTORE_PASS',name,wanted_size,wanted_sha,flush=True)
+          # Required gate completed for ALL four uploaded originals; only now inspect actual member manifest.
+          report={'private_repository':'copperisbetter-lang/WVLRP-Skeleton-Key-Private','release':'Dazgen9','validated_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                  'method':'Download full bytes independently from private GitHub Release; verify size, SHA-256, complete zip CRC before inventory','files':{}}
+          total=0
+          mapsets={}
+          for name in specs:
+            with zipfile.ZipFile(folder/name) as z:
+              entries=[x for x in z.infolist() if not x.is_dir()]
+              paths=[x.filename for x in entries]
+              ext=Counter(Path(x.filename).suffix.lower() for x in entries)
+              roots=Counter('/'.join(x.filename.split('/')[:3]) for x in entries)
+              skin=[x for x in entries if any(word in x.filename.lower() for word in ['feminine','genesis9','genesis 9','skin','head','face','eyes','eyebrow','lashes','makeup','lipstick','nail','body','torso'])]
+              photo=[x for x in entries if x.filename.lower().endswith(('.jpg','.jpeg','.png','.tif','.tiff','.exr'))]
+              diffuse=[x for x in photo if any(s in x.filename.lower() for s in ['_d_','diffuse','albedo','basecolor','_base_','_head_','_torso_','_arms_','_legs_','feminine'])]
+              normal=[x for x in photo if any(s in x.filename.lower() for s in ['_nm_','_n_','normal','bump','_b_'])]
+              eye=[x for x in entries if any(s in x.filename.lower() for s in ['eye','iris','eyelash','brow'])]
+              vmat=[x for x in entries if x.filename.lower().endswith(('.duf','.dsf'))]
+              interesting=[x for x in entries if any(s in x.filename.lower() for s in ['feminine_','feminine 9','skin','face','head','texture','nail','eyes','iris','top coat','brow','makeup','lashes','genesis9', 'genesis 9'])]
+              sample=[]
+              # Inspect actual pixels of up to 8 representative skin/face/body texture images
+              try:
+                from PIL import Image
+                candidates=[x for x in photo if ('runtime/textures' in x.filename.lower()) and any(t in x.filename.lower() for t in ['feminine','genesis 9','genesis9','head','torso','face','arms','legs','eye']) and x.file_size<60_000_000]
+                used=set()
+                for x in candidates:
+                  top='/'.join(x.filename.split('/')[:-1])
+                  if top in used and len(sample)>3:continue
+                  if len(sample)>=8:break
+                  try:
+                    with Image.open(io.BytesIO(z.read(x.filename))) as im:
+                      sample.append({'filename':x.filename,'width':im.width,'height':im.height,'mode':im.mode,'format':im.format})
+                      used.add(top)
+                  except Exception as e:
+                    sample.append({'filename':x.filename,'image_error':type(e).__name__+': '+str(e)})
+              except ImportError:
+                pass
+              result={
+                  **verified[name],
+                  'entries_count':len(entries),
+                  'total_uncompressed_bytes':sum(x.file_size for x in entries),
+                  'extensions':dict(ext.most_common(40)),
+                  'top_path_groups':dict(roots.most_common(20)),
+                  'image_count':len(photo),
+                  'image_examples':[{'name':x.filename,'bytes':x.file_size} for x in photo[:70]],
+                  'texture_dimensions_samples':sample,
+                  'diffuse_albedo_candidates':[{'name':x.filename,'bytes':x.file_size} for x in diffuse[:200]],
+                  'normal_bump_candidates':[{'name':x.filename,'bytes':x.file_size} for x in normal[:120]],
+                  'eye_and_brow_related':[{'name':x.filename,'bytes':x.file_size} for x in eye[:120]],
+                  'native_presets_and_morphs':[{'name':x.filename,'bytes':x.file_size} for x in vmat[:140]],
+                  'interesting_skin_material_asset_paths':[{'name':x.filename,'bytes':x.file_size} for x in interesting[:350]],
+                  'all_file_paths':paths
+              }
+              report['files'][name]=result
+              total+=len(entries)
+              print('ARCHIVE_INSPECTION',name,'entries',len(entries),'images',len(photo),'formats',json.dumps(dict(ext.most_common(10))),flush=True)
+              print('SKIN_OR_BODY_PATHS',name,json.dumps([x.filename for x in interesting[:20]]),flush=True)
+              print('TEXTURE_DIMENSIONS',name,json.dumps(sample[:8]),flush=True)
+          report['total_files_4_archives']=total
+          out=Path('/tmp/gen9-four-source-audit.json')
+          out.write_text(json.dumps(report,indent=2)+'\n')
+          print('ALL_FOUR_GENUINE_ORIGINALS_VERIFIED_AND_INSPECTED',len(specs),'FILES',total,flush=True)
+          PY
+      - name: Upload complete metadata inventory and verification proof only
+        uses: actions/upload-artifact@v4
+        with:
+          name: gen9-four-new-archive-verification-and-content-report
+          path: /tmp/gen9-four-source-audit.json
+          retention-days: 30
+          if-no-files-found: error
