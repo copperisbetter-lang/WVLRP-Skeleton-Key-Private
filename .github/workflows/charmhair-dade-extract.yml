@@ -1,0 +1,79 @@
+name: Charm Hair - isolated dade BitRock static recovery
+on:
+  push:
+    paths:
+      - .github/workflows/charmhair-dade-extract.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Verify untouched private original source and extract inert payload bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/charm-src
+          gh release download Dazgen9 --dir /tmp/charm-src --pattern 16164_CharmHair_1.0_trx.zip
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile
+          p=Path('/tmp/charm-src/16164_CharmHair_1.0_trx.zip')
+          assert p.stat().st_size==42055931
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='8fa48875448d01817583041d2faa68e02ea4b98de31f2e2684b8f614812c9dbd'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            names=[n for n in z.namelist() if n.endswith('/MacOS/installbuilder')]
+            assert len(names)==1
+            out=Path('/tmp/charm-src/installbuilder-original.bin')
+            out.write_bytes(z.read(names[0]))
+            assert out.stat().st_size==27531105
+          print('SOURCE VERIFIED; raw BitRock payload safely copied without running the executable')
+          PY
+      - name: Install dade static BitRock reader
+        run: |
+          set -e
+          python3 -m pip install --disable-pip-version-check --no-input dade
+          python3 -m dade --help || dade --help
+      - name: Read/installbuilder static archive WITHOUT executing any Mac binary
+        run: |
+          set +e
+          mkdir -p /tmp/charm-dade-out
+          dade bitrock extract /tmp/charm-src/installbuilder-original.bin /tmp/charm-dade-out > /tmp/charm-dade-log.txt 2>&1
+          result=$?
+          echo "DADE_EXIT_CODE:$result"
+          tail -c 24000 /tmp/charm-dade-log.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path('/tmp/charm-dade-out')
+          members=sorted([p for p in root.rglob('*') if p.is_file()])
+          actual=[p for p in members if p.suffix.lower() in ('.duf','.dsf','.obj','.cr2','.hr2','.pz2','.pp2','.jpg','.png','.tif','.tiff','.daz','.ds','mtl')]
+          report={'source':'Dazgen9 release/16164_CharmHair_1.0_trx.zip','method':'dade bitrock static extractor, no Mac binary execution','extracted_total':len(members),'daz_related_total':len(actual),'matching_paths':[str(p.relative_to(root)) for p in actual[:1000]],'all_paths':[str(p.relative_to(root)) for p in members[:400]]}
+          Path('/tmp/charm-dade-report.json').write_text(json.dumps(report,indent=2))
+          print('EXTRACTED_TOTAL',len(members),'DAZ_RELATED',len(actual))
+          for p in actual[:100]:print('RECOVERED',p.relative_to(root),p.stat().st_size)
+          PY
+          exit 0
+      - name: Save static extraction report and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: charmhair-dade-recovery-diagnostics
+          path: |
+            /tmp/charm-dade-report.json
+            /tmp/charm-dade-log.txt
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Save extracted DAZ source payloads privately if any
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: charmhair-dade-extracted-asset-candidates
+          path: /tmp/charm-dade-out/
+          if-no-files-found: ignore
+          retention-days: 30
