@@ -1,0 +1,76 @@
+name: Inspect and safely extract authentic Charm Hair Mac installer
+on:
+  push:
+    paths:
+      - .github/workflows/charmhair-static-extraction.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Download and independently reverify original source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/charm-original
+          gh release download Dazgen9 --pattern 16164_CharmHair_1.0_trx.zip --dir /tmp/charm-original
+          python3 - <<'PY'
+          import zipfile,hashlib,pathlib
+          p=pathlib.Path('/tmp/charm-original/16164_CharmHair_1.0_trx.zip')
+          assert p.stat().st_size==42055931,'original size mismatch'
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='8fa48875448d01817583041d2faa68e02ea4b98de31f2e2684b8f614812c9dbd'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None, 'original ZIP CRC mismatch'
+            name=[n for n in z.namelist() if n.endswith('/MacOS/installbuilder')]
+            assert len(name)==1, 'expected exactly one original installbuilder file'
+            dst=pathlib.Path('/tmp/charm-original/installbuilder-only-original.bin')
+            dst.write_bytes(z.read(name[0]))
+            assert dst.stat().st_size==27531105,'internal installer file size mismatch'
+            print('SOURCE RESTORE AND MAC INSTALLBUILDER PAYLOAD EXTRACT PASS (original ZIP untouched)',flush=True)
+          PY
+      - name: Install independent static CookFS reader
+        run: |
+          set -euxo pipefail
+          python3 -m pip install --disable-pip-version-check --no-input 'bitrock-unpacker==0.1.2'
+          python3 -m bitrock_unpacker --help
+      - name: Enumerate and extract WITHOUT EXECUTING original Mac binaries
+        run: |
+          set -u
+          python3 -m bitrock_unpacker /tmp/charm-original/installbuilder-only-original.bin --manifest-only --debug > /tmp/manifest-probe.txt 2>&1
+          echo "MANIFEST_EXIT:$?"
+          head -c 12000 /tmp/manifest-probe.txt
+          python3 -m bitrock_unpacker /tmp/charm-original/installbuilder-only-original.bin --list-files --limit 100 > /tmp/contents-probe.txt 2>&1
+          echo "LIST_EXIT:$?"
+          head -c 16000 /tmp/contents-probe.txt
+          mkdir -p /tmp/charm-extracted
+          python3 -m bitrock_unpacker /tmp/charm-original/installbuilder-only-original.bin --extract /tmp/charm-extracted --yes-all > /tmp/extract-probe.txt 2>&1
+          echo "EXTRACT_EXIT:$?"
+          head -c 16000 /tmp/extract-probe.txt
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          root=Path('/tmp/charm-extracted')
+          files=[f for f in root.rglob('*') if f.is_file()]
+          assets=[f for f in files if f.suffix.lower() in ('.duf','.dsf','.obj','.cr2','.hr2','.pz2','.pp2','.jpg','.png')]
+          print('TOTAL_EXTRACTED',len(files),'DAZ_POSSIBLE_ASSETS',len(assets))
+          for f in assets[:100]:print('ASSET',f.relative_to(root),f.stat().st_size)
+          report={'total_extracted_files':len(files),'potential_daz_assets':len(assets),'asset_names':[str(f.relative_to(root)) for f in assets[:500]],'source_release':'Dazgen9','method':'non-executing bitrock-unpacker static scan'}
+          Path('/tmp/charm-report.json').write_text(json.dumps(report,indent=2))
+          PY
+      - name: Save metadata-only extraction report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: charmhair-static-extraction-report
+          path: |
+            /tmp/charm-report.json
+            /tmp/manifest-probe.txt
+            /tmp/contents-probe.txt
+            /tmp/extract-probe.txt
+          if-no-files-found: warn
+          retention-days: 30
