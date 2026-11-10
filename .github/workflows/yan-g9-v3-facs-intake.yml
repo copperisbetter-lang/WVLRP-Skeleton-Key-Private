@@ -1,0 +1,54 @@
+name: Yan V3 - recover authentic Genesis9 FACS face morphs
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-v3-facs-intake.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  restore-real-morphs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Restore exact private owner original
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/g9-v3
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/g9-v3
+      - name: Verify original full ZIP and extract untouched native FACS morphs
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile,json
+          f=Path('/tmp/g9-v3/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          sha=hashlib.sha256()
+          with f.open('rb') as s:
+            for b in iter(lambda:s.read(1024*1024),b''):sha.update(b)
+          assert f.stat().st_size==975849996
+          assert sha.hexdigest()=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          names=['facs_bs_MouthSmileLeft.dsf','facs_bs_MouthSmileRight.dsf','facs_bs_MouthLipsVolumeUpperLeft.dsf','facs_bs_MouthLipsVolumeUpperRight.dsf','facs_bs_MouthLipsVolumeLowerLeft.dsf','facs_bs_MouthLipsVolumeLowerRight.dsf','facs_bs_BrowOuterUpLeft.dsf','facs_bs_BrowOuterUpRight.dsf','facs_bs_EyelidOpenUpperLeft.dsf','facs_bs_EyelidOpenUpperRight.dsf','facs_bs_EyelidOpenLowerLeft.dsf','facs_bs_EyelidOpenLowerRight.dsf','facs_bs_CheekSquintLeft.dsf','facs_bs_CheekSquintRight.dsf','facs_bs_EyeSquintLeft.dsf','facs_bs_EyeSquintRight.dsf']
+          out=Path('/tmp/yan-v3-facs');out.mkdir(exist_ok=True)
+          with zipfile.ZipFile(f) as z:
+            assert z.testzip() is None
+            src=[]
+            for name in names:
+              matches=[x for x in z.namelist() if x.endswith('/FACS/'+name)]
+              assert len(matches)==1,(name,matches)
+              src.append(matches[0])
+              data=z.read(matches[0])
+              (out/name).write_bytes(data)
+              print('DAZ_NATIVE_FACS_MORPH',name,len(data))
+          (out/'ORIGINAL_SOURCE_MANIFEST.json').write_text(json.dumps({'file_names':names,'source_paths':src,'original_sha256':sha.hexdigest(),'crc_original':'PASS'},indent=2))
+          print('YAN_V3_16_AUTHENTIC_FACS_MORPHS_RECOVERED')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-g9-v3-native-facs-morphs
+          path: /tmp/yan-v3-facs/
+          retention-days: 30
+          if-no-files-found: error
