@@ -25,17 +25,29 @@
   "prior_Emma_original_and_Ruth_untouched": true,
   "animations": "not tested",
   "user_aesthetic_approval": false,
-  "built_utc": "2026-11-09T20:54:41.669217+00:00",
+  "built_utc": "2026-11-10T02:23:20.904250+00:00",
   "outputs": {
+    "BUILD_REPORT.json": {
+      "bytes": 2085,
+      "sha256": "1a72330fbc2881e0a761fe0509f8973a0e61d73d6c808b1e6c7c71519817894a"
+    },
     "JENNIE_V1_FACE.png": {
-      "bytes": 477571,
-      "sha256": "5c7e54bb390b904a2dfcd061e397445348717254987cd029fcae70d79b600da6"
+      "bytes": 477600,
+      "sha256": "c8882521eccf2253f65047cd1146b58626910a00c4d18b1b7036c47b065f73a0"
     },
     "JENNIE_V1_FULL_BODY.png": {
-      "bytes": 410773,
-      "sha256": "6fa6f81d6f14ba6e97c13f4921bcc49c7076dcd9fbfe8526b28a49ff6f370550"
+      "bytes": 410825,
+      "sha256": "0735442541db7fda10b3a6d1aa0c224f807615370632bfc21e4cc63c071d3cf2"
+    },
+    "Jennie_Genesis8_V1_Chrome_Viewer.html": {
+      "bytes": 42767284,
+      "sha256": "5a069a22b76df6efbab5d22f80f7ac54f9cebd38644c4b9d9da3c69d815ef53c"
     },
     "Jennie_Genesis8_V1_EDITABLE.blend": {
+      "bytes": 29038193,
+      "sha256": "d41245c33d4488eacebf304ce14766a118b7f8ad27105aba7a8f1fef671a3583"
+    },
+    "Jennie_Genesis8_V1_EDITABLE.blend1": {
       "bytes": 29038195,
       "sha256": "0e548b5cac22e31a5714e0492d6a55ad6efc380bf90ced237bd5e27dba051e88"
     },
@@ -50,6 +62,14 @@
     "Original_DAZ_Toulouse_Hair_Color/Jennie_SandyBlonde_Hair.png": {
       "bytes": 4209007,
       "sha256": "4d73b1c457931a217fd4bd26dc9137e3fff43efaa3acfbf21c274a29a3c9352a"
+    },
+    "VIEWER_BROWSER_QA.json": {
+      "bytes": 1082,
+      "sha256": "a7cdad5c256df21887f1c0d91df04fdc9b8589d669695bf84ac01ae1b0023011"
+    },
+    "VIEWER_MANIFEST.json": {
+      "bytes": 1047,
+      "sha256": "2b0aeb2f4abc9cc125d4e44cd00194a9a33d39b2eb6b50613f598d3a0a65fa50"
     }
   }
 }
