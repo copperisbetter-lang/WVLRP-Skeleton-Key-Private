@@ -45,12 +45,12 @@ jobs:
               bpy.ops.object.light_add(type='AREA',location=where)
               obj=bpy.context.object;obj.name=name
               obj.data.energy=power;obj.data.shape='DISK';obj.data.size=size
-              direction=Vector((0,1.07,0))-obj.location
+              direction=Vector((0,0,1.07))-obj.location
               obj.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
-          lamp('Key',(-.6,1.65,.75),120,1.5)
-          lamp('Fill',(.6,1.1,.45),75,1.6)
-          lamp('Rear',(.2,1.6,-.65),110,1.2)
-          center=Vector((0,1.05,-.005))
+          lamp('Key',(-.6,-.75,1.65),120,1.5)
+          lamp('Fill',(.6,-.45,1.1),75,1.6)
+          lamp('Rear',(.2,.65,1.6),110,1.2)
+          center=Vector((0,.005,1.05))
           def camera(name,where):
               bpy.ops.object.camera_add(location=where)
               c=bpy.context.object;c.name=name
@@ -61,9 +61,9 @@ jobs:
               scene.render.filepath=str(root/f'{name}.png')
               bpy.ops.render.render(write_still=True)
               print('RENDER_SAVED',name,scene.render.filepath,flush=True)
-          camera('v5-front',(0,1.10,.75))
-          camera('v5-side',(.75,1.10,0))
-          camera('v5-back',(0,1.10,-.75))
+          camera('v5-front',(0,-.75,1.10))
+          camera('v5-side',(.75,0,1.10))
+          camera('v5-back',(0,.75,1.10))
           PY
           set +e
           exe=$(find /tmp/blender-bin -type f -name blender -perm -111 | head -1)
