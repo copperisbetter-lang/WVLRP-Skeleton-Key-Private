@@ -1,0 +1,55 @@
+name: Yan real Genesis9 eyes and face assets lookup
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-eye-geometry-search.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-assets:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Obtain verified original G9 1of3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/s
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/s
+      - name: Find exact original eye geometry, lashes, brows, face materials and source images
+        run: |
+          python3 - <<'PY'
+          import json,zipfile
+          from pathlib import Path
+          z=zipfile.ZipFile('/tmp/s/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          names=z.namelist()
+          res={}
+          groups={
+          'eye_geometry':[n for n in names if n.lower().endswith(('.dsf','.duf')) and any(t in n.lower() for t in ('eyes/', '/eyes.', 'eyeball', 'eye anatomy','g9eyes','eyebrows card','eyelashes card'))],
+          'hair_ready':[n for n in names if n.lower().endswith('.duf') and ('hair/' in n.lower() or 'hair.' in n.lower())],
+          'female_diffuse':[n for n in names if n.lower().endswith(('.jpg','.png')) and ('feminine' in n.lower() and any(t in n.lower() for t in ['head_d','body_d','legs_d','arms_d']))],
+          'eye_texture':[n for n in names if n.lower().endswith(('.jpg','.png')) and ('eye' in n.lower())],
+          }
+          for k,v in groups.items():
+           res[k]=v
+           print(k,len(v))
+           for n in v[:80]:print(k,n,z.getinfo(n).file_size)
+          Path('/tmp/yan-g9-eye-manifest.json').write_text(json.dumps(res,indent=2))
+          out=Path('/tmp/yan-g9-eye-source')
+          for n in groups['eye_geometry']:
+           if not (n.lower().endswith('.dsf') and 'base' not in n.lower()):continue
+           if z.getinfo(n).file_size>20*1024*1024:continue
+           target=out/n
+           target.parent.mkdir(exist_ok=True,parents=True)
+           target.write_bytes(z.read(n))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-g9-eyes-original-candidate-geometry
+          path: |
+            /tmp/yan-g9-eye-manifest.json
+            /tmp/yan-g9-eye-source
+          retention-days: 30
+          if-no-files-found: error
