@@ -1,0 +1,68 @@
+name: Yan G9 source skin+UV+eye extraction
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-v1-skin-intake.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download and verify original Genesis9 1of3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-source
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/yan-source
+      - name: Extract original Genesis9 UVs, feminine skin/eyes maps and metadata only
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,zipfile
+          src=Path('/tmp/yan-source/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          h=hashlib.sha256()
+          with src.open('rb') as f:
+            for b in iter(lambda:f.read(2**20),b''):h.update(b)
+          assert src.stat().st_size==975849996 and h.hexdigest()=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          dest=Path('/tmp/yan-g9-assets')
+          report={'original_sha256':h.hexdigest(),'files':[],'related_skin_maps':[],'iris_presets':[]}
+          with zipfile.ZipFile(src) as z:
+            assert z.testzip() is None
+            names=z.namelist()
+            uv=[n for n in names if n.lower().endswith('.dsf') and '/genesis 9/base/uv sets/' in n.lower()]
+            mats=[n for n in names if n.lower().endswith('.duf') and ('feminine skin' in n.lower() or 'eyes_iris' in n.lower())]
+            female_maps=[n for n in names if '/runtime/textures/daz/characters/genesis9/base/feminine_' in n.lower() and (n.lower().endswith('.jpg') or n.lower().endswith('.png'))]
+            # All original base feminine 03 color, normal and rough maps, 4 head diffuse color references,
+            # base mouth/eye textures and the original eye iris presets.
+            mapsel=[n for n in female_maps if '/feminine_03/' in n.lower() and ('_d_' in n.lower() or '_nm_' in n.lower() or '_r_' in n.lower())]
+            mapsel += [n for n in female_maps if ('_head_d_' in n.lower() and 'feminine_03' not in n.lower())]
+            eyes=[n for n in names if n.lower().endswith(('.jpg','.png')) and '/runtime/textures/daz/characters/genesis9/base/' in n.lower() and any(q in n.lower() for q in ['eye','iris','mouth'])][:35]
+            srcfiles=sorted(set(uv+mats+mapsel+eyes))
+            for n in srcfiles:
+              rel=Path(n)
+              assert not rel.is_absolute() and '..' not in rel.parts
+              target=dest/rel
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(z.read(n))
+              report['files'].append({'path':n,'bytes':len(z.read(n))})
+            report['uvs']=uv;report['related_skin_maps']=female_maps;report['iris_presets']=[n for n in mats if 'eyes_iris' in n.lower()]
+            report['extracted_count']=len(srcfiles)
+          Path('/tmp/yan-g9-assets-index.json').write_text(json.dumps(report,indent=2)+'\n')
+          print('YAN_G9_ACTUAL_ORIGINAL_ASSET_EXTRACTION_PASS',len(srcfiles),'UVS',len(uv),'MAPS',len(mapsel),'EYES',len(eyes))
+          for n in srcfiles[:90]:print('YAN_ASSET',n)
+          PY
+      - name: Save genuine original texture and UV sample assets in private workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-g9-v1-original-skin-uv-assets
+          path: |
+            /tmp/yan-g9-assets
+            /tmp/yan-g9-assets-index.json
+          retention-days: 30
+          if-no-files-found: error
