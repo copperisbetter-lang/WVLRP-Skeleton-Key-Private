@@ -9,7 +9,7 @@ def dson(path):
  b=z.read(path)
  return json.loads(gzip.decompress(b) if b[:2]==bytes((31,139)) else b)
 # Recover exact G8 original from the verified private V2 viewer; never modify original.
-m=re.search(r'<script id="glbData" type="application/octet-stream">\\s*([A-Za-z0-9+/=\\n\\r]+)\\s*</script>',v2)
+m=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\n\r]+)\s*</script>',v2)
 assert m,'embedded original G8 model absent'
 src=base64.b64decode(''.join(m.group(1).split()))
 j=None; db=None; cursor=12
@@ -101,9 +101,9 @@ v2=v2.replace('Private Jennie V2 Long Hair inspection','Private Jennie V5 genuin
 v2=v2.replace('Authentic original DAZ Toulouse hair figure object not found','Authentic original DAZ Charm Hair figure object not found')
 packed=base64.b64encode(glb).decode()
 packed='\n'.join(packed[i:i+160] for i in range(0,len(packed),160))
-v2,k=re.subn(r'(<script id="glbData" type="application/octet-stream">\\s*)([A-Za-z0-9+/=\\n\\r]+?)(\\s*</script>)',lambda m:m.group(1)+packed+m.group(3),v2,count=1,flags=re.S)
+v2,k=re.subn(r'(<script id="glbData" type="application/octet-stream">\s*)([A-Za-z0-9+/=\n\r]+?)(\s*</script>)',lambda m:m.group(1)+packed+m.group(3),v2,count=1,flags=re.S)
 assert k==1,'viewer GLB replacement failed'
 h=Path('/tmp/Jennie_Genesis8_V5_Authentic_CharmHair_Chrome_Viewer.html')
 h.write_text(v2)
-assert base64.b64decode(''.join(re.search(r'<script id="glbData" type="application/octet-stream">\\s*([A-Za-z0-9+/=\\n\\r]+)\\s*</script>',h.read_text()).group(1).split()))==glb
+assert base64.b64decode(''.join(re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\n\r]+)\s*</script>',h.read_text()).group(1).split()))==glb
 for file in (g,h):print('BUILD_OK',file.name,file.stat().st_size,hashlib.sha256(file.read_bytes()).hexdigest())
