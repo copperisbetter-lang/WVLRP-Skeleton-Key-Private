@@ -1,0 +1,115 @@
+name: Yan G9 V4 real brows+lashes exact private backup and readback
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-v4-private-release.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  build-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install authentic model and archive codecs
+        run: python3 -m pip install --disable-pip-version-check --no-input numpy pillow brotli
+      - name: Restore private V3 and native original DAZ brow+lash source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-v4/{brow,skin,base}
+          gh release download yan-genesis9-v3-face-and-forward-ears             --dir /tmp/yan-v4/base --pattern 'Yan_Genesis9_V3_Authentic_FaceFoundation*'
+          gh run download 42758289436 --dir /tmp/yan-v4/brow --name yan-g9-v4-genuine-brow-lash-meshes
+          gh run download 42753291135 --dir /tmp/yan-v4/skin --name yan-g9-v1-original-skin-uv-assets
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -un):$(id -gn)" /mnt/data
+          cp /tmp/yan-v4/base/* /mnt/data/
+      - name: Repackage genuine DAZ native sources and exact V4 script byte-for-byte
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import zipfile,hashlib,base64,brotli
+          from pathlib import Path
+          for folder,dst in [('brow','Yan_G9_V4_Genuine_BrowsLashes_FullOriginal.zip'),('skin','Yan_G9_Original_DAZ_SkinUV_Assets.zip')]:
+            root=Path('/tmp/yan-v4')/folder
+            files=sorted(p for p in root.rglob('*') if p.is_file())
+            assert files,(folder,'No real DAZ assets')
+            with zipfile.ZipFile(Path('/mnt/data')/dst,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for f in files:z.write(f,f.relative_to(root).as_posix())
+            with zipfile.ZipFile(Path('/mnt/data')/dst) as z:
+              assert z.testzip() is None
+              print('NATIVE_DAZ_SOURCE',folder,len(z.namelist()),flush=True)
+          p=Path('Character-Vault/Yan/V4/build_yan_g9_v4_native_brows_lashes.py.br.b64.txt').read_text()
+          sha=p.split('SHA256 of original decompressed Python source: ',1)[1].split('\n',1)[0]
+          src=brotli.decompress(base64.b64decode(p.split('BROTLI_BASE64:\n',1)[1].strip()))
+          assert hashlib.sha256(src).hexdigest()==sha,(sha,hashlib.sha256(src).hexdigest())
+          Path('/mnt/data/build_yan_g9_v4_native_brows_lashes.py').write_bytes(src)
+          print('ORIGINAL_V4_SCRIPT_SHA256_VERIFIED',sha,flush=True)
+          PY
+      - name: Build real Genesis9 eyebrow and eyelash mesh V4, no generated fake geometry
+        run: |
+          set -euo pipefail
+          python3 /mnt/data/build_yan_g9_v4_native_brows_lashes.py
+          test -s /mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb
+          test -s /mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html
+      - name: Parse actual GLB and ensure real DAZ meshes plus exact viewer bytes
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json,struct,base64,re,zipfile
+          glb=Path('/mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb')
+          html=Path('/mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html')
+          data=glb.read_bytes()
+          assert data[:4]==b'glTF'
+          n,k=struct.unpack_from('<II',data,12);assert k==0x4e4f534a
+          j=json.loads(data[20:20+n])
+          assert len(j['skins'][0]['joints'])==138
+          assert j['asset']['extras']['originalVertices']==25182
+          assert j['asset']['extras']['realBrowVertices']==5628
+          assert j['asset']['extras']['realLashVertices']==2028
+          assert len(j['meshes'])==4
+          match=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html.read_text())
+          assert match and base64.b64decode(''.join(match.group(1).split()))==data
+          for path in (glb,html):print('YAN_V4_AUTHENTIC_MODEL_AND_VIEWER_PASS',path.name,path.stat().st_size,hashlib.sha256(path.read_bytes()).hexdigest(),flush=True)
+          PY
+      - name: Package V4 source dependency recovery ZIP
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib
+          a=Path('/mnt/data')
+          names=['Yan_G9_V4_Genuine_BrowsLashes_FullOriginal.zip','Yan_G9_Original_DAZ_SkinUV_Assets.zip','build_yan_g9_v4_native_brows_lashes.py']
+          out=a/'Yan_Genesis9_V4_Real_DAZ_Source_Dependencies.zip'
+          with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+            for name in names:z.write(a/name,name)
+          with zipfile.ZipFile(out) as z:assert z.testzip() is None and len(z.namelist())==3
+          print('YAN_V4_SOURCE_DEPENDENCIES_PACK',out.stat().st_size,hashlib.sha256(out.read_bytes()).hexdigest())
+          PY
+      - name: Publish immutable private V4 and independently download/check every asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='yan-genesis9-v4-authentic-brows-lashes-preview'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'YAN_V4_RELEASE_EXISTS - refusing to overwrite' >&2
+            exit 1
+          fi
+          gh release create "$tag"             /mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb             /mnt/data/Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html             /mnt/data/Yan_Genesis9_V4_Real_DAZ_Source_Dependencies.zip             --target "$GITHUB_SHA" --latest=false             --title 'Yan V4 authentic DAZ G9 eyebrows/eyelashes TEST (PRIVATE)'             --notes 'Yan experimental Genesis9 adult face. Actual G9 eyebrow-card style09 geometry 5628 vertices + actual Genesis9 lashes 2028 vertices; original textures. 138-bone G9, provisional color only. Complete photographically textured skin, natural hairstyle, jeans, sandals NOT fitted. Owner Android visual acceptance PENDING. Originals and V3 remain intact.'
+          mkdir -p /tmp/yan-v4-readback
+          gh release download "$tag" --dir /tmp/yan-v4-readback --pattern 'Yan_Genesis9_V4_*'
+          for name in Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html Yan_Genesis9_V4_Real_DAZ_Source_Dependencies.zip; do
+            cmp "/mnt/data/$name" "/tmp/yan-v4-readback/$name"
+            sha256sum "/tmp/yan-v4-readback/$name"
+          done
+          echo 'YAN_V4_ALL_PRIVATE_RELEASE_ASSETS_INDEPENDENT_READBACK_PASS'
