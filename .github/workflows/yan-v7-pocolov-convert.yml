@@ -1,0 +1,83 @@
+name: Convert user-owned Pocolov 06 FBX hair to native glTF for Yan fit review
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v7-pocolov-convert.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  convert:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Install static FBX-to-glTF converter
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq assimp-utils
+          assimp version
+          assimp listext | head -35
+      - name: Get original owner hair archive from PRIVATE GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/hairsrc /tmp/hairdst
+          gh release download Hair --pattern pocolov-hair-06.zip --dir /tmp/hairsrc
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,io,hashlib
+          p=Path('/tmp/hairsrc/pocolov-hair-06.zip')
+          assert p.stat().st_size==1641732
+          assert hashlib.sha256(p.read_bytes()).hexdigest()=='9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            with zipfile.ZipFile(io.BytesIO(z.read('source/Pocolov Hair 06.zip'))) as nested:
+              assert nested.testzip() is None
+              for f in nested.namelist():
+                if f.endswith('.fbx'):
+                  Path('/tmp/hairdst/Pocolov06_original.fbx').write_bytes(nested.read(f))
+                if f.lower().endswith(('.png','.jpg','.jpeg','.tga')):
+                  Path('/tmp/hairdst/'+Path(f).name).write_bytes(nested.read(f))
+          PY
+      - name: Convert FBX to genuine original-mesh GLB with assimp (no synthetic geometry)
+        run: |
+          set -uo pipefail
+          cd /tmp/hairdst
+          assimp export Pocolov06_original.fbx Pocolov06_source.glb -f glb2 2>&1 | tee /tmp/assimp-convert.log
+          result=$?
+          echo "ASSIMP_CONVERT_EXIT=$result"
+          if [ ! -s Pocolov06_source.glb ]; then
+            assimp export Pocolov06_original.fbx Pocolov06_source.gltf -f gltf2 2>&1 | tee -a /tmp/assimp-convert.log
+          fi
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,struct
+          root=Path('/tmp/hairdst')
+          g=root/'Pocolov06_source.glb'
+          if g.exists() and g.read_bytes()[:4]==b'glTF':
+            b=g.read_bytes()
+            print('POCOLOV_GLTF_CONVERT_PASS',len(b),flush=True)
+            n,t=struct.unpack_from('<II',b,12)
+            j=json.loads(b[20:20+n])
+            for m in j.get('meshes',[]):
+              print('HAIR_MESH',m.get('name'),len(m.get('primitives',[])))
+            print('HAIR_GLTF_VERTICES',sum(j['accessors'][p['attributes']['POSITION']]['count'] for m in j.get('meshes',[]) for p in m.get('primitives',[])))
+            print('HAIR_GLTF_IMAGE_COUNT',len(j.get('images',[])),'MATERIAL_COUNT',len(j.get('materials',[])))
+          else:
+            print('POCOLOV_GLTF_CONVERT_FAILED',flush=True)
+          PY
+      - name: Save original conversion results privately
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-v7-pocolov-original-source-converted-GLB
+          path: |
+            /tmp/hairdst/Pocolov06_source.glb
+            /tmp/hairdst/Pocolov06_source.gltf
+            /tmp/hairdst/Pocolov06_source.bin
+            /tmp/hairdst/*.jpg
+            /tmp/hairdst/*.png
+            /tmp/assimp-convert.log
+          retention-days: 30
+          if-no-files-found: error
