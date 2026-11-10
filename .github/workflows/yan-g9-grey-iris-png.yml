@@ -1,0 +1,49 @@
+name: Yan exact DAZ grey iris map from owner G9 original
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-grey-iris-png.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - name: Download original private G9 source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/s
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/s
+      - name: Extract actual grey iris referenced by official DAZ material
+        run: |
+          python3 - <<'PY'
+          import hashlib,zipfile,json
+          from pathlib import Path
+          p=Path('/tmp/s/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          h=hashlib.sha256()
+          with p.open('rb') as f:
+            for chunk in iter(lambda:f.read(2**21),b''):h.update(chunk)
+          assert h.hexdigest()=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          with zipfile.ZipFile(p) as z:
+            assert z.testzip() is None
+            selection=[n for n in z.namelist() if ('/runtime/textures/daz/characters/genesis9/base/eyes/split/' in n.lower() and ('iris_07' in n.lower() or 'sclera' in n.lower()))]
+            print('GREY_IRIS_FILES',len(selection))
+            for n in selection:
+              target=Path('/tmp/yan-eye-original')/n
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(z.read(n))
+              print('GREY_IRIS',n,len(z.read(n)))
+          Path('/tmp/yan-iris-index.json').write_text(json.dumps(selection,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-actual-daz-grey-iris-png
+          path: |
+            /tmp/yan-eye-original
+            /tmp/yan-iris-index.json
+          retention-days: 30
+          if-no-files-found: error
