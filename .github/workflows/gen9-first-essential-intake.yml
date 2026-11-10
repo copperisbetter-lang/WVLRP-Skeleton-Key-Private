@@ -1,0 +1,74 @@
+name: Genesis9 first girl - inventory genuine native geometry and feminine morph
+on:
+  push:
+    paths:
+      - .github/workflows/gen9-first-essential-intake.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract-inspect-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download verified original owner's DAZ Essentials 1 of 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gen9-in
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/gen9-in
+      - name: Extract selected authentic original base figure files and report dependencies
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib,zipfile
+          inp=Path('/tmp/gen9-in/IM00086958-01_Genesis9StarterEssentials1Of3.zip')
+          assert inp.stat().st_size==975849996
+          h=hashlib.sha256()
+          with inp.open('rb') as f:
+            for x in iter(lambda:f.read(2**21),b''):h.update(x)
+          assert h.hexdigest()=='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
+          out=Path('/tmp/gen9-essential')
+          out.mkdir(exist_ok=True)
+          with zipfile.ZipFile(inp) as z:
+            assert z.testzip() is None
+            names=z.namelist()
+            hits={}
+            groups={
+              'gen9_core':[n for n in names if n.lower().endswith('/genesis9.dsf') or n.lower().endswith('/genesis 9.duf') or n.lower().endswith('/genesis 9.png')],
+              'base_feminine':[n for n in names if '/Base Feminine 9/' in n and n.lower().endswith('.dsf')],
+              'preset_feminine':[n for n in names if n.lower().endswith('.duf') and ('feminine' in n.lower() or 'female' in n.lower())],
+              'materials':[n for n in names if n.lower().endswith('.duf') and any(t in n.lower() for t in ['/materials/','skin','iray'])],
+              'skin_textures':[n for n in names if n.lower().endswith(('.jpg','.jpeg','.png','.tif')) and ('runtime/textures' in n.lower() or '/textures/' in n.lower())],
+              'hair_assets':[n for n in names if n.lower().endswith(('.dsf','.duf')) and ('/hair/' in n.lower() or 'hair/' in n.lower())]
+            }
+            for group,items in groups.items():
+              hits[group]={'count':len(items),'entries':[{'name':n,'bytes':z.getinfo(n).file_size} for n in items[:120]]}
+              print('GROUP',group,'COUNT',len(items),flush=True)
+              for n in items[:8]:print('ASSET',n,z.getinfo(n).file_size,flush=True)
+            wanted=set(groups['gen9_core'])
+            wanted.update(n for n in groups['base_feminine'] if any(s in n.lower() for s in ['body_bs_body.dsf','head_bs_head.dsf','figure_ctrl_character.dsf']))
+            wanted.update(groups['preset_feminine'][:12])
+            wanted.update(groups['materials'][:12])
+            for n in wanted:
+              path=Path(n)
+              assert not path.is_absolute() and '..' not in path.parts
+              target=out/path
+              target.parent.mkdir(parents=True,exist_ok=True)
+              target.write_bytes(z.read(n))
+          data={'source_sha256':h.hexdigest(),'source_zip_entries':len(names),'groups':hits,'extracted_paths':sorted(wanted),'status':'geometry/preset source inspection only; not a completed Genesis9 girl'}
+          Path('/tmp/gen9-asset-intake.json').write_text(json.dumps(data,indent=2)+'\n')
+          print('SELECTED_EXTRACTED',len(wanted),flush=True)
+          PY
+      - name: Private artifact of original selected native files and inventory
+        uses: actions/upload-artifact@v4
+        with:
+          name: gen9-first-original-native-intake
+          path: |
+            /tmp/gen9-essential
+            /tmp/gen9-asset-intake.json
+          retention-days: 30
+          if-no-files-found: error
