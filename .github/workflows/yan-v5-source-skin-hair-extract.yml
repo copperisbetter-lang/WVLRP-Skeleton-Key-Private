@@ -1,0 +1,80 @@
+name: Yan V5 authentic source skin sets and licensed-owner hair inspection
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v5-source-skin-hair-extract.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  recover:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Download exact owner original DAZ part2 and previous hair GLB from PRIVATE releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-v5-source
+          gh release download Dazgen9 --pattern IM00086958-02_Genesis9StarterEssentials2Of3.zip --dir /tmp/yan-v5-source
+          gh release download Hair --pattern realistic_brown_3d_hair__game_ready.glb --dir /tmp/yan-v5-source
+      - name: Verify full original bytes and reconstruct four official feminine photographic skin sets
+        run: |
+          set -euo pipefail
+          python3 -m pip install pillow numpy -q
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          from collections import Counter
+          import io,zipfile,hashlib,json,re,struct
+          src=Path('/tmp/yan-v5-source/IM00086958-02_Genesis9StarterEssentials2Of3.zip')
+          origsha='531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371'
+          assert src.stat().st_size==729723847
+          h=hashlib.sha256()
+          with src.open('rb') as fd:
+            for block in iter(lambda:fd.read(2**20),b''):h.update(block)
+          assert h.hexdigest()==origsha
+          hair=Path('/tmp/yan-v5-source/realistic_brown_3d_hair__game_ready.glb')
+          assert hair.stat().st_size==429388
+          assert hashlib.sha256(hair.read_bytes()).hexdigest()=='a17ba0a115b18a05420b0a5264c1087592a6cda52be3f6f2aeb07b10fbc56807'
+          with hair.open('rb') as f:
+            assert f.read(4)==b'glTF'
+          print('HAIR_SOURCE_VERIFIED',hair.stat().st_size,flush=True)
+          out=Path('/tmp/yan-v5-resized-source-skin')
+          out.mkdir(exist_ok=True)
+          report={'owner_original_part2_sha256':origsha,'source_hair_glb_sha256':'a17ba0a115b18a05420b0a5264c1087592a6cda52be3f6f2aeb07b10fbc56807','processed':[],'missing':[],'status':'DOWNSAMPLED PREVIEW DERIVATIVES. Owner original binaries stay intact in private GitHub releases.'}
+          with zipfile.ZipFile(src) as z:
+            assert z.testzip() is None
+            names=z.namelist()
+            for family in range(1,5):
+              prefix=f'Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Feminine_{family:02d}/'
+              for region,udim in [('Head','1001'),('Body','1002'),('Legs','1003'),('Arms','1004'),('Nails','1005')]:
+                for kind in ('D','NM','R'):
+                  suffix=f'G9Feminine{family:02d}_{region}_{kind}_{udim}.jpg'
+                  p=prefix+suffix
+                  if p not in names:
+                    report['missing'].append(p)
+                    continue
+                  pic=Image.open(io.BytesIO(z.read(p)))
+                  desired=1536 if region=='Head' and kind=='D' else 1024 if region!='Nails' and kind=='D' else 768 if region!='Nails' else 512
+                  pic.thumbnail((desired,desired),Image.Resampling.LANCZOS)
+                  pic=pic.convert('RGB' if kind=='D' else 'L' if kind=='R' else 'RGB')
+                  path=out/suffix
+                  pic.save(path,format='JPEG',quality=89 if kind=='D' else 82,optimize=True)
+                  report['processed'].append({'name':suffix,'family':family,'region':region,'kind':kind,'original_bytes':z.getinfo(p).file_size,'derived_bytes':path.stat().st_size,'derived_size':pic.size,'derived_sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+                  print('SOURCE_MAP_DERIVED',suffix, pic.size,path.stat().st_size,flush=True)
+          (out/'SOURCE_AUDIT.json').write_text(json.dumps(report,indent=2))
+          assert len(report['processed'])>=50,('too many missing',report['missing'])
+          import shutil
+          shutil.copy2(hair,out/hair.name)
+          print('YAN_SKIN_ORIGINALS_REFERENCED',len(report['processed']),'missing',len(report['missing']),'bundled_hair',hair.stat().st_size,'total_derived_bytes',sum(x['derived_bytes'] for x in report['processed']),flush=True)
+          PY
+      - name: Upload verified derivative maps and complete source asset list
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-v5-real-feminine-4-skins-and-game-hair
+          path: /tmp/yan-v5-resized-source-skin/
+          retention-days: 30
+          if-no-files-found: error
