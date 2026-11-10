@@ -37,7 +37,7 @@ jobs:
             assert z.testzip() is None
             src=[]
             for name in names:
-              matches=[x for x in z.namelist() if x.endswith('/FACS/'+name)]
+              matches=[x for x in z.namelist() if x.endswith('/Base/Morphs/Daz 3D/FACS/'+name)]
               assert len(matches)==1,(name,matches)
               src.append(matches[0])
               data=z.read(matches[0])
