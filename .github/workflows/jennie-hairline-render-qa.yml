@@ -1,0 +1,84 @@
+name: Jennie real Charm Hair diagnostic head renders
+on:
+  push:
+    paths:
+      - .github/workflows/jennie-hairline-render-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render-original-hair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Download authentic backed-up V5 original viewer model and Blender 5.2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/jennie-render /tmp/blender-bin
+          gh release download jennie-g8-v5-charm-hair-authentic-fit --pattern 'Jennie_Genesis8_V5_Authentic_CharmHair_FitTest.glb' --dir /tmp/jennie-render
+          gh release download blender-5.2.3-linux --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir /tmp/blender-bin
+          tar -xf /tmp/blender-bin/blender-5.2.3-linux-x64.1.tar.xz -C /tmp/blender-bin
+          find /tmp/blender-bin -type f -name blender -perm -111 | head -5
+      - name: Make a textured face and side reference render of the actual GLB
+        run: |
+          cat > /tmp/jennie-render/render.py <<'PY'
+          import bpy, math, pathlib
+          from mathutils import Vector
+          root=pathlib.Path('/tmp/jennie-render')
+          bpy.ops.object.select_all(action='SELECT')
+          bpy.ops.object.delete(use_global=False)
+          bpy.ops.import_scene.gltf(filepath=str(root/'Jennie_Genesis8_V5_Authentic_CharmHair_FitTest.glb'))
+          scene=bpy.context.scene
+          scene.render.engine='CYCLES'
+          scene.cycles.samples=6
+          scene.cycles.use_denoising=True
+          scene.render.resolution_x=640
+          scene.render.resolution_y=640
+          scene.render.resolution_percentage=100
+          scene.render.image_settings.file_format='PNG'
+          scene.world.color=(0.17,0.21,0.26)
+          # Simple photometric keys without modifying the actual GLB.
+          def lamp(name,where,power,size):
+              bpy.ops.object.light_add(type='AREA',location=where)
+              obj=bpy.context.object;obj.name=name
+              obj.data.energy=power;obj.data.shape='DISK';obj.data.size=size
+              direction=Vector((0,1.07,0))-obj.location
+              obj.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
+          lamp('Key',(-.6,1.65,.75),120,1.5)
+          lamp('Fill',(.6,1.1,.45),75,1.6)
+          lamp('Rear',(.2,1.6,-.65),110,1.2)
+          center=Vector((0,1.05,-.005))
+          def camera(name,where):
+              bpy.ops.object.camera_add(location=where)
+              c=bpy.context.object;c.name=name
+              c.rotation_euler=(center-c.location).to_track_quat('-Z','Y').to_euler()
+              c.data.type='ORTHO'
+              c.data.ortho_scale=.52
+              scene.camera=c
+              scene.render.filepath=str(root/f'{name}.png')
+              bpy.ops.render.render(write_still=True)
+              print('RENDER_SAVED',name,scene.render.filepath,flush=True)
+          camera('v5-front',(0,1.10,.75))
+          camera('v5-side',(.75,1.10,0))
+          camera('v5-back',(0,1.10,-.75))
+          PY
+          set +e
+          exe=$(find /tmp/blender-bin -type f -name blender -perm -111 | head -1)
+          "$exe" --background --factory-startup --python /tmp/jennie-render/render.py > /tmp/jennie-render/blender-log.txt 2>&1
+          code=$?
+          tail -100 /tmp/jennie-render/blender-log.txt
+          echo "RENDER_EXIT:$code"
+          exit "$code"
+      - name: Save real 3D reference renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: jennie-v5-real-glb-render-reference
+          path: |
+            /tmp/jennie-render/*.png
+            /tmp/jennie-render/blender-log.txt
+          if-no-files-found: warn
+          retention-days: 30
