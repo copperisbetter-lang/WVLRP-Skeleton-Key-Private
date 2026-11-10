@@ -1,0 +1,59 @@
+name: Yan V7 extract owner original Pocolov Hair 06 nested mesh
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v7-pocolov-nested-inspect.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Restore exact owner original source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/pocolov /tmp/pocolov-content
+          gh release download Hair --pattern pocolov-hair-06.zip --dir /tmp/pocolov
+      - name: Verify original CRC and safely extract inner source
+        run: |
+          python3 - <<'PY'
+          import zipfile,io,hashlib,json,shutil
+          from pathlib import Path
+          f=Path('/tmp/pocolov/pocolov-hair-06.zip')
+          assert f.stat().st_size==1641732 and hashlib.sha256(f.read_bytes()).hexdigest()=='9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66'
+          out=Path('/tmp/pocolov-content')
+          report={'source_sha256':'9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66'}
+          with zipfile.ZipFile(f) as z:
+            assert z.testzip() is None
+            src=z.read('source/Pocolov Hair 06.zip')
+            assert zipfile.is_zipfile(io.BytesIO(src))
+            with zipfile.ZipFile(io.BytesIO(src)) as nested:
+              assert nested.testzip() is None
+              report['inner_entries']=[]
+              for info in nested.infolist():
+                report['inner_entries'].append({'name':info.filename,'bytes':info.file_size})
+                print('INNER_POC_HAIR_SOURCE',info.filename,info.file_size,flush=True)
+                p=Path(info.filename)
+                if p.is_absolute() or '..' in p.parts or info.file_size>40_000_000 or info.is_dir():continue
+                if p.suffix.lower() not in ('.obj','.mtl','.fbx','.dae','.ply','.gltf','.glb','.jpg','.jpeg','.png','.tga','.blend','.txt'):continue
+                target=out/'source'/p
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(nested.read(info.filename))
+            for name in z.namelist():
+              if name.startswith('textures/') and not name.endswith('/'):
+                target=out/name
+                target.parent.mkdir(parents=True,exist_ok=True)
+                target.write_bytes(z.read(name))
+          (out/'manifest.json').write_text(json.dumps(report,indent=2))
+          print('NESTED_GENUINE_HAIR_INSPECT_COMPLETE',len(report['inner_entries']),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yan-v7-pocolov-06-original-source-geometry
+          path: /tmp/pocolov-content/
+          retention-days: 30
+          if-no-files-found: error
