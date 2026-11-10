@@ -71,9 +71,19 @@ jobs:
       - name: Render actual native Genesis9 V3 GLB and standalone Chrome HTML
         run: |
           set -euo pipefail
-          mkdir -p /mnt/data
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -un):$(id -gn)" /mnt/data
           cp /tmp/yan-v3-inputs/* /mnt/data/
           python3 /mnt/data/build_yan_g9_v3.py
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          p=Path('/mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation_ChromeViewer.html')
+          s=p.read_text()
+          s=re.sub(r'<title>.*?</title>', '<title>Yan Genesis 9 V3 - Sweet Face and Forward Ears</title>', s, count=1, flags=re.S)
+          s=re.sub(r'<h1>.*?</h1>', '<h1>Yan · Genesis 9 · V3 Sweet Face and Forward Ears</h1>', s, count=1, flags=re.S)
+          p.write_text(s)
+          PY
           test -s /mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation.glb
           test -s /mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation_ChromeViewer.html
       - name: Independently parse GLB, assert genuine native G9 rig, and embedded viewer model
