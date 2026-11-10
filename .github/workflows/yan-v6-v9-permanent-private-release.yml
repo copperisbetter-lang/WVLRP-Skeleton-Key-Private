@@ -50,8 +50,8 @@ jobs:
           with zipfile.ZipFile(g) as z:
             assert z.testzip() is None
             selections={
-              'G9_First_Real_Base_Figure_Source_Inspection.zip':['/Base/Genesis9.dsf','BaseFeminine_head_bs_Head.dsf','BaseFeminine_body_bs_Body.dsf'],
-              'Yan_G9_Original_DAZ_SkinUV_Assets.zip':['Base Multi UDIM.dsf']
+              'G9_First_Real_Base_Figure_Source_Inspection.zip':['Content/data/Daz 3D/Genesis 9/Base/Genesis9.dsf','Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Feminine 9/BaseFeminine_head_bs_Head.dsf','Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Feminine 9/BaseFeminine_body_bs_Body.dsf'],
+              'Yan_G9_Original_DAZ_SkinUV_Assets.zip':['Content/data/Daz 3D/Genesis 9/Base/UV Sets/Daz 3D/Base/Base Multi UDIM.dsf']
             }
             for target,suffixes in selections.items():
               with zipfile.ZipFile(r/target,'w',compression=zipfile.ZIP_DEFLATED) as out:
