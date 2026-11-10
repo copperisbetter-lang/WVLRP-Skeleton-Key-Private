@@ -1,0 +1,142 @@
+name: Yan Genesis9 V3 original-asset face build and private release backup
+on:
+  push:
+    paths:
+      - .github/workflows/yan-g9-v3-build-release.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  preserve-yan-v3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source decoders and original 3D mesh dependencies
+        run: python3 -m pip install --disable-pip-version-check --no-input numpy pillow brotli
+      - name: Retrieve verified native DAZ G9 source assets from private workflow artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-v3-source/{base,skin,eyes,eyeuv,facs}
+          gh run download 42750781594 --name gen9-first-original-native-intake --dir /tmp/yan-v3-source/base
+          gh run download 42753291135 --name yan-g9-v1-original-skin-uv-assets --dir /tmp/yan-v3-source/skin
+          gh run download 42753823785 --name yan-g9-eye-assets --dir /tmp/yan-v3-source/eyes
+          gh run download 42754014301 --name yan-g9-native-eyeuv-grey-iris --dir /tmp/yan-v3-source/eyeuv
+          gh run download 42756616832 --name yan-g9-v3-native-facs-morphs --dir /tmp/yan-v3-source/facs
+          mkdir -p /tmp/yan-v3-inputs
+          gh release download jennie-g8-v5-charm-hair-authentic-fit \
+            --pattern Jennie_Genesis8_V5_Authentic_CharmHair_Chrome_Viewer.html \
+            --dir /tmp/yan-v3-inputs
+      - name: Reassemble source-asset archives and exact reproducible V3 Python build script
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,zipfile,base64,brotli
+          root=Path('/tmp/yan-v3-source')
+          out=Path('/tmp/yan-v3-inputs')
+          mapping={
+            'base':'G9_First_Real_Base_Figure_Source_Inspection.zip',
+            'skin':'Yan_G9_Original_DAZ_SkinUV_Assets.zip',
+            'eyes':'Yan_G9_Authentic_Eye_Asset_Search.zip',
+            'eyeuv':'Yan_G9_Original_EyeUV_Grey_Iris.zip',
+            'facs':'Yan_G9_V3_Native_FACS.zip'
+          }
+          for folder,filename in mapping.items():
+            location=root/folder
+            files=sorted(p for p in location.rglob('*') if p.is_file())
+            assert files,(folder,'No authentic original files')
+            with zipfile.ZipFile(out/filename,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+              for file in files:
+                z.write(file,file.relative_to(location).as_posix())
+            with zipfile.ZipFile(out/filename) as z:
+              assert z.testzip() is None,(folder,'damaged asset ZIP')
+              print('YAN_V3_SOURCE_PACK',filename,len(z.namelist()),(out/filename).stat().st_size,flush=True)
+          encoded=Path('Character-Vault/Yan/V3/build_yan_g9_v3.py.brotli.b64.txt').read_text()
+          assert 'BROTLI_BASE64:\n' in encoded
+          sha=encoded.split('Exact decompressed SHA256: ',1)[1].split('\n',1)[0].strip()
+          encoded=encoded.split('BROTLI_BASE64:\n',1)[1].strip()
+          src=brotli.decompress(base64.b64decode(encoded))
+          assert hashlib.sha256(src).hexdigest()==sha,(sha,hashlib.sha256(src).hexdigest())
+          (out/'build_yan_g9_v3.py').write_bytes(src)
+          print('YAN_V3_BUILDER_SOURCE_RESTORED_EXACT',sha,flush=True)
+          PY
+      - name: Render actual native Genesis9 V3 GLB and standalone Chrome HTML
+        run: |
+          set -euo pipefail
+          mkdir -p /mnt/data
+          cp /tmp/yan-v3-inputs/* /mnt/data/
+          python3 /mnt/data/build_yan_g9_v3.py
+          test -s /mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation.glb
+          test -s /mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation_ChromeViewer.html
+      - name: Independently parse GLB, assert genuine native G9 rig, and embedded viewer model
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import re,base64,json,struct,hashlib,zipfile
+          from pathlib import Path
+          p=Path('/mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation.glb')
+          h=Path('/mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation_ChromeViewer.html')
+          raw=p.read_bytes()
+          assert raw[:4]==b'glTF'
+          n,k=struct.unpack_from('<II',raw,12)
+          assert k==0x4E4F534A
+          data=json.loads(raw[20:20+n])
+          assert len(data['skins'][0]['joints'])==138
+          assert data['asset']['extras']['originalVertices']==25182
+          assert data['asset']['extras']['heightMeters']==1.8034
+          html=h.read_text()
+          b=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/\n\r=]+)\s*</script>',html)
+          assert b,'Embedded real 3D source missing'
+          assert base64.b64decode(''.join(b.group(1).split()))==raw,'Viewer 3D source mismatch'
+          assert 'Yan' in html and 'V3' in html
+          for s in (p,h):
+            print('VERIFIED_V3',s.name,s.stat().st_size,hashlib.sha256(s.read_bytes()).hexdigest(),flush=True)
+          PY
+      - name: Package original source-derived inputs for durable private re-creation
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,json
+          root=Path('/tmp/yan-v3-inputs')
+          files=sorted(p for p in root.iterdir() if p.is_file() and p.name!='Jennie_Genesis8_V5_Authentic_CharmHair_Chrome_Viewer.html')
+          dest=Path('/mnt/data/Yan_Genesis9_V3_Original_Source_Dependencies.zip')
+          with zipfile.ZipFile(dest,'w',compression=zipfile.ZIP_DEFLATED,compresslevel=3) as z:
+            for f in files:z.write(f,f.name)
+          with zipfile.ZipFile(dest) as z:
+            assert z.testzip() is None and len(z.namelist())==len(files)
+          print('YAN_V3_DERIVED_SOURCE_DEPENDENCY_PACK',dest.stat().st_size,hashlib.sha256(dest.read_bytes()).hexdigest())
+          PY
+      - name: Private GitHub Release exact-version archive and full read-back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='yan-genesis9-v3-face-and-forward-ears'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "RELEASE_ALREADY_EXISTS: refusing to overwrite preserved Yan V3" >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation.glb \
+            /mnt/data/Yan_Genesis9_V3_Authentic_FaceFoundation_ChromeViewer.html \
+            /mnt/data/Yan_Genesis9_V3_Original_Source_Dependencies.zip \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Yan V3 authentic DAZ G9 soft face and forward ears TEST — private' \
+            --notes 'Authentic Genesis 9 base 25182 vertices, 138 native bones, original feminine morph and native FACS controls; experimental Yan adult face, ear placement and grey-eye preview. Interim skin albedo only. Hair, jeans, sandals NOT fitted. Owner Android visual approval pending. Source originally preserved in private Dazgen9 release.'
+          mkdir -p /tmp/yan-v3-readback
+          gh release download "$tag" --dir /tmp/yan-v3-readback --pattern 'Yan_Genesis9_V3_*'
+          for name in Yan_Genesis9_V3_Authentic_FaceFoundation.glb Yan_Genesis9_V3_Authentic_FaceFoundation_ChromeViewer.html Yan_Genesis9_V3_Original_Source_Dependencies.zip; do
+            cmp "/mnt/data/$name" "/tmp/yan-v3-readback/$name"
+            sha256sum "/mnt/data/$name" "/tmp/yan-v3-readback/$name"
+          done
+          echo 'PRIVATE_YAN_V3_SOURCE_AND_OUTPUT_REDOWNLOAD_EXACT_MATCH_PASS'
