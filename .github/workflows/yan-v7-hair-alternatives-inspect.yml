@@ -1,0 +1,75 @@
+name: Yan V7 inspect genuine owner hair alternatives
+on:
+  push:
+    paths:
+      - .github/workflows/yan-v7-hair-alternatives-inspect.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Restore originals from private hair release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/yan-hair-orig /tmp/yan-hair-extract
+          gh release download Hair --dir /tmp/yan-hair-orig --pattern gb_saltrylong.mhpkg --pattern pocolov-hair-06.zip --pattern hair_textures.zip
+      - name: Verify original hashes and inspect real mesh and texture formats
+        run: |
+          python3 - <<'PY'
+          import hashlib,os,zipfile,tarfile,json,shutil
+          from pathlib import Path
+          specs={'gb_saltrylong.mhpkg':(10555064,'1332794ce8d59b32a7f6dd50e8871f7a40aa53ac6b21f2fbf8c4e1c757025ed2'),
+                 'pocolov-hair-06.zip':(1641732,'9de337ba908f3510dba21e3c1836cb74a83043dab4d39bbf91f30dcfdc1cfa66'),
+                 'hair_textures.zip':(8342367,'cda33bff40f260df88aaffc2e36e1b8153b9f49399ad459ed8204f48c10ad2b0')}
+          results={}
+          out=Path('/tmp/yan-hair-extract')
+          for name,(sz,sha) in specs.items():
+            f=Path('/tmp/yan-hair-orig')/name
+            assert f.is_file() and f.stat().st_size==sz
+            h=hashlib.sha256()
+            with f.open('rb') as fd:
+              for b in iter(lambda:fd.read(1024*1024),b''):h.update(b)
+            assert h.hexdigest()==sha
+            print('ORIGINAL_HAIR_SHA256_PASS',name,sz,sha,flush=True)
+            result={'size_bytes':sz,'sha256':sha,'is_zip':zipfile.is_zipfile(f),'is_tar':tarfile.is_tarfile(f),'paths':[]}
+            if zipfile.is_zipfile(f):
+              with zipfile.ZipFile(f) as z:
+                assert z.testzip() is None
+                entries=[x for x in z.infolist() if not x.is_dir()]
+                result['entries']=len(entries)
+                result['paths']=[{'name':x.filename,'bytes':x.file_size} for x in entries[:1000]]
+                print('ZIP_ENTRIES',name,len(entries),flush=True)
+                for x in entries[:40]:print('ASSET',name,x.filename,x.file_size,flush=True)
+                # limited source extract with path traversal prevention
+                for info in entries:
+                  p=Path(info.filename)
+                  if p.is_absolute() or '..' in p.parts:continue
+                  if info.file_size>80_000_000:continue
+                  if p.suffix.lower() not in ('.obj','.mtl','.mhmat','.mhpxy','.mhclo','.mhmesh','.json','.txt','.license','.md','.png','.jpg','.jpeg'):continue
+                  target=out/name/p
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(info) as s,target.open('wb') as dest:
+                    shutil.copyfileobj(s,dest)
+            else:
+              data=f.read_bytes()[:256]
+              result['initial_bytes_hex']=data.hex()
+              print('NON_ZIP_FILE_HEX',name,data[:32].hex(),flush=True)
+              shutil.copy2(f,out/name)
+            results[name]=result
+          Path('/tmp/yan-hair-inspection.json').write_text(json.dumps(results,indent=2))
+          PY
+      - name: Upload metadata and recovered original hair candidate contents privately
+        uses: actions/upload-artifact@v4
+        with:
+          name: yan-v7-authentic-owner-hair-alternative-candidates
+          path: |
+            /tmp/yan-hair-inspection.json
+            /tmp/yan-hair-extract/
+          retention-days: 30
+          if-no-files-found: error
