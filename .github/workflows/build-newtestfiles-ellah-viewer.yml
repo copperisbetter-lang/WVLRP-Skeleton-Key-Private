@@ -1,0 +1,101 @@
+name: Build Ellah real FBX 3D offline viewer and inspect genuine rig facial and clothing
+on:
+  push:
+    branches: [feature/newtestfiles-character-viewers-20261110]
+    paths:
+      - .github/workflows/build-newtestfiles-ellah-viewer.yml
+      - Character-Vault/Newtestfiles-Viewers/**
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ellah-a-pose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/import_one.py
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Install Blender, Three.js and compiler
+        run: |
+          set -euo pipefail
+          python3 --version
+          if ! command -v blender;then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq blender >/dev/null
+          fi
+          blender --version | head -4
+          node --version
+          npm install --no-audit --no-fund --silent three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py Character-Vault/Newtestfiles-Viewers/import_one.py
+      - name: Fetch the exact original Ellah ZIP safely and open nested A Pose
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/newtestfiles/EllahA /tmp/newtestfiles/out
+          gh release download Newtestfiles --pattern female.character.ellah.zip --dir /tmp/newtestfiles
+          echo 'd242df552dfb6dc050eb7846555916fdb2087c76eb16ff144bae7ab01bcc9c1a  /tmp/newtestfiles/female.character.ellah.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          from io import BytesIO
+          from pathlib import PurePosixPath
+          z=Path('/tmp/newtestfiles/female.character.ellah.zip')
+          dest=Path('/tmp/newtestfiles/EllahA')
+          with ZipFile(z) as outer:
+           name='Nude Character/A-Pose Nude.zip'
+           sub=outer.read(name)
+          with ZipFile(BytesIO(sub)) as inner:
+           for entry in inner.infolist():
+            p=PurePosixPath(entry.filename)
+            if p.is_absolute() or '..' in p.parts:raise RuntimeError('Refusing unsafe nested path')
+            out=dest.joinpath(*p.parts)
+            if entry.is_dir():out.mkdir(parents=True,exist_ok=True);continue
+            out.parent.mkdir(parents=True,exist_ok=True)
+            with inner.open(entry) as src,out.open('wb') as dst:
+             from shutil import copyfileobj
+             copyfileobj(src,dst)
+          fbxs=list(dest.rglob('*.Fbx'))+list(dest.rglob('*.fbx'))
+          assert len(fbxs)==1,[str(x) for x in fbxs]
+          print('ELLAH_SOURCE_FBX_READY',fbxs[0],fbxs[0].stat().st_size,flush=True)
+          PY
+      - name: Import genuine Ellah source FBX in Blender and export genuine glTF
+        run: |
+          set -euo pipefail
+          blender --background --noaudio --python Character-Vault/Newtestfiles-Viewers/import_one.py -- '/tmp/newtestfiles/EllahA/A-Pose Nude/Female2_Apose_Nude.Fbx' /tmp/newtestfiles/out Ellah_Apose
+          ls -lh /tmp/newtestfiles/out
+      - name: Make complete standalone offline viewer with actual imported rig/clothes/anims
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py /tmp/newtestfiles/out/Ellah_Apose_NativeFBX.glb Ellah_Apose /tmp/newtestfiles/out
+          test -s /tmp/newtestfiles/out/Ellah_Apose_Offline_Chrome_3D_Viewer.html
+      - name: Save new model and Android viewer privately with byte-for-byte readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-ellah-original-fbx-a-pose-viewer-v1-20261110'
+          if gh release view "$tag" >/dev/null 2>&1;then echo 'Immutable owner release exists; not overwriting' >&2;exit 1;fi
+          gh release create "$tag" \
+            /tmp/newtestfiles/out/Ellah_Apose_NativeFBX.glb \
+            /tmp/newtestfiles/out/Ellah_Apose_Offline_Chrome_3D_Viewer.html \
+            /tmp/newtestfiles/out/Ellah_Apose_ViewerQA.json \
+            /tmp/newtestfiles/out/Ellah_Apose_ImportAudit.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Ellah real original FBX A-pose 3D model offline Samsung viewer' \
+            --notes 'Private testing only. This is the owner-uploaded 3D Female2 A Pose model, imported with Blender; no fake or AI-generated preview. The HTML shows only REAL removable clothing mesh objects, actual embedded FBX animation clips, real facial blendshapes if source supports them. Missing features are disabled, not invented. Source license not yet verified. Owner has not approved or deployed asset. Original zip remains in Newtestfiles.'
+          mkdir -p /tmp/newtestfiles/readback
+          gh release download "$tag" --pattern 'Ellah_Apose*' --dir /tmp/newtestfiles/readback
+          for f in /tmp/newtestfiles/out/Ellah_Apose*;do
+            cmp "$f" "/tmp/newtestfiles/readback/$(basename "$f")"
+          done
+          echo 'REAL_ELLAH_MODEL_AND_ANDROID_VIEWER_SAVED_READBACK_PASS'
