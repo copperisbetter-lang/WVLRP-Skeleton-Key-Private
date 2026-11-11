@@ -81,11 +81,13 @@ jobs:
           set -euo pipefail
           p=Character-Vault/Eve-JennieFace-Experiment/V1
           tag=newtestfiles-highquality-female-original-fbx-viewer-v1-20261110
-          gh release upload "$tag" "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb" "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html" --clobber
+          gh release upload "$tag" "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb" "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_3D_Viewer.html" --clobber
           mkdir -p /tmp/eve-readback
           gh release download "$tag" --pattern 'Eve_Jennie_PhotoGuided_FaceMorph_V1*' --dir /tmp/eve-readback
           cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb
-          cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html
+          cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_3D_Viewer.html" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1_3D_Viewer.html
           echo 'V1 PRIVATE RELEASE AND BINARY READBACK VERIFIED'
 
 # Recheck corrected GLB chunk magic bytes on morph V1 run
+
+# Rerun with original viewer GLB-detection and 3D online fallback
