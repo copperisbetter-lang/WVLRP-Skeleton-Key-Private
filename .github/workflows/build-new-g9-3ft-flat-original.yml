@@ -33,6 +33,8 @@ jobs:
           set -euo pipefail
           gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \
             --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /mnt/data
+          gh release download Dazgen9 \
+            --pattern 'IM00086958-01_Genesis9StarterEssentials1Of3.zip' --dir /mnt/data
           echo 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c
       - name: Fresh-build flat-source neutral G9 torso and Kat/Laura choices
         run: |
