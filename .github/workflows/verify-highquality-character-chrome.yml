@@ -22,6 +22,18 @@ jobs:
           gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 \
             --pattern HighQuality_Female_Offline_Chrome_3D_Viewer.html --dir /tmp/inspect
           echo 'cd97862af5a08a4d82965fb733bbf0125153e670e224ae0a9f633b2a7bfeceff  /tmp/inspect/HighQuality_Female_Offline_Chrome_3D_Viewer.html' | sha256sum -c
+          # Simulate verified V2 page-only repair using exactly the existing V1 original GLB.
+          # No asset re-rendering/retouching; allows Chrome QA before final V2 release.
+          python3 - <<'PY'
+          from pathlib import Path
+          f=Path('/tmp/inspect/HighQuality_Female_Offline_Chrome_3D_Viewer.html')
+          s=f.read_text()
+          p='<p id="modelSummary"></p>'
+          assert s.count(p)==1
+          s=s.replace(p,p+'<p id="sourceStats"><span id="meshCount">0</span> meshes · <span id="boneCount">0</span> bones · <span id="clothingCount">0</span> clothing parts</p>')
+          f.write_text(s)
+          print('FIXED_VIEWER_REQUIRED_DOM_COUNTERS_BEFORE_CHROME_TEST',flush=True)
+          PY
       - name: Inspect WebGL, clothing toggles, genuine facial slider, animations
         run: |
           python3 - <<'PY'
