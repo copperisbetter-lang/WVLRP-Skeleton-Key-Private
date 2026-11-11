@@ -97,3 +97,5 @@ jobs:
           echo 'PASS: REAL G9 MORPH MODEL and SELF-CONTAINED VIEWER private release binary readback'
 
 # Trace Jennie photo checksum disagreement before changing any model
+
+# Rerun with complete 64-character Jennie original-photo SHA256
