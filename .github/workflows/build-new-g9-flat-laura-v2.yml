@@ -1,0 +1,84 @@
+name: Build fresh G9 Laura flat-chest from original geometry plus real DAZ torso texture V2
+on:
+  push:
+    branches:
+      - feature/g9-flat-from-base-20261110
+    paths:
+      - Character-Vault/New-G9-3FT-Flat/make_v2_lauraface_flatphotobody_builder.py
+      - .github/workflows/build-new-g9-flat-laura-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-v2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_from_source.py
+            Character-Vault/New-G9-3FT-Flat/make_v2_lauraface_flatphotobody_builder.py
+          sparse-checkout-cone-mode: false
+      - name: Original G9 surface and skin image libraries
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy Pillow
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Retrieve three immutable authentic DAZ owner source packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \
+            --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /mnt/data
+          gh release download Dazgen9 \
+            --pattern 'IM00086958-01_Genesis9StarterEssentials1Of3.zip' \
+            --pattern 'IM00086958-02_Genesis9StarterEssentials2Of3.zip' --dir /mnt/data
+          echo 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c
+          echo '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c
+      - name: Create source-reproducible V2 builder then rebuild actual Laura-default G9 3ft model
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/New-G9-3FT-Flat/make_v2_lauraface_flatphotobody_builder.py
+          python3 Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_lauraface_v2.py
+          test -s /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2.glb
+          test -s /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2_ChromeViewer.html
+          test -s /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2_QA.json
+          python3 - <<'PY'
+          import json
+          p='/mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2_QA.json'
+          j=json.load(open(p))
+          assert j['selectedFace']=='Laura - explicitly selected by owner'
+          for side in ('left','right'):
+            assert j['breastProfileBeforeAndSourceFlatRibWallAfter'][side]['reduction_fullsize_m']>.022
+          print('LAURA_FACE_ACTUAL_GLTF_AND_FLAT_BODY_SOURCE_QA_PASSED',flush=True)
+          PY
+      - name: Save brand-new private V2 model and viewer, independent release readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='new-g9-3ft-laura-source-flat-photo-v2-20261110'
+          if gh release view "$tag" >/dev/null 2>&1;then
+            echo 'Refusing to overwrite existing release' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2.glb \
+            /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2_ChromeViewer.html \
+            /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'NEW original G9 3ft flat chest V2 - LAURA face and genuine flat-chest photo skin' \
+            --notes 'Corrected owner-rejected prior new-V1: explicitly selected Laura now defaults in actual GLB AND working face selector (earlier script incorrectly only handled 3 morph channels vs 5). Stronger native DAZ source torso reconstructed to flat sternum-to-ribcage wall. Original DAZ Masculine 04 photographic chest skin blended into the original Feminine04 1002 body UV only, to avoid underbreast shadows painted by female photo. Native 138 G9 bones; measured exactly 3 feet, hip and breathing controls retained. Original V1 and Laura V1-V5 untouched. Mobile appearance still needs owner acceptance.'
+          mkdir -p /tmp/newg9v2-readback
+          gh release download "$tag" --pattern 'NewG9_3FT_OriginalFlatChest_Laura_V2*' --dir /tmp/newg9v2-readback
+          for ext in .glb _ChromeViewer.html _QA.json;do
+            f="NewG9_3FT_OriginalFlatChest_Laura_V2$ext"
+            cmp "/mnt/data/$f" "/tmp/newg9v2-readback/$f"
+            sha256sum "/mnt/data/$f" "/tmp/newg9v2-readback/$f"
+          done
+          echo 'NEW_G9_LAURA_SOURCE_FLAT_CHEST_V2_PRIVATE_RELEASE_READBACK_PASS'
