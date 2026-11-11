@@ -1,0 +1,83 @@
+name: Inspect all four NEW TEST FILES safely without executing or extracting uploads
+on:
+  push:
+    branches: [feature/audit-newtestfiles-20261110]
+    paths:
+      - .github/workflows/audit-newtestfiles-all-four.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-readonly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Check owner uploaded ZIPs without running any included code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/owner-newtestfiles
+          gh release download Newtestfiles --pattern 'female.character.ellah.zip' --pattern 'female.korean.zip' --pattern 'free.high-quality.3d.female.model.fully.rigged.zip' --pattern 'free.rigged.3d.girl.character.game.animation.ready.zip' --dir /tmp/owner-newtestfiles
+          cd /tmp/owner-newtestfiles
+          cat > /tmp/uploaded-file-digests.txt <<'EOF'
+          d242df552dfb6dc050eb7846555916fdb2087c76eb16ff144bae7ab01bcc9c1a  female.character.ellah.zip
+          7d452fc5f0f02aa9c603eab100349a66823d9985392c30c3130b008176fff1b7  female.korean.zip
+          49f8ff0bd1d94e8ce0a497b5cf18f704b04fdc896b55a368903f4309b1126571  free.high-quality.3d.female.model.fully.rigged.zip
+          2a8026883546d60928912d82d1a6b684bbd6af6d50bd6c3b525ff486f31356e8  free.rigged.3d.girl.character.game.animation.ready.zip
+          EOF
+          sha256sum -c /tmp/uploaded-file-digests.txt
+          python3 - <<'PY'
+          import os,zipfile,json,collections,hashlib,io,struct,re
+          from pathlib import Path,PurePosixPath
+          root=Path('/tmp/owner-newtestfiles')
+          model_ext={'.glb','.gltf','.fbx','.obj','.blend','.dae','.3ds','.stl','.usd','.usdz','.abc','.vroid','.vrm','.dsf','.duf','.daz','.mhx','.mhx2','.pmx','.pmd'}
+          tex_ext={'.png','.jpg','.jpeg','.webp','.tif','.tiff','.tga','.bmp','.exr','.dds','.ktx','.ktx2'}
+          animation_ext={'.bvh','.fbx','.anim','.gltf','.glb','.dae','.nla','.motion','.vmd'}
+          for pkg in sorted(root.glob('*.zip')):
+           print('\n=== PKG',pkg.name,'bytes',pkg.stat().st_size,'===',flush=True)
+           with zipfile.ZipFile(pkg) as z:
+            infos=z.infolist()
+            unsafe=[x.filename for x in infos if x.filename.startswith('/') or '..' in PurePosixPath(x.filename).parts or bool(x.external_attr>>16&0o170000==0o120000)]
+            print('FILES',len(infos),'UNSAFE_PATH_OR_SYMLINK_COUNT',len(unsafe),'UNSAFE_EXAMPLES',unsafe[:8],flush=True)
+            print('UNCOMPRESSED_TOTAL',sum(i.file_size for i in infos),'COMPRESSED_TOTAL',sum(i.compress_size for i in infos),flush=True)
+            exts=collections.Counter(Path(i.filename).suffix.lower() or '<no extension>' for i in infos if not i.is_dir())
+            print('FILETYPES',json.dumps(exts.most_common(24)),flush=True)
+            models=[i for i in infos if Path(i.filename).suffix.lower() in model_ext]
+            print('3D_MODEL_FILES',len(models),flush=True)
+            for i in sorted(models,key=lambda i:-i.file_size)[:60]:
+             print('MODEL',i.file_size,i.filename,flush=True)
+            tex=[i for i in infos if Path(i.filename).suffix.lower() in tex_ext]
+            print('TEXTURE_COUNT',len(tex),'TEXTURE_TOTAL_BYTES',sum(i.file_size for i in tex),flush=True)
+            rig_named=[i for i in infos if re.search(r'(rig|armature|skel|bone|anim|motion|idle|walk|run|bind|pose)',i.filename,re.I)]
+            print('RIG_ANIM_NAMED_FILES',len(rig_named),flush=True)
+            for i in rig_named[:22]:print('RIG_OR_ANIM_NAME',i.file_size,i.filename,flush=True)
+            docs=[i for i in infos if re.search(r'(license|licence|copyright|readme|credits|attribution|terms|eula)',Path(i.filename).name,re.I)]
+            print('LICENSE_AND_README_FILES',len(docs),flush=True)
+            for i in docs[:20]:
+             print('LICENSE_DOC',i.file_size,i.filename,flush=True)
+             if i.file_size<160000 and Path(i.filename).suffix.lower() in ('.txt','.md','.license','.json',''):
+              try:print('LICENSE_OR_README_TEXT',repr(z.read(i)[:2000].decode('utf-8','replace')),flush=True)
+              except Exception as ex:print('DOC_READ_ERROR',str(ex),flush=True)
+            # For actual GLB, parse embedded metadata, no extraction.
+            for i in models:
+             if not i.filename.lower().endswith(('.glb','.gltf')) or i.file_size>200000000:continue
+             try:
+              if i.filename.lower().endswith('.glb'):
+               with z.open(i) as f:
+                hdr=f.read(20)
+                if len(hdr)<20 or hdr[:4]!=b'glTF':continue
+                sz,typ=struct.unpack_from('<II',hdr,12)
+                if sz>1500000:continue
+                meta=json.loads(f.read(sz))
+              else:
+               if i.file_size>1500000:continue
+               meta=json.loads(z.read(i))
+              print('REAL_GLTf_CONTENT',i.filename,'meshes',len(meta.get('meshes',[])),'skins',len(meta.get('skins',[])),
+              'joints',[len(s.get('joints',[])) for s in meta.get('skins',[])][:10],'animations',len(meta.get('animations',[])),
+              'materials',len(meta.get('materials',[])),'images',len(meta.get('images',[])),flush=True)
+              print('ANIMATION_NAMES',[a.get('name') for a in meta.get('animations',[])][:35],flush=True)
+             except Exception as ex:print('GLTF_META_READ_ERROR',i.filename,str(ex),flush=True)
+          print('SAFE_STATIC_ZIP_INSPECTION_COMPLETED_NO_EXTRACTION_NO_EXECUTION',flush=True)
+          PY
