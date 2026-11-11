@@ -1,0 +1,92 @@
+name: Build uploaded Korean woman genuine original FBX Samsung viewer
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - .github/workflows/build-korean-character-viewer.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  korean:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/import_one.py
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare FBX, RAR5, Blender and standalone WebGL tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender python3-numpy unar p7zip-full >/dev/null
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/import_one.py Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          mkdir -p /tmp/korean/source /tmp/korean/output /tmp/korean/rar
+      - name: Download exact owner Korean ZIP and extract original model RAR5 and its textures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download Newtestfiles --pattern 'female.korean.zip' --dir /tmp/korean
+          echo '7d452fc5f0f02aa9c603eab100349a66823d9985392c30c3130b008176fff1b7  /tmp/korean/female.korean.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          parent=Path('/tmp/korean/female.korean.zip')
+          target=Path('/tmp/korean/rar')
+          with ZipFile(parent) as z:
+           names=[x for x in z.namelist() if x.lower().endswith('.rar')]
+           print('ORIGINAL_KOREAN_RAR_COLLECTION',[(x,z.getinfo(x).file_size) for x in names],flush=True)
+           chosen=[x for x in names if PurePosixPath(x).name.lower() in ('fbx.rar','texture.rar')]
+           assert len(chosen)==2,('Expected authentic FBX and Texture RAR archives',chosen)
+           for name in chosen:
+            dst=target/PurePosixPath(name).name
+            with z.open(name) as inp,dst.open('wb') as out:copyfileobj(inp,out)
+            print('ORIGINAL_KOREAN_RAR_COPIED',dst.name,dst.stat().st_size,flush=True)
+          PY
+          unar -q -f -o /tmp/korean/source /tmp/korean/rar/Fbx.rar
+          unar -q -f -o /tmp/korean/source /tmp/korean/rar/texture.rar
+          python3 - <<'PY'
+          from pathlib import Path
+          root=Path('/tmp/korean/source')
+          fbxs=sorted([*root.rglob('*.fbx'),*root.rglob('*.FBX'),*root.rglob('*.Fbx')],key=lambda f:f.stat().st_size,reverse=True)
+          print('KOREAN_REAL_FBXES',[(p.name,p.stat().st_size) for p in fbxs],flush=True)
+          assert fbxs,('RAR5 package had no usable .fbx source')
+          tex=[p for p in root.rglob('*') if p.suffix.lower() in ('.jpg','.jpeg','.png','.tga')]
+          print('KOREAN_REAL_TEXTURE_COUNT',len(tex),'TOTAL_MB',round(sum(p.stat().st_size for p in tex)/1e6,1),flush=True)
+          Path('/tmp/korean/modelpath.txt').write_text(str(fbxs[0]))
+          PY
+      - name: Import original Korean FBX to real rigged GLB, audit actual facial morphs and animations
+        run: |
+          set -euo pipefail
+          fbx="$(cat /tmp/korean/modelpath.txt)"
+          blender --background --python Character-Vault/Newtestfiles-Viewers/import_one.py -- "$fbx" /tmp/korean/output KoreanFemale_Original
+          test -s /tmp/korean/output/KoreanFemale_Original_NativeFBX.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py /tmp/korean/output/KoreanFemale_Original_NativeFBX.glb KoreanFemale_Original /tmp/korean/output
+          test -s /tmp/korean/output/KoreanFemale_Original_Offline_Chrome_3D_Viewer.html
+      - name: Save verified separate Korean model and one-file phone viewer to private character release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="KoreanFemale_Original_Offline_Chrome_3D_Viewer.html")' >/dev/null;then echo 'Original Korean viewer already saved, refusing overwrite' >&2;exit 1;fi
+          gh release upload "$tag" \
+            /tmp/korean/output/KoreanFemale_Original_NativeFBX.glb \
+            /tmp/korean/output/KoreanFemale_Original_Offline_Chrome_3D_Viewer.html \
+            /tmp/korean/output/KoreanFemale_Original_ViewerQA.json \
+            /tmp/korean/output/KoreanFemale_Original_ImportAudit.json
+          mkdir -p /tmp/korean/readback
+          gh release download "$tag" --pattern 'KoreanFemale_Original*' --dir /tmp/korean/readback
+          for f in /tmp/korean/output/KoreanFemale_Original*; do cmp "$f" "/tmp/korean/readback/$(basename "$f")";done
+          echo 'KOREAN_ORIGINAL_FBX_RIGGED_CHARACTER_REAL_PHONE_VIEWER_SAVED_AND_VERIFIED'
