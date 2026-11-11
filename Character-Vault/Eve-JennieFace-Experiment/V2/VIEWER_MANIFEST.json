@@ -1,0 +1,14 @@
+{
+  "viewer": "Eve_Jennie_Visible_Face_V2_COMPARE_3D_Viewer.html",
+  "viewer_size_bytes": 80535258,
+  "viewer_sha256": "93827bd96098a7f320445b36a6a5b9c5b108cc96aa91d7b6c311542b2c986ddb",
+  "glb_sha256": "81bbf00016f81119c0aab6eaba87473e22e9f2f4bf692964c01b063f002bf44f",
+  "before_original_position_bytes": 52248,
+  "original_photo_embedded": true,
+  "default_camera": "head close-up",
+  "real_before_after_head_mesh_toggle": true,
+  "separate_original_eve_preserved": true,
+  "outfit_removal_enabled": false,
+  "visual_phone_approval": false,
+  "runtime_requires_internet_for_three_js": true
+}
