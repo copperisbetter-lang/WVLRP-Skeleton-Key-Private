@@ -81,10 +81,10 @@ jobs:
             b=d.find_element(By.CSS_SELECTOR,'#koreanGarments button[data-garment="'+kind+'"]')
             assert b.is_enabled(),kind
             b.click()
-            visible=d.execute_script("""let arr=[];window.__koreanOriginal3DModel.traverse(o=>{if(o.isMesh&&o.name===arguments[0])arr.push(o.visible)});return arr;""",mesh)
+            visible=d.execute_script("""let arr=[];window.__koreanOriginal3DModel.traverse(o=>{if(o.name===arguments[0])arr.push(o.visible)});return arr;""",mesh)
             assert visible and all(v is False for v in visible),(kind,visible)
             b.click()
-            visible=d.execute_script("""let arr=[];window.__koreanOriginal3DModel.traverse(o=>{if(o.isMesh&&o.name===arguments[0])arr.push(o.visible)});return arr;""",mesh)
+            visible=d.execute_script("""let arr=[];window.__koreanOriginal3DModel.traverse(o=>{if(o.name===arguments[0])arr.push(o.visible)});return arr;""",mesh)
             assert visible and all(v is True for v in visible),(kind,visible)
             print('KOREAN_INDIVIDUAL_ORIGINAL_CLOTHING_TOGGLE_PASS',kind,mesh,flush=True)
            full=d.find_element(By.ID,'clothes')
