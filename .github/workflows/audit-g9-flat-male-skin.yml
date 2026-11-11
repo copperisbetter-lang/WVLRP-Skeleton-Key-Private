@@ -1,0 +1,58 @@
+name: Inspect authentic Genesis9 flat-chest skin alternatives
+on:
+  push:
+    branches: [feature/g9-flat-from-base-20261110]
+    paths: [.github/workflows/audit-g9-flat-male-skin.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/audit-g9-flat-male-skin.yml
+      - name: Restore owner native DAZ source and current independent model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp
+          gh release download new-g9-3ft-original-neutral-flat-torso-v1-20261110 --pattern NewG9_3FT_FlatNeutralSource_V1.glb --dir /tmp
+          python3 -m pip install -q numpy pillow
+      - name: Source texture names and existing G9 body image mapping
+        run: |
+          python3 - <<'PY'
+          import zipfile,json,struct,numpy as np,io
+          from PIL import Image
+          p='/tmp/IM00086958-01_Genesis9StarterEssentials1Of3.zip'
+          with zipfile.ZipFile(p) as z:
+           images=[(x,z.getinfo(x).file_size) for x in z.namelist() if x.lower().endswith(('.jpg','.jpeg','.png')) and ('masculine' in x.lower() or 'body_d_1002' in x.lower())]
+           print('NATIVE_SKIN_CANDIDATES',len(images),flush=True)
+           for x,size in images:
+            if 'Masculine' in x or 'Feminine' in x or 'Body_D_1002' in x:
+             print('SKIN',size,x,flush=True)
+          q=open('/tmp/NewG9_3FT_FlatNeutralSource_V1.glb','rb').read()
+          jl=struct.unpack_from('<I',q,12)[0];j=json.loads(q[20:20+jl])
+          bin=q[28+jl:]
+          def arr(i):
+           a=j['accessors'][i];bv=j['bufferViews'][a['bufferView']]
+           d={'VEC3':3,'VEC2':2,'SCALAR':1}[a['type']]
+           dt={5126:np.float32,5125:np.uint32,5123:np.uint16}[a['componentType']]
+           return np.frombuffer(bin,dt,count=a['count']*d,offset=bv.get('byteOffset',0)+a.get('byteOffset',0)).reshape(-1,d)
+          p=j['meshes'][0]['primitives'][6]
+          base=arr(p['attributes']['POSITION'])
+          uv=arr(p['attributes']['TEXCOORD_0'])
+          y=base[:,1];x=base[:,0];z=base[:,2]
+          yy=(y-y.min())/(y.max()-y.min())
+          m=(np.abs(x)>.02)&(np.abs(x)<.15)&(yy>.65)&(yy<.81)&(z>.03)
+          assert m.sum()>100
+          print('CHEST_UV_NUM',m.sum(),'min',uv[m].min(axis=0).tolist(),'max',uv[m].max(axis=0).tolist(),'percentiles',np.percentile(uv[m],[5,50,95],axis=0).tolist(),flush=True)
+          im=j['images'][9];bv=j['bufferViews'][im['bufferView']]
+          data=bin[bv.get('byteOffset',0):bv.get('byteOffset',0)+bv['byteLength']]
+          img=Image.open(io.BytesIO(data))
+          print('CURRENT_BODY_TEXTURE',img.size,img.mode,'bytes',len(data),flush=True)
+          PY
