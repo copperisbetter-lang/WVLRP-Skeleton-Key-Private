@@ -1,0 +1,43 @@
+name: Audit fresh G9 face and torso texture cause of chest silhouette
+on:
+  push:
+    branches: [feature/g9-flat-from-base-20261110]
+    paths: [.github/workflows/audit-g9-flat-torso-v1-textures.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/audit-g9-flat-torso-v1-textures.yml
+      - name: Inspect actual 3D and photographic textures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download new-g9-3ft-original-neutral-flat-torso-v1-20261110 --pattern NewG9_3FT_FlatNeutralSource_V1.glb --dir /tmp
+          python3 - <<'PY'
+          import json,struct
+          path='/tmp/NewG9_3FT_FlatNeutralSource_V1.glb'
+          f=open(path,'rb').read();jl=struct.unpack_from('<I',f,12)[0]
+          J=json.loads(f[20:20+jl])
+          print('SOURCE',len(f),'SCENE',J.get('scene'),'SKINS',len(J['skins'][0]['joints']),'MESHES',len(J['meshes']),'IMAGES',len(J.get('images',[])),'TEXTURES',len(J.get('textures',[])),flush=True)
+          for i,im in enumerate(J.get('images',[])):
+           print('IMAGE',i,im.get('name'),im.get('mimeType'),im.get('uri','')[:100],im.get('bufferView'),flush=True)
+          for i,tx in enumerate(J.get('textures',[])):
+           print('TEXTURE',i,tx.get('name'),tx.get('source'),flush=True)
+          for i,mat in enumerate(J['materials']):
+           tex=mat.get('pbrMetallicRoughness',{}).get('baseColorTexture',{}).get('index')
+           print('MAT',i,mat.get('name'), 'TEX',tex,'EMISSIVE',mat.get('emissiveTexture'),'ALPHA',mat.get('alphaMode'),flush=True)
+          mesh=J['meshes'][0]
+          for i,p in enumerate(mesh['primitives']):
+           print('PRIMITIVE',i,'MATERIAL',p.get('material'),'TRIS',J['accessors'][p['indices']]['count']//3,'UV',p['attributes'].get('TEXCOORD_0'),'ATTR',p['attributes'].keys(),flush=True)
+          print('FACE_DEFAULT_MESH_WEIGHTS',mesh.get('weights'),flush=True)
+          for i,n in enumerate(J['nodes']):
+           if n.get('mesh')==0:print('FACE_DEFAULT_NODE',i,n.get('weights'),flush=True)
+          PY
