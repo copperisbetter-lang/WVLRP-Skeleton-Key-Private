@@ -134,7 +134,7 @@ for name in names:
  if had_original_normal:
   mat['normalTexture']['scale']=min(.78,float(mat['normalTexture'].get('scale',1.0)))
  else:
-  g=luma-np.asarray(Image.fromarray(luma,'F').filter(ImageFilter.GaussianBlur(2.3)),dtype=np.float32)
+  g=luma-np.asarray(Image.fromarray(np.uint8(np.clip(luma,0,255)),'L').filter(ImageFilter.GaussianBlur(2.3)),dtype=np.float32)
   micro=soft_random((310,310),1.15)
   height=(g*.14+micro*.64)*skinweight
   dx=(np.roll(height,-1,axis=1)-np.roll(height,1,axis=1))*.34
