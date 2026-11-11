@@ -1,0 +1,53 @@
+name: Measure ORIGINAL DAZ breast morphs for naturally tiny Laura
+on:
+  push:
+    branches: [feature/g9-laura-tiny-natural-bust-20261110]
+    paths: [.github/workflows/measure-original-g9-breast-flatten-morphs.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/measure-original-g9-breast-flatten-morphs.yml
+      - name: Analyze native Genesis9 breast-flatten deltas and full source anatomy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/daz
+          gh release download Dazgen9 --pattern 'IM00086958-01_Genesis9StarterEssentials1Of3.zip' --dir /tmp/daz
+          python3 -m pip install -q numpy
+          python3 - <<'PY'
+          import zipfile,numpy as np,json,gzip
+          p='/tmp/daz/IM00086958-01_Genesis9StarterEssentials1Of3.zip'
+          with zipfile.ZipFile(p) as z:
+           def read(path):
+            f='Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/'+path
+            v=z.read(f);return json.loads(gzip.decompress(v) if v[:2]==b'\x1f\x8b' else v)
+           def morph(d,n):
+            x=d['modifier_library'][0]['morph']['deltas']['values']
+            a=np.asarray(x,dtype=float)
+            print('NATIVE_MORPH',n,'count',len(x),'key',list(d['modifier_library'][0].keys()),flush=True)
+            print('DELTA',n,'zminmax',(a[:,3].min(),a[:,3].max()) if len(a) else None,'yminmax',(a[:,2].min(),a[:,2].max()) if len(a) else None,flush=True)
+            print('PROPERTY',n,json.dumps(d['modifier_library'][0].get('channel',{}))[:350],flush=True)
+            return a
+           g='Content/data/Daz 3D/Genesis 9/Base/Genesis9.dsf'
+           d=z.read(g);d=json.loads(gzip.decompress(d) if d[:2]==b'\x1f\x8b' else d)
+           pos=np.asarray(d['geometry_library'][0]['vertices']['values'],dtype=float)
+           low=pos[:,1].min();ht=pos[:,1].max()-low
+           for p in ['Base Pose/body_bs_BreastsFlattenLeft.dsf','Base Pose/body_bs_BreastsFlattenRight.dsf',
+               'Base Feminine 9/BaseFeminine_body_bs_Body.dsf','Base Masculine 9/BaseMasculine_body_bs_Body.dsf']:
+            a=morph(read(p),p)
+            ids=a[:,0].astype(int)
+            coords=pos[ids]
+            fy=(coords[:,1]-low)/ht
+            for label in ['left','right']:
+             m=coords[:,0]<0 if label=='left' else coords[:,0]>0
+             print('AFFECTED',p,label,int(m.sum()),'normalized-y-range',np.percentile(fy[m],[5,50,95]).tolist() if m.any() else None,'xAbs-range',np.percentile(abs(coords[m,0]),[5,50,95]).tolist() if m.any() else None,flush=True)
+          PY
