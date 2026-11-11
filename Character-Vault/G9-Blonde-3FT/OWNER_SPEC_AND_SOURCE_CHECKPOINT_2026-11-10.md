@@ -1,6 +1,6 @@
 # New separate Genesis 9 adult female — 3-foot blonde (owner specification)
 Date: 2026-11-10
-Status: Source located and independent work branch created; model build / visual QA NOT completed.
+Status: **Laura selected by owner; actual independent 3-foot G9 face-foundation GLB and phone HTML viewer created, private release backup and independent readback PASS; final look NOT complete or approved.**
 
 ## Locked owner specifications
 - Authentic native Genesis 9 female, **adult age 18**
@@ -31,4 +31,5 @@ Status: Source located and independent work branch created; model build / visual
 
 ## Truthful checkpoint
 - Branch exists, originals identified, owner design persisted.
-- **No new finished G9 girl model or viewer claimed** in this checkpoint.
+- **Actual new saved foundation:** private release `g9-laura-3ft-face-foundation-20261110` includes 9,148,588-byte real G9 `Laura_Genesis9_3FT_FACE_FOUNDATION.glb`, standalone 15,281,643-byte viewer, source QA; independent GitHub Actions run 42932095385 SUCCESS, SHA256 readback verified. Owner choice **C = Laura**, authentic native morph [1,0,0], 138 joints preserved, measured original surface height 1.7982858419418335m, parent scale 0.5084842346379196 to 0.9144m.
+- **Not finished:** owner still requires true long blonde hair fitting, grey-green eyes, full lips adjustment, small bust/hips visual QA and approval. The original DAZ Laura recipe includes both feminine and masculine head contributions; non-vertex ERC not fully modeled. Do not call complete or publish as gameplay. Original data and previous Yan models still untouched.
