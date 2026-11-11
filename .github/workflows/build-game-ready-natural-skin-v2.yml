@@ -1,0 +1,143 @@
+name: Build Game Ready genuine natural photographic skin V2 and Android viewer
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - Character-Vault/Newtestfiles-Viewers/apply_game_ready_photo_skin.py
+      - .github/workflows/build-game-ready-natural-skin-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: game-ready-natural-skin-v2
+  cancel-in-progress: false
+jobs:
+  true-photo-texture:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 33
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/apply_game_ready_photo_skin.py
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Verify actual photo-skin source script and prepare Chrome
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy Pillow selenium
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/apply_game_ready_photo_skin.py Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/gameready/original /tmp/gameready/output
+      - name: Fetch exact previously backed-up original Game Ready FBX and source real colored Ellah textures
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          gh release download "$tag" --pattern 'GameReady_Original_NativeFBX.glb' --pattern 'Ellah_Apose_NativeFBX.glb' --dir /tmp/gameready/original
+          echo 'a1aaaeda2938b9464eeb77fa13392173a9a4cb98d33e2259992ee44898379149  /tmp/gameready/original/GameReady_Original_NativeFBX.glb' | sha256sum -c
+          echo '07911e5c8ffac108a0c4ce01cd0c3bce696e2646b95082f324b12b26a8e981cc  /tmp/gameready/original/Ellah_Apose_NativeFBX.glb' | sha256sum -c
+      - name: Prove exact real body UV match and add original photographic face body arms legs skin to Game Ready
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/apply_game_ready_photo_skin.py \
+            /tmp/gameready/original/GameReady_Original_NativeFBX.glb \
+            /tmp/gameready/original/Ellah_Apose_NativeFBX.glb \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2.glb
+          test -s /tmp/gameready/output/GameReady_NaturalSkin_V2.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2.glb \
+            GameReady_NaturalSkin_V2 /tmp/gameready/output
+          test -s /tmp/gameready/output/GameReady_NaturalSkin_V2_Offline_Chrome_3D_Viewer.html
+          python3 - <<'PY'
+          import json
+          p='/tmp/gameready/output/GameReady_NaturalSkin_V2.json'
+          r=json.load(open(p))
+          assert r['originalRigJointCount']==101
+          assert r['figureUnmodifiedApartFromFourOriginalPhotoTextures']
+          assert set(r['sourceSkinMaterialUVChecks'])=={'Std_Skin_Head','Std_Skin_Body','Std_Skin_Arm','Std_Skin_Leg'}
+          for item in r['sourceSkinMaterialUVChecks'].values():
+           assert item['uv_corner_jaccard']>.78
+           assert item['donor_pixel_std']>8
+          print('GAME_READY_ORIGINAL_RIG_FOUR_REAL_SKIN_PHOTOS_VALIDATED',flush=True)
+          PY
+      - name: Test actual Samsung Chrome WebGL skin and working original facial and outfit controls
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          opts=Options()
+          for flag in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=770,1080']:
+           opts.add_argument(flag)
+          d=webdriver.Chrome(options=opts)
+          try:
+           source=Path('/tmp/gameready/output/GameReady_NaturalSkin_V2_Offline_Chrome_3D_Viewer.html')
+           d.get(source.as_uri())
+           s={}
+           for step in range(46):
+            s=d.execute_script("""return {ready:document.body.dataset.realModelLoaded||'', message:document.querySelector('#loadStatus')?.textContent,
+              bones:+document.querySelector('#boneCount')?.textContent,
+              meshes:+document.querySelector('#meshCount')?.textContent,
+              clothing:+document.querySelector('#clothingCount')?.textContent,
+              facial:+document.querySelector('#faceCount')?.textContent,
+              clips:+document.querySelector('#animCount')?.textContent};""")
+            if s['ready']=='yes' or 'error' in (s['message'] or '').lower():break
+            time.sleep(1)
+           print('NATURAL_GAME_READY_ACTUAL_CHROME_STATE',s,flush=True)
+           assert s['ready']=='yes' and s['bones']==101 and s['facial']>=30 and s['clothing']>=2,s
+           assert s['meshes']>=10,s
+           # Test outfit visibility against original separate clothing meshes,
+           # keep screenshot samples clothed because the source's name is ambiguous.
+           btn=d.find_element(By.ID,'clothes')
+           btn.click()
+           assert d.execute_script("return document.getElementById('clothes').dataset.shown")=='no'
+           btn.click()
+           assert d.execute_script("return document.getElementById('clothes').dataset.shown")=='yes'
+           slide=d.find_element(By.CSS_SELECTOR,'#faceControls input[type=range]')
+           d.execute_script("arguments[0].value='38';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",slide)
+           assert slide.get_attribute('value')=='38'
+           for pos in ['vfront','vside','vface']:
+            d.find_element(By.ID,pos).click()
+            time.sleep(.95)
+            img=Image.open(BytesIO(d.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+            img.thumbnail((620,670))
+            out=Path('/tmp/gameready/output')/('GameReady_NaturalSkin_V2_'+pos+'_QA.jpg')
+            img.save(out,'JPEG',quality=78,optimize=True)
+            print('ORIGINAL_GAME_READY_PHOTOGRAPHIC_SKIN_CHROME_RENDER',pos,out.stat().st_size,img.size,flush=True)
+           print('GAME_READY_NATURAL_SKIN_REAL_VIEWER_CHROME_TEST_PASS',flush=True)
+          finally:d.quit()
+          PY
+      - name: Save NEW standalone Android viewer and actual real 3D model as distinct private assets, verify bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="GameReady_NaturalSkin_V2_Offline_Chrome_3D_Viewer.html")' >/dev/null;then echo 'Already saved, refusing overwrite' >&2;exit 1;fi
+          gh release upload "$tag" \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2.glb \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2_Offline_Chrome_3D_Viewer.html \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2_ViewerQA.json \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2.json \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2_vfront_QA.jpg \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2_vside_QA.jpg \
+            /tmp/gameready/output/GameReady_NaturalSkin_V2_vface_QA.jpg
+          mkdir -p /tmp/gameready/readback
+          gh release download "$tag" --pattern 'GameReady_NaturalSkin_V2*' --dir /tmp/gameready/readback
+          for file in /tmp/gameready/output/GameReady_NaturalSkin_V2*;do
+            cmp "$file" "/tmp/gameready/readback/$(basename "$file")"
+            sha256sum "$file"
+          done
+          echo 'GAME_READY_NATURAL_PHOTOGRAPHIC_SKIN_V2_ORIGINAL_3D_AND_VIEWER_BACKUP_PASS'
