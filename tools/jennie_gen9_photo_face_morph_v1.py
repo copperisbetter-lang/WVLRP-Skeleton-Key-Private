@@ -18,7 +18,7 @@ PHOTO2=P('Character-Vault/REFERENCE-IMAGES/Jennie/Jennie_Face_Portrait_Capture_O
 OUT=P('Character-Vault/Jennie-Gen9/PhotoFace-V1')
 OUT.mkdir(parents=True,exist_ok=True)
 print('JENNIE_PHOTO_ACTUAL',len(PHOTO.read_bytes()),hashlib.sha256(PHOTO.read_bytes()).hexdigest())
-assert hashlib.sha256(PHOTO.read_bytes()).hexdigest()=='732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c','Wrong Jennie face photograph'
+assert hashlib.sha256(PHOTO.read_bytes()).hexdigest()=='732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65','Wrong Jennie face photograph'
 print('JENNIE_PHOTO_2_ACTUAL',len(PHOTO2.read_bytes()),hashlib.sha256(PHOTO2.read_bytes()).hexdigest())
 assert hashlib.sha256(PHOTO2.read_bytes()).hexdigest()=='256d96d3fdf180bb030fefca7dd33fef3b430db320ee0008f9f4940c7ad6b007','Wrong second Jennie photo'
 original=SRC.read_bytes()
