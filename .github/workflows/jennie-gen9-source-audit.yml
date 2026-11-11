@@ -1,0 +1,25 @@
+name: Jennie G9 real source and exact uploaded photo audit
+on:
+  push:
+    branches: [feature/jennie-genesis9-photo-face-fit-20261111]
+    paths: [.github/workflows/jennie-gen9-source-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect-real-genesis9:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download exact REAL DAZ Genesis 9 archived GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/jennie-g9-source
+          gh release download new-g9-3ft-original-neutral-flat-torso-v1-20261110 --pattern 'NewG9_3FT_FlatNeutralSource_V1.glb' --dir /tmp/jennie-g9-source
+          test -s /tmp/jennie-g9-source/NewG9_3FT_FlatNeutralSource_V1.glb
+      - name: Inspect exact original G9 mesh, head morphs, bones, photo SHA
+        run: |
+          python3 tools/jennie_gen9_photo_fit_inspect.py
