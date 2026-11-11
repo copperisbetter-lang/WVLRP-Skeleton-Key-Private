@@ -33,3 +33,14 @@ Status: **Laura selected by owner; actual independent 3-foot G9 face-foundation 
 - Branch exists, originals identified, owner design persisted.
 - **Actual new saved foundation:** private release `g9-laura-3ft-face-foundation-20261110` includes 9,148,588-byte real G9 `Laura_Genesis9_3FT_FACE_FOUNDATION.glb`, standalone 15,281,643-byte viewer, source QA; independent GitHub Actions run 42932095385 SUCCESS, SHA256 readback verified. Owner choice **C = Laura**, authentic native morph [1,0,0], 138 joints preserved, measured original surface height 1.7982858419418335m, parent scale 0.5084842346379196 to 0.9144m.
 - **Not finished:** owner still requires true long blonde hair fitting, grey-green eyes, full lips adjustment, small bust/hips visual QA and approval. The original DAZ Laura recipe includes both feminine and masculine head contributions; non-vertex ERC not fully modeled. Do not call complete or publish as gameplay. Original data and previous Yan models still untouched.
+
+
+## V2 actual adjustable body controls (2026-11-10 EST)
+- Owner clarified request to mean **breast-size** and **hip-width** controls.
+- NEW real G9 mesh shape targets 3 and 4 (alongside existing 3 original head morphs), with real position and normal deltas; native 138-joint skin/rig and three-foot target unchanged.
+- Private release: https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/g9-laura-3ft-breast-hip-controls-v2-20261110
+- Saved: 10,387,880-byte actual GLB SHA256 `b230649566c6a3e5b332aa9afa22fb9b76875608dfeb5216566c1eab0fc4b11e`; 16,947,801-byte standalone HTML with embedded real GLB and working sliders SHA256 `73529d9e62f797091c89852f49024df790db04eeaede6bf74dcfa11ef45bfba2`.
+- Defaults: breast **-25%**, hip **-25%**, independently adjustable **-100% to +100%**; reset and save JSON settings available.
+- These two are custom real glTF morph deltas on authentic original DAZ G9 geometry, **not** installed SY-200 stock morphs.
+- Workflow https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/42934896872 SUCCESS and exact private release byte-for-byte readback PASS.
+- Device display and aesthetic owner approval pending. HTML link downloads and is **not** a web-hosted viewer, no misleading promise. Hair/eyes/lips still to finish, original versions preserved.
