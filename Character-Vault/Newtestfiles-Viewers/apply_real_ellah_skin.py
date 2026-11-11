@@ -65,8 +65,15 @@ for key in FIELDS:
  b=uv_map(D,DB,key)
  # Compare source UV occupancy independent of FBX vertex ordering, pose
  # transforms or triangle winding. Actual original body is CC3 base topology.
- hista=np.histogram2d(a[:,0],a[:,1],bins=72,range=((0,1),(0,1)))[0]
- histb=np.histogram2d(b[:,0],b[:,1],bins=72,range=((0,1),(0,1)))[0]
+ # Character Creator body skin material UVs can reside in UDIM tile 1002+
+ # (u > 1); using 0..1 falsely produces EMPTY histograms despite EXACT
+ # matching original UV corner sets. Use shared actual finite bounds instead.
+ uv_min=np.minimum(a.min(axis=0),b.min(axis=0))-0.0001
+ uv_max=np.maximum(a.max(axis=0),b.max(axis=0))+0.0001
+ assert np.isfinite(uv_min).all() and np.isfinite(uv_max).all()
+ bounds=((float(uv_min[0]),float(uv_max[0])),(float(uv_min[1]),float(uv_max[1])))
+ hista=np.histogram2d(a[:,0],a[:,1],bins=72,range=bounds)[0]
+ histb=np.histogram2d(b[:,0],b[:,1],bins=72,range=bounds)[0]
  an=hista/(np.sum(hista)+1e-10);bn=histb/(np.sum(histb)+1e-10)
  overlap=float(np.minimum(an,bn).sum())
  # Compare unique UV corner sets: stronger than histogram match.
