@@ -70,7 +70,7 @@ jobs:
       - name: Import genuine Ellah source FBX in Blender and export genuine glTF
         run: |
           set -euo pipefail
-          blender --background --noaudio --python Character-Vault/Newtestfiles-Viewers/import_one.py -- '/tmp/newtestfiles/EllahA/A-Pose Nude/Female2_Apose_Nude.Fbx' /tmp/newtestfiles/out Ellah_Apose
+          blender --background --python Character-Vault/Newtestfiles-Viewers/import_one.py -- '/tmp/newtestfiles/EllahA/A-Pose Nude/Female2_Apose_Nude.Fbx' /tmp/newtestfiles/out Ellah_Apose
           ls -lh /tmp/newtestfiles/out
       - name: Make complete standalone offline viewer with actual imported rig/clothes/anims
         run: |
