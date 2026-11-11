@@ -1,0 +1,71 @@
+name: Build Laura G9 3ft breast/hip controls V2 private
+on:
+  push:
+    branches:
+      - feature/g9-blonde-3ft-20261110
+    paths:
+      - "Character-Vault/G9-Blonde-3FT/build_laura_3ft_body_controls_v2.py"
+      - ".github/workflows/build-laura-g9-breast-hip-controls-v2.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/G9-Blonde-3FT/build_laura_3ft_body_controls_v2.py
+          sparse-checkout-cone-mode: false
+      - name: Install numpy and prepare private temp workspace
+        run: |
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Restore checksum-matched prior actual Laura G9 GLB and viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download g9-laura-3ft-face-foundation-20261110 \
+            --pattern "Laura_Genesis9_3FT_FACE_FOUNDATION.glb" \
+            --pattern "Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html" \
+            --dir /mnt/data
+          echo '23c5a56dbf88d125acfb35a31501f700d828c8dad7beed6c1b991232ca67289c  /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION.glb' | sha256sum -c
+          echo 'd2311aebd5c816eea8bfb8aeb5a3089f6602aa705b78e0e3623906f7ddc794e1  /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html' | sha256sum -c
+      - name: Build and validate native-mesh breast and hip morph targets, save real GLB and 3D viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/G9-Blonde-3FT/build_laura_3ft_body_controls_v2.py
+          test -s /mnt/data/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2.glb
+          test -s /mnt/data/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2_ChromeViewer.html
+          test -s /mnt/data/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2_QA.json
+      - name: Preserve both geometry and standalone viewer in new immutable private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="g9-laura-3ft-breast-hip-controls-v2-20261110"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Would overwrite original release: refusing' >&2; exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2.glb \
+            /mnt/data/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2_ChromeViewer.html \
+            /mnt/data/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Laura G9 3ft V2 - actual Breast and Hip native mesh controls (private)' \
+            --notes 'Independent 18yo adult Genesis 9 Laura morph + authentic skin+rig at 3 feet. Adds actual glTF body breast & hip geometry morph targets with sliders from -100 to +100, starting both -25. Original Laura face, 138 joints and previous source release untouched. Shape and fit require owner inspection; blonde hair/grey-green eyes/full lips remain pending, not a complete character.'
+          mkdir -p /tmp/laura-readback
+          gh release download "$tag" --pattern "Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2*" --dir /tmp/laura-readback
+          for ext in .glb _ChromeViewer.html _QA.json; do
+            name="Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2$ext"
+            cmp "/mnt/data/$name" "/tmp/laura-readback/$name"
+            sha256sum "/mnt/data/$name" "/tmp/laura-readback/$name"
+          done
+          echo "LAURA_G9_BODY_CONTROLS_V2_PRIVATE_RELEASE_READBACK_PASS"
