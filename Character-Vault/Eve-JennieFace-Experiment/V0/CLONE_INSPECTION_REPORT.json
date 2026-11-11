@@ -1,0 +1,1266 @@
+{
+  "source": "/tmp/eve-source/GameReady_Six_Skin_Texture_Shades_V4.glb",
+  "source_sha256": "ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6",
+  "clone_sha256": "ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6",
+  "bytes": 60167324,
+  "original_files_untouched": true,
+  "clone_path": "Character-Vault/Eve-JennieFace-Experiment/V0/Eve_JennieFace_V0_ORIGINAL_CLONE.glb",
+  "reference_photo": "Character-Vault/REFERENCE-IMAGES/Jennie/Jennie_Face_Closeup_Original_20261111.jpg",
+  "mesh_count": 12,
+  "skin_count": 1,
+  "node_count": 114,
+  "skins": [
+    {
+      "name": "Armature",
+      "joints": 101
+    }
+  ],
+  "meshes": [
+    {
+      "mesh": 0,
+      "name": "Mesh.001",
+      "morphNames": [
+        "V_Open",
+        "V_Explosive",
+        "V_Dental_Lip",
+        "V_Tight_O",
+        "V_Tight",
+        "V_Wide",
+        "V_Affricate",
+        "V_Lip_Open",
+        "Brow_Raise_Inner_L",
+        "Brow_Raise_Inner_R",
+        "Brow_Raise_Outer_L",
+        "Brow_Raise_Outer_R",
+        "Brow_Drop_L",
+        "Brow_Drop_R",
+        "Brow_Compress_L",
+        "Brow_Compress_R",
+        "Eye_Blink_L",
+        "Eye_Blink_R",
+        "Eye_Squint_L",
+        "Eye_Squint_R",
+        "Eye_Wide_L",
+        "Eye_Wide_R",
+        "Eye_L_Look_L",
+        "Eye_R_Look_L",
+        "Eye_L_Look_R",
+        "Eye_R_Look_R",
+        "Eye_L_Look_Up",
+        "Eye_R_Look_Up",
+        "Eye_L_Look_Down",
+        "Eye_R_Look_Down",
+        "Eyelash_Upper_Up_L",
+        "Eyelash_Upper_Down_L",
+        "Eyelash_Upper_Up_R",
+        "Eyelash_Upper_Down_R",
+        "Eyelash_Lower_Up_L",
+        "Eyelash_Lower_Down_L",
+        "Eyelash_Lower_Up_R",
+        "Eyelash_Lower_Down_R",
+        "Ear_Up_L",
+        "Ear_Up_R",
+        "Ear_Down_L",
+        "Ear_Down_R",
+        "Ear_Out_L",
+        "Ear_Out_R",
+        "Nose_Sneer_L",
+        "Nose_Sneer_R",
+        "Nose_Nostril_Raise_L",
+        "Nose_Nostril_Raise_R",
+        "Nose_Nostril_Dilate_L",
+        "Nose_Nostril_Dilate_R",
+        "Nose_Crease_L",
+        "Nose_Crease_R",
+        "Nose_Nostril_Down_L",
+        "Nose_Nostril_Down_R",
+        "Nose_Nostril_In_L",
+        "Nose_Nostril_In_R",
+        "Nose_Tip_L",
+        "Nose_Tip_R",
+        "Nose_Tip_Up",
+        "Nose_Tip_Down",
+        "Cheek_Raise_L",
+        "Cheek_Raise_R",
+        "Cheek_Suck_L",
+        "Cheek_Suck_R",
+        "Cheek_Puff_L",
+        "Cheek_Puff_R",
+        "Mouth_Smile_L",
+        "Mouth_Smile_R",
+        "Mouth_Smile_Sharp_L",
+        "Mouth_Smile_Sharp_R",
+        "Mouth_Frown_L",
+        "Mouth_Frown_R",
+        "Mouth_Stretch_L",
+        "Mouth_Stretch_R",
+        "Mouth_Dimple_L",
+        "Mouth_Dimple_R",
+        "Mouth_Press_L",
+        "Mouth_Press_R",
+        "Mouth_Tighten_L",
+        "Mouth_Tighten_R"
+      ],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 4354,
+          "bounds": [
+            [
+              -0.06791270524263382,
+              0.8589525818824768,
+              -0.07339716702699661
+            ],
+            [
+              0.06788584589958191,
+              1.0864561796188354,
+              0.08931382745504379
+            ]
+          ],
+          "targets": 148,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 2060,
+          "bounds": [
+            [
+              -0.11070964485406876,
+              0.5013312101364136,
+              -0.07537005096673965
+            ],
+            [
+              0.11074003577232361,
+              0.8957386016845703,
+              0.06592140346765518
+            ]
+          ],
+          "targets": 148,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 2,
+          "mode": 4,
+          "verts": 4738,
+          "bounds": [
+            [
+              -0.46038761734962463,
+              0.6603848934173584,
+              -0.06302866339683533
+            ],
+            [
+              0.460390567779541,
+              0.8985503315925598,
+              0.024360276758670807
+            ]
+          ],
+          "targets": 148,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 3,
+          "mode": 4,
+          "verts": 2590,
+          "bounds": [
+            [
+              -0.11070964485406876,
+              0.005084341857582331,
+              -0.05515337735414505
+            ],
+            [
+              0.11074003577232361,
+              0.5216057300567627,
+              0.10553647577762604
+            ]
+          ],
+          "targets": 148,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 4,
+          "mode": 4,
+          "verts": 1112,
+          "bounds": [
+            [
+              -0.4607527554035187,
+              0.015544891357421875,
+              -0.04505122825503349
+            ],
+            [
+              0.46075329184532166,
+              0.6838627457618713,
+              0.10436692088842392
+            ]
+          ],
+          "targets": 148,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 5,
+          "mode": 4,
+          "verts": 748,
+          "bounds": [
+            [
+              -0.04137974977493286,
+              0.9900126457214355,
+              0.06427512317895889
+            ],
+            [
+              0.041428714990615845,
+              1.0065792798995972,
+              0.07554259151220322
+            ]
+          ],
+          "targets": 148,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 1,
+      "name": "Mesh.002",
+      "morphNames": [
+        "Eye_Pupil_Dilate",
+        "Eye_Pupil_Contract"
+      ],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 165,
+          "bounds": [
+            [
+              -0.03814425319433212,
+              0.9854487180709839,
+              0.04336787387728691
+            ],
+            [
+              -0.011215160600841045,
+              1.012387990951538,
+              0.06985380500555038
+            ]
+          ],
+          "targets": 2,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 165,
+          "bounds": [
+            [
+              -0.03821158781647682,
+              0.9853847622871399,
+              0.0433012992143631
+            ],
+            [
+              -0.011147843673825264,
+              1.0124562978744507,
+              0.0705660730600357
+            ]
+          ],
+          "targets": 2,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 2,
+          "mode": 4,
+          "verts": 165,
+          "bounds": [
+            [
+              0.01133800856769085,
+              0.9856934547424316,
+              0.04335429146885872
+            ],
+            [
+              0.03826708719134331,
+              1.012633204460144,
+              0.06984051316976547
+            ]
+          ],
+          "targets": 2,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 3,
+          "mode": 4,
+          "verts": 165,
+          "bounds": [
+            [
+              0.011270414106547832,
+              0.9856292605400085,
+              0.0432879664003849
+            ],
+            [
+              0.038334138691425323,
+              1.0127025842666626,
+              0.07055278867483139
+            ]
+          ],
+          "targets": 2,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 2,
+      "name": "Mesh.004",
+      "morphNames": [
+        "Brow_Raise_Inner_L",
+        "Brow_Raise_Inner_R",
+        "Brow_Raise_Outer_L",
+        "Brow_Raise_Outer_R",
+        "Brow_Drop_L",
+        "Brow_Drop_R",
+        "Brow_Compress_L",
+        "Brow_Compress_R",
+        "Eye_Blink_L",
+        "Eye_Blink_R",
+        "Eye_Squint_L",
+        "Eye_Squint_R",
+        "Eye_Wide_L",
+        "Eye_Wide_R",
+        "Eye_L_Look_L",
+        "Eye_R_Look_L",
+        "Eye_L_Look_R",
+        "Eye_R_Look_R",
+        "Eye_L_Look_Up",
+        "Eye_R_Look_Up",
+        "Eye_L_Look_Down",
+        "Eye_R_Look_Down",
+        "Eyelash_Upper_Down_L",
+        "Eyelash_Upper_Down_R",
+        "Nose_Sneer_L",
+        "Nose_Sneer_R",
+        "Nose_Crease_L",
+        "Nose_Crease_R",
+        "Nose_Nostril_Down_L",
+        "Nose_Nostril_Down_R",
+        "Nose_Tip_L",
+        "Nose_Tip_R",
+        "Nose_Tip_Up",
+        "Cheek_Raise_L",
+        "Cheek_Raise_R",
+        "Cheek_Suck_L",
+        "Cheek_Suck_R",
+        "Cheek_Puff_L",
+        "Cheek_Puff_R",
+        "Mouth_Smile_L",
+        "Mouth_Smile_R",
+        "Mouth_Smile_Sharp_L",
+        "Mouth_Smile_Sharp_R",
+        "Mouth_Stretch_L",
+        "Mouth_Dimple_L",
+        "Mouth_Tighten_L",
+        "Mouth_Blow_L",
+        "Mouth_Pucker_Up_L",
+        "Mouth_Pucker_Down_L",
+        "Mouth_Pull_Upper_L",
+        "Mouth_Up",
+        "Mouth_Down",
+        "Mouth_L",
+        "Mouth_R",
+        "Mouth_Upper_L",
+        "Mouth_Lower_L",
+        "Mouth_Shrug_Lower",
+        "Mouth_Drop_Upper",
+        "Mouth_Drop_Lower",
+        "Mouth_Up_Upper_L",
+        "Mouth_Down_Lower_L",
+        "Mouth_Close",
+        "Tongue_Out",
+        "Tongue_Bulge_L",
+        "Tongue_Bulge_R",
+        "Jaw_Open",
+        "Neck_Tighten_L",
+        "Head_Turn_Up",
+        "Head_Turn_Down",
+        "Head_Turn_L",
+        "Head_Tilt_L",
+        "Head_L",
+        "Head_Forward",
+        "Head_Backward",
+        "EO Inner Height L",
+        "EO Inner Height R",
+        "EO Inner Upper Height L",
+        "EO Inner Upper Height R",
+        "EO Inner Lower Height L",
+        "EO Inner Lower Height R"
+      ],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 91,
+          "bounds": [
+            [
+              -0.0358181931078434,
+              0.9927992224693298,
+              0.06453036516904831
+            ],
+            [
+              -0.012393523007631302,
+              1.0032508373260498,
+              0.07132239639759064
+            ]
+          ],
+          "targets": 120,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "TEXCOORD_1",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 91,
+          "bounds": [
+            [
+              0.012530222535133362,
+              0.9932211637496948,
+              0.06455013900995255
+            ],
+            [
+              0.03597200661897659,
+              1.0036886930465698,
+              0.07131240516901016
+            ]
+          ],
+          "targets": 120,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "TEXCOORD_1",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 3,
+      "name": "Mesh.011",
+      "morphNames": [],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 815,
+          "bounds": [
+            [
+              -0.06330369412899017,
+              0.9180023074150085,
+              -0.05327508598566055
+            ],
+            [
+              0.062262147665023804,
+              1.0720856189727783,
+              0.07849843055009842
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 2150,
+          "bounds": [
+            [
+              -0.07090020924806595,
+              0.9699674844741821,
+              -0.08797057718038559
+            ],
+            [
+              0.06669478118419647,
+              1.0994322299957275,
+              0.07971399277448654
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 2,
+          "mode": 4,
+          "verts": 1705,
+          "bounds": [
+            [
+              -0.07682812958955765,
+              0.9205424189567566,
+              -0.10292161256074905
+            ],
+            [
+              0.08070356398820877,
+              1.1078559160232544,
+              0.07569485902786255
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 3,
+          "mode": 4,
+          "verts": 2160,
+          "bounds": [
+            [
+              -0.06789673864841461,
+              0.9311455488204956,
+              -0.0785028263926506
+            ],
+            [
+              0.06473030894994736,
+              1.064901351928711,
+              0.06650912016630173
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 4,
+          "mode": 4,
+          "verts": 7665,
+          "bounds": [
+            [
+              -0.06677965819835663,
+              0.9449599981307983,
+              -0.09267053753137589
+            ],
+            [
+              0.0656411275267601,
+              1.0974006652832031,
+              0.0725395604968071
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 5,
+          "mode": 4,
+          "verts": 8048,
+          "bounds": [
+            [
+              -0.06925920397043228,
+              0.9460200071334839,
+              -0.09571102261543274
+            ],
+            [
+              0.06574119627475739,
+              1.1006686687469482,
+              0.07593324780464172
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 6,
+          "mode": 4,
+          "verts": 1228,
+          "bounds": [
+            [
+              -0.06442712247371674,
+              0.9004068374633789,
+              -0.0614897720515728
+            ],
+            [
+              0.061775099486112595,
+              1.0819872617721558,
+              0.08502703905105591
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 4,
+      "name": "Mesh.007",
+      "morphNames": [],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 3078,
+          "bounds": [
+            [
+              -0.11452960968017578,
+              0.2483818680047989,
+              -0.08070503920316696
+            ],
+            [
+              0.11671322584152222,
+              0.6758228540420532,
+              0.06698121130466461
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 5,
+      "name": "Mesh.006",
+      "morphNames": [],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 7374,
+          "bounds": [
+            [
+              -0.08959454298019409,
+              1.602023473878944e-07,
+              -0.035095032304525375
+            ],
+            [
+              0.09082454442977905,
+              0.06734921038150787,
+              0.1164945736527443
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 1792,
+          "bounds": [
+            [
+              -0.07732083648443222,
+              0.04554471746087074,
+              -0.0058822790160775185
+            ],
+            [
+              0.07705099135637283,
+              0.057753439992666245,
+              0.005472652614116669
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 6,
+      "name": "Mesh.010",
+      "morphNames": [
+        "Scale",
+        "Scale Top",
+        "Scale Forehead",
+        "Side Up",
+        "Forehead Up",
+        "Forehead M",
+        "Forehead L",
+        "Forehead R",
+        "Forehead Peak",
+        "Back Length",
+        "Back Width",
+        "Back Scale",
+        "Above Ear",
+        "Side Scale"
+      ],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 624,
+          "bounds": [
+            [
+              -0.0596456341445446,
+              0.9390320777893066,
+              -0.07426411658525467
+            ],
+            [
+              0.05966319516301155,
+              1.087355613708496,
+              0.0786190927028656
+            ]
+          ],
+          "targets": 14,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 7,
+      "name": "Mesh.009",
+      "morphNames": [],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 3809,
+          "bounds": [
+            [
+              -0.04804304987192154,
+              0.9545953869819641,
+              -0.14288248121738434
+            ],
+            [
+              0.04082928225398064,
+              1.0377802848815918,
+              -0.055635303258895874
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 8,
+      "name": "Mesh.003",
+      "morphNames": [
+        "Brow_Raise_Inner_L",
+        "Brow_Raise_Inner_R",
+        "Brow_Raise_Outer_L",
+        "Brow_Raise_Outer_R",
+        "Brow_Drop_L",
+        "Brow_Compress_L",
+        "Brow_Compress_R",
+        "Eye_Blink_L",
+        "Eye_Blink_R",
+        "Eye_Squint_L",
+        "Eye_Squint_R",
+        "Eye_Wide_L",
+        "Eye_Wide_R",
+        "Eye_L_Look_L",
+        "Eye_R_Look_L",
+        "Eye_L_Look_R",
+        "Eye_R_Look_R",
+        "Eye_L_Look_Up",
+        "Eye_R_Look_Up",
+        "Eye_L_Look_Down",
+        "Eye_R_Look_Down",
+        "Eyelash_Upper_Down_L",
+        "Eyelash_Upper_Down_R",
+        "Nose_Sneer_L",
+        "Nose_Sneer_R",
+        "Nose_Crease_L",
+        "Nose_Crease_R",
+        "Nose_Nostril_Down_L",
+        "Nose_Nostril_Down_R",
+        "Nose_Nostril_In_L",
+        "Nose_Tip_L",
+        "Nose_Tip_R",
+        "Nose_Tip_Up",
+        "Cheek_Raise_L",
+        "Cheek_Raise_R",
+        "Cheek_Suck_L",
+        "Cheek_Suck_R",
+        "Cheek_Puff_R",
+        "Mouth_Smile_L",
+        "Mouth_Smile_R",
+        "Mouth_Smile_Sharp_L",
+        "Mouth_Smile_Sharp_R",
+        "Mouth_Stretch_L",
+        "Mouth_Dimple_L",
+        "Mouth_Tighten_L",
+        "Mouth_Blow_L",
+        "Mouth_Pucker_Up_L",
+        "Mouth_Pucker_Down_L",
+        "Mouth_Up",
+        "Mouth_Down",
+        "Mouth_L",
+        "Mouth_R",
+        "Mouth_Upper_L",
+        "Mouth_Lower_L",
+        "Mouth_Shrug_Lower",
+        "Mouth_Drop_Lower",
+        "Mouth_Up_Upper_L",
+        "Mouth_Down_Lower_L",
+        "Mouth_Close",
+        "Tongue_Out",
+        "Tongue_Bulge_L",
+        "Tongue_Bulge_R",
+        "Jaw_Open",
+        "Neck_Tighten_L",
+        "Head_Turn_Up",
+        "Head_Turn_Down",
+        "Head_Turn_L",
+        "Head_Tilt_L",
+        "Head_L",
+        "Head_Forward",
+        "Head_Backward",
+        "TL Inner Height L",
+        "TL Inner Height R",
+        "TL Inner Upper Height L",
+        "TL Inner Upper Height R",
+        "TL Inner Lower Height L",
+        "TL Inner Lower Height R",
+        "TL Center Upper Height L",
+        "TL Center Upper Height R",
+        "TL Center Lower Height L"
+      ],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 98,
+          "bounds": [
+            [
+              -0.0359952449798584,
+              0.9928269982337952,
+              0.06432796269655228
+            ],
+            [
+              -0.012343736365437508,
+              1.003036379814148,
+              0.07079429924488068
+            ]
+          ],
+          "targets": 115,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 98,
+          "bounds": [
+            [
+              0.01247786357998848,
+              0.9932476282119751,
+              0.06436397135257721
+            ],
+            [
+              0.036157429218292236,
+              1.003474235534668,
+              0.07078187167644501
+            ]
+          ],
+          "targets": 115,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 9,
+      "name": "Mesh.005",
+      "morphNames": [],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 1403,
+          "bounds": [
+            [
+              -0.019615229219198227,
+              0.953262448310852,
+              0.032532185316085815
+            ],
+            [
+              0.020060855895280838,
+              0.9708245992660522,
+              0.0750836506485939
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        },
+        {
+          "primitive": 1,
+          "mode": 4,
+          "verts": 1474,
+          "bounds": [
+            [
+              -0.018348557874560356,
+              0.9398531913757324,
+              0.03309634327888489
+            ],
+            [
+              0.0188222024589777,
+              0.9619474411010742,
+              0.07246040552854538
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 10,
+      "name": "Mesh",
+      "morphNames": [
+        "V_Tongue_up",
+        "V_Tongue_Raise",
+        "V_Tongue_Out",
+        "V_Tongue_Narrow",
+        "V_Tongue_Lower",
+        "V_Tongue_Curl_U",
+        "V_Tongue_Curl_D",
+        "Mouth_L",
+        "Mouth_Contract",
+        "Tongue_Out",
+        "Tongue_In",
+        "Tongue_Up",
+        "Tongue_Down",
+        "Tongue_Mid_Up",
+        "Tongue_Tip_Up",
+        "Tongue_Tip_Down",
+        "Tongue_Narrow",
+        "Tongue_Wide",
+        "Tongue_Roll",
+        "Tongue_L",
+        "Tongue_R",
+        "Tongue_Tip_L",
+        "Tongue_Tip_R",
+        "Tongue_Twist_L",
+        "Tongue_Twist_R",
+        "Tongue_Bulge_L",
+        "Tongue_Bulge_R",
+        "Tongue_Extend",
+        "Tongue_Enlarge",
+        "Jaw_Open",
+        "Jaw_Forward",
+        "Jaw_L",
+        "Jaw_R",
+        "Jaw_Up",
+        "Jaw_Down",
+        "Head_L",
+        "Head_Backward"
+      ],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 331,
+          "bounds": [
+            [
+              -0.011924158781766891,
+              0.9486071467399597,
+              0.02678942121565342
+            ],
+            [
+              0.012324570678174496,
+              0.9624927043914795,
+              0.06916540116071701
+            ]
+          ],
+          "targets": 37,
+          "attributes": [
+            "COLOR_0",
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    },
+    {
+      "mesh": 11,
+      "name": "Mesh.008",
+      "morphNames": [],
+      "parts": [
+        {
+          "primitive": 0,
+          "mode": 4,
+          "verts": 2477,
+          "bounds": [
+            [
+              -0.1326517015695572,
+              0.5522828698158264,
+              -0.10416397452354431
+            ],
+            [
+              0.1279042661190033,
+              0.9052752256393433,
+              0.08125482499599457
+            ]
+          ],
+          "targets": 0,
+          "attributes": [
+            "POSITION",
+            "NORMAL",
+            "TEXCOORD_0",
+            "JOINTS_0",
+            "WEIGHTS_0"
+          ]
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "index": 101,
+      "name": "Body",
+      "mesh": 0,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 102,
+      "name": "Eye",
+      "mesh": 1,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 103,
+      "name": "EyeOcclusion",
+      "mesh": 2,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 104,
+      "name": "Hair_Shape",
+      "mesh": 3,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 105,
+      "name": "pants",
+      "mesh": 4,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 106,
+      "name": "sandals",
+      "mesh": 5,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 107,
+      "name": "Scalp_Male",
+      "mesh": 6,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 108,
+      "name": "Space_bun_B",
+      "mesh": 7,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 109,
+      "name": "TearLine",
+      "mesh": 8,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 110,
+      "name": "Teeth",
+      "mesh": 9,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 111,
+      "name": "Tongue",
+      "mesh": 10,
+      "skin": 0,
+      "t": null,
+      "s": null
+    },
+    {
+      "index": 112,
+      "name": "topcloth",
+      "mesh": 11,
+      "skin": 0,
+      "t": null,
+      "s": null
+    }
+  ],
+  "pose_morph_not_yet_applied": true
+}
