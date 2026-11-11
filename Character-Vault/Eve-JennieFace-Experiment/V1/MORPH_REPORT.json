@@ -1,0 +1,110 @@
+{
+  "original_character": "Eve",
+  "original_sha256": "ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6",
+  "photo_reference": "Jennie owner-uploaded original",
+  "photo_sha256": "732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65",
+  "output_file": "Character-Vault/Eve-JennieFace-Experiment/V1/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb",
+  "output_sha256": "1918eb7dec90ad85535fd9cbd08b946616b67fdccaade84df664df7978855b5c",
+  "output_bytes": 60167324,
+  "geometry_kind": "actual skinned 3D head POSITION vertices, baked on Eve copy only",
+  "head_mesh": "Mesh.001",
+  "head_primitive": 0,
+  "head_vertex_count": 4354,
+  "vertex_count_modified": 3136,
+  "mean_delta_mm": 1.014,
+  "max_vertex_delta_mm": 2.316,
+  "morph_description": "photograph-guided cheek fullness, tapered jaw, rounded chin, petite nose, compact lips",
+  "face_3d_photo_fit_method": "manual anatomically localized 3D Gaussian sculpt; exact photogrammetry NOT claimed",
+  "original_model_untouched": true,
+  "all_body_other_than_head_untouched": true,
+  "original_101_bone_rig_preserved": true,
+  "original_148_expression_morph_targets_preserved": true,
+  "face_skin_uvs_preserved": true,
+  "owner_approved_visual": false,
+  "source_mesh_position_bounds": [
+    [
+      -0.06791270524263382,
+      0.8589525818824768,
+      -0.07339716702699661
+    ],
+    [
+      0.06788584589958191,
+      1.0864561796188354,
+      0.0882369867262605
+    ]
+  ],
+  "samples": [
+    [
+      41,
+      2e-06,
+      1.035482,
+      0.081443,
+      -7e-06,
+      1.03549,
+      0.081425
+    ],
+    [
+      44,
+      0.000141,
+      0.990589,
+      0.078351,
+      -0.000392,
+      0.991063,
+      0.077215
+    ],
+    [
+      45,
+      0.000465,
+      0.929427,
+      0.069261,
+      0.000935,
+      0.930899,
+      0.069751
+    ],
+    [
+      46,
+      0.000447,
+      0.92762,
+      0.06568,
+      0.000976,
+      0.92915,
+      0.066198
+    ],
+    [
+      47,
+      4.6e-05,
+      0.997816,
+      0.076891,
+      -0.00035,
+      0.998167,
+      0.076047
+    ],
+    [
+      48,
+      5.4e-05,
+      0.994964,
+      0.076632,
+      -0.000395,
+      0.995362,
+      0.075673
+    ],
+    [
+      49,
+      0.00044,
+      0.961285,
+      0.083425,
+      -0.000272,
+      0.961643,
+      0.082817
+    ],
+    [
+      50,
+      2e-06,
+      1.024195,
+      0.083056,
+      -3.8e-05,
+      1.02423,
+      0.08297
+    ]
+  ]
+}
