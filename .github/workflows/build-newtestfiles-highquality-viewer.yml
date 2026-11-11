@@ -6,6 +6,9 @@ on:
       - .github/workflows/build-newtestfiles-highquality-viewer.yml
       - Character-Vault/Newtestfiles-Viewers/**
   workflow_dispatch:
+concurrency:
+  group: newtestfiles-viewer-builds-serialized
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -85,7 +88,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v2-20261110'
           if gh release view "$tag" >/dev/null 2>&1;then echo 'Immutable owner release exists; not overwriting' >&2;exit 1;fi
           gh release create "$tag" \
             /tmp/newtestfiles/out/HighQuality_Female_NativeFBX.glb \
