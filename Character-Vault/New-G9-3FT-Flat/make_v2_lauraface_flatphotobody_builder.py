@@ -85,9 +85,9 @@ rep("'originalNeutralAndMasculineBodyTorso':True,",
     "'originalMasculineDAZSourceFlatRibcageTorso':True,")
 rep("'sourceGLBBinPreservedExceptNewVertexAndNormalAccessors':True,",
     "'sourceGLBBinPreservedExceptNewRealVertexNormalAndOriginalDAZMaleChestPhoto':True,")
-rep("html=re.sub(r'<title>.*?</title>','<title>NEW Genesis9 3ft Flat-Neutral Chest from Source</title>',html,count=1)",
+rep("html=re.sub(r'<title>.*?</title>','<title>NEW Genesis9 3ft Flat-Neutral Chest from Source</title>',html,count=1,flags=re.S)",
     "html=re.sub(r'<title>.*?</title>','<title>LAURA Genesis9 3ft NEW FLAT CHEST V2</title>',html,count=1)")
-rep("html=re.sub(r'<h1>.*?</h1>','<h1>NEW G9 3FT - ORIGINAL FLAT BASE - HIPS / BREATHING</h1>',html,count=1)",
+rep("html=re.sub(r'<h1>.*?</h1>','<h1>NEW G9 3FT - ORIGINAL FLAT BASE - HIPS / BREATHING</h1>',html,count=1,flags=re.S)",
     "html=re.sub(r'<h1>.*?</h1>','<h1>LAURA G9 3FT V2 - TRUE FLAT RIBCAGE - HIPS - BREATHING</h1>',html,count=1)")
 rep("html=html.replace('Yan V8: Original DAZ Genesis 9','NEW original flat-base Genesis9 DAZ')",
 """html=html.replace('Yan V8: Original DAZ Genesis 9','NEW DAZ Laura face with original source flat ribcage')
