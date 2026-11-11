@@ -24,7 +24,7 @@ jobs:
       - name: Inspect DAZ-provided male vs female native body shape
         run: |
           python3 - <<'PY'
-          import zipfile,json,gzip,numpy as np
+          import zipfile,json,gzip
           p='/tmp/daz/IM00086958-01_Genesis9StarterEssentials1Of3.zip'
           with zipfile.ZipFile(p) as z:
             xs=[x for x in z.namelist() if 'body_bs_Body.dsf' in x or 'BaseFeminine_body' in x or 'BaseMasculine_body' in x]
