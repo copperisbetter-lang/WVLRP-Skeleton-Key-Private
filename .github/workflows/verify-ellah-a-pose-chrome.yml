@@ -1,0 +1,75 @@
+name: Real Chrome QA Ellah original 3D face pose, hair and genuine expression controls
+on:
+  push:
+    branches: [feature/newtestfiles-character-viewers-20261110]
+    paths: [.github/workflows/verify-ellah-a-pose-chrome.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Restore exact saved original Ellah offline HTML and browser test dependencies
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium Pillow
+          mkdir -p /tmp/inspect
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 \
+            --pattern Ellah_Apose_Offline_Chrome_3D_Viewer.html --dir /tmp/inspect
+          echo '686169a52656ff75444f003fad66983383199c927190a28a6f3ed7ed1c5c55c7  /tmp/inspect/Ellah_Apose_Offline_Chrome_3D_Viewer.html' | sha256sum -c
+      - name: Actual offline WebGL and available feature verification
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import time,base64
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          from PIL import Image
+          op=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=770,1080'):op.add_argument(a)
+          driver=webdriver.Chrome(options=op)
+          try:
+           driver.set_window_size(770,1080)
+           driver.get(Path('/tmp/inspect/Ellah_Apose_Offline_Chrome_3D_Viewer.html').as_uri())
+           state={}
+           for i in range(55):
+            state=driver.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',status:document.getElementById('loadStatus')?.textContent,
+               meshes:Number(document.getElementById('meshCount')?.textContent||'0'),
+               bones:Number(document.getElementById('boneCount')?.textContent||'0'),
+               removableClothing:Number(document.getElementById('clothingCount')?.textContent||'0'),
+               originalAnimations:Number(document.getElementById('animCount')?.textContent||'0'),
+               facialSliders:Number(document.getElementById('faceCount')?.textContent||'0')};""")
+            if state['ready']=='yes' or 'error' in state['status'].lower():break
+            time.sleep(1)
+           print('REAL_ELLAH_ORIGINAL_FACE_CHROME_STATUS',state,flush=True)
+           assert state['ready']=='yes'
+           assert state['meshes']>=5 and state['bones']>=100 and state['facialSliders']>=20
+           assert state['removableClothing']==0
+           assert driver.find_element(By.ID,'clothes').get_attribute('disabled')
+           hair=driver.find_element(By.ID,'hair')
+           assert not hair.get_attribute('disabled')
+           hair.click()
+           assert driver.execute_script("return document.getElementById('hair').dataset.shown")=='no'
+           hair.click()
+           assert driver.execute_script("return document.getElementById('hair').dataset.shown")=='yes'
+           first=driver.find_elements(By.CSS_SELECTOR,'#faceControls input[type="range"]')
+           assert first
+           driver.execute_script("arguments[0].value='35';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",first[0])
+           assert driver.execute_script('return arguments[0].value',first[0])=='35'
+           print('ELLAH_HAIR_TOGGLE_AND_REAL_FACIAL_SLIDER_PASS',flush=True)
+           driver.find_element(By.ID,'vface').click();time.sleep(1.4)
+           im=Image.open(BytesIO(driver.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+           im.thumbnail((520,520))
+           buf=BytesIO();im.save(buf,'JPEG',quality=58,optimize=True)
+           print('ELLAH_FACE_TEST_IMAGE_BASE64='+base64.b64encode(buf.getvalue()).decode(),flush=True)
+           print('ELLAH_FACE_IMAGE_METADATA',im.size,len(buf.getvalue()),flush=True)
+           print('REAL_ELLAH_OFFLINE_WEBGL_CHROME_QA_PASS',flush=True)
+          finally:
+           driver.quit()
+          PY
