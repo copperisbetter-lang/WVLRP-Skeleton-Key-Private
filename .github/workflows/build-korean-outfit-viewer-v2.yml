@@ -71,6 +71,9 @@ jobs:
             if 'error' in state['message'].lower():break
             time.sleep(1)
            print('KOREAN_REAL_3D_VIEWER_CHROME_STATE',state,flush=True)
+           names=d.execute_script("let out=[];window.__koreanOriginal3DModel?.traverse(o=>{if(o.isMesh)out.push({name:o.name,parent:o.parent?.name,visible:o.visible})});return out")
+           print('KOREAN_ACTUAL_WEBGL_MESH_NAMES',names,flush=True)
+           print('KOREAN_INDIVIDUAL_GARMENT_BUTTON_STATES',d.execute_script("return [...document.querySelectorAll('#koreanGarments button')].map(b=>({id:b.dataset.garment,disabled:b.disabled,text:b.textContent}))"),flush=True)
            assert state['ready']=='yes' and state['controls']=='ready',state
            assert state['bones']==101 and state['garmentButtons']==3 and state['clothing']==3,state
            assert state['facials']>=30 and state['clips']==4,state
