@@ -1,0 +1,47 @@
+name: Audit actual Laura G9 breast geometry before V3 sculpt
+on:
+  push:
+    branches:
+      - feature/g9-blonde-3ft-20261110
+    paths:
+      - .github/workflows/laura-v3-breast-surface-audit.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/laura-v3-breast-surface-audit.yml
+      - run: python3 -m pip install -q numpy
+      - name: Restore saved 3-foot Laura GLB V2 and inspect breast surface position
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download g9-laura-3ft-breast-hip-controls-v2-20261110 --pattern Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2.glb --dir /tmp
+          python3 - <<'PY'
+          import numpy as np,json,struct
+          p='/tmp/Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2.glb'
+          f=open(p,'rb').read();jlen=struct.unpack_from('<I',f,12)[0];J=json.loads(f[20:20+jlen]);DB=f[28+jlen:]
+          prim=J['meshes'][0]['primitives'][0]
+          def a(i):
+            v=J['accessors'][i];bv=J['bufferViews'][v['bufferView']]
+            off=bv.get('byteOffset',0)+v.get('byteOffset',0)
+            return np.frombuffer(DB,np.float32,count=v['count']*3,offset=off).reshape(-1,3)
+          pos=a(prim['attributes']['POSITION']);p2=pos+a(prim['targets'][0]['POSITION'])
+          y0,y1=p2[:,1].min(),p2[:,1].max();height=y1-y0
+          print('REAL_MESH',len(p2),'X',p2[:,0].min(),p2[:,0].max(),'Y',y0,y1,'Z',p2[:,2].min(),p2[:,2].max(),flush=True)
+          for frac in [.66,.68,.70,.72,.73,.74,.75,.76,.78,.80,.82]:
+            yy=y0+frac*height
+            print('Y_LEVEL',frac,'meters',round(float(yy),4),flush=True)
+            for xx in [.00,.04,.06,.08,.10,.12,.14,.16,.18,.20,.24]:
+              m=(p2[:,1]>yy-.012)&(p2[:,1]<yy+.012)&(p2[:,0]>xx-.018)&(p2[:,0]<xx+.018)
+              if m.sum()>=5:
+                q=p2[m,2]
+                print(' X',xx,'count',m.sum(),'zPercentiles',np.round(np.percentile(q,[10,50,75,90,98]),4).tolist(),flush=True)
+          PY
