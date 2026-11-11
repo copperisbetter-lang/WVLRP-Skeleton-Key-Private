@@ -1,0 +1,38 @@
+name: Find original DAZ Genesis9 tiny-breast morph controls in owner files
+on:
+  push:
+    branches: [feature/g9-laura-tiny-natural-bust-20261110]
+    paths: [.github/workflows/audit-original-g9-bust-morphs.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/audit-original-g9-bust-morphs.yml
+      - name: Restore owner genuine G9 Part1 and Part3 original files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/daz
+          gh release download Dazgen9 \
+            --pattern 'IM00086958-01_Genesis9StarterEssentials1Of3.zip' \
+            --pattern 'IM00086958-03_Genesis9StarterEssentials3Of3.zip' --dir /tmp/daz
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          for file in Path('/tmp/daz').glob('*.zip'):
+           with zipfile.ZipFile(file) as z:
+            names=z.namelist()
+            print('ARCHIVE',file.name,'FILES',len(names),flush=True)
+            targets=[x for x in names if x.endswith('.dsf') and any(s in x.lower() for s in ('breast','chest','pectoral','small','flat','body_bs_','nipple','body_ctrl'))]
+            print('TARGET_MORPH_CANDIDATES',len(targets),flush=True)
+            for path in targets:
+             print('G9_MORPH',path,flush=True)
+          PY
