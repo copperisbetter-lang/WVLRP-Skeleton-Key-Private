@@ -53,14 +53,32 @@ jobs:
             with z.open(name) as inp,dst.open('wb') as out:copyfileobj(inp,out)
             print('ORIGINAL_KOREAN_RAR_COPIED',dst.name,dst.stat().st_size,flush=True)
           PY
+          # Several nonessential images in original user's RAR5 archive may be
+          # truncated; do not reject a good source FBX because a mask failed.
+          # Use both independent RAR extractors and verify actual FBX remains
+          # a nonzero readable source file before publishing any model.
+          set +e
           unar -q -f -o /tmp/korean/source /tmp/korean/rar/Fbx.rar
+          result_fbx=$?
           unar -q -f -o /tmp/korean/source /tmp/korean/rar/texture.rar
+          result_tex=$?
+          set -e
+          if [ "$result_fbx" -ne 0 ] || [ "$result_tex" -ne 0 ];then
+            echo "Original Korean RAR5 contains unreadable entries: FBX archive status $result_fbx, texture status $result_tex"
+            echo 'Attempting 7z recovery of unaffected original entries'
+            7z x -y -o/tmp/korean/source /tmp/korean/rar/Fbx.rar >/tmp/korean/7z-fbx.log 2>&1 || true
+            7z x -y -o/tmp/korean/source /tmp/korean/rar/texture.rar >/tmp/korean/7z-textures.log 2>&1 || true
+            tail -30 /tmp/korean/7z-fbx.log || true
+            tail -30 /tmp/korean/7z-textures.log || true
+          fi
+          echo "Original file recovery report: FBX_RAR=$result_fbx TEXTURE_RAR=$result_tex"
           python3 - <<'PY'
           from pathlib import Path
           root=Path('/tmp/korean/source')
           fbxs=sorted([*root.rglob('*.fbx'),*root.rglob('*.FBX'),*root.rglob('*.Fbx')],key=lambda f:f.stat().st_size,reverse=True)
           print('KOREAN_REAL_FBXES',[(p.name,p.stat().st_size) for p in fbxs],flush=True)
           assert fbxs,('RAR5 package had no usable .fbx source')
+          assert fbxs[0].stat().st_size>3000000,('Main original Korean FBX is truncated',fbxs[0].stat().st_size)
           tex=[p for p in root.rglob('*') if p.suffix.lower() in ('.jpg','.jpeg','.png','.tga')]
           print('KOREAN_REAL_TEXTURE_COUNT',len(tex),'TOTAL_MB',round(sum(p.stat().st_size for p in tex)/1e6,1),flush=True)
           Path('/tmp/korean/modelpath.txt').write_text(str(fbxs[0]))
