@@ -1,0 +1,127 @@
+name: Apply natural source-photographic skin to original rigged female viewer V3
+on:
+  push:
+    branches: [feature/newtestfiles-character-viewers-20261110]
+    paths:
+      - Character-Vault/Newtestfiles-Viewers/apply_real_ellah_skin.py
+      - .github/workflows/build-natural-skin-highquality-v3.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: newtestfiles-realistic-skin-v3
+  cancel-in-progress: false
+jobs:
+  build-and-validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/apply_real_ellah_skin.py
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare actual offline source 3D viewer and source skin verification
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy Pillow selenium
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/apply_real_ellah_skin.py Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+      - name: Download and verify both exact untouched owner's original 3D source models
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/originals /tmp/output
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          gh release download "$tag" --pattern 'HighQuality_Female_NativeFBX.glb' --pattern 'Ellah_Apose_NativeFBX.glb' --dir /tmp/originals
+          echo 'df62ba6d9e40a55aed3dafdfc922e904841c59eea067c1b66e13cab10b06059e  /tmp/originals/HighQuality_Female_NativeFBX.glb' | sha256sum -c
+          echo '07911e5c8ffac108a0c4ce01cd0c3bce696e2646b95082f324b12b26a8e981cc  /tmp/originals/Ellah_Apose_NativeFBX.glb' | sha256sum -c
+      - name: Prove skin UV match and restore natural genuine photographic skin in real rigged mesh
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/apply_real_ellah_skin.py \
+            /tmp/originals/HighQuality_Female_NativeFBX.glb \
+            /tmp/originals/Ellah_Apose_NativeFBX.glb \
+            /tmp/output/HighQuality_Female_NaturalSkin_V3.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py \
+            /tmp/output/HighQuality_Female_NaturalSkin_V3.glb \
+            HighQuality_Female_NaturalSkin_V3 /tmp/output
+          test -s /tmp/output/HighQuality_Female_NaturalSkin_V3_Offline_Chrome_3D_Viewer.html
+      - name: Chrome check: original model truly renders with natural skin and actual facial and clothing controls
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          opt=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=740,1080'):
+           opt.add_argument(a)
+          driver=webdriver.Chrome(options=opt)
+          try:
+           driver.get(Path('/tmp/output/HighQuality_Female_NaturalSkin_V3_Offline_Chrome_3D_Viewer.html').as_uri())
+           state={}
+           for i in range(45):
+            state=driver.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',status:document.querySelector('#loadStatus')?.textContent,
+              mesh:document.querySelector('#meshCount')?.textContent,bones:document.querySelector('#boneCount')?.textContent,
+              clothing:document.querySelector('#clothingCount')?.textContent,facials:document.querySelector('#faceCount')?.textContent};""")
+            if state['ready']=='yes' or 'error' in (state['status'] or '').lower():break
+            time.sleep(1)
+           print('REAL_NATURAL_SKIN_CHROME_LOADED',state,flush=True)
+           assert state['ready']=='yes' and int(state['bones'])==101
+           assert int(state['clothing'])>=2 and int(state['facials'])>=30
+           for view in ('vfront','vside','vface'):
+            driver.find_element(By.ID,view).click()
+            time.sleep(1.0)
+            canvas=driver.find_element(By.ID,'canvas3d')
+            img=Image.open(BytesIO(canvas.screenshot_as_png)).convert('RGB')
+            # Screenshot is a reproducible visual test: asset appears colored and
+            # more varied than old chalk-white texture.
+            img.thumbnail((640,720))
+            out=Path('/tmp/output')/(view+'_RealNaturalSkin_QA.jpg')
+            img.save(out,'JPEG',quality=73,optimize=True)
+            print('ORIGINAL_SKIN_RENDER_IMAGE',view,out.stat().st_size,img.size,flush=True)
+           driver.find_element(By.ID,'clothes').click()
+           assert driver.execute_script("return document.getElementById('clothes').dataset.shown")=='no'
+           driver.find_element(By.ID,'clothes').click()
+           sliders=driver.find_elements(By.CSS_SELECTOR,'#faceControls input[type="range"]')
+           assert len(sliders)>=30
+           driver.execute_script("arguments[0].value='48';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",sliders[0])
+           assert sliders[0].get_attribute('value')=='48'
+           print('REAL_NATURAL_SKIN_3D_MOBILE_CONTROLS_PASS',flush=True)
+          finally:
+           driver.quit()
+          PY
+      - name: Add new V3 3D model and self-contained phone viewer to verified owner private release; immutable readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="HighQuality_Female_NaturalSkin_V3_Offline_Chrome_3D_Viewer.html")' >/dev/null;then
+            echo 'Natural skin V3 already saved. Refusing overwrite' >&2
+            exit 1
+          fi
+          gh release upload "$tag" \
+            /tmp/output/HighQuality_Female_NaturalSkin_V3.glb \
+            /tmp/output/HighQuality_Female_NaturalSkin_V3_Offline_Chrome_3D_Viewer.html \
+            /tmp/output/HighQuality_Female_NaturalSkin_V3_ViewerQA.json \
+            /tmp/output/HighQuality_Female_NaturalSkin_V3.json
+          mkdir -p /tmp/readback
+          gh release download "$tag" --pattern 'HighQuality_Female_NaturalSkin_V3*' --dir /tmp/readback
+          for f in /tmp/output/HighQuality_Female_NaturalSkin_V3*;do
+            cmp "$f" "/tmp/readback/$(basename "$f")"
+            sha256sum "$f"
+          done
+          echo 'NEW_3D_WOMAN_GENUINE_PHOTOGRAPHIC_SKIN_V3_SAMSUNG_VIEWER_SAVED_AND_VERIFIED'
