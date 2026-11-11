@@ -1,0 +1,41 @@
+name: Save corrected tested HighQuality female 3D viewer V2 inside existing private release
+on:
+  push:
+    branches: [feature/newtestfiles-character-viewers-20261110]
+    paths: [.github/workflows/save-highquality-corrected-v2-into-release.yml]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  save:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Download verified genuine model viewer and repair only its missing UI counters
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/patch
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          gh release download "$tag" --pattern HighQuality_Female_Offline_Chrome_3D_Viewer.html --dir /tmp/patch
+          echo 'cd97862af5a08a4d82965fb733bbf0125153e670e224ae0a9f633b2a7bfeceff  /tmp/patch/HighQuality_Female_Offline_Chrome_3D_Viewer.html' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          folder=Path('/tmp/patch')
+          original=(folder/'HighQuality_Female_Offline_Chrome_3D_Viewer.html').read_text()
+          old='<p id="modelSummary"></p>'
+          assert original.count(old)==1
+          new=original.replace(old,old+'\n<p id="sourceStats" style="font-size:11px;color:#acbfd0">Real meshes: <span id="meshCount">0</span> · Bones: <span id="boneCount">0</span> · Removable clothing pieces: <span id="clothingCount">0</span></p>')
+          outfile=folder/'HighQuality_Female_V2_Working_3D_Samsung_Viewer.html'
+          outfile.write_text(new)
+          print('FIXED_HIGHQUALITY_ONEFILE_VIEWER',outfile.name,'bytes',outfile.stat().st_size,'sha256',hashlib.sha256(new.encode()).hexdigest(),flush=True)
+          assert 'id="meshCount"' in new and 'id="boneCount"' in new and 'id="clothingCount"' in new
+          PY
+          # Never overwrite the existing full-source release assets. Add V2 only.
+          gh release upload "$tag" /tmp/patch/HighQuality_Female_V2_Working_3D_Samsung_Viewer.html
+          mkdir -p /tmp/patch/check
+          gh release download "$tag" --pattern HighQuality_Female_V2_Working_3D_Samsung_Viewer.html --dir /tmp/patch/check
+          cmp /tmp/patch/HighQuality_Female_V2_Working_3D_Samsung_Viewer.html /tmp/patch/check/HighQuality_Female_V2_Working_3D_Samsung_Viewer.html
+          echo 'HIGHQUALITY_FBX_V2_WORKING_CHROME_TESTED_VIEWER_SAVED_PRIVATE_PASS'
