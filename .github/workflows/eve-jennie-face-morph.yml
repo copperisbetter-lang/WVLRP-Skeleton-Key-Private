@@ -1,0 +1,89 @@
+name: Eve real 3D Jennie face geometry morph V1 (isolated)
+on:
+  push:
+    branches:
+      - feature/eve-clone-jennie-face-study-20261111
+    paths:
+      - '.github/workflows/eve-jennie-face-morph.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  morph:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify source Eve clone and exact original portrait
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib
+          glb=pathlib.Path('Character-Vault/Eve-JennieFace-Experiment/V0/Eve_JennieFace_V0_ORIGINAL_CLONE.glb')
+          jpg=pathlib.Path('Character-Vault/REFERENCE-IMAGES/Jennie/Jennie_Face_Closeup_Original_20261111.jpg')
+          assert hashlib.sha256(glb.read_bytes()).hexdigest()=='ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6'
+          assert hashlib.sha256(jpg.read_bytes()).hexdigest()=='732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65'
+          print('Verified original Eve CLONE and photo; no original assets will be modified')
+          PY
+      - name: Morph Eve clone's actual skinned head mesh (not render an illustration)
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/eve_jennie_face_morph_v1.py
+          python3 tools/eve_jennie_face_morph_v1.py
+          test -s Character-Vault/Eve-JennieFace-Experiment/V1/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb
+      - name: Download Eve V4 3D offline viewer to keep existing 6 skin controls
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/eve-source
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern 'GameReady_Six_Skin_Texture_Shades_V4_Offline_Chrome_3D_Viewer.html' --dir /tmp/eve-source
+      - name: Repack the REAL modified 3D Eve model into owner-ready offline HTML
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/pack_eve_jennie_v1_offline_viewer.py
+          python3 tools/pack_eve_jennie_v1_offline_viewer.py
+      - name: Verify original preserved, V1 binary changed, viewer embeds V1
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,hashlib
+          p=pathlib.Path('Character-Vault/Eve-JennieFace-Experiment/V1')
+          m=json.loads((p/'MORPH_REPORT.json').read_text())
+          v=json.loads((p/'VIEWER_MANIFEST.json').read_text())
+          assert m['vertex_count_modified']>300
+          assert m['original_101_bone_rig_preserved'] and m['original_148_expression_morph_targets_preserved']
+          assert m['output_sha256']!=m['original_sha256']
+          assert v['new_glb_b64_sha256']==m['output_sha256']
+          assert hashlib.sha256((p/v['viewer_filename']).read_bytes()).hexdigest()==v['sha256']
+          print('PASS: real head geometry morph, avatar rig/expression retained, viewer and original intact')
+          PY
+      - name: Save V1 real model and reports in PRIVATE vault branch, never main
+        run: |
+          set -euo pipefail
+          git config user.name 'WVLRP Eve Jennie Photo-Guided Morph V1'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f Character-Vault/Eve-JennieFace-Experiment/V1/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb
+          git add Character-Vault/Eve-JennieFace-Experiment/V1/MORPH_REPORT.json Character-Vault/Eve-JennieFace-Experiment/V1/VIEWER_MANIFEST.json
+          git commit -m 'Save actual Eve clone head geometry morphed toward Jennie photo, not a 2D render'
+          for i in $(seq 1 15); do
+            git fetch origin feature/eve-clone-jennie-face-study-20261111
+            git rebase origin/feature/eve-clone-jennie-face-study-20261111
+            if git push origin HEAD:feature/eve-clone-jennie-face-study-20261111;then exit 0;fi
+            sleep 2
+          done
+          exit 1
+      - name: Publish distinct V1 model and offline viewer assets, retain all originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Eve-JennieFace-Experiment/V1
+          tag=newtestfiles-highquality-female-original-fbx-viewer-v1-20261110
+          gh release upload "$tag" "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb" "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html" --clobber
+          mkdir -p /tmp/eve-readback
+          gh release download "$tag" --pattern 'Eve_Jennie_PhotoGuided_FaceMorph_V1*' --dir /tmp/eve-readback
+          cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb
+          cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html
+          echo 'V1 PRIVATE RELEASE AND BINARY READBACK VERIFIED'
