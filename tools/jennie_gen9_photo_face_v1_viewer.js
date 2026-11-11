@@ -33,6 +33,7 @@ orbit.maxDistance=4;
 let headCenter=new T.Vector3(0,1.67,.04);
 let headRadius=.18;
 let morphMeshes=[];
+let bodyVariantMeshes=[];
 let hairMeshes=[];
 let loaded=false;
 function setCamera(which='front'){
@@ -89,9 +90,14 @@ function load(){
       obj.material=Array.isArray(obj.material)?clipped:clipped[0];
       if(/hair/i.test(obj.name))hairMeshes.push(obj);
       const idx=obj.morphTargetDictionary?.JENNIE_PHOTO_FACE_V1;
-      if(Number.isInteger(idx)&&obj.morphTargetInfluences?.length>idx)
+      if(Number.isInteger(idx)&&obj.morphTargetInfluences?.length>idx){
         morphMeshes.push({object:obj,index:idx});
+        bodyVariantMeshes.push(obj);
+      }
     });
+    // The original G9 source ships as 7 overlapping photo-skin material
+    // variants; never draw all 7 on top of each other (z-fighting).
+    bodyVariantMeshes.forEach((m,i)=>{m.visible=(i===0);});
     if(!morphMeshes.length){
       status.textContent='Loaded G9 source, but Jennie morph target missing';
       window.__JennieG9QA={loaded:false,error:'missing morph target',meshCount};
