@@ -1,0 +1,36 @@
+name: Audit DAZ Genesis9 original male torso diffuse choices Part2/3
+on:
+  push:
+    branches: [feature/g9-flat-from-base-20261110]
+    paths: [.github/workflows/audit-g9-male-body-source-2of3.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/audit-g9-male-body-source-2of3.yml
+      - name: Extract owner DAZ Part2+Part3 texture inventory
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/g9
+          gh release download Dazgen9 --pattern 'IM00086958-02_Genesis9StarterEssentials2Of3.zip' --pattern 'IM00086958-03_Genesis9StarterEssentials3Of3.zip' --dir /tmp/g9
+          python3 - <<'PY'
+          import zipfile
+          from pathlib import Path
+          for p in Path('/tmp/g9').glob('*.zip'):
+           with zipfile.ZipFile(p) as z:
+            valid=[(q,z.getinfo(q).file_size) for q in z.namelist() if q.lower().endswith(('.jpg','.jpeg','.png','.tif')) and
+              ('masculine' in q.lower() or 'feminine' in q.lower() or 'body_d_1002' in q.lower() or 'torso_d' in q.lower())]
+            print('ARCHIVE',p.name,'TOTAL',len(z.namelist()),'MATCHES',len(valid),flush=True)
+            for name,size in valid:
+             if ('/textures/' in name.lower() or '/runtime/' in name.lower() or 'body_d_1002' in name.lower()):
+              print('TEXTURE_CANDIDATE',size,name,flush=True)
+          PY
