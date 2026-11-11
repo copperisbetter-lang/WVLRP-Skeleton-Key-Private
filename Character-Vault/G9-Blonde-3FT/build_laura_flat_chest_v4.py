@@ -49,13 +49,13 @@ def smooth(a,b,v):
 # Measure the existing sternum and outer-rib front surfaces at short vertical
 # intervals. This estimates what the chest contour would be without the two
 # projecting breast volumes. Avoid z-negative back vertices.
-yl=np.arange(.645,.826,.008)
+yl=np.arange(.70,.806,.008)
 centre=[];sideR=[];sideL=[]
 for f in yl:
  sel=(abs(fy-f)<.016)&(z>.005)
  core=z[sel&(np.abs(x)<.024)]
- right=z[sel&(x>.142)&(x<.176)]
- left=z[sel&(x<-.142)&(x>-.176)]
+ right=z[sel&(x>.120)&(x<.175)]
+ left=z[sel&(x<-.120)&(x>-.175)]
  assert len(core)>4 and len(right)>4 and len(left)>4,(f,len(core),len(right),len(left))
  centre.append(float(np.percentile(core,90)))
  sideR.append(float(np.percentile(right,90)))
