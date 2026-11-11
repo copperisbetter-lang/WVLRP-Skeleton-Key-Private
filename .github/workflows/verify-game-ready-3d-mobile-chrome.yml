@@ -1,0 +1,77 @@
+name: Chrome QA actual game-ready original 3D viewer, clothing and facial morphs
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths: [.github/workflows/verify-game-ready-3d-mobile-chrome.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Download exact saved standalone owner 3D viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium Pillow
+          mkdir -p /tmp/check
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 \
+            --pattern GameReady_Original_Offline_Chrome_3D_Viewer.html --dir /tmp/check
+          echo '5507af8a9fd5645f378924599b83851778209642b4655e18af142b9af390eecf  /tmp/check/GameReady_Original_Offline_Chrome_3D_Viewer.html' | sha256sum -c
+      - name: Real phone-layout Chrome WebGL, mesh controls, and face test
+        run: |
+          python3 - <<'PY'
+          import time,base64
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          opt=Options()
+          for flag in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1100']:
+           opt.add_argument(flag)
+          driver=webdriver.Chrome(options=opt)
+          try:
+           driver.get(Path('/tmp/check/GameReady_Original_Offline_Chrome_3D_Viewer.html').as_uri())
+           state={}
+           for i in range(45):
+            state=driver.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',message:document.getElementById('loadStatus')?.textContent,
+             meshes:document.getElementById('meshCount')?.textContent,
+             bones:document.getElementById('boneCount')?.textContent,
+             removable:document.getElementById('clothingCount')?.textContent,
+             faces:document.getElementById('faceCount')?.textContent,
+             animations:document.getElementById('animCount')?.textContent};""")
+            if state['ready']=='yes' or 'error' in (state['message'] or '').lower():break
+            time.sleep(1)
+           print('GAME_READY_REAL_CHROME_STATE',state,flush=True)
+           assert state['ready']=='yes',state
+           assert int(state['bones'])==101
+           assert int(state['removable'])>=2
+           assert int(state['faces'])>=30
+           toggle=driver.find_element(By.ID,'clothes')
+           assert not toggle.get_attribute('disabled')
+           toggle.click()
+           assert driver.execute_script("return document.getElementById('clothes').dataset.shown")=='no'
+           toggle.click()
+           assert driver.execute_script("return document.getElementById('clothes').dataset.shown")=='yes'
+           sliders=driver.find_elements(By.CSS_SELECTOR,'#faceControls input[type="range"]')
+           assert sliders
+           driver.execute_script("arguments[0].value='41';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",sliders[0])
+           assert driver.execute_script("return arguments[0].value",sliders[0])=='41'
+           print('GAME_READY_CLOTHING_AND_FACE_CONTROLS_VERIFIED',flush=True)
+           for id in ('vfront','vside','vface'):
+            driver.find_element(By.ID,id).click()
+            time.sleep(1)
+            pic=Image.open(BytesIO(driver.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+            pic.thumbnail((500,540))
+            stream=BytesIO();pic.save(stream,'JPEG',quality=57,optimize=True)
+            print('GAME_READY_ACTUAL_'+id+'_BASE64='+base64.b64encode(stream.getvalue()).decode(),flush=True)
+            print('GAME_READY_ACTUAL_'+id+'_IMAGE_SIZE',pic.size,len(stream.getvalue()),flush=True)
+           print('GAME_READY_SAMSUNG_CHROME_3D_QA_PASS',flush=True)
+          finally:
+           driver.quit()
+          PY
