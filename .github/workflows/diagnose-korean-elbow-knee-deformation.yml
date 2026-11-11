@@ -1,0 +1,69 @@
+name: Diagnose Korean genuine FBX elbow knee rig catastrophic stretching
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - .github/workflows/diagnose-korean-elbow-knee-deformation.yml
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/viewer_korean_joint_diagnostics.js
+            Character-Vault/Newtestfiles-Viewers/make_korean_six_skin_joints_viewer_v3.py
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare original 3D rig diagnostic
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium Pillow
+          npm install --silent --no-audit --no-fund three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_korean_joint_diagnostics.js --bundle --platform=browser --format=iife --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/kdiag/out
+      - name: Recover original rigged Korean source V3 GLB untouched
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern KoreanFemale_Six_Skin_Joint_Test_V3.glb --dir /tmp/kdiag
+          echo '048ab020f776f9379d33e7b7e335d454d8cc6efc0b2d016e9e2c2f54f094f78a  /tmp/kdiag/KoreanFemale_Six_Skin_Joint_Test_V3.glb' | sha256sum -c
+          python3 Character-Vault/Newtestfiles-Viewers/make_korean_six_skin_joints_viewer_v3.py /tmp/kdiag/KoreanFemale_Six_Skin_Joint_Test_V3.glb /tmp/kdiag/out
+      - name: Measure original neutral and elbow knee rotations with real WebGL bones
+        run: |
+          python3 - <<'PY'
+          import json,time,base64
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          o=Options()
+          for flag in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1080']:
+           o.add_argument(flag)
+          d=webdriver.Chrome(options=o)
+          try:
+           d.get(Path('/tmp/kdiag/out/KoreanFemale_Six_Skin_Joint_Test_V3_Offline_Chrome_3D_Viewer.html').as_uri())
+           for i in range(55):
+            ok=d.execute_script("return document.body.dataset.koreanJointControls==='ready'&&document.body.dataset.realModelLoaded==='yes'")
+            if ok:break
+            time.sleep(1)
+           assert ok
+           for elbow,knee in [(0,0),(10,0),(30,0),(80,0),(0,15),(0,45),(0,80),(80,75),(0,0)]:
+            output=d.execute_script("window.__koreanPoseQA.pose(arguments[0],arguments[1]);return window.__koreanRigDiag()",elbow,knee)
+            print('ACTUAL_RIG_POSE_DIAG',elbow,knee,json.dumps(output,separators=(',',':')),flush=True)
+            d.find_element('id','vfull').click()
+            time.sleep(.4)
+            im=Image.open(BytesIO(d.find_element('id','canvas3d').screenshot_as_png)).convert('RGB')
+            im.thumbnail((400,480))
+            b=BytesIO();im.save(b,format='JPEG',quality=60,optimize=True)
+            print('DIAG_IMAGE',elbow,knee,base64.b64encode(b.getvalue()).decode(),flush=True)
+           print('KOREAN_RIG_POSE_DIAGNOSTICS_CAPTURED_WITH_TRUE_NATIVE_GLTF',flush=True)
+          finally:d.quit()
+          PY
