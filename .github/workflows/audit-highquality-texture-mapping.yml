@@ -1,0 +1,41 @@
+name: Diagnose FBX original skin texture slots and missing photographs for high-quality woman
+on:
+  push:
+    branches: [feature/newtestfiles-character-viewers-20261110]
+    paths: [.github/workflows/audit-highquality-texture-mapping.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Fetch owner FBX textures and existing real glTF, compare skin albedo slots
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/audit
+          gh release download Newtestfiles --pattern free.high-quality.3d.female.model.fully.rigged.zip --dir /tmp/audit
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern HighQuality_Female_NativeFBX.glb --dir /tmp/audit
+          python3 - <<'PY'
+          import zipfile,io,json,struct
+          from pathlib import Path
+          z=Path('/tmp/audit/free.high-quality.3d.female.model.fully.rigged.zip')
+          with zipfile.ZipFile(z) as outer:
+           with zipfile.ZipFile(io.BytesIO(outer.read('textures.zip'))) as tex:
+            names=tex.namelist()
+            print('SOURCE_TEXTURE_ENTRIES',len(names),flush=True)
+            for x in names[:150]:print('TEXFILE',x,flush=True)
+          data=Path('/tmp/audit/HighQuality_Female_NativeFBX.glb').read_bytes()
+          n=struct.unpack_from('<I',data,12)[0]
+          J=json.loads(data[20:20+n])
+          print('GLB_IMAGE_COUNT',len(J.get('images',[])),flush=True)
+          for i,x in enumerate(J.get('images',[])):print('GLBIMG',i,x.get('name'),x.get('mimeType'),x.get('bufferView'),flush=True)
+          print('GLB_TEX_COUNT',len(J.get('textures',[])))
+          for i,x in enumerate(J.get('textures',[])):print('GLBTEX',i,x.get('source'),flush=True)
+          for i,x in enumerate(J.get('materials',[])):
+           p=x.get('pbrMetallicRoughness',{})
+           print('GLBMAT',i,x.get('name'),'baseColor',p.get('baseColorTexture'),'baseFactor',p.get('baseColorFactor'),'normal',x.get('normalTexture'),'alpha',x.get('alphaMode'),flush=True)
+          PY
