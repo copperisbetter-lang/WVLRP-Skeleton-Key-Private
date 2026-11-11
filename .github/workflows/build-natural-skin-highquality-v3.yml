@@ -53,7 +53,7 @@ jobs:
             /tmp/output/HighQuality_Female_NaturalSkin_V3.glb \
             HighQuality_Female_NaturalSkin_V3 /tmp/output
           test -s /tmp/output/HighQuality_Female_NaturalSkin_V3_Offline_Chrome_3D_Viewer.html
-      - name: Chrome check: original model truly renders with natural skin and actual facial and clothing controls
+      - name: "Chrome check - actual natural skin, facial controls and removable clothing"
         run: |
           set -euo pipefail
           python3 - <<'PY'
