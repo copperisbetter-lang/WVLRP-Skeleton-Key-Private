@@ -1,0 +1,43 @@
+name: Eve exact clone and Jennie face study
+on:
+  push:
+    branches:
+      - feature/eve-clone-jennie-face-study-20261111
+    paths:
+      - .github/workflows/eve-jennie-face-study.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  clone-inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download Eve ORIGINAL V4 3D model from private GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/eve-source
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern 'GameReady_Six_Skin_Texture_Shades_V4.glb' --dir /tmp/eve-source
+          echo 'ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6  /tmp/eve-source/GameReady_Six_Skin_Texture_Shades_V4.glb' | sha256sum --check
+      - name: Make EXACT untouched Eve clone and inventory 3D face meshes
+        run: |
+          python3 tools/eve_jennie_clone_inspect.py
+      - name: Save original clone and technical mesh report to DIFFERENT private vault folder
+        run: |
+          set -euo pipefail
+          git config user.name 'WVLRP Eve Jennie Clone Experiment'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f Character-Vault/Eve-JennieFace-Experiment/V0/Eve_JennieFace_V0_ORIGINAL_CLONE.glb
+          git add Character-Vault/Eve-JennieFace-Experiment/V0/CLONE_INSPECTION_REPORT.json
+          git commit -m 'Archive independently copied real Eve V0 GLB and facial mesh inspection for Jennie face fitting'
+          for i in $(seq 1 10); do
+            git fetch origin feature/eve-clone-jennie-face-study-20261111
+            git rebase origin/feature/eve-clone-jennie-face-study-20261111
+            if git push origin HEAD:feature/eve-clone-jennie-face-study-20261111;then exit 0;fi
+            sleep 2
+          done
+          exit 1
