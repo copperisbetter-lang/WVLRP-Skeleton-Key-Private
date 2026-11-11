@@ -95,3 +95,5 @@ jobs:
           cmp "$p/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb" /tmp/readback/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb
           cmp "$p/Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html" /tmp/readback/Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html
           echo 'PASS: REAL G9 MORPH MODEL and SELF-CONTAINED VIEWER private release binary readback'
+
+# Trace Jennie photo checksum disagreement before changing any model
