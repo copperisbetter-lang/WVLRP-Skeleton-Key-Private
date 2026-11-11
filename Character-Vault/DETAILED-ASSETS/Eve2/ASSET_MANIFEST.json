@@ -1,0 +1,38 @@
+{
+  "asset_id": "EVE2-KOREAN-CHARACTER-20261111",
+  "name": "Eve 2",
+  "display_name": "Eve 2",
+  "alias": [
+    "Eve2"
+  ],
+  "prior_working_name": "Korean Female",
+  "source_package": "female.korean.zip",
+  "source_release_tag": "Newtestfiles",
+  "source_repository": "copperisbetter-lang/WVLRP-Skeleton-Key-Private",
+  "role": "The Wild character; quest role not yet assigned",
+  "approval": {
+    "appearance": true,
+    "facial_features": true,
+    "current_skin_options": true,
+    "rig_deformation": false,
+    "animations": false
+  },
+  "canonical_viewer_url": "https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/newtestfiles-highquality-female-original-fbx-viewer-v1-20261110/KoreanFemale_Six_Skin_Joint_Test_V3_Offline_Chrome_3D_Viewer.html",
+  "canonical_model_url": "https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/newtestfiles-highquality-female-original-fbx-viewer-v1-20261110/KoreanFemale_Six_Skin_Joint_Test_V3.glb",
+  "canonical_glb_filename": "KoreanFemale_Six_Skin_Joint_Test_V3.glb",
+  "canonical_html_filename": "KoreanFemale_Six_Skin_Joint_Test_V3_Offline_Chrome_3D_Viewer.html",
+  "canonical_glb_sha256": "048ab020f776f9379d33e7b7e335d454d8cc6efc0b2d016e9e2c2f54f094f78a",
+  "canonical_html_sha256": "3c7952e2684dc5820501a846c744fb92973714c124a055b5c8752d17d8da783e",
+  "face_morph_sliders": 40,
+  "rig_bones": 101,
+  "skin_variants": 6,
+  "source_walking_animation_present": false,
+  "source_animations": "four static one-frame clips",
+  "known_critical_issue": "Elbow/knee deformation stretches body into spikes in V3 viewer; actual 3D source rig/bind/rest pose needs repair",
+  "next_priority": "repair rest pose and skin weights / bind matrices; validate plausible bends; then working idle/walk/run",
+  "is_distinct_from_character": "Eve (formerly Game Ready)",
+  "owner_visual_approval": "appearance approved; animation rejected",
+  "original_versions_unchanged": true,
+  "reviewed_on": "2026-11-11",
+  "issue_29": "https://github.com/copperisbetter-lang/Wvlrp/issues/29"
+}
