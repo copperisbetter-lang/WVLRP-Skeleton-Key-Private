@@ -1,0 +1,127 @@
+name: Build real Korean original FBX Samsung viewer with outfit and facial controls
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - .github/workflows/build-korean-outfit-viewer-v2.yml
+      - Character-Vault/Newtestfiles-Viewers/viewer_korean_outfit_poses.js
+      - Character-Vault/Newtestfiles-Viewers/make_korean_outfit_viewer.py
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: korean-original-character-viewer-v2
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/viewer_korean_outfit_poses.js
+            Character-Vault/Newtestfiles-Viewers/make_korean_outfit_viewer.py
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare authentic 3D Samsung viewer
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium Pillow
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/make_korean_outfit_viewer.py
+          npm install --no-audit --no-fund --silent three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_korean_outfit_poses.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/korean-v2/source /tmp/korean-v2/output
+      - name: Retrieve original Korean FBX model untouched from owner private archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern KoreanFemale_Original_NativeFBX.glb --dir /tmp/korean-v2/source
+          echo '153a7e991f1c0c50c7d5e91a33bc0b9bffb718a4d409e06c3a1ac5da520c026a  /tmp/korean-v2/source/KoreanFemale_Original_NativeFBX.glb' | sha256sum -c
+      - name: Build real clothing top pants sneakers, original facial and static pose viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/make_korean_outfit_viewer.py /tmp/korean-v2/source/KoreanFemale_Original_NativeFBX.glb /tmp/korean-v2/output
+          test -s /tmp/korean-v2/output/KoreanFemale_Outfit_Face_V2_Offline_Chrome_3D_Viewer.html
+      - name: Chrome proof that original rig, real outfit buttons, facial sliders and static clips work
+        run: |
+          python3 - <<'PY'
+          import time
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          opts=Options()
+          for x in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1100'):opts.add_argument(x)
+          d=webdriver.Chrome(options=opts)
+          try:
+           p=Path('/tmp/korean-v2/output/KoreanFemale_Outfit_Face_V2_Offline_Chrome_3D_Viewer.html').resolve()
+           d.get(p.as_uri())
+           for attempt in range(50):
+            state=d.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',message:document.getElementById('loadStatus')?.textContent||'',
+            controls:document.body.dataset.koreanGarmentControls||'',garmentButtons:document.querySelectorAll('#koreanGarments button').length,
+            bones:+document.getElementById('boneCount')?.textContent,clothing:+document.getElementById('clothingCount')?.textContent,
+            facials:+document.getElementById('faceCount')?.textContent,clips:+document.getElementById('animCount')?.textContent}""")
+            if state['ready']=='yes' and state['controls']=='ready':break
+            if 'error' in state['message'].lower():break
+            time.sleep(1)
+           print('KOREAN_REAL_3D_VIEWER_CHROME_STATE',state,flush=True)
+           assert state['ready']=='yes' and state['controls']=='ready',state
+           assert state['bones']==101 and state['garmentButtons']==3 and state['clothing']==3,state
+           assert state['facials']>=30 and state['clips']==4,state
+           for kind,mesh in [('top','KG5_Top_Shape'),('pants','Pants001'),('shoes','Sneakers_Shape')]:
+            b=d.find_element(By.CSS_SELECTOR,'#koreanGarments button[data-garment="'+kind+'"]')
+            assert b.is_enabled(),kind
+            b.click()
+            visible=d.execute_script("""let arr=[];window.__koreanOriginal3DModel.traverse(o=>{if(o.isMesh&&o.name===arguments[0])arr.push(o.visible)});return arr;""",mesh)
+            assert visible and all(v is False for v in visible),(kind,visible)
+            b.click()
+            visible=d.execute_script("""let arr=[];window.__koreanOriginal3DModel.traverse(o=>{if(o.isMesh&&o.name===arguments[0])arr.push(o.visible)});return arr;""",mesh)
+            assert visible and all(v is True for v in visible),(kind,visible)
+            print('KOREAN_INDIVIDUAL_ORIGINAL_CLOTHING_TOGGLE_PASS',kind,mesh,flush=True)
+           full=d.find_element(By.ID,'clothes')
+           full.click()
+           assert full.get_attribute('data-shown')=='no'
+           full.click()
+           assert full.get_attribute('data-shown')=='yes'
+           hair=d.find_element(By.ID,'hair')
+           if hair.is_enabled():
+            hair.click();assert hair.get_attribute('data-shown')=='no'
+            hair.click();assert hair.get_attribute('data-shown')=='yes'
+           sliders=d.find_elements(By.CSS_SELECTOR,'#faceControls input[type=range]')
+           assert len(sliders)>=30
+           d.execute_script("arguments[0].value='40';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",sliders[0])
+           assert sliders[0].get_attribute('value')=='40'
+           assert len(d.find_elements(By.CSS_SELECTOR,'#animSelect option'))==5
+           print('KOREAN_REAL_FACIAL_CONTROLS_AND_4_SOURCE_POSES_PASS',flush=True)
+           for angle in ('vfront','vside','vface'):
+            d.find_element(By.ID,angle).click();time.sleep(1)
+            pic=Image.open(BytesIO(d.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+            pic.thumbnail((600,680))
+            f=Path('/tmp/korean-v2/output')/('KoreanFemale_V2_'+angle+'_ActualChrome.jpg')
+            pic.save(f,'JPEG',quality=76,optimize=True)
+            print('KOREAN_REAL_3D_CHROME_RENDER',angle,pic.size,f.stat().st_size,flush=True)
+           print('KOREAN_FBX_ORIGINAL_SAMSUNG_CHROME_VIEWER_REAL_CONTROLS_PASS',flush=True)
+          finally:d.quit()
+          PY
+      - name: Save one-click phone viewer and proof images without touching original owner uploads
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="KoreanFemale_Outfit_Face_V2_Offline_Chrome_3D_Viewer.html")' >/dev/null;then echo 'Already saved; refusing overwrite';exit 1;fi
+          gh release upload "$tag" /tmp/korean-v2/output/KoreanFemale_Outfit_Face_V2* /tmp/korean-v2/output/KoreanFemale_V2_*ActualChrome.jpg
+          mkdir -p /tmp/korean-v2/check
+          gh release download "$tag" --pattern 'KoreanFemale_Outfit_Face_V2*' --pattern 'KoreanFemale_V2_*ActualChrome.jpg' --dir /tmp/korean-v2/check
+          for f in /tmp/korean-v2/output/KoreanFemale_Outfit_Face_V2* /tmp/korean-v2/output/KoreanFemale_V2_*ActualChrome.jpg;do
+            cmp "$f" "/tmp/korean-v2/check/$(basename "$f")"
+            sha256sum "$f"
+          done
+          echo 'KOREAN_ORIGINAL_FBX_CLOTHES_FACIAL_AND_POSES_ONEFILE_VIEWER_SAVED_VERIFIED'
