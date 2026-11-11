@@ -1,0 +1,32 @@
+name: Package Laura 3ft private viewer for direct chat delivery
+on:
+  push:
+    branches: [feature/g9-blonde-3ft-20261110]
+    paths:
+      - .github/workflows/package-laura-direct-viewer.yml
+permissions:
+  contents: read
+jobs:
+  direct-file:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/package-laura-direct-viewer.yml
+      - name: Restore exact private standalone viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/Laura3FT
+          gh release download g9-laura-3ft-face-foundation-20261110 \
+            --pattern Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html --dir /tmp/Laura3FT
+          echo 'd2311aebd5c816eea8bfb8aeb5a3089f6602aa705b78e0e3623906f7ddc794e1  /tmp/Laura3FT/Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html' | sha256sum -c
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Laura_G9_3FT_ChromeViewer
+          path: /tmp/Laura3FT/Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html
+          if-no-files-found: error
+          retention-days: 14
