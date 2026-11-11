@@ -20,7 +20,7 @@ assert json_tag==b'JSON'
 gltf=json.loads(raw[20:20+json_len])
 bin_header=20+json_len
 bin_len,bin_tag=struct.unpack_from('<I4s',raw,bin_header)
-assert bin_tag==b'BIN\\x00' and bin_len>100000
+assert bin_tag==bytes([66,73,78,0]) and bin_len>100000
 bin_start=bin_header+8
 body=gltf['meshes'][0]
 assert body.get('name')=='Mesh.001' and len(body['primitives'])==6
