@@ -29,7 +29,9 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y -qq blender >/dev/null
           fi
+          sudo apt-get install -y -qq python3-numpy >/dev/null
           blender --version | head -4
+          blender --background --python-expr 'import numpy;print("BLENDER_PYTHON_NUMPY_OK",numpy.__version__)'
           node --version
           npm install --no-audit --no-fund --silent three@0.170.0 esbuild@0.25.5
           ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
@@ -71,6 +73,7 @@ jobs:
         run: |
           set -euo pipefail
           blender --background --python Character-Vault/Newtestfiles-Viewers/import_one.py -- '/tmp/newtestfiles/EllahA/A-Pose Nude/Female2_Apose_Nude.Fbx' /tmp/newtestfiles/out Ellah_Apose
+          test -s /tmp/newtestfiles/out/Ellah_Apose_NativeFBX.glb
           ls -lh /tmp/newtestfiles/out
       - name: Make complete standalone offline viewer with actual imported rig/clothes/anims
         run: |
