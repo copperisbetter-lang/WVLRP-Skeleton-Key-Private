@@ -1,0 +1,69 @@
+name: Build independent Genesis9 Laura 3ft face foundation (private)
+on:
+  push:
+    branches:
+      - feature/g9-blonde-3ft-20261110
+    paths:
+      - "Character-Vault/G9-Blonde-3FT/build_laura_3ft_foundation.py"
+      - ".github/workflows/build-laura-g9-3ft-foundation.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  laura-foundation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/G9-Blonde-3FT
+          sparse-checkout-cone-mode: false
+      - name: Python native G9 math
+        run: |
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Restore exact privately archived owner G9 model and source morphs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \
+            --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data
+          echo "G9_PRIVATE_ARCHIVE_RESTORED"
+      - name: Generate separate exactly scaled Laura face foundation GLB and phone viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/G9-Blonde-3FT/build_laura_3ft_foundation.py
+          test -s /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION.glb
+          test -s /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html
+          test -s /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION_QA.json
+      - name: Preserve new actual 3D asset in a distinct private immutable release and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="g9-laura-3ft-face-foundation-20261110"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Existing release would be overwritten: refusing" >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION.glb \
+            /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION_ChromeViewer.html \
+            /mnt/data/Laura_Genesis9_3FT_FACE_FOUNDATION_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title "New G9 Laura 3ft separate skinned FACE FOUNDATION, not yet visually approved" \
+            --notes "Authentic DAZ owner Genesis9 Laura head selected (138 native bones; photo skin), complete figure scaled to 0.9144m by actual mesh measure. WARNING: Hair, eye-color and lip/hip/bust refinements await further fitting/owner review. This is an independent private WIP, not Yan, not a finished fully styled character. Preserve original sources."
+          mkdir -p /tmp/laura-verify
+          gh release download "$tag" --pattern "Laura_Genesis9_3FT_FACE_FOUNDATION*" --dir /tmp/laura-verify
+          for ext in .glb _ChromeViewer.html _QA.json; do
+            a="Laura_Genesis9_3FT_FACE_FOUNDATION$ext"
+            cmp "/mnt/data/$a" "/tmp/laura-verify/$a"
+            sha256sum "/mnt/data/$a" "/tmp/laura-verify/$a"
+          done
+          echo "PRIVATE_NEW_LAURA_THREE_FOOT_SOURCE_AND_OUTPUT_READBACK_PASS"
