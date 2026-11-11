@@ -1,0 +1,30 @@
+name: Inspect original G9 viewer skin switching before flat torso V2
+on:
+  push:
+    branches: [feature/g9-flat-from-base-20261110]
+    paths: [.github/workflows/audit-g9-v8-viewer-skin-js.yml]
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/audit-g9-v8-viewer-skin-js.yml
+      - name: Read original verified private HTML source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /tmp
+          python3 - <<'PY'
+          import zipfile,re
+          with zipfile.ZipFile('/tmp/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip') as z:
+           h=z.read('Yan_Genesis9_V8_Three_Genuine_DAZ_Head_Morphs_Viewer.html').decode()
+          for name in ('yanSkin1','yanSkin4','setSkin','skinSelect','__YAN_V6_SCENE','glbData'):
+           matches=list(re.finditer(re.escape(name),h))
+           print('TERM',name,'COUNT',len(matches),flush=True)
+           for m in matches[:5]:
+            print('CODE',name,repr(h[max(0,m.start()-450):m.start()+600][:1100]),flush=True)
+          PY
