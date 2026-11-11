@@ -183,7 +183,7 @@ function initSixSkinSwatches(gltf){
 }
 
 function ready(gltf){
-model=gltf.scene;root.add(model);
+model=gltf.scene;window.__gatorGameReadyModel=model;root.add(model);
 let count=0,joints=0;
 model.traverse(o=>{
 if(o.isBone)joints++;
