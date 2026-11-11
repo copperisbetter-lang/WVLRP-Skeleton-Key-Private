@@ -69,7 +69,7 @@ footer{padding-top:7px}
 <details id="facial"><summary>Facial expressions · <span id="faceCount">0</span> controls</summary>
 <div id="faceControls"></div>
 </details>
-<p id="modelSummary"></p>
+<p id="modelSummary"></p>\n<p id="realSourceStats" style="font-size:11px;color:#a7bfcb">Mesh parts: <span id="meshCount">0</span> · Bones: <span id="boneCount">0</span> · Separate removable clothing parts: <span id="clothingCount">0</span></p>
 <footer>Private inspection of a user-provided 3D asset. Original source, geometry and textures. Commercial-use license not independently verified. Missing animation or removable clothing features are explicitly identified, never invented.</footer>
 </main>
 <script id="modelData" type="application/octet-stream">"""
