@@ -6,6 +6,9 @@ on:
       - .github/workflows/build-newtestfiles-ellah-viewer.yml
       - Character-Vault/Newtestfiles-Viewers/**
   workflow_dispatch:
+concurrency:
+  group: newtestfiles-viewer-builds-serialized
+  cancel-in-progress: false
 permissions:
   contents: write
 jobs:
@@ -88,7 +91,10 @@ jobs:
           set -euo pipefail
           tag='newtestfiles-ellah-original-fbx-a-pose-viewer-v1-20261110'
           if gh release view "$tag" >/dev/null 2>&1;then echo 'Immutable owner release exists; not overwriting' >&2;exit 1;fi
-          gh release create "$tag" \
+          # GitHub may transiently refuse a release while a neighboring Actions job creates another.
+          # Retry only the idempotent create, without overwriting saved assets.
+          attempt=0
+          until gh release create "$tag" \
             /tmp/newtestfiles/out/Ellah_Apose_NativeFBX.glb \
             /tmp/newtestfiles/out/Ellah_Apose_Offline_Chrome_3D_Viewer.html \
             /tmp/newtestfiles/out/Ellah_Apose_ViewerQA.json \
@@ -96,6 +102,11 @@ jobs:
             --target "$GITHUB_SHA" --latest=false \
             --title 'Ellah real original FBX A-pose 3D model offline Samsung viewer' \
             --notes 'Private testing only. This is the owner-uploaded 3D Female2 A Pose model, imported with Blender; no fake or AI-generated preview. The HTML shows only REAL removable clothing mesh objects, actual embedded FBX animation clips, real facial blendshapes if source supports them. Missing features are disabled, not invented. Source license not yet verified. Owner has not approved or deployed asset. Original zip remains in Newtestfiles.'
+          do
+            attempt=$((attempt+1))
+            if [ "$attempt" -ge 5 ];then echo 'GitHub release create failed after retries' >&2;exit 1;fi
+            sleep 8
+          done
           mkdir -p /tmp/newtestfiles/readback
           gh release download "$tag" --pattern 'Ellah_Apose*' --dir /tmp/newtestfiles/readback
           for f in /tmp/newtestfiles/out/Ellah_Apose*;do
