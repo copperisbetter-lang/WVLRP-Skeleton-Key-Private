@@ -1,0 +1,68 @@
+name: Build genuinely NEW G9 3ft flat-neutral torso from original DAZ geometry
+on:
+  push:
+    branches: [feature/g9-flat-from-base-20261110]
+    paths:
+      - Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_from_source.py
+      - .github/workflows/build-new-g9-3ft-flat-original.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fresh-original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_from_source.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare original DAZ source rebuild
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Retrieve verified original Genesis 9 DAZ source geometry and rig/photo skin archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \
+            --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /mnt/data
+          echo 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c
+      - name: Fresh-build flat-source neutral G9 torso and Kat/Laura choices
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_from_source.py
+          test -s /mnt/data/NewG9_3FT_FlatNeutralSource_V1.glb
+          test -s /mnt/data/NewG9_3FT_FlatNeutralSource_V1_ChromeViewer.html
+          test -s /mnt/data/NewG9_3FT_FlatNeutralSource_V1_QA.json
+      - name: Save new independent private immutable model + viewer + source report with checksum readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='new-g9-3ft-original-neutral-flat-torso-v1-20261110'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Would overwrite saved release: refusing' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/NewG9_3FT_FlatNeutralSource_V1.glb \
+            /mnt/data/NewG9_3FT_FlatNeutralSource_V1_ChromeViewer.html \
+            /mnt/data/NewG9_3FT_FlatNeutralSource_V1_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'New separate 3-foot G9 original neutral flat-base torso (Kat/Laura faces)' \
+            --notes 'Built NEW from owner verified original DAZ Genesis9 neutral source torso and G9 138-joint/photo skin scaffold. No previous V1-V5 Laura deform/flat-morph inheritance. Flat nonfeminized chest body surface in BASE mesh, adult Kat face active as owner screenshot, Laura and Amala face alternatives head-only. Preserved owner -86% hip and 6% breathing controls, final 36in. Hair / grey green eyes / full lips remain outstanding, owner visual QA pending. No site deployment.'
+          mkdir -p /tmp/new-g9-readback
+          gh release download "$tag" --pattern 'NewG9_3FT_FlatNeutralSource_V1*' --dir /tmp/new-g9-readback
+          for ext in .glb _ChromeViewer.html _QA.json; do
+            f="NewG9_3FT_FlatNeutralSource_V1$ext"
+            cmp "/mnt/data/$f" "/tmp/new-g9-readback/$f"
+            sha256sum "/mnt/data/$f" "/tmp/new-g9-readback/$f"
+          done
+          echo 'NEW_G9_ORIGINAL_NEUTRAL_FLAT_SOURCE_MODEL_INDEPENDENT_RELEASE_READBACK_PASS'
