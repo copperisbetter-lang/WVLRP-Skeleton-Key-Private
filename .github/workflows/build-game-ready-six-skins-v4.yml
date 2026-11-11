@@ -1,0 +1,154 @@
+name: Game Ready - six actual photographic skin textures and shade viewer V4
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - Character-Vault/Newtestfiles-Viewers/build_game_ready_six_skin_options_v4.py
+      - Character-Vault/Newtestfiles-Viewers/viewer_game_ready_six_skin_options.js
+      - Character-Vault/Newtestfiles-Viewers/make_game_ready_six_skin_viewer.py
+      - .github/workflows/build-game-ready-six-skins-v4.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: newtestfiles-game-ready-six-skin-v4
+  cancel-in-progress: false
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 36
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/build_game_ready_six_skin_options_v4.py
+            Character-Vault/Newtestfiles-Viewers/viewer_game_ready_six_skin_options.js
+            Character-Vault/Newtestfiles-Viewers/make_game_ready_six_skin_viewer.py
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare image-based PBR six skin presets and real Chrome GLB viewer
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy Pillow selenium
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/build_game_ready_six_skin_options_v4.py Character-Vault/Newtestfiles-Viewers/make_game_ready_six_skin_viewer.py
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_game_ready_six_skin_options.js --bundle --platform=browser --format=iife --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/gskin6/input /tmp/gskin6/output
+      - name: Download exact original Game Ready 3D V3 model with photographic skin
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern 'GameReady_DetailedSkin_V3.glb' --dir /tmp/gskin6/input
+          echo '5ed07f48100b49997d90cb621f7a77e9062ea7540e188c784b071decf24ca5cf  /tmp/gskin6/input/GameReady_DetailedSkin_V3.glb' | sha256sum -c
+      - name: Make six separate true UV photo-skin textures on the unmodified native skinned 3D GameReady
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/build_game_ready_six_skin_options_v4.py \
+            /tmp/gskin6/input/GameReady_DetailedSkin_V3.glb \
+            /tmp/gskin6/output/GameReady_Six_Skin_Texture_Shades_V4.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_game_ready_six_skin_viewer.py \
+            /tmp/gskin6/output/GameReady_Six_Skin_Texture_Shades_V4.glb \
+            /tmp/gskin6/output
+          python3 - <<'PY'
+          import json,struct
+          from pathlib import Path
+          p=Path('/tmp/gskin6/output/GameReady_Six_Skin_Texture_Shades_V4.glb')
+          f=p.read_bytes();n=struct.unpack_from('<I',f,12)[0];J=json.loads(f[20:20+n])
+          assert J['asset']['extras']['gatorSixOriginalSkinOptions']['originalFaceRigGeometryClothingMorphsAnimationsUnchanged']
+          assert len(J['skins'][0]['joints'])==101
+          p=J['asset']['extras']['gatorSixOriginalSkinOptions']['profiles']
+          assert len(p)==6 and all(len(x['materialIndices'])==4 for x in p)
+          print('REAL_ORIGINAL_GAME_READY_6_SKIN_MATERIALS_AND_RIG_PASS',flush=True)
+          PY
+      - name: Test on genuine Chrome WebGL that all SIX options change real skin materials and shade
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time,hashlib,base64
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          options=Options()
+          for t in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1080']:
+           options.add_argument(t)
+          driver=webdriver.Chrome(options=options)
+          try:
+           fn=Path('/tmp/gskin6/output/GameReady_Six_Skin_Texture_Shades_V4_Offline_Chrome_3D_Viewer.html').resolve()
+           driver.get(fn.as_uri())
+           for i in range(50):
+            ok=driver.execute_script("""return {loaded:document.body.dataset.realModelLoaded||'',skin:document.body.dataset.gameReadySkinIndex||'',
+              status:document.getElementById('skinStatus')?.textContent||'',bones:document.getElementById('boneCount')?.textContent,
+              choices:document.querySelectorAll('#skinSwatches button').length,
+              faces:document.getElementById('faceCount')?.textContent}""")
+            if ok['loaded']=='yes' and ok['skin']=='0':break
+            time.sleep(1)
+           print('ORIGINAL_GAME_READY_SIX_PRESET_CHROME_STARTUP',ok,flush=True)
+           assert ok['loaded']=='yes' and ok['skin']=='0' and int(ok['bones'])==101 and ok['choices']==6,ok
+           assert int(ok['faces'])>=30,ok
+           buttons=driver.find_elements(By.CSS_SELECTOR,'#skinSwatches button')
+           assert len(buttons)==6
+           all_hashes=[]
+           for idx in range(6):
+            buttons[idx].click()
+            ready=False
+            for n in range(22):
+             current=driver.execute_script("return {index:document.body.dataset.gameReadySkinIndex,status:document.getElementById('skinStatus').textContent}")
+             if current['index']==str(idx) and not current['status'].startswith('Loading'):ready=True;break
+             time.sleep(.5)
+            assert ready,(idx,current)
+            # Verify REAL skinned material names, 4 source skin zones, not
+            # merely changing text/button UI colors.
+            verified=driver.execute_script("""return (()=>{let matnames=new Set(),all=[];const sample=document.querySelector('#skinName')?.textContent;
+             const scene=window.__gatorGameReadyModel;
+             scene.traverse(o=>{if(!o.isMesh)return;for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat?.name?.startsWith('GR6_')){matnames.add(mat.name);all.push([mat.name,mat.map?.uuid]);}});
+             return {names:[...matnames],maps:all,sample};})();""")
+            print('REAL_CHROME_SIX_SKIN_OPTION',idx,verified,flush=True)
+            assert len(verified['names'])==4,verified
+            assert all(s.startswith('GR6_') and ('_'+['natural','fair','rose','warm','golden','bronze'][idx]+'_') in s for s in verified['names']),verified
+            # Test each option from front view, prove changing source textures.
+            driver.find_element(By.ID,'vface').click()
+            time.sleep(.65)
+            pic=Image.open(BytesIO(driver.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+            pic.thumbnail((450,460))
+            out=Path('/tmp/gskin6/output')/('GameReady_SixSkin_V4_Preview_'+str(idx+1)+'.jpg')
+            pic.save(out,'JPEG',quality=73,optimize=True)
+            all_hashes.append(hashlib.sha256(out.read_bytes()).hexdigest())
+            print('ORIGINAL_GAME_READY_SKIN_CHOICE_RENDER',idx,all_hashes[-1],out.stat().st_size,flush=True)
+           assert len(set(all_hashes))==6,('Six skin options produced identical preview images',all_hashes)
+           slider=driver.find_element(By.ID,'skinShade')
+           driver.execute_script("arguments[0].value='16';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",slider)
+           assert driver.find_element(By.ID,'skinShadeValue').text=='+16%'
+           assert driver.find_element(By.ID,'clothes').is_enabled()
+           driver.find_element(By.ID,'clothes').click()
+           assert driver.execute_script("return document.getElementById('clothes').dataset.shown")=='no'
+           driver.find_element(By.ID,'clothes').click()
+           assert driver.execute_script("return document.getElementById('clothes').dataset.shown")=='yes'
+           print('GAMEREADY_REAL_3D_6_PHOTO_SKIN_TEXTURES_SHADE_SLIDER_AND_CLOTHING_PASS',flush=True)
+          finally:
+           driver.quit()
+          PY
+      - name: Save original real model, working 6-option phone viewer and six verified preview images privately
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="GameReady_Six_Skin_Texture_Shades_V4_Offline_Chrome_3D_Viewer.html")' >/dev/null;then
+            echo 'V4 already backed up; refusing to overwrite'
+            exit 1
+          fi
+          gh release upload "$tag" /tmp/gskin6/output/GameReady_Six_Skin_Texture_Shades_V4* /tmp/gskin6/output/GameReady_SixSkin_V4_Preview_*.jpg
+          mkdir -p /tmp/gskin6/check
+          gh release download "$tag" --pattern 'GameReady_Six_Skin_Texture_Shades_V4*' --pattern 'GameReady_SixSkin_V4_Preview_*' --dir /tmp/gskin6/check
+          for f in /tmp/gskin6/output/GameReady_Six_Skin_Texture_Shades_V4* /tmp/gskin6/output/GameReady_SixSkin_V4_Preview_*;do
+            cmp "$f" "/tmp/gskin6/check/$(basename "$f")"
+            sha256sum "$f"
+          done
+          echo 'GAME_READY_6_DIFFERENT_PHOTO_SKIN_AND_SHADE_REAL_VIEWER_SAVED_AND_VERIFIED'
