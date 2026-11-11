@@ -38,7 +38,7 @@ else camera.position.set(c.x+d*.35,c.y+h*.08,c.z+d*.88);
 camera.near=.005;camera.far=1000;camera.updateProjectionMatrix();controls.update();
 }
 for(const kind of ["front","side","back","face","full"])el("v"+kind).onclick=()=>view(kind);
-function isWearable(s){if(/^(?:KG[0-9]+_Top_Shape|Pants[0-9]+|Sneakers?(?:_Shape)?)(?:_[0-9]+)?$/i.test(s))return true;return /(?:^|[_.\s-])(shirt|tshirt|t-shirt|coat|jacket|pants|trousers|jeans|shorts|skirt|dress|blouse|sweater|bra|bikini|underwear|panties|briefs|sock|shoe|boot|glove|outfit|sandals?|topcloth|garment|cloth|clothes)(?:$|[_.\s-])/i.test(s)}
+function isWearable(s){if(/^(?:KG[0-9]+_Top|Pants[0-9]+|Sneakers?)/i.test(s))return true;return /(?:^|[_.\s-])(shirt|tshirt|t-shirt|coat|jacket|pants|trousers|jeans|shorts|skirt|dress|blouse|sweater|bra|bikini|underwear|panties|briefs|sock|shoe|boot|glove|outfit|sandals?|topcloth|garment|cloth|clothes)(?:$|[_.\s-])/i.test(s)}
 function isHair(s){return /(?:^|[_.\s-])(hair|wig|ponytail|bangs)(?:$|[_.\s-])/i.test(s)}
 function setClothes(show){
 for(const o of clothes)o.visible=show;
@@ -96,9 +96,9 @@ wrap.append(t,slider,out);el("faceControls").append(wrap);
 /* Actual independently removable FBX outfit meshes, no geometry edits. */
 function buildOriginalKoreanOutfitControls(){
 const categories=[
- ['top','Top / shirt',/^KG[0-9]+_Top_Shape(?:_[0-9]+)?$/i],
- ['pants','Pants',/^Pants[0-9]+(?:_[0-9]+)?$/i],
- ['shoes','Sneakers',/^Sneakers?(?:_Shape)?(?:_[0-9]+)?$/i]
+ ['top','Top / shirt',/^KG[0-9]+_Top/i],
+ ['pants','Pants',/^Pants[0-9]+/i],
+ ['shoes','Sneakers',/^Sneakers?/i]
 ];
 const area=el("koreanGarments");
 if(!area)return;
