@@ -87,3 +87,5 @@ jobs:
           cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1.glb
           cmp "$p/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html" /tmp/eve-readback/Eve_Jennie_PhotoGuided_FaceMorph_V1_OFFLINE_3D_Viewer.html
           echo 'V1 PRIVATE RELEASE AND BINARY READBACK VERIFIED'
+
+# Recheck corrected GLB chunk magic bytes on morph V1 run
