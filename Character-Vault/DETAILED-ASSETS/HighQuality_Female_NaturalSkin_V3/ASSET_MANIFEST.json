@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "asset_id": "HQF-DETAIL-V3-20261110",
+  "technical_name": "HighQuality_Female_NaturalSkin_V3",
+  "display_name": "High-quality female — Natural Skin V3",
+  "status": "saved_detailed_character_asset",
+  "owner_feedback": "Beautiful detail; save her as a detailed asset",
+  "owner_feedback_date": "2026-11-10",
+  "original_source_release": "https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/Newtestfiles",
+  "source_archive_filename": "free.high-quality.3d.female.model.fully.rigged.zip",
+  "source_model": "Original genuine owner-provided rigged FBX imported with Blender; separate from Ellah and Laura",
+  "original_model_preserved": true,
+  "meshes": 20,
+  "skeletal_bones": 101,
+  "facial_morph_sliders_verified": 40,
+  "removable_clothing_meshes": [
+    "Bra",
+    "Underwear_Bottoms"
+  ],
+  "clothing_toggle_verified": true,
+  "hair_toggle_available": true,
+  "true_walking_animation_verified": false,
+  "source_fbx_animation_note": "One one-frame bind/pose clip; no walk cycle",
+  "skin": {
+    "version": "V3",
+    "type": "real_photographic_color_atlases",
+    "donor_asset": "Ellah_Apose_NativeFBX.glb",
+    "donor_distinct_from_character": true,
+    "original_highquality_albedo": "128x128 uniform gray-white placeholder",
+    "changed_regions": [
+      "head",
+      "body",
+      "arms",
+      "legs"
+    ],
+    "uv_corner_jaccard": 1,
+    "geometry_unchanged": true,
+    "license_verified": false
+  },
+  "release_tag": "newtestfiles-highquality-female-original-fbx-viewer-v1-20261110",
+  "release_url": "https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/newtestfiles-highquality-female-original-fbx-viewer-v1-20261110",
+  "artifacts": [
+    {
+      "kind": "model",
+      "filename": "HighQuality_Female_NaturalSkin_V3.glb",
+      "bytes": 41540236,
+      "sha256": "b07b0a286bd47028381a49e531b116b0c297067610f3ff17041ebbc8b240d1b6"
+    },
+    {
+      "kind": "offline_phone_viewer",
+      "filename": "HighQuality_Female_NaturalSkin_V3_Offline_Chrome_3D_Viewer.html",
+      "bytes": 56336917,
+      "sha256": "a8d81c3469f8dd03c36f49cb7a0dc31b208604dac4c0b8c377ff28743f2d802a"
+    },
+    {
+      "kind": "model_qa",
+      "filename": "HighQuality_Female_NaturalSkin_V3.json",
+      "bytes": 2114,
+      "sha256": "65d6987cdaa581491a05ad9d208db3b62bc6d27209ec0b4a5f470ac8063e8556"
+    },
+    {
+      "kind": "viewer_qa",
+      "filename": "HighQuality_Female_NaturalSkin_V3_ViewerQA.json",
+      "bytes": 465,
+      "sha256": "c27265f596cb0eb6e951cdf95ad5493ec59bd9cf6e73d78e5768ec430efce4b2"
+    }
+  ],
+  "verified_build_run": "https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/actions/runs/42957629518",
+  "builder_branch": "feature/newtestfiles-character-viewers-20261110",
+  "preserve_immutable": true,
+  "owner_visual_approval_detail": true,
+  "commercial_reuse_licensed": null,
+  "character_name_assigned": false,
+  "related_project_issue": "https://github.com/copperisbetter-lang/Wvlrp/issues/29"
+}
