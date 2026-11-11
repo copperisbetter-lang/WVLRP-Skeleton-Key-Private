@@ -27,6 +27,11 @@ jobs:
           python3 -m pip install -q numpy Pillow
           sudo mkdir -p /mnt/data
           sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Validate patch and compile Laura V2 builder before huge original asset downloads
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/New-G9-3FT-Flat/make_v2_lauraface_flatphotobody_builder.py
+          python3 -m py_compile Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_lauraface_v2.py
       - name: Retrieve three immutable authentic DAZ owner source packages
         env:
           GH_TOKEN: ${{ github.token }}
@@ -43,7 +48,6 @@ jobs:
       - name: Create source-reproducible V2 builder then rebuild actual Laura-default G9 3ft model
         run: |
           set -euo pipefail
-          python3 Character-Vault/New-G9-3FT-Flat/make_v2_lauraface_flatphotobody_builder.py
           python3 Character-Vault/New-G9-3FT-Flat/build_new_g9_flat_lauraface_v2.py
           test -s /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2.glb
           test -s /mnt/data/NewG9_3FT_OriginalFlatChest_Laura_V2_ChromeViewer.html
