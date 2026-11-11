@@ -103,7 +103,7 @@ const categories=[
 const area=el("koreanGarments");
 if(!area)return;
 const allNodes=[];
-model.traverse(o=>{if(o.isMesh)allNodes.push(o)});
+model.traverse(o=>{if(o.isMesh||o.isGroup)allNodes.push(o)});
 for(const [id,label,re] of categories){
  const nodes=allNodes.filter(o=>re.test(o.name));
  const b=document.createElement("button");
@@ -137,6 +137,13 @@ for(const m of (Array.isArray(o.material)?o.material:[o.material])){if(m)m.side=
 const name=o.name||"";
 if(isWearable(name))clothes.push(o);
 if(isHair(name)&&!isWearable(name))hair.push(o);
+});
+// Multi-material Blender FBX exports put Sneakers and Nini_Hair
+// on THREE.Group parents with Mesh005/Mesh007 children. Hide those actual
+// parent nodes to control every skinned mesh, not just selected surfaces.
+model.traverse(o=>{
+ if(o.isGroup && /^Sneakers?_Shape(?:_[0-9]+)?$/i.test(o.name))clothes.push(o);
+ if(o.isGroup && /^Nini_Hair(?:_[0-9]+)?$/i.test(o.name))hair.push(o);
 });
 bBox=new THREE.Box3().setFromObject(model);
 const size=bBox.getSize(new THREE.Vector3());
