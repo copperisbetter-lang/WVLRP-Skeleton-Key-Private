@@ -1,0 +1,71 @@
+name: Build Laura V5 native DAZ flat chest baked into real mesh
+on:
+  push:
+    branches:
+      - feature/g9-blonde-3ft-20261110
+    paths:
+      - Character-Vault/G9-Blonde-3FT/build_laura_native_flat_chest_v5.py
+      - .github/workflows/build-laura-v5-native-flat-chest.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/G9-Blonde-3FT/build_laura_native_flat_chest_v5.py
+          sparse-checkout-cone-mode: false
+      - name: Install true original 3D numeric tools
+        run: |
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Restore exact original DAZ G9 source and Laura V4 full 3D viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download Dazgen9 \
+            --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /mnt/data
+          gh release download g9-laura-3ft-v4-flat-chest-20261110 \
+            --pattern Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4.glb \
+            --pattern Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4_ChromeViewer.html --dir /mnt/data
+      - name: Compare native male/female chest source and permanently bake true flat breastless contour
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/G9-Blonde-3FT/build_laura_native_flat_chest_v5.py
+          test -s /mnt/data/Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5.glb
+          test -s /mnt/data/Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5_ChromeViewer.html
+          test -s /mnt/data/Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5_QA.json
+      - name: Preserve independent private V5 release and exact byte readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='g9-laura-3ft-v5-native-flat-chest-20261110'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Refuse to overwrite existing V5 release' >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5.glb \
+            /mnt/data/Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5_ChromeViewer.html \
+            /mnt/data/Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Laura G9 3ft V5 native-source flat torso, actually baked into real GLB' \
+            --notes 'Owner V4 screenshot still showed prominent breast silhouette. V5 uses original verified Genesis 9 male-v-female torso deltas applied ONLY in upper chest, plus smooth rib contour; permanently bakes into base mesh POSITION/NORMAL, no dependent flat slider or viewer morph needed. Retains owner Laura adult female face, all 138 joints, 3-foot scale, hips at -86%, breathing at 6%. Original V1-V4 saved untouched. User visual approval pending.'
+          mkdir -p /tmp/laura-v5-readback
+          gh release download "$tag" --pattern 'Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5*' --dir /tmp/laura-v5-readback
+          for ext in .glb _ChromeViewer.html _QA.json;do
+            f="Laura_Genesis9_3FT_NATIVE_FLAT_CHEST_V5$ext"
+            cmp "/mnt/data/$f" "/tmp/laura-v5-readback/$f"
+            sha256sum "/mnt/data/$f" "/tmp/laura-v5-readback/$f"
+          done
+          echo 'LAURA_V5_NATIVE_BAKED_FLAT_CHEST_PRIVATE_RELEASE_READBACK_PASS'
