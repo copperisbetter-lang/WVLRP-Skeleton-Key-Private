@@ -1,0 +1,83 @@
+name: Build brand NEW G9 Laura 3ft genuine tiniest natural bust V1
+on:
+  push:
+    branches: [feature/g9-laura-tiny-natural-bust-20261110]
+    paths:
+      - Character-Vault/G9-Laura-Tiny-Natural-Bust/build_g9_laura_tiny_native_v1.py
+      - .github/workflows/build-g9-laura-tiny-native-v1.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  new-laura-tiny:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/G9-Laura-Tiny-Natural-Bust/build_g9_laura_tiny_native_v1.py
+          sparse-checkout-cone-mode: false
+      - name: Verify source Python and prepare original DAZ geometry
+        run: |
+          set -euo pipefail
+          python3 -m py_compile Character-Vault/G9-Laura-Tiny-Natural-Bust/build_g9_laura_tiny_native_v1.py
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Restore verified genuine original owner DAZ G9 skeleton and native breast morphs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \
+            --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data
+          gh release download Dazgen9 \
+            --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /mnt/data
+          echo 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c
+          echo '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c
+      - name: Generate actual new native DAZ G9 model with both left right breast morphs at max
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/G9-Laura-Tiny-Natural-Bust/build_g9_laura_tiny_native_v1.py
+          test -s /mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1.glb
+          test -s /mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_ChromeViewer.html
+          test -s /mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_QA.json
+          python3 - <<'PY'
+          import json
+          j=json.load(open('/mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_QA.json'))
+          assert j['faceDefault']=='Laura'
+          assert j['authenticOriginalDAZMorphLeftRightMax']==[1,1]
+          assert j['nativeG9RigBones']==138
+          assert j['height_m']==.9144
+          assert j['notDerivedFromOwnerRejectedFlatV1V2']
+          assert j['hasNoFlatPanelOrRibSurfacePatch']
+          print('FRESH_REAL_G9_NATIVE_TINY_BREASTS_SOURCE_CHECKS_PASS',flush=True)
+          PY
+      - name: Save immutable private new GLB and HTML viewer, verify release redownload matches
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='g9-laura-3ft-genuine-tiniest-natural-bust-v1-20261110'
+          if gh release view "$tag" >/dev/null 2>&1;then
+            echo 'Would overwrite existing saved new G9: refusing' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1.glb \
+            /mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_ChromeViewer.html \
+            /mnt/data/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'NEW G9 LAURA 3ft ORIGINAL DAZ maximum tiny natural breast shape' \
+            --notes 'Fresh G9 original female adult with 138 bones, true Laura head default. Authentic owner-original DAZ BreastsFlattenLeft and BreastsFlattenRight at their documented 100% MAX, BaseFeminine body shape 65% for petite natural physique. NOT flat-chested, no homemade rib surfaces, no masculine torso/photo hack and NOT derived from either rejected New G9 Flat V1/V2 or earlier Laura V1-V5. Original G9 photographic female skin maintained. 36 inches. Hip -86%, breathing 6%. Long blonde hair, grey-green eyes, lip work and owner visual acceptance pending.'
+          mkdir -p /tmp/new-laura-tiny-readback
+          gh release download "$tag" --pattern 'Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1*' --dir /tmp/new-laura-tiny-readback
+          for suffix in .glb _ChromeViewer.html _QA.json;do
+            f="Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1$suffix"
+            cmp "/mnt/data/$f" "/tmp/new-laura-tiny-readback/$f"
+            sha256sum "/mnt/data/$f" "/tmp/new-laura-tiny-readback/$f"
+          done
+          echo 'LAURA_MAX_NATIVE_TINY_BREASTS_NEW_G9_RELEASE_READBACK_PASS'
