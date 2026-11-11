@@ -1,0 +1,69 @@
+name: Build Laura V3 localized breast + auto breathing + hips
+on:
+  push:
+    branches:
+      - feature/g9-blonde-3ft-20261110
+    paths:
+      - Character-Vault/G9-Blonde-3FT/build_laura_3ft_local_breasts_breathing_v3.py
+      - .github/workflows/build-laura-v3-local-breasts-breathing.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/G9-Blonde-3FT/build_laura_3ft_local_breasts_breathing_v3.py
+          sparse-checkout-cone-mode: false
+      - name: Native G9 geometry math
+        run: |
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Download exact preserved V2 real 3D G9 model + standalone viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download g9-laura-3ft-breast-hip-controls-v2-20261110 \
+            --pattern Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2.glb \
+            --pattern Laura_Genesis9_3FT_BREAST_HIP_CONTROLS_V2_ChromeViewer.html \
+            --dir /mnt/data
+      - name: Sculpt actual LOCALIZED breast target and rewire chest into breathing
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/G9-Blonde-3FT/build_laura_3ft_local_breasts_breathing_v3.py
+          test -s /mnt/data/Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3.glb
+          test -s /mnt/data/Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3_ChromeViewer.html
+          test -s /mnt/data/Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3_QA.json
+      - name: Save immutable new private source-verified V3 release; read back and compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='g9-laura-3ft-v3-local-breast-breathing-hip-20261110'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Release tag already exists: refusing overwrite' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3.glb \
+            /mnt/data/Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3_ChromeViewer.html \
+            /mnt/data/Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Laura G9 3ft V3 - local breast shaping and realistic chest breathing' \
+            --notes 'Independent G9 Laura V3. Owner feedback: V2 breast slider deformed whole chest. V3 keeps that broad chest target only for subtle automatic breathing, adds a separately localized left/right breast shape morph and retains adjustable hip width. Actual mesh/skin unchanged except new shape target. Original 138 bones and 3ft scale preserved. User visual approval pending; original V1,V2 releases untouched.'
+          mkdir -p /tmp/laura-v3-readback
+          gh release download "$tag" --pattern 'Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3*' --dir /tmp/laura-v3-readback
+          for ext in .glb _ChromeViewer.html _QA.json; do
+            n="Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3$ext"
+            cmp "/mnt/data/$n" "/tmp/laura-v3-readback/$n"
+            sha256sum "/mnt/data/$n" "/tmp/laura-v3-readback/$n"
+          done
+          echo 'G9_LAURA_V3_PRIVATE_RELEASE_VERIFIED'
