@@ -1,0 +1,173 @@
+name: Korean female actual FBX six skin options and elbow knee pose test V3
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - Character-Vault/Newtestfiles-Viewers/build_korean_six_skin_options_v3.py
+      - Character-Vault/Newtestfiles-Viewers/viewer_korean_six_skin_elbows_knees_v3.js
+      - Character-Vault/Newtestfiles-Viewers/make_korean_six_skin_joints_viewer_v3.py
+      - .github/workflows/build-korean-six-skins-joints-v3.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: korean-female-six-skins-joints-v3
+  cancel-in-progress: false
+jobs:
+  original-real-character:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 43
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/build_korean_six_skin_options_v3.py
+            Character-Vault/Newtestfiles-Viewers/viewer_korean_six_skin_elbows_knees_v3.js
+            Character-Vault/Newtestfiles-Viewers/make_korean_six_skin_joints_viewer_v3.py
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare REAL 3D phototextures and fully offline Chrome rig viewer
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q Pillow numpy selenium
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/build_korean_six_skin_options_v3.py Character-Vault/Newtestfiles-Viewers/make_korean_six_skin_joints_viewer_v3.py
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_korean_six_skin_elbows_knees_v3.js --bundle --platform=browser --format=iife --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/korean6/source /tmp/korean6/output
+      - name: Get verified genuine Korean Female FBX 3D and original owner skin donor
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          gh release download "$tag" --pattern 'KoreanFemale_Original_NativeFBX.glb' --pattern 'Ellah_Apose_NativeFBX.glb' --dir /tmp/korean6/source
+          echo '153a7e991f1c0c50c7d5e91a33bc0b9bffb718a4d409e06c3a1ac5da520c026a  /tmp/korean6/source/KoreanFemale_Original_NativeFBX.glb' | sha256sum -c
+          echo '07911e5c8ffac108a0c4ce01cd0c3bce696e2646b95082f324b12b26a8e981cc  /tmp/korean6/source/Ellah_Apose_NativeFBX.glb' | sha256sum -c
+      - name: Generate six different real skin textures without any mesh or facial changes
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/build_korean_six_skin_options_v3.py \
+            /tmp/korean6/source/KoreanFemale_Original_NativeFBX.glb \
+            /tmp/korean6/output/KoreanFemale_Six_Skin_Joint_Test_V3.glb \
+            /tmp/korean6/source/Ellah_Apose_NativeFBX.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_korean_six_skin_joints_viewer_v3.py \
+            /tmp/korean6/output/KoreanFemale_Six_Skin_Joint_Test_V3.glb /tmp/korean6/output
+          python3 - <<'PY'
+          import json,struct
+          from pathlib import Path
+          raw=Path('/tmp/korean6/output/KoreanFemale_Six_Skin_Joint_Test_V3.glb').read_bytes()
+          n=struct.unpack_from('<I',raw,12)[0];g=json.loads(raw[20:20+n])
+          profiles=g['asset']['extras']['gatorSixOriginalSkinOptions']['profiles']
+          assert len(profiles)==6 and len(g['skins'][0]['joints'])==101
+          assert all(len(p['materialIndices'])==4 for p in profiles)
+          assert len({p['id'] for p in profiles})==6
+          assert all(p['originalPhotographicSource'] for p in profiles)
+          print('KOREAN_ORIGINAL_GLB_6_REAL_SKIN_TEXTURE_SET_VERIFIED',len(raw),[p['id'] for p in profiles],flush=True)
+          PY
+      - name: Test REAL skinned elbow knee bone bending and all six photo skins in Chrome WebGL
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time,math,hashlib
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          opt=Options()
+          for x in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1110'):
+           opt.add_argument(x)
+          d=webdriver.Chrome(options=opt)
+          try:
+           file=Path('/tmp/korean6/output/KoreanFemale_Six_Skin_Joint_Test_V3_Offline_Chrome_3D_Viewer.html').resolve()
+           d.get(file.as_uri())
+           state={}
+           for i in range(60):
+            state=d.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',status:document.getElementById('loadStatus')?.textContent||'',skin:document.body.dataset.koreanSkinIndex||'',
+              skinControls:document.body.dataset.koreanSixSkinControls||'',jointControls:document.body.dataset.koreanJointControls||'',
+              garmentControls:document.body.dataset.koreanGarmentControls||'',choices:document.querySelectorAll('#skinSwatches button').length,
+              bones:+document.getElementById('boneCount')?.textContent,clothing:+document.getElementById('clothingCount')?.textContent,
+              faces:+document.getElementById('faceCount')?.textContent,clips:+document.getElementById('animCount')?.textContent};""")
+            if state['ready']=='yes' and state['skin']=='0' and state['jointControls']=='ready':break
+            if 'error' in state['status'].lower():break
+            time.sleep(1)
+           print('KOREAN_SIX_REAL_TEXTURES_ELBOW_KNEE_CHROME_STARTUP',state,flush=True)
+           assert state['ready']=='yes' and state['skin']=='0' and state['skinControls']=='ready',state
+           assert state['jointControls']=='ready' and state['garmentControls']=='ready',state
+           assert state['bones']==101 and state['clothing']==3 and state['faces']>=30 and state['clips']==4 and state['choices']==6,state
+           # Actual separate skin materials must be applied to all four body zones.
+           swatches=d.find_elements(By.CSS_SELECTOR,'#skinSwatches button')
+           hashes=[]
+           for idx in range(6):
+            swatches[idx].click()
+            ready=False
+            for count in range(36):
+             snap=d.execute_script("""return {skin:document.body.dataset.koreanSkinIndex||'',status:document.getElementById('skinStatus')?.textContent||''}""")
+             if snap['skin']==str(idx) and not snap['status'].startswith('Loading'):ready=True;break
+             time.sleep(.5)
+            assert ready,(idx,snap)
+            mat=d.execute_script("""let out=[];window.__koreanOriginal3DModel.traverse(o=>{if(!o.isMesh)return;for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m?.name?.startsWith('KR6_'))out.push(m.name);});return [...new Set(out)];""")
+            print('KOREAN_REAL_SKIN_MATERIAL_SET',idx,mat,flush=True)
+            assert len(mat)==4 and all(('_'+['natural','fair','rose','warm','golden','bronze'][idx]+'_') in x for x in mat),(idx,mat)
+            d.find_element(By.ID,'vface').click()
+            time.sleep(.65)
+            img=Image.open(BytesIO(d.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+            img.thumbnail((480,500))
+            out=Path('/tmp/korean6/output')/('KoreanFemale_SixSkin_V3_Option_'+str(idx+1)+'.jpg')
+            img.save(out,'JPEG',quality=75,optimize=True)
+            hashes.append(hashlib.sha256(out.read_bytes()).hexdigest())
+            print('KOREAN_SIX_TEXTURE_REAL_3D_RENDER',idx,out.stat().st_size,flush=True)
+           assert len(set(hashes))==6,hashes
+           shade=d.find_element(By.ID,'skinShade')
+           d.execute_script("arguments[0].value='12';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",shade)
+           assert d.find_element(By.ID,'skinShadeValue').text=='+12%'
+           # Verify ORIGINAL skeleton joint transformations really bend wrist/foot endpoints,
+           # not merely display fake pose buttons or rotate a static screenshot.
+           rest=d.execute_script("window.__koreanPoseQA.pose(0,0);return window.__koreanPoseQA.handAndFootPositions()")
+           elbows=d.execute_script("window.__koreanPoseQA.pose(85,0);return window.__koreanPoseQA.handAndFootPositions()")
+           dEl={k:math.dist(v,elbows[k]) for k,v in rest.items() if k.startswith('elbow_')}
+           print('KOREAN_ORIGINAL_SKELETON_ELBOW_WORLD_MOVEMENT',dEl,flush=True)
+           assert len(dEl)==2 and all(delta>.025 for delta in dEl.values()),dEl
+           d.find_element(By.ID,'poseElbowView').click();time.sleep(.8)
+           pic=Image.open(BytesIO(d.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+           pic.save('/tmp/korean6/output/KoreanFemale_V3_Elbow_Bent_ActualChrome.jpg',quality=82,optimize=True)
+           knees=d.execute_script("window.__koreanPoseQA.pose(0,80);return window.__koreanPoseQA.handAndFootPositions()")
+           dKn={k:math.dist(v,knees[k]) for k,v in rest.items() if k.startswith('knee_')}
+           print('KOREAN_ORIGINAL_SKELETON_KNEE_WORLD_MOVEMENT',dKn,flush=True)
+           assert len(dKn)==2 and all(delta>.025 for delta in dKn.values()),dKn
+           d.find_element(By.ID,'poseKneeView').click();time.sleep(.8)
+           pic=Image.open(BytesIO(d.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+           pic.save('/tmp/korean6/output/KoreanFemale_V3_Knee_Bent_ActualChrome.jpg',quality=82,optimize=True)
+           d.find_element(By.ID,'poseBoth').click()
+           assert d.execute_script("return document.body.dataset.koreanElbowAngle")=='80'
+           assert d.execute_script("return document.body.dataset.koreanKneeAngle")=='75'
+           d.find_element(By.ID,'poseNeutral').click()
+           assert d.execute_script("return document.body.dataset.koreanElbowAngle")=='0'
+           assert d.execute_script("return document.body.dataset.koreanKneeAngle")=='0'
+           for name in ('top','pants','shoes'):
+            b=d.find_element(By.CSS_SELECTOR,'#koreanGarments button[data-garment="'+name+'"]')
+            assert b.is_enabled()
+            b.click();assert b.get_attribute('data-shown')=='no'
+            b.click();assert b.get_attribute('data-shown')=='yes'
+           print('KOREAN_6_SKIN_OPTIONS_REAL_ELBOWS_KNEES_AND_CLOTHES_CHROME_PASS',flush=True)
+          finally:d.quit()
+          PY
+      - name: Save independent Korean 3D V3 and phone viewer, check exact release bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="KoreanFemale_Six_Skin_Joint_Test_V3_Offline_Chrome_3D_Viewer.html")' >/dev/null;then echo 'Already saved, refusing overwrite';exit 1;fi
+          gh release upload "$tag" /tmp/korean6/output/KoreanFemale_Six_Skin_Joint_Test_V3* /tmp/korean6/output/KoreanFemale_SixSkin_V3_Option_*.jpg /tmp/korean6/output/KoreanFemale_V3_*_Bent_ActualChrome.jpg
+          mkdir -p /tmp/korean6/check
+          gh release download "$tag" --pattern 'KoreanFemale_Six_Skin_Joint_Test_V3*' --pattern 'KoreanFemale_SixSkin_V3_Option_*' --pattern 'KoreanFemale_V3_*_Bent_ActualChrome.jpg' --dir /tmp/korean6/check
+          for f in /tmp/korean6/output/KoreanFemale_Six_Skin_Joint_Test_V3* /tmp/korean6/output/KoreanFemale_SixSkin_V3_Option_*.jpg /tmp/korean6/output/KoreanFemale_V3_*_Bent_ActualChrome.jpg;do
+            cmp "$f" "/tmp/korean6/check/$(basename "$f")"
+            sha256sum "$f"
+          done
+          echo 'KOREAN_REAL_FBX_SIX_PHOTO_SKIN_AND_ELBOW_KNEE_DEFORM_VIEWER_V3_BACKED_UP'
