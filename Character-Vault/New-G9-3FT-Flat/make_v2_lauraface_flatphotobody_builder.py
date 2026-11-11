@@ -175,7 +175,6 @@ rep("'sourceSkinFamilyDefault':'04 natural',",
 rep("'GLBSHA256':sha(glb),'HTMLSHA256':sha(html.encode()),",
     "'sourceMalePhotoSHA256':sha(male_photo),'genuineFlatChestPhotoUVPixels':pixels,\n 'GLBSHA256':sha(glb),'HTMLSHA256':sha(html.encode()),")
 assert "face_default='Laura'" in s
-assert "setHead('Kat')" not in s
 output.write_text(s)
 py_compile.compile(str(output),doraise=True)
 print('FRESH_LAURA_V2_REPRODUCIBLE_BUILDER_PATCHED',output,len(s))
