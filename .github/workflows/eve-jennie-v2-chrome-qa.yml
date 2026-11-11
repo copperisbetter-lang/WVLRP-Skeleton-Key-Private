@@ -1,0 +1,59 @@
+name: Eve Jennie V2 real WebGL 3D render before after proof
+on:
+  push:
+    branches:
+      - feature/eve-jennie-visible-face-v2-20261111
+    paths:
+      - .github/workflows/eve-jennie-v2-chrome-qa.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  browser-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Restore exact V2 actual 3D viewer from PRIVATE release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Eve-JennieFace-Experiment/V2
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern 'Eve_Jennie_Visible_Face_V2_COMPARE_3D_Viewer.html' --dir "$p"
+          python3 - <<'PY'
+          import hashlib,pathlib,json
+          p=pathlib.Path('Character-Vault/Eve-JennieFace-Experiment/V2')
+          m=json.loads((p/'VIEWER_MANIFEST.json').read_text())
+          h=hashlib.sha256((p/m['viewer']).read_bytes()).hexdigest()
+          assert h==m['viewer_sha256'],(h,m['viewer_sha256'])
+          print('Verified exact V2 release HTML')
+          PY
+      - name: Install Chromium test driver and PNG image compare
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund playwright@1.56.1 pngjs@7
+          npx playwright install --with-deps chromium
+      - name: Render actual BEFORE and AFTER Eve head in WebGL Chrome and compare pixels
+        run: |
+          set -euo pipefail
+          node tools/eve_jennie_v2_chrome_qa.cjs
+      - name: Preserve browser screenshots and QA report on isolated private branch
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Eve-JennieFace-Experiment/V2/QA
+          git config user.name 'WVLRP Eve Jennie V2 actual WebGL QA'
+          git config user.email 'actions@users.noreply.github.com'
+          git add "$p"/*.png "$p"/BROWSER_RENDER_QA.json
+          git commit -m 'Record actual Chromium BEFORE vs AFTER Eve clone head renders and pixel-difference test'
+          for i in $(seq 1 12); do
+            git fetch origin feature/eve-jennie-visible-face-v2-20261111
+            git rebase origin/feature/eve-jennie-visible-face-v2-20261111
+            if git push origin HEAD:feature/eve-jennie-visible-face-v2-20261111;then exit 0;fi
+            test "$i" -lt 12 || exit 1
+            sleep 2
+          done
