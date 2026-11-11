@@ -1,0 +1,69 @@
+name: Build Laura G9 V4 true flat chest and retained breathing
+on:
+  push:
+    branches:
+      - feature/g9-blonde-3ft-20261110
+    paths:
+      - Character-Vault/G9-Blonde-3FT/build_laura_flat_chest_v4.py
+      - .github/workflows/build-laura-v4-flat-chest.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/G9-Blonde-3FT/build_laura_flat_chest_v4.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare native G9 numeric tools
+        run: |
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Download verified V3 actual G9 GLB and embedded HTML viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download g9-laura-3ft-v3-local-breast-breathing-hip-20261110 \
+            --pattern Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3.glb \
+            --pattern Laura_Genesis9_3FT_LOCAL_BREAST_BREATHING_HIP_V3_ChromeViewer.html \
+            --dir /mnt/data
+      - name: Rebuild truly flat chest on both breast areas; preserve 3ft model and hips
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/G9-Blonde-3FT/build_laura_flat_chest_v4.py
+          test -s /mnt/data/Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4.glb
+          test -s /mnt/data/Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4_ChromeViewer.html
+          test -s /mnt/data/Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4_QA.json
+      - name: Save private immutable real G9 GLB, viewer and QA, verify independent readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="g9-laura-3ft-v4-flat-chest-20261110"
+          if gh release view "$tag" >/dev/null 2>&1;then
+            echo 'Release already exists, will not overwrite' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4.glb \
+            /mnt/data/Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4_ChromeViewer.html \
+            /mnt/data/Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Laura G9 3ft V4 FLAT CHEST + preserved breathing/hips' \
+            --notes 'Owner screenshot feedback: V3 breast shape slider pinched inner edges, user wants flat chest. V4 replaces whole breast projections using measured original G9 chest shell geometry; defective breast slider removed; original 138 bone Laura rig, 3-foot height, independent hips + breathing retained. Owner screenshot hip -86%, breathing intensity 6%. Screenshot/visual owner approval still needed. V1–V3 and original source backed up unchanged.'
+          mkdir -p /tmp/laura-v4-readback
+          gh release download "$tag" --pattern 'Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4*' --dir /tmp/laura-v4-readback
+          for ext in .glb _ChromeViewer.html _QA.json;do
+            f="Laura_Genesis9_3FT_FLAT_CHEST_HIP_BREATHING_V4$ext"
+            cmp "/mnt/data/$f" "/tmp/laura-v4-readback/$f"
+            sha256sum "/mnt/data/$f" "/tmp/laura-v4-readback/$f"
+          done
+          echo 'LAURA_V4_FLAT_CHEST_MODEL_VIEWER_PRIVATE_RELEASE_READBACK_PASS'
