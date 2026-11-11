@@ -1,0 +1,87 @@
+name: Release tested game-ready 3D viewer with all 3 true removable clothing meshes V2
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths: [.github/workflows/fix-game-ready-three-clothing-parts-v2.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  v2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Download exact unchanged original game-ready 3D figure, compile viewer with proper clothing names
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium Pillow
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/gamefix
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern 'GameReady_Original_NativeFBX.glb' --dir /tmp/gamefix
+          echo 'a1aaaeda2938b9464eeb77fa13392173a9a4cb98d33e2259992ee44898379149  /tmp/gamefix/GameReady_Original_NativeFBX.glb' | sha256sum -c
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py /tmp/gamefix/GameReady_Original_NativeFBX.glb GameReady_Original_ClothingFixed_V2 /tmp/gamefix
+      - name: Test actual Android-size Chrome WebGL figure, three clothing pieces and facial expression
+        run: |
+          python3 - <<'PY'
+          import time
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          o=Options()
+          for f in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1050']:
+           o.add_argument(f)
+          d=webdriver.Chrome(options=o)
+          try:
+           f=Path('/tmp/gamefix/GameReady_Original_ClothingFixed_V2_Offline_Chrome_3D_Viewer.html')
+           d.get(f.as_uri())
+           state={}
+           for k in range(42):
+            state=d.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',status:document.getElementById('loadStatus')?.textContent,
+             clothing:document.getElementById('clothingCount')?.textContent,
+             facial:document.getElementById('faceCount')?.textContent,
+             bones:document.getElementById('boneCount')?.textContent};""")
+            if state['ready']=='yes' or 'error' in (state['status'] or '').lower():break
+            time.sleep(1)
+           print('SOURCE_GAME_READY_FINAL_CLOTHING_CHROME',state,flush=True)
+           assert state['ready']=='yes' and int(state['clothing'])==3,('All 3 source clothing parts must be recognized',state)
+           assert int(state['bones'])==101 and int(state['facial'])>=30
+           btn=d.find_element(By.ID,'clothes')
+           btn.click()
+           assert d.execute_script("return document.getElementById('clothes').dataset.shown")=='no'
+           btn.click()
+           assert d.execute_script("return document.getElementById('clothes').dataset.shown")=='yes'
+           slider=d.find_element(By.CSS_SELECTOR,'#faceControls input[type=range]')
+           d.execute_script("arguments[0].value='36';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",slider)
+           assert slider.get_attribute('value')=='36'
+           print('GAME_READY_REAL_THREE_CLOTHES_AND_FACIAL_CONTROLS_PASS',flush=True)
+          finally:d.quit()
+          PY
+      - name: Add tested independent phone viewer V2 to private release and confirm identical redownload
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="GameReady_Original_ClothingFixed_V2_Offline_Chrome_3D_Viewer.html")' >/dev/null;then
+            echo 'Already saved, refusing overwrite';exit 1
+          fi
+          gh release upload "$tag" \
+            /tmp/gamefix/GameReady_Original_ClothingFixed_V2_Offline_Chrome_3D_Viewer.html \
+            /tmp/gamefix/GameReady_Original_ClothingFixed_V2_ViewerQA.json
+          mkdir -p /tmp/gamefix/readback
+          gh release download "$tag" --pattern 'GameReady_Original_ClothingFixed_V2*' --dir /tmp/gamefix/readback
+          for f in /tmp/gamefix/GameReady_Original_ClothingFixed_V2*;do cmp "$f" "/tmp/gamefix/readback/$(basename "$f")";done
+          echo 'GAME_READY_FINAL_ANDROID_VIEWER_THREE_REAL_CLOTHES_SAVED_VERIFIED'
