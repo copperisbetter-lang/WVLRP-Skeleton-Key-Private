@@ -1,0 +1,87 @@
+name: Preserve Jennie original reference JPEGs in private GitHub vault
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths: [.github/workflows/archive-original-jennie-photo-reference.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archive-jennie-exact-original-photos
+  cancel-in-progress: false
+jobs:
+  save-original-photos:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: true
+      - name: Download both exact original user-uploaded Jennie JPEGs to private Github workspace
+        run: |
+          set -euo pipefail
+          target='Character-Vault/REFERENCE-IMAGES/Jennie'
+          mkdir -p "$target"
+          curl --fail --location --retry 3 --show-error --silent \
+            'https://cdn.openart.ai/openart-uploads/production/attachment-transfers/28714b81e53d832dd950ae49c208fb1f15b4c1b0c28dbafdb2589a4986d04d56.jpg' \
+            -o "$target/Jennie_Face_Closeup_Original_20261111.jpg"
+          curl --fail --location --retry 3 --show-error --silent \
+            'https://cdn.openart.ai/openart-uploads/production/attachment-transfers/e804347b6fede850ecbb70f13cbd52178911fe221c71381ac31d13f071f05b7c.jpg' \
+            -o "$target/Jennie_Face_Portrait_Capture_Original_20261111.jpg"
+          echo '732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65  Character-Vault/REFERENCE-IMAGES/Jennie/Jennie_Face_Closeup_Original_20261111.jpg' | sha256sum -c
+          echo '256d96d3fdf180bb030fefca7dd33fef3b430db320ee0008f9f4940c7ad6b007  Character-Vault/REFERENCE-IMAGES/Jennie/Jennie_Face_Portrait_Capture_Original_20261111.jpg' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('Character-Vault/REFERENCE-IMAGES/Jennie')
+          a=p/'Jennie_Face_Closeup_Original_20261111.jpg'
+          b=p/'Jennie_Face_Portrait_Capture_Original_20261111.jpg'
+          assert a.stat().st_size==175799 and b.stat().st_size==66765
+          assert a.read_bytes()[:3]==b'\xff\xd8\xff' and b.read_bytes()[:3]==b'\xff\xd8\xff'
+          print('ORIGINAL_UPLOADED_JENNIE_IMAGES_MATCH_EXACT_SHA256_AND_SIZE',flush=True)
+          PY
+      - name: Preserve Jennie photo source notes with her actual JPGs
+        run: |
+          cat > Character-Vault/REFERENCE-IMAGES/Jennie/REFERENCE_NOTES.md <<'EOF'
+          # Jennie — face reference original images
+
+          These are the actual two owner-uploaded pictures assigned to Jennie's face in The Wild. Preserve each JPEG's original bytes. This is Jennie, NOT the separately named characters Eve or Eve 2.
+
+          Main full-resolution closeup: Jennie_Face_Closeup_Original_20261111.jpg
+          - 1536 x 1023, 175799 bytes, SHA256 732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65
+
+          Secondary portrait capture: Jennie_Face_Portrait_Capture_Original_20261111.jpg
+          - 709 x 1536, 66765 bytes, SHA256 256d96d3fdf180bb030fefca7dd33fef3b430db320ee0008f9f4940c7ad6b007
+
+          Visible characteristics: youthful-looking person with long light warm-brown/sandy-brown hair, side part with a swept front lock, fair warm-toned skin, blue-green eyes, fine brows, straight small nose, rounded cheeks, softly tapered chin, and natural pink lips. Dark background. Only a visual reference; no claim about the actual photographed person's identity.
+
+          User wants these pictures to serve as the reference for the fictional Jennie child quest character. No public distribution or claims of license; keep source privately and retain the exact photo, not only a verbal description.
+
+          Shared production record: https://github.com/copperisbetter-lang/Wvlrp/issues/29
+          EOF
+      - name: Commit actual original JPEG binaries into the permanent private GitHub main branch
+        run: |
+          set -euo pipefail
+          git config user.name 'WVLRP Asset Archivist'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- Character-Vault/REFERENCE-IMAGES/Jennie
+          if git diff --cached --quiet;then
+            echo 'Original Jennie references already archived in main'
+          else
+            git commit -m "Save Jennie original uploaded face images to private character vault without alteration"
+            git pull --rebase origin main
+            git push origin HEAD:main
+          fi
+          echo 'ORIGINAL_JENNIE_FACE_PHOTOS_COMMITTED_TO_GITHUB_MAIN'
+      - name: Verify exact original JPEG contents by fetching bytes back from private GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          target='Character-Vault/REFERENCE-IMAGES/Jennie'
+          for f in Jennie_Face_Closeup_Original_20261111.jpg Jennie_Face_Portrait_Capture_Original_20261111.jpg;do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/$GH_REPO/contents/$target/$f?ref=main" > "/tmp/$f"
+            cmp "$target/$f" "/tmp/$f"
+          done
+          echo 'EXACT_JENNIE_ORIGINAL_UPLOADS_REDOWLOADED_FROM_GITHUB_AND_MATCH_BYTES'
