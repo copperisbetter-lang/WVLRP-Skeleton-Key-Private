@@ -1,0 +1,44 @@
+name: Inspect original female FBX skin diffuse maps pixel data
+on:
+  push:
+    branches: [feature/newtestfiles-character-viewers-20261110]
+    paths: [.github/workflows/diagnose-fbx-female-real-photo-colors.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Read real source GLB embedded skin images and measure color distribution
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy Pillow
+          mkdir -p /tmp/audit
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 \
+            --pattern HighQuality_Female_NativeFBX.glb --dir /tmp/audit
+          python3 - <<'PY'
+          import struct,json,io,numpy as np
+          from PIL import Image
+          from pathlib import Path
+          p=Path('/tmp/audit/HighQuality_Female_NativeFBX.glb')
+          f=p.read_bytes()
+          jl=struct.unpack_from('<I',f,12)[0]
+          j=json.loads(f[20:20+jl]);bin=f[28+jl:]
+          for m in j['materials']:
+           n=m['name']
+           if not any(t in n for t in ['Skin','Bra','Underwear','Hair','Eye']):continue
+           pbr=m.get('pbrMetallicRoughness',{})
+           ti=pbr.get('baseColorTexture',{}).get('index')
+           if ti is None:
+            print('MAT_WITHOUT_ALBEDO',n,flush=True);continue
+           t=j['textures'][ti];src=j['images'][t['source']]
+           bv=j['bufferViews'][src['bufferView']]
+           d=bin[bv['byteOffset']:bv['byteOffset']+bv['byteLength']]
+           im=Image.open(io.BytesIO(d)).convert('RGB');pix=np.asarray(im,dtype=np.uint8)
+           sample=pix[::17,::17].reshape(-1,3)
+           print('ALBEDO_STAT',n,src.get('name'),im.size,len(d),'mean',sample.mean(axis=0).tolist(),'min',sample.min(axis=0).tolist(),'max',sample.max(axis=0).tolist(),'p5p50p95',np.percentile(sample,[5,50,95],axis=0).tolist(),flush=True)
+          PY
