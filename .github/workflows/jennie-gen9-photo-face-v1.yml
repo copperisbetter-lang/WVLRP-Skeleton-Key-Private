@@ -1,0 +1,97 @@
+name: Jennie actual Genesis 9 photo-guided head morph V1
+on:
+  push:
+    branches: [feature/jennie-genesis9-photo-face-fit-20261111]
+    paths: [.github/workflows/jennie-gen9-photo-face-v1.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-original-genesis9-jennie:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download ORIGINAL owner-archived DAZ Genesis 9 model, not Eve
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/jennie-g9-source
+          gh release download new-g9-3ft-original-neutral-flat-torso-v1-20261110 --pattern 'NewG9_3FT_FlatNeutralSource_V1.glb' --dir /tmp/jennie-g9-source
+          echo 'ed54d21c560a9abd53e0d432b0f6d39a71c3313c2c3ccfa1c222c5190d1b6873  /tmp/jennie-g9-source/NewG9_3FT_FlatNeutralSource_V1.glb' | sha256sum --check
+      - name: Apply real custom adjustable Jennie face morph to authentic G9 GLB
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/jennie_gen9_photo_face_morph_v1.py
+          python3 tools/jennie_gen9_photo_face_morph_v1.py
+      - name: Bundle Three.js into one-file G9 mobile viewer (not generated still image)
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
+          ./node_modules/.bin/esbuild tools/jennie_gen9_photo_face_v1_viewer.js --bundle --platform=browser --format=iife --target=es2020 --minify --outfile=/tmp/jennie_gen9_viewer_bundle.js
+          node --check /tmp/jennie_gen9_viewer_bundle.js
+          python3 tools/pack_jennie_gen9_photo_face_v1_viewer.py
+      - name: Verify genuine G9 138-bone skinned model, six morphs and photo correspondence
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,json,hashlib,struct
+          root=pathlib.Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
+          r=json.loads((root/'MORPH_REPORT.json').read_text())
+          v=json.loads((root/'VIEWER_MANIFEST.json').read_text())
+          assert r['source_bones']==138
+          assert r['original_existing_morph_targets_preserved']==5
+          assert r['new_custom_morph_name']=='JENNIE_PHOTO_FACE_V1'
+          assert r['new_face_morph_default_weight']==1
+          assert r['peak_head_morph_mm']>=6
+          assert all(t['modified_vertices']>600 for t in r['moved_vertices_per_variant'])
+          assert r['source_owned_originals_untouched']
+          assert not r['sickleyield_free_200_applied']
+          assert v['adjustable_morph_slider'] and v['original_photo1_sha256']==r['owner_reference_photo_sha256']
+          asset=root/'Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb'
+          data=asset.read_bytes()
+          assert hashlib.sha256(data).hexdigest()==r['new_sha256']
+          l,k=struct.unpack_from('<I4s',data,12)
+          m=json.loads(data[20:20+l])
+          assert m['meshes'][0]['extras']['targetNames'][-1]=='JENNIE_PHOTO_FACE_V1'
+          assert all(len(p['targets'])==6 for p in m['meshes'][0]['primitives'])
+          assert len(m['skins'][0]['joints'])==138
+          assert hashlib.sha256((root/v['viewer_filename']).read_bytes()).hexdigest()==v['viewer_sha256']
+          print('PASS: Original-photo-bound REAL DAZ G9 facial morph + owner phone viewer')
+          PY
+      - name: Save independent real G9 model/report/viewer SHA on isolated PRIVATE branch
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Jennie-Gen9/PhotoFace-V1
+          git config user.name 'WVLRP Jennie Genesis9 Actual Head Morph'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f "$p/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb"
+          git add "$p/MORPH_REPORT.json" "$p/VIEWER_MANIFEST.json"
+          git commit -m 'Save real owner Genesis9 Jennie reference-guided custom facial morph and rigged model'
+          for i in $(seq 1 12); do
+            git fetch origin feature/jennie-genesis9-photo-face-fit-20261111
+            git rebase origin/feature/jennie-genesis9-photo-face-fit-20261111
+            if git push origin HEAD:feature/jennie-genesis9-photo-face-fit-20261111;then break;fi
+            test "$i" -lt 12 || exit 1
+            sleep 2
+          done
+      - name: Publish distinct Jennie V1 actual GLB and self-contained viewer PRIVATELY
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Jennie-Gen9/PhotoFace-V1
+          tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
+          gh release upload "$tag" "$p/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb" "$p/Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html" --clobber
+          mkdir -p /tmp/readback
+          gh release download "$tag" --pattern 'Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb' --dir /tmp/readback
+          gh release download "$tag" --pattern 'Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html' --dir /tmp/readback
+          cmp "$p/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb" /tmp/readback/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb
+          cmp "$p/Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html" /tmp/readback/Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html
+          echo 'PASS: REAL G9 MORPH MODEL and SELF-CONTAINED VIEWER private release binary readback'
