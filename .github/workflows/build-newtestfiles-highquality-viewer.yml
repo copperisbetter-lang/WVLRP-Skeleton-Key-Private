@@ -69,7 +69,7 @@ jobs:
       - name: Import genuine Ellah source FBX in Blender and export genuine glTF
         run: |
           set -euo pipefail
-          blender --background --noaudio --python Character-Vault/Newtestfiles-Viewers/import_one.py -- '/tmp/newtestfiles/HighQuality/fbx Clean.fbx' /tmp/newtestfiles/out HighQuality_Female
+          blender --background --python Character-Vault/Newtestfiles-Viewers/import_one.py -- '/tmp/newtestfiles/HighQuality/fbx Clean.fbx' /tmp/newtestfiles/out HighQuality_Female
           ls -lh /tmp/newtestfiles/out
       - name: Make complete standalone offline viewer with actual imported rig/clothes/anims
         run: |
