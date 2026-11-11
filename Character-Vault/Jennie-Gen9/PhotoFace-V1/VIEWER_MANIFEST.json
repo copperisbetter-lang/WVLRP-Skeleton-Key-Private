@@ -1,0 +1,16 @@
+{
+  "kind": "Actual DAZ Genesis 9 rigged custom morph 3D; NOT AI-generated picture",
+  "viewer_filename": "Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html",
+  "model_filename": "Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb",
+  "model_sha256": "478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c",
+  "viewer_sha256": "1a1f5a86ff38a6cdf3b00d20f5203ddcc26998e8aada121ec99691bdc574fb28",
+  "viewer_size": 18689335,
+  "original_photo1_sha256": "732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65",
+  "original_photo2_sha256": "256d96d3fdf180bb030fefca7dd33fef3b430db320ee0008f9f4940c7ad6b007",
+  "head_only": true,
+  "original_model_preserved": true,
+  "adjustable_morph_slider": true,
+  "original_gen9_vs_jennie_toggle": true,
+  "ThreeJS_bundled": true,
+  "visual_QA_passed": false
+}

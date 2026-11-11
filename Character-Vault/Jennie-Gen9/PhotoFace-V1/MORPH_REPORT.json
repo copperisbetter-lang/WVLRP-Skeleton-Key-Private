@@ -1,0 +1,76 @@
+{
+  "name": "Jennie Genesis9 photo-guided custom editable 3D facial morph V1",
+  "status": "experimental, owner QA pending",
+  "real_g9_source": "NewG9_3FT_FlatNeutralSource_V1.glb",
+  "source_sha256": "ed54d21c560a9abd53e0d432b0f6d39a71c3313c2c3ccfa1c222c5190d1b6873",
+  "source_bones": 138,
+  "source_mesh_vertex_count": 25772,
+  "original_existing_morph_targets_preserved": 5,
+  "new_custom_morph_name": "JENNIE_PHOTO_FACE_V1",
+  "new_face_morph_default_weight": 1.0,
+  "owner_reference_photo_sha256": "732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65",
+  "owner_second_reference_photo_sha256": "256d96d3fdf180bb030fefca7dd33fef3b430db320ee0008f9f4940c7ad6b007",
+  "source_owned_originals_untouched": true,
+  "modified_skin_or_body_textures": false,
+  "source_five_morph_weights": [
+    0.0,
+    1.0,
+    0.0,
+    -0.86,
+    0.0
+  ],
+  "new_model": "Character-Vault/Jennie-Gen9/PhotoFace-V1/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb",
+  "new_sha256": "478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c",
+  "size_bytes": 13173360,
+  "unique_material_geometry_variants": 1,
+  "peak_head_morph_mm": 8.92,
+  "moved_vertices_per_variant": [
+    {
+      "material_variant": 0,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    },
+    {
+      "material_variant": 1,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    },
+    {
+      "material_variant": 2,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    },
+    {
+      "material_variant": 3,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    },
+    {
+      "material_variant": 4,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    },
+    {
+      "material_variant": 5,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    },
+    {
+      "material_variant": 6,
+      "source_position_sha256": "492a8f8fef108c0864e7d8343ecabb31eb718199614df25a35616df2b2caa3ec",
+      "new_morph_accessor": 61,
+      "modified_vertices": 4540
+    }
+  ],
+  "method": "manually photo-guided anatomically localized 3D morph on real original DAZ G9; NOT automated face transfer",
+  "sickleyield_free_200_applied": false,
+  "why_not_sickleyield": "SY 200 source pack was not found among verified private repository or releases",
+  "visual_acceptance": false,
+  "license_for_public_distribution_verified": false
+}
