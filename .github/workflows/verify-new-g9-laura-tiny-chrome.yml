@@ -1,0 +1,81 @@
+name: Review NEW Laura 3ft tiniest genuine DAZ breasts with REAL Chrome WebGL screenshots
+on:
+  push:
+    branches: [feature/g9-laura-tiny-natural-bust-20261110]
+    paths: [.github/workflows/verify-new-g9-laura-tiny-chrome.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  chrome:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/verify-new-g9-laura-tiny-chrome.yml
+      - name: Chrome/WebGL mobile photo screenshot tooling
+        run: |
+          python3 -m pip install -q selenium Pillow
+      - name: Verify real 3D model and capture front side and under torso angles
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download g9-laura-3ft-genuine-tiniest-natural-bust-v1-20261110 \
+            --pattern Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_ChromeViewer.html --dir /tmp
+          echo '6d5d7cf038c19e48d65ef07ec32642c7a9f45bba950026c1f36e9c122061d2f3  /tmp/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_ChromeViewer.html' | sha256sum -c
+          python3 - <<'PY'
+          import base64,time
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          opts=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=740,1100'):
+           opts.add_argument(a)
+          d=webdriver.Chrome(options=opts)
+          try:
+           d.set_window_size(740,1100)
+           d.get(Path('/tmp/Laura_G9_3FT_VERY_SMALL_NATURAL_BREASTS_V1_ChromeViewer.html').as_uri())
+           state={}
+           for i in range(35):
+            state=d.execute_script("return {face:document.body.dataset.yanDazHeadPreset||'',ready:document.body.dataset.tinyNaturalG9Ready||'',mesh:!!window.__YAN_V6_SCENE,title:document.title}")
+            if state['face']=='Laura' and state['ready']=='yes' and state['mesh']:break
+            time.sleep(1)
+           print('TINY_G9_REAL_BROWSER_STARTUP',state,flush=True)
+           assert state['face']=='Laura' and state['ready']=='yes' and state['mesh']
+           mor=d.execute_script("""let count=0,face=0,hip=0;window.__YAN_V6_SCENE.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences&&o.morphTargetInfluences.length>=5){count++;face=o.morphTargetInfluences[0];hip=o.morphTargetInfluences[3];}});return {count,face,hip};""")
+           print('TINY_G9_ORIGINAL_DAZ_MORPH_UI',mor,flush=True)
+           assert mor['count']>0 and mor['face']>.99 and abs(mor['hip']+.86)<.005
+           for name in ('Kat','Laura'):
+            d.find_element(By.ID,'yanHead'+name).click()
+            time.sleep(.4)
+            assert d.execute_script("return document.body.dataset.yanDazHeadPreset")==name
+           canvas=d.find_element(By.TAG_NAME,'canvas')
+           def snap(name):
+            time.sleep(1.2)
+            img=Image.open(BytesIO(canvas.screenshot_as_png)).convert('RGB')
+            img.thumbnail((720,740))
+            b=BytesIO();img.save(b,format='JPEG',quality=78,optimize=True)
+            print('NATIVE_TINY_'+name+'_JPEG_BASE64='+base64.b64encode(b.getvalue()).decode(),flush=True)
+            print('NATIVE_TINY_'+name+'_PNG_INFO',img.size,'bytes',len(b.getvalue()),flush=True)
+           def click(title):
+            bs=d.find_elements(By.TAG_NAME,'button')
+            matches=[b for b in bs if b.text.strip().lower()==title.lower()]
+            assert matches,title
+            matches[0].click()
+           click('Front');snap('FRONT')
+           click('Side');snap('SIDE')
+           # Inspect the precise side silhouette at additional zoom to catch
+           # sharp contour defects we repeatedly missed on prior 3ft builds.
+           d.execute_script('arguments[0].dispatchEvent(new WheelEvent("wheel",{deltaY:-270,bubbles:true,cancelable:true}));',canvas)
+           snap('SIDE_ZOOMED')
+           click('Front');snap('FRONT_ZOOMED')
+           print('REAL_G9_LAURA_NATIVE_TINY_CHROME_VIEWER_RENDER_PASS',flush=True)
+          finally:
+           d.quit()
+          PY
