@@ -85,8 +85,8 @@ function load(){
       meshCount++;
       obj.frustumCulled=false;
       const materials=Array.isArray(obj.material)?obj.material:[obj.material];
-      obj.material=materials.map(mat=>{const c=mat.clone();c.clippingPlanes=[headClip];c.clipShadows=true;c.side=T.DoubleSide;return c;});
-      if(!Array.isArray(obj.material)){} // valid Three.js MultiMaterial supported
+      const clipped=materials.map(mat=>{const c=mat.clone();c.clippingPlanes=[headClip];c.clipShadows=true;c.side=T.DoubleSide;return c;});
+      obj.material=Array.isArray(obj.material)?clipped:clipped[0];
       if(/hair/i.test(obj.name))hairMeshes.push(obj);
       const idx=obj.morphTargetDictionary?.JENNIE_PHOTO_FACE_V1;
       if(Number.isInteger(idx)&&obj.morphTargetInfluences?.length>idx)
