@@ -1,0 +1,77 @@
+name: Verify actual Laura G9 V2 HTML in headless Chrome and capture front/side
+on:
+  push:
+    branches: [feature/g9-flat-from-base-20261110]
+    paths: [.github/workflows/verify-laura-v2-chrome-preview.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  screenshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/verify-laura-v2-chrome-preview.yml
+      - name: Verify Chrome/driver and install screenshot tooling
+        run: |
+          which google-chrome || true
+          which chromedriver || true
+          python3 -m pip install -q selenium Pillow
+      - name: Download exact release viewer, inspect real WebGL viewer and active LAURA head
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download new-g9-3ft-laura-source-flat-photo-v2-20261110 \
+            --pattern NewG9_3FT_OriginalFlatChest_Laura_V2_ChromeViewer.html --dir /tmp
+          echo '64874d77558b40d04fa48404fa47f30f29e8f3ee0d69c543cfb86b5918cb4e82  /tmp/NewG9_3FT_OriginalFlatChest_Laura_V2_ChromeViewer.html' | sha256sum -c
+          python3 - <<'PY'
+          import base64,time,sys
+          from pathlib import Path
+          from io import BytesIO
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.chrome.options import Options
+          options=Options()
+          for a in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=780,1180']:
+           options.add_argument(a)
+          options.add_experimental_option('excludeSwitches',['enable-logging'])
+          d=webdriver.Chrome(options=options)
+          try:
+           d.set_window_size(780,1180)
+           path=Path('/tmp/NewG9_3FT_OriginalFlatChest_Laura_V2_ChromeViewer.html').resolve()
+           d.get(path.as_uri())
+           state=None
+           for k in range(35):
+            state=d.execute_script("return {face:document.body.dataset.yanDazHeadPreset||'',meshReady:!!window.__YAN_V6_SCENE,flat:document.body.dataset.freshG9FlatSource||'',title:document.title}")
+            if state['face']=='Laura' and state['meshReady']:break
+            time.sleep(1)
+           print('REAL_CHROME_LOAD_STATE',state,flush=True)
+           assert state['face']=='Laura' and state['meshReady'] and state['flat']=='true',state
+           morph=d.execute_script("""let count=0,face=0;window.__YAN_V6_SCENE.traverse(o=>{if(o.isMesh&&o.morphTargetInfluences&&o.morphTargetInfluences.length>=5){count++;face=o.morphTargetInfluences[0];}});return {count,face};""")
+           print('ACTUAL_BROWSER_LAURA_MORPHS',morph,flush=True)
+           assert morph['count']>0 and morph['face']>.99
+           for choice in ['Kat','Laura']:
+            d.find_element(By.ID,'yanHead'+choice).click()
+            time.sleep(.6)
+            face=d.execute_script("return document.body.dataset.yanDazHeadPreset")
+            assert face==choice,(choice,face)
+           print('REAL_BROWSER_KAT_TO_LAURA_SWITCH_PASS',flush=True)
+           for label in ['Front','Side']:
+            buttons=d.find_elements(By.TAG_NAME,'button')
+            matches=[b for b in buttons if b.text.strip().lower()==label.lower()]
+            if matches:matches[0].click();time.sleep(2)
+            canvas=d.find_element(By.TAG_NAME,'canvas')
+            pic=Image.open(BytesIO(canvas.screenshot_as_png)).convert('RGB')
+            pic.thumbnail((540,650))
+            out=BytesIO();pic.save(out,'JPEG',quality=55,optimize=True)
+            print('QA_'+label.upper()+'_JPG_B64='+base64.b64encode(out.getvalue()).decode(),flush=True)
+            print('QA_'+label.upper()+'_JPG_META',pic.size,len(out.getvalue()),flush=True)
+           print('LAURA_G9_V2_CHROME_REAL_WEBGL_VIEWER_QA_PASS',flush=True)
+          finally:
+           d.quit()
+          PY
