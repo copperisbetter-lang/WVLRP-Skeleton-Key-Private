@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "originalSha256": "ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6",
+  "rendered_webgl": true,
+  "browser": "Chromium headless",
+  "stateAfter": {
+    "loaded": true,
+    "mode": "after",
+    "headVertices": 4354,
+    "reference": "original Jennie photo",
+    "model": "Eve clone"
+  },
+  "stateBefore": {
+    "loaded": true,
+    "mode": "before",
+    "headVertices": 4354,
+    "reference": "original Jennie photo",
+    "model": "Eve clone"
+  },
+  "roi": {
+    "x1": 160,
+    "x2": 540,
+    "y1": 180,
+    "y2": 780
+  },
+  "changed_pixels_gt12": 43873,
+  "mean_maxchannel_difference": 9.271434210526316,
+  "max_pixel_difference": 179,
+  "errors": [],
+  "images": [
+    "V2_AFTER_FACE_NO_HAIR.png",
+    "ORIGINAL_EVE_BEFORE_FACE_NO_HAIR.png"
+  ],
+  "owner_samsung_test_completed": false
+}
