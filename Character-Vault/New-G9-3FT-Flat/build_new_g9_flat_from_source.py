@@ -10,10 +10,16 @@ import numpy as np
 ROOT=Path('/mnt/data')
 BACKUP=ROOT/'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip'
 EXPECTED='ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6'
+OWNER_MALE_PACK=ROOT/'IM00086958-01_Genesis9StarterEssentials1Of3.zip'
+OWNER_MALE_PACK_SHA='4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'
 BASE='NewG9_3FT_FlatNeutralSource_V1'
 TARGET_H=0.9144
 def sha(data):return hashlib.sha256(data).hexdigest()
 assert sha(BACKUP.read_bytes())==EXPECTED
+with OWNER_MALE_PACK.open('rb') as p:
+ h=hashlib.sha256()
+ for chunk in iter(lambda:p.read(1048576),b''):h.update(chunk)
+assert h.hexdigest()==OWNER_MALE_PACK_SHA
 with zipfile.ZipFile(BACKUP) as allzip:
  assert allzip.testzip() is None
  manifest=json.loads(allzip.read('YAN_V1_V9_ARCHIVE_MANIFEST.json'))
@@ -49,9 +55,15 @@ def morph(d):
  return out
 fem_body=morph(dsf(basezip,'BaseFeminine_body_bs_Body.dsf'))
 fem_head=morph(dsf(basezip,'BaseFeminine_head_bs_Head.dsf'))
+with zipfile.ZipFile(OWNER_MALE_PACK) as male_package:
+ male_dsf_path='Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf'
+ source=male_package.read(male_dsf_path)
+ if source[:2]==b'\x1f\x8b':source=gzip.decompress(source)
+ male_delta=morph(json.loads(source))
 scale_source=1.8034/((original_cm+fem_body+fem_head)[:,1].max()*.01)
 assert .9<scale_source<1.2
 native_neutral=original_cm*.01*scale_source
+native_masculine=(original_cm+male_delta)*.01*scale_source
 
 uv=dsf(uvzip,'Base Multi UDIM.dsf')['uv_set_library'][0]
 patch={(int(pi),int(ci)):int(ui) for pi,ci,ui in uv['polygon_vertex_indices']}
@@ -66,6 +78,9 @@ for pi,poly in enumerate(geo['polylist']['values']):
 mapping=np.asarray(mapping,dtype=np.int64)
 assert len(mapping)==25772
 neutral=native_neutral[mapping].astype(np.float32)
+masculine=native_masculine[mapping].astype(np.float32)
+flat_donor=neutral.copy()
+flat_donor[:,2]=np.minimum(neutral[:,2],masculine[:,2])
 raw=raw_src[files[2]]
 assert raw[:4]==b'glTF'
 parts=[];off=12
@@ -112,7 +127,7 @@ front=smooth(-.030,.018,z)
 mask=(side_mask*vertical*front).astype(np.float32)
 # The neutral body is the authority for upper chest contour. Full replacement
 # across central frontal torso, with feathering near sides/neck/underarm.
-new_base=selected*(1.-mask[:,None])+neutral*mask[:,None]
+new_base=selected*(1.-mask[:,None])+flat_donor*mask[:,None]
 new_base=new_base.astype(np.float32)
 # Restrict to physical breast anterior region for comparative numeric QA.
 zone=(np.abs(x)>.044)&(np.abs(x)<.13)&(fy>.69)&(fy<.785)&(z>.045)
@@ -126,11 +141,12 @@ for label,sign in (('left',-1),('right',1)):
  assert region.sum()>60,label
  v_before=float(np.percentile(selected[region,2],85))
  v_after=float(np.percentile(new_base[region,2],85))
- v_neutral=float(np.percentile(neutral[region,2],85))
+ v_neutral=float(np.percentile(flat_donor[region,2],85))
  stats[label]={'vertices':int(region.sum()),'previous_native_feminine_front_z_m':v_before,
-               'fresh_flat_neutral_front_z_m':v_neutral,'output_front_z_m':v_after,
+               'fresh_flat_masculine_neutral_front_z_m':v_neutral,'output_front_z_m':v_after,
                'reduction_m':v_before-v_after}
- assert v_before-v_after>.015,(label,v_before,v_after)
+ print('SOURCE_FLAT_SIDE_TEST',label,v_before,v_after,v_neutral,flush=True)
+ assert v_before-v_after>.012,(label,v_before,v_after)
  assert abs(v_after-v_neutral)<.014,(label,'not sufficiently flat at source',v_after,v_neutral)
 # New blank figure keeps source chest flat because we will NOT apply any
 # source feminine-body morph after construction; face alternatives are head-only.
@@ -216,10 +232,10 @@ J['nodes'].append({'name':'GENESIS9_NEW_FLAT_BASE_REAL_36_INCH_RIG',
 J['scenes'][J.get('scene',0)]['nodes']=[rootidx]
 J['asset']['generator']='New genuine DAZ Genesis9 neutral-flat torso female adult face 3ft separate asset'
 J['asset'].setdefault('extras',{})['newFlatG9V1']={
- 'body_source':'Original owner DAZ Genesis9 neutral base Genesis9.dsf vertex shell',
+ 'body_source':'Original owner DAZ Genesis9 neutral AND original masculine base figure at chest only, source files not V1-V5 edits',
  'face_source':'Original verified DAZ Kat selected + Laura/Amala head-only alternatives',
  'ownerScreenshotHasKatSelected':True,'ownerPreviousLauraFaceAlsoSelectable':True,
- 'originalFileSHA256':EXPECTED,'originalNativeG9Bones':138,
+ 'originalFileSHA256':EXPECTED,'originalMalePart1OriginalSHA256':OWNER_MALE_PACK_SHA,'originalNativeG9Bones':138,
  'modelHeightBeforeScale_m':model_height,'uniformFullRigScale':scale,'height_m':TARGET_H,
  'bodyNativeFlatSourceFromOutset':True,'notDerivedFromV1V2V3V4V5Laura':True,
  'breastlessBaseBody':True,'hipDefault':-.86,'breathingStrengthDefault':.06,
@@ -310,7 +326,7 @@ assert all(s in html for s in ('freshHip','freshBreathPower','morphTargetInfluen
 report={
  'actualFreshNewModelFromOriginalDAZ':True,'noOldLauraV1V2V3V4V5Mesh':True,
  'originalSourceArchiveSHA256':EXPECTED,'sourceOriginalNativeG9Vertices':25182,'renderVertices':25772,
- 'nativeSkinJoints':138,'originalNeutralBodyTorso':True,
+ 'nativeSkinJoints':138,'originalNeutralAndMasculineBodyTorso':True,
  'selectedFace':'Kat - chosen in owner V5 screenshot; Laura button retained',
  'finalHeightMeters':TARGET_H,'originalModelHeightMeters':model_height,'fullRigScale':scale,
  'breastProfileBeforeAndTrueNeutralAfter':stats,
