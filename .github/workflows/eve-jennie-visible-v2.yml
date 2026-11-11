@@ -1,0 +1,93 @@
+name: Eve Jennie V2 noticeable 3D facial morph and compare viewer
+on:
+  push:
+    branches:
+      - feature/eve-jennie-visible-face-v2-20261111
+    paths:
+      - .github/workflows/eve-jennie-visible-v2.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  make-v2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check original Eve clone and owner Jennie photo untouched
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib,hashlib
+          x=pathlib.Path('Character-Vault/Eve-JennieFace-Experiment/V0/Eve_JennieFace_V0_ORIGINAL_CLONE.glb')
+          y=pathlib.Path('Character-Vault/REFERENCE-IMAGES/Jennie/Jennie_Face_Closeup_Original_20261111.jpg')
+          assert hashlib.sha256(x.read_bytes()).hexdigest()=='ba6987bb14815e6e74f1d453cf8f4afc13442ce6d56c95db86f5dc423eb7b2a6'
+          assert hashlib.sha256(y.read_bytes()).hexdigest()=='732c6d5a4f322f4018a1ef907a42b89f442e349c4abf85beb4f4f19723ed8c65'
+          print('Both original files verified')
+          PY
+      - name: Actual Eve copy V2 head mesh sculpt toward Jennie photo
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/eve_jennie_face_morph_v2.py
+          python3 tools/eve_jennie_face_morph_v2.py
+      - name: Package same genuine 3D GLB in head closeup BEFORE AFTER viewer
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/eve_jennie_face_compare_viewer_v2.py
+          python3 tools/eve_jennie_face_compare_viewer_v2.py
+      - name: Audit V0 immutable, V2 geometry visibly changed, 3D viewer content correct
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,pathlib,hashlib,base64
+          root=pathlib.Path('Character-Vault/Eve-JennieFace-Experiment')
+          v2=root/'V2'
+          m=json.loads((v2/'MORPH_REPORT.json').read_text())
+          v=json.loads((v2/'VIEWER_MANIFEST.json').read_text())
+          assert m['modified_head_vertices']>=1500
+          assert m['max_displacement_mm']>=8.0
+          assert m['source_original_preserved'] and m['original_101_bone_skin_preserved']
+          assert m['original_148_face_expression_morph_targets_preserved']
+          assert m['reference_fit_is_approximate_not_exact']
+          assert m['v2_model_sha256']==v['glb_sha256']
+          assert v['original_photo_embedded'] and v['real_before_after_head_mesh_toggle']
+          assert v['default_camera']=='head close-up'
+          assert not v['outfit_removal_enabled']
+          assert hashlib.sha256((v2/v['viewer']).read_bytes()).hexdigest()==v['viewer_sha256']
+          assert hashlib.sha256((root/'V0/Eve_JennieFace_V0_ORIGINAL_CLONE.glb').read_bytes()).hexdigest()==m['original_sha256']
+          print('AUDIT ALL PASS',m['modified_head_vertices'],m['max_displacement_mm'],v['viewer_size_bytes'])
+          PY
+      - name: Save new V2 3D model, report and before-position payload to PRIVATE VERSIONED BRANCH
+        run: |
+          set -euo pipefail
+          git config user.name "WVLRP Eve Jennie photo-guided true 3D V2"
+          git config user.email "actions@users.noreply.github.com"
+          p=Character-Vault/Eve-JennieFace-Experiment/V2
+          git add -f "$p/Eve_Clone_Jennie_FaceMorph_V2.glb"
+          git add "$p/MORPH_REPORT.json" "$p/VIEWER_MANIFEST.json" "$p/EVE_ORIGINAL_HEAD_4354_FLOATS.b64"
+          git commit -m 'Archive visually stronger genuine Eve Jennie V2 skinned 3D face morph and compare controls'
+          for i in $(seq 1 12); do
+            git fetch origin feature/eve-jennie-visible-face-v2-20261111
+            git rebase origin/feature/eve-jennie-visible-face-v2-20261111
+            if git push origin HEAD:feature/eve-jennie-visible-face-v2-20261111; then
+              echo 'Saved original Eve-preserving V2 model on isolated branch'
+              break
+            fi
+            test "$i" -lt 12 || exit 1
+            sleep 2
+          done
+      - name: Publish and byte-verify actual V2 3D model and head zoom face viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Eve-JennieFace-Experiment/V2
+          tag=newtestfiles-highquality-female-original-fbx-viewer-v1-20261110
+          gh release upload "$tag" "$p/Eve_Clone_Jennie_FaceMorph_V2.glb" "$p/Eve_Jennie_Visible_Face_V2_COMPARE_3D_Viewer.html" --clobber
+          mkdir -p /tmp/v2readback
+          gh release download "$tag" --pattern 'Eve_Clone_Jennie_FaceMorph_V2.glb' --dir /tmp/v2readback
+          gh release download "$tag" --pattern 'Eve_Jennie_Visible_Face_V2_COMPARE_3D_Viewer.html' --dir /tmp/v2readback
+          cmp "$p/Eve_Clone_Jennie_FaceMorph_V2.glb" /tmp/v2readback/Eve_Clone_Jennie_FaceMorph_V2.glb
+          cmp "$p/Eve_Jennie_Visible_Face_V2_COMPARE_3D_Viewer.html" /tmp/v2readback/Eve_Jennie_Visible_Face_V2_COMPARE_3D_Viewer.html
+          echo 'BOTH ACTUAL 3D V2 ASSETS PUBLISHED + EXACT READBACK PASS'
