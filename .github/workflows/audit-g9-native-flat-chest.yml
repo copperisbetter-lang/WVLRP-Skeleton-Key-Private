@@ -1,0 +1,41 @@
+name: Audit native DAZ Genesis 9 flat chest candidate morph
+on:
+  push:
+    branches: [feature/g9-blonde-3ft-20261110]
+    paths: [.github/workflows/audit-g9-native-flat-chest.yml]
+  workflow_dispatch:
+permissions: {contents: read}
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: .github/workflows/audit-g9-native-flat-chest.yml
+      - name: Retrieve user's authentic original Genesis9 Starter Part1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/daz
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /tmp/daz
+      - name: Inspect DAZ-provided male vs female native body shape
+        run: |
+          python3 - <<'PY'
+          import zipfile,json,gzip,numpy as np
+          p='/tmp/daz/IM00086958-01_Genesis9StarterEssentials1Of3.zip'
+          with zipfile.ZipFile(p) as z:
+            xs=[x for x in z.namelist() if 'body_bs_Body.dsf' in x or 'BaseFeminine_body' in x or 'BaseMasculine_body' in x]
+            print('BODY_SHAPE_FILES',xs,flush=True)
+            for tag in ('BaseFeminine_body_bs_Body.dsf','BaseMasculine_body_bs_Body.dsf'):
+              c=[q for q in xs if q.endswith('/'+tag)]
+              assert len(c)==1,(tag,c)
+              d=z.read(c[0]);d=gzip.decompress(d) if d[:2]==b'\x1f\x8b' else d
+              j=json.loads(d)
+              print('REAL_NATIVE_DAZ_BODY',tag,len(d),'morphKeys',list(j.get('modifier_library',[{}])[0].keys()),flush=True)
+              mo=j['modifier_library'][0]['morph']
+              vals=mo['deltas']['values']
+              print('MORPH_VERTEX_DELTAS',tag,len(vals),'zRange',[min(float(t[3]) for t in vals),max(float(t[3]) for t in vals)],flush=True)
+          PY
