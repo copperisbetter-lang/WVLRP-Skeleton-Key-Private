@@ -1,0 +1,114 @@
+name: Build actual Game Ready detailed natural skin V3 on original 3D
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - Character-Vault/Newtestfiles-Viewers/enhance_game_ready_actual_skin_v3.py
+      - .github/workflows/build-game-ready-detailed-skin-v3.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: game-ready-detailed-v3
+  cancel-in-progress: false
+jobs:
+  real-3d:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/enhance_game_ready_actual_skin_v3.py
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+          sparse-checkout-cone-mode: false
+      - name: Prepare real 3D skin and bundled Chrome viewer
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q Pillow numpy selenium
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/enhance_game_ready_actual_skin_v3.py
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --platform=browser --format=iife --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          mkdir -p /tmp/gv3/source /tmp/gv3/out
+      - name: Retrieve exact previously saved genuine owner GameReady GLB V2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          gh release download newtestfiles-highquality-female-original-fbx-viewer-v1-20261110 --pattern 'GameReady_NaturalSkin_V2.glb' --dir /tmp/gv3/source
+          echo 'b84e250b1a981a5f8b273fb88a58401f9a7be684ae875ee81458fb123ae563b8  /tmp/gv3/source/GameReady_NaturalSkin_V2.glb' | sha256sum -c
+      - name: Enhance actual original model skin tone, natural microdetail and PBR materials
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Newtestfiles-Viewers/enhance_game_ready_actual_skin_v3.py /tmp/gv3/source/GameReady_NaturalSkin_V2.glb /tmp/gv3/out/GameReady_DetailedSkin_V3.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py /tmp/gv3/out/GameReady_DetailedSkin_V3.glb GameReady_DetailedSkin_V3 /tmp/gv3/out
+          python3 - <<'PY'
+          import json
+          j=json.load(open('/tmp/gv3/out/GameReady_DetailedSkin_V3.json'))
+          assert j['real_bones']==101 and j['unchanged_geometry_rig_face_morphs_clothes_animations']
+          assert len(j['actual_photo_skin_regions'])==4
+          print('GAME_READY_V3_REAL_MODEL_3D_PHOTOTEXTURE_PBR_CHECKS_PASS',flush=True)
+          PY
+      - name: Test actual offline model and facial clothing controls in Chrome and capture previews
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from io import BytesIO
+          import time
+          from PIL import Image
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          opt=Options()
+          for x in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--allow-file-access-from-files','--window-size=760,1100']:opt.add_argument(x)
+          d=webdriver.Chrome(options=opt)
+          try:
+           d.get(Path('/tmp/gv3/out/GameReady_DetailedSkin_V3_Offline_Chrome_3D_Viewer.html').as_uri())
+           state={}
+           for i in range(48):
+            state=d.execute_script("""return {ready:document.body.dataset.realModelLoaded||'',status:document.getElementById('loadStatus')?.textContent,bones:+document.getElementById('boneCount')?.textContent,face:+document.getElementById('faceCount')?.textContent,cloth:+document.getElementById('clothingCount')?.textContent}""")
+            if state['ready']=='yes' or 'error' in (state['status'] or '').lower():break
+            time.sleep(1)
+           print('REAL_GAME_READY_V3_CHROME_STATE',state,flush=True)
+           assert state['ready']=='yes' and state['bones']==101 and state['face']>=30 and state['cloth']>=2,state
+           b=d.find_element(By.ID,'clothes');b.click()
+           assert d.execute_script("return document.getElementById('clothes').dataset.shown")=='no'
+           b.click()
+           assert d.execute_script("return document.getElementById('clothes').dataset.shown")=='yes'
+           slider=d.find_element(By.CSS_SELECTOR,'#faceControls input[type=range]')
+           d.execute_script("arguments[0].value='37';arguments[0].dispatchEvent(new Event('input',{bubbles:true}))",slider)
+           assert slider.get_attribute('value')=='37'
+           for kind in ('vfront','vside','vface'):
+            d.find_element(By.ID,kind).click();time.sleep(1)
+            pic=Image.open(BytesIO(d.find_element(By.ID,'canvas3d').screenshot_as_png)).convert('RGB')
+            pic.thumbnail((600,700))
+            out=Path('/tmp/gv3/out')/('GameReady_DetailedSkin_V3_'+kind+'_ChromeQA.jpg')
+            pic.save(out,'JPEG',quality=78,optimize=True)
+            print('REAL_GAME_READY_V3_RENDER',kind,pic.size,out.stat().st_size,flush=True)
+           print('REAL_GAME_READY_V3_CHROME_CLOTHES_FACE_PASS',flush=True)
+          finally:d.quit()
+          PY
+      - name: Preserve real V3 model, complete offline viewer and QA pictures in private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="GameReady_DetailedSkin_V3_Offline_Chrome_3D_Viewer.html")' >/dev/null;then echo 'V3 already saved; refusing overwrite';exit 1;fi
+          gh release upload "$tag" \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3.glb \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3.json \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3_Offline_Chrome_3D_Viewer.html \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3_ViewerQA.json \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3_vfront_ChromeQA.jpg \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3_vside_ChromeQA.jpg \
+            /tmp/gv3/out/GameReady_DetailedSkin_V3_vface_ChromeQA.jpg
+          mkdir -p /tmp/gv3/recheck
+          gh release download "$tag" --pattern 'GameReady_DetailedSkin_V3*' --dir /tmp/gv3/recheck
+          for f in /tmp/gv3/out/GameReady_DetailedSkin_V3*;do cmp "$f" "/tmp/gv3/recheck/$(basename "$f")";sha256sum "$f";done
+          echo 'ACTUAL_GAME_READY_DETAILED_SKIN_V3_BACKED_UP_AND_CHROME_QA_PASS'
