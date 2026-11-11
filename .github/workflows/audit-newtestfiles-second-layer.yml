@@ -1,0 +1,84 @@
+name: Deep inventory nested ZIPs and multipart RARs from four new character downloads
+on:
+  push:
+    branches: [feature/audit-newtestfiles-20261110]
+    paths: [.github/workflows/audit-newtestfiles-second-layer.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nested-readonly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - name: Restore and inspect all owner ZIPs without executing any contents
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/ownerarchive
+          gh release download Newtestfiles --pattern '*.zip' --dir /tmp/ownerarchive
+          python3 - <<'PY'
+          import os,zipfile,io,json,collections,re,struct
+          from pathlib import Path,PurePosixPath
+          root=Path('/tmp/ownerarchive')
+          model_ext={'.glb','.gltf','.fbx','.obj','.blend','.dae','.3ds','.stl','.usd','.usdz','.abc','.vroid','.vrm','.dsf','.duf','.daz','.mhx','.mhx2','.pmx','.pmd','.c4d','.max'}
+          material_ext={'.png','.jpg','.jpeg','.webp','.tif','.tiff','.tga','.bmp','.exr','.dds','.ktx','.ktx2'}
+          for pkg in sorted(root.glob('*.zip')):
+           print('\n===== OWNER PACKAGE',pkg.name,'=====',flush=True)
+           with zipfile.ZipFile(pkg) as top:
+            infos=top.infolist()
+            print('TOP_ARCHIVE_PARTS',[(x.filename,x.file_size,round(x.compress_size/1e6,1)) for x in infos],flush=True)
+            for info in infos:
+             ext=Path(info.filename).suffix.lower()
+             if ext=='.rar':
+              with top.open(info) as f:signature=f.read(16)
+              print('EMBEDDED_RAR',info.filename,info.file_size,'RAR_FORMAT', 'RAR5' if signature.startswith(b'Rar!\x1a\x07\x01') else 'RAR4' if signature.startswith(b'Rar!\x1a\x07\x00') else 'UNKNOWN',flush=True)
+              continue
+             if ext!='.zip':
+              print('UNEXPECTED_ARCHIVE_TYPE',info.filename,flush=True)
+              continue
+             if info.file_size>1000000000:
+              print('SKIPPED_NESTED_ZIP_TOO_LARGE_FOR_MEMORY',info.filename,info.file_size,flush=True)
+              continue
+             try:
+              zbytes=top.read(info)
+              assert len(zbytes)==info.file_size
+              with zipfile.ZipFile(io.BytesIO(zbytes)) as inner:
+               files=[x for x in inner.infolist() if not x.is_dir()]
+               extensions=collections.Counter(Path(f.filename).suffix.lower() or '<no ext>' for f in files)
+               print('NESTED',info.filename,'FILENUM',len(files),'FILETYPES',extensions.most_common(18),'UNC_BYTES',sum(x.file_size for x in files),flush=True)
+               unsafe=[i.filename for i in files if i.filename.startswith('/') or '..' in PurePosixPath(i.filename).parts]
+               print('NESTED_SUSPICIOUS_PATHS',len(unsafe),unsafe[:5],flush=True)
+               models=[x for x in files if Path(x.filename).suffix.lower() in model_ext]
+               print('ACTUAL_MODEL_FORMATS',info.filename,len(models),flush=True)
+               for item in sorted(models,key=lambda x:-x.file_size)[:20]:
+                print('REAL_MODEL',item.file_size,item.filename,flush=True)
+               for item in files:
+                if re.search(r'(\.bvh$|\.anim$|animation|walk|run|idle|rigg|armature|skeleton|joint|bone)',item.filename,re.I):
+                 if len(item.filename)<200:print('ANIMATION_OR_RIG_FILE',item.file_size,item.filename,flush=True)
+               licences=[x for x in files if re.search(r'(license|licence|copyright|eula|readme|credits|attribution|terms)',Path(x.filename).name,re.I)]
+               print('LICENCE_DOCS',len(licences),[i.filename for i in licences[:15]],flush=True)
+               for li in licences[:10]:
+                if li.file_size<100000 and Path(li.filename).suffix.lower() in ('.txt','.md','.json','.license',''):
+                 print('LICENCE_SNIPPET',li.filename,repr(inner.read(li)[:700].decode('utf-8','replace')),flush=True)
+               texture=[x for x in files if Path(x.filename).suffix.lower() in material_ext]
+               print('TEXTURES',len(texture),'TOTAL_MB',round(sum(x.file_size for x in texture)/1e6,1),flush=True)
+               for gl in [g for g in models if g.filename.lower().endswith(('.glb','.gltf'))][:10]:
+                if gl.file_size>40000000:continue
+                try:
+                 data=inner.read(gl)
+                 if gl.filename.lower().endswith('.glb'):
+                  if data[:4]!=b'glTF':continue
+                  size,typ=struct.unpack_from('<II',data,12)
+                  if size>1000000:continue
+                  j=json.loads(data[20:20+size])
+                 else:j=json.loads(data)
+                 print('ACTUAL_GLTF_ANIMATIONS',gl.filename,len(j.get('animations',[])),'skins',len(j.get('skins',[])),'joint_counts',[len(k['joints']) for k in j.get('skins',[])],'model_mesh_count',len(j.get('meshes',[])),flush=True)
+                except Exception as exc:print('MODEL_METADATA_READ_FAILED',gl.filename,str(exc),flush=True)
+              del zbytes
+             except Exception as e:
+              print('NESTED_READ_FAILURE',info.filename,str(e),flush=True)
+          print('SECOND_LAYER_READONLY_INSPECTION_COMPLETE',flush=True)
+          PY
