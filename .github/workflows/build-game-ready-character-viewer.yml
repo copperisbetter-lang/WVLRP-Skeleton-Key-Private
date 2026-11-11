@@ -1,0 +1,92 @@
+name: Build uploaded game-ready character authentic FBX viewer (private)
+on:
+  push:
+    branches: [feature/next-two-korean-game-ready-viewers-20261110]
+    paths:
+      - .github/workflows/build-game-ready-character-viewer.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Newtestfiles-Viewers/import_one.py
+            Character-Vault/Newtestfiles-Viewers/viewer_source.js
+            Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          sparse-checkout-cone-mode: false
+      - name: Prepare genuine 3D FBX conversion and HTML tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq blender python3-numpy >/dev/null
+          npm install --silent --no-fund --no-audit three@0.170.0 esbuild@0.25.5
+          ./node_modules/.bin/esbuild Character-Vault/Newtestfiles-Viewers/viewer_source.js --bundle --format=iife --platform=browser --minify --outfile=Character-Vault/Newtestfiles-Viewers/three_bundle.js
+          python3 -m py_compile Character-Vault/Newtestfiles-Viewers/import_one.py Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py
+          mkdir -p /tmp/gamecharacter/source /tmp/gamecharacter/output
+      - name: Restore owner uploaded original game-ready asset and inspect embedded source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download Newtestfiles --pattern 'free.rigged.3d.girl.character.game.animation.ready.zip' --dir /tmp/gamecharacter
+          echo '2a8026883546d60928912d82d1a6b684bbd6af6d50bd6c3b525ff486f31356e8  /tmp/gamecharacter/free.rigged.3d.girl.character.game.animation.ready.zip' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path,PurePosixPath
+          from io import BytesIO
+          from zipfile import ZipFile
+          from shutil import copyfileobj
+          owner=Path('/tmp/gamecharacter/free.rigged.3d.girl.character.game.animation.ready.zip')
+          target=Path('/tmp/gamecharacter/source')
+          with ZipFile(owner) as root:
+           nested=[x for x in root.namelist() if x.lower().endswith('.zip') and any(s in x.lower() for s in ('fbx','texture'))]
+           print('ACTUAL_NESTED_SOURCE_PACKS',nested,flush=True)
+           assert any('fbx' in x.lower() for x in nested)
+           for name in nested:
+            if root.getinfo(name).file_size>600000000:
+             raise RuntimeError('Nested model pack exceeds safe inspection bound')
+            with ZipFile(BytesIO(root.read(name))) as content:
+             for item in content.infolist():
+              p=PurePosixPath(item.filename)
+              assert not p.is_absolute() and '..' not in p.parts
+              dst=target.joinpath(*p.parts)
+              if item.is_dir():dst.mkdir(parents=True,exist_ok=True);continue
+              dst.parent.mkdir(parents=True,exist_ok=True)
+              with content.open(item) as src,dst.open('wb') as out:copyfileobj(src,out)
+            print('EXTRACTED_ORIGINAL_NESTED',name,flush=True)
+          fbxs=sorted([*target.rglob('*.fbx'),*target.rglob('*.FBX'),*target.rglob('*.Fbx')],key=lambda p:p.stat().st_size,reverse=True)
+          assert fbxs,('No original FBX in owner package')
+          print('ACTUAL_SOURCE_FBX_LIST',[(p.name,p.stat().st_size) for p in fbxs],flush=True)
+          Path('/tmp/gamecharacter/original_fbx.txt').write_text(str(fbxs[0]))
+          PY
+      - name: Import REAL owner's game-ready character 3D model and audit actual rig, face and animation
+        run: |
+          set -euo pipefail
+          fbx="$(cat /tmp/gamecharacter/original_fbx.txt)"
+          blender --background --python Character-Vault/Newtestfiles-Viewers/import_one.py -- "$fbx" /tmp/gamecharacter/output GameReady_Original
+          test -s /tmp/gamecharacter/output/GameReady_Original_NativeFBX.glb
+          python3 Character-Vault/Newtestfiles-Viewers/make_offline_viewer.py /tmp/gamecharacter/output/GameReady_Original_NativeFBX.glb GameReady_Original /tmp/gamecharacter/output
+          test -s /tmp/gamecharacter/output/GameReady_Original_Offline_Chrome_3D_Viewer.html
+      - name: Publish only newly created original game-ready 3D and independent phone viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='newtestfiles-highquality-female-original-fbx-viewer-v1-20261110'
+          if gh release view "$tag" --json assets | jq -e '.assets[].name | select(.=="GameReady_Original_Offline_Chrome_3D_Viewer.html")' >/dev/null;then echo 'Already archived, refusing overwrite' >&2;exit 1;fi
+          gh release upload "$tag" \
+            /tmp/gamecharacter/output/GameReady_Original_NativeFBX.glb \
+            /tmp/gamecharacter/output/GameReady_Original_Offline_Chrome_3D_Viewer.html \
+            /tmp/gamecharacter/output/GameReady_Original_ViewerQA.json \
+            /tmp/gamecharacter/output/GameReady_Original_ImportAudit.json
+          mkdir -p /tmp/gamecharacter/check
+          gh release download "$tag" --pattern 'GameReady_Original*' --dir /tmp/gamecharacter/check
+          for x in /tmp/gamecharacter/output/GameReady_Original*; do cmp "$x" "/tmp/gamecharacter/check/$(basename "$x")";done
+          echo 'GAMEREADY_ACTUAL_3D_MODEL_AND_PHONE_VIEWER_BACKUP_PASSED'
