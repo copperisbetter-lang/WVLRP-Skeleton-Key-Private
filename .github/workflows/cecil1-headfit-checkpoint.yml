@@ -26,7 +26,7 @@ jobs:
           sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
       - name: Save real editable initial checkpoint
         run: |
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_connected_neck_v2.py
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_neck_texture_v3.py
       - name: Save private release and verify redownloaded bytes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           cd /tmp/cecil-out
           sha256sum * > SHA256SUMS.txt
-          tag="cecil1-headfit-closed-${GITHUB_RUN_ID}"
+          tag="cecil1-headfit-neckblend-${GITHUB_RUN_ID}"
           gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — closed neck candidate' --notes 'Closed neck candidate, native G9 rig, unchanged body proportions and preserved face/chin. Owner approval and motion review pending.'
           mkdir /tmp/readback
           gh release download "$tag" --dir /tmp/readback
@@ -45,7 +45,7 @@ jobs:
           echo DURABLE_MODEL_READBACK_VERIFIED
       - name: Render bounded previews after verified model backup
         run: |
-          sed -i 's/Cecil1_Dad_HeadFit_JoinedCandidate/Cecil1_Dad_HeadFit_ClosedNeck/g' Character-Vault/Cecil-1/render_cecil1_registration.py
+          sed -i 's/Cecil1_Dad_HeadFit_JoinedCandidate/Cecil1_Dad_HeadFit_NeckBlend/g' Character-Vault/Cecil-1/render_cecil1_registration.py
           timeout 100s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil1_registration.py
           git config user.name 'Cecil checkpoint'
           git config user.email 'cecil-checkpoint@users.noreply.github.com'
