@@ -1,0 +1,141 @@
+name: Dad G9 V5 naturally sturdy (not fat), authentic male body and browser QA
+on:
+  push:
+    branches:
+      - feature/dad-g9-v5-natural-sturdy-20261112
+    paths:
+      - Character-Vault/Dad/build_dad_g9_sturdy_73_v5.py
+      - .github/workflows/dad-g9-v5-natural-sturdy.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepare
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy pillow selenium
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+          python3 -m py_compile Character-Vault/Dad/build_dad_g9_sturdy_73_v5.py
+      - name: Restore true DAZ G9 neutral and masculine original images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \
+            --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data
+          gh release download Dazgen9 \
+            --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip \
+            --pattern IM00086958-02_Genesis9StarterEssentials2Of3.zip --dir /mnt/data
+          echo 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c
+          echo '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c
+          echo '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371  /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip' | sha256sum -c
+      - name: Build genuine male shape and check topology plus original male photographic textures
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Dad/build_dad_g9_sturdy_73_v5.py
+          python3 - <<'PY'
+          import json,hashlib,base64,re
+          from pathlib import Path
+          r=Path('/mnt/data')
+          n='Dad_G9_Male_Stout_Age73_Body_V5'
+          qa=json.loads((r/(n+'_QA.json')).read_text())
+          assert qa['nativeG9Bones']==138 and qa['meshVertices']==25772
+          assert qa['noClothingMorphs'] is True
+          assert qa['geometryContinuityMaximumEdge_m']<.16
+          assert qa['maleSkin04']['Body']['sha256']=='14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712'
+          for k,m in qa['nativeMorphs'].items():
+            assert m['file'] is None or '/Genesis 9/Base/Morphs/Daz 3D/' in m['file'],m
+          html=(r/(n+'_ChromeViewer.html')).read_text()
+          glb=(r/(n+'.glb')).read_bytes()
+          embedded=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html,re.S)
+          assert embedded and base64.b64decode(''.join(embedded.group(1).split()))==glb
+          assert glb[:4]==b'glTF'
+          print('DAD_V5_NO_CLOTHING_MORPHS_AND_REAL_MALE_TEXTURES_PASS')
+          PY
+      - name: Independently render actual HTML WebGL viewer in Chrome
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from pathlib import Path
+          from PIL import Image
+          import io,json,time
+          opts=Options()
+          for flag in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=790,1000']:
+            opts.add_argument(flag)
+          d=webdriver.Chrome(options=opts)
+          try:
+            p=Path('/mnt/data/Dad_G9_Male_Stout_Age73_Body_V5_ChromeViewer.html')
+            d.get(p.as_uri())
+            timeout=time.time()+25
+            while time.time()<timeout:
+              if d.execute_script('return !!window.__YAN_V6_SCENE'):break
+              time.sleep(.6)
+            else:raise RuntimeError('GLB scene did not initialize in real Chrome WebGL')
+            buttons=d.find_elements(By.TAG_NAME,'button')
+            for button in buttons:
+              if button.text.strip().lower() in ('full body','fullbody'):
+                button.click();time.sleep(.6);break
+            nodes=d.execute_script("let out=[];window.__YAN_V6_SCENE.traverse(o=>{if(o.isMesh)out.push({name:o.name,visible:o.visible})});return out")
+            assert nodes
+            canvas=d.find_element(By.TAG_NAME,'canvas')
+            shot=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+            shot.thumbnail((640,820))
+            shot.save('/mnt/data/DAD_G9_V5_ACTUAL_CHROME_FRONT.jpg',quality=77,optimize=True)
+            for button in buttons:
+              if button.text.strip().lower()=='side':
+                button.click();time.sleep(.5);break
+            side=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+            side.thumbnail((640,820))
+            side.save('/mnt/data/DAD_G9_V5_ACTUAL_CHROME_SIDE.jpg',quality=77,optimize=True)
+            report={'actualWebGLRendered':True,'meshObjects':len(nodes),'imageSize':shot.size,'ownerApproval':False,'headAttached':False}
+            Path('/mnt/data/DAD_G9_V5_CHROME_QA.json').write_text(json.dumps(report,indent=2))
+            print('DAD_G9_V5_REAL_WEBGL_QA_PASS',report)
+          finally:d.quit()
+          PY
+      - name: Record real render evidence on private branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for file in DAD_G9_V5_ACTUAL_CHROME_FRONT.jpg DAD_G9_V5_ACTUAL_CHROME_SIDE.jpg DAD_G9_V5_CHROME_QA.json;do
+            content=$(base64 -w0 "/mnt/data/$file")
+            gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/$file" \
+              -f message='Save real Chrome G9 Dad V5 rendering for visual review' \
+              -f content="$content" -f branch="$GITHUB_REF_NAME" >/dev/null
+          done
+      - name: Publish immutable private V5 and verify roundtrip
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='dad-g9-age73-body-v5-natural-sturdy-20261112'
+          if gh release view "$tag" >/dev/null 2>&1;then
+            echo 'Will not overwrite earlier Dad release' >&2;exit 1
+          fi
+          gh release create "$tag" \
+            /mnt/data/Dad_G9_Male_Stout_Age73_Body_V5.glb \
+            /mnt/data/Dad_G9_Male_Stout_Age73_Body_V5_ChromeViewer.html \
+            /mnt/data/Dad_G9_Male_Stout_Age73_Body_V5_QA.json \
+            /mnt/data/DAD_G9_V5_ACTUAL_CHROME_FRONT.jpg \
+            /mnt/data/DAD_G9_V5_ACTUAL_CHROME_SIDE.jpg \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Dad G9 V5 native masculine body and genuine male 04 textures' \
+            --notes 'Corrected V2 clothing morph disaster: only genuine BaseMasculine native morph used. Broader shoulders but reduced belly, hip and thighs relative to owner-rejected V4; modest natural waist. Original owner male 04 photographic maps. 138 G9 joints. Dad faithful standalone head NOT attached. Owner visual acceptance pending.'
+          mkdir -p /tmp/dad-v5-readback
+          gh release download "$tag" --pattern 'Dad_G9_Male_Stout_Age73_Body_V5*' --dir /tmp/dad-v5-readback
+          for file in /mnt/data/Dad_G9_Male_Stout_Age73_Body_V5*;do
+            cmp "$file" "/tmp/dad-v5-readback/$(basename "$file")"
+          done
+          echo 'DAD_G9_V5_REAL_MODEL_AND_VIEWER_PRIVATE_RELEASE_READBACK_PASS'
