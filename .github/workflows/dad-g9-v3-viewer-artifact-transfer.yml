@@ -1,0 +1,54 @@
+name: Transfer Dad V3 standalone HTML viewer as temporary private artifact
+on:
+  push:
+    branches: [feature/dad-g9-v3-correct-native-20261112]
+    paths:
+      - .github/workflows/dad-g9-v3-viewer-artifact-transfer.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  transfer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download exact verified private V3 model viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/transfer
+          gh release download dad-g9-stout-age73-body-v3-clean-male-20261112 \
+            --pattern Dad_G9_Male_Stout_Age73_Body_V3_ChromeViewer.html \
+            --dir /tmp/transfer
+          test -s /tmp/transfer/Dad_G9_Male_Stout_Age73_Body_V3_ChromeViewer.html
+          sha256sum /tmp/transfer/Dad_G9_Male_Stout_Age73_Body_V3_ChromeViewer.html
+      - uses: actions/upload-artifact@v4
+        id: upload
+        with:
+          name: Dad-G9-V3-Exact-Viewer
+          path: /tmp/transfer/Dad_G9_Male_Stout_Age73_Body_V3_ChromeViewer.html
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - name: Record artifact ID for ChatGPT direct attachment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          x={'artifact_id':int(os.environ['ARTIFACT_ID']),'workflow_run_id':int(os.environ['GITHUB_RUN_ID']),
+             'source_release':'dad-g9-stout-age73-body-v3-clean-male-20261112'}
+          Path('/tmp/dad-artifact-id.json').write_text(json.dumps(x,indent=2))
+          PY
+          data=$(base64 -w0 /tmp/dad-artifact-id.json)
+          gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/DAD_G9_V3_VIEWER_TRANSFER_POINTER.json" \
+            -f message='Save exact V3 viewer artifact ID for chat delivery' \
+            -f content="$data" -f branch="$GITHUB_REF_NAME" >/dev/null
+          cat /tmp/dad-artifact-id.json
