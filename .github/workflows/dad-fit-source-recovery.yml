@@ -20,7 +20,7 @@ jobs:
           import pathlib,re,json
           p=next(pathlib.Path('/tmp/dad-source').glob('*.html'))
           s=p.read_text()
-          s=re.sub(r'(<script id="glbData" type="application/octet-stream">)[\\s\\S]*?(</script>)',r'\\1MODEL_PLACEHOLDER\\2',s)
+          s=re.sub(r'(<script id="glbData" type="application/octet-stream">)[\s\S]*?(</script>)',r'\1MODEL_PLACEHOLDER\2',s)
           assert 'MODEL_PLACEHOLDER' in s
           dest=pathlib.Path('Character-Vault/Dad/fit-source')
           for i in range(0,len(s),100000):
