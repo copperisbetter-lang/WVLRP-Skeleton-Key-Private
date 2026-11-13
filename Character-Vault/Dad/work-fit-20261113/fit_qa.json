@@ -1,0 +1,14 @@
+{
+  "stage": "first joined reference-fit candidate; not owner approved",
+  "rig_bones": 138,
+  "neck_ring_vertices": [
+    96,
+    323
+  ],
+  "bridge_triangles": 419,
+  "open_neck_boundary_edges": 0,
+  "original_head_preserved": true,
+  "head_scale": 0.37,
+  "face_uniform_transform_only_above_z": 1.575,
+  "remaining": "Skin age detail, texture seam polish, full motion validation and owner likeness review."
+}
