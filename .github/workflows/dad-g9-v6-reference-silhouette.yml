@@ -110,9 +110,17 @@ jobs:
           set -euo pipefail
           for file in DAD_G9_V6_ACTUAL_CHROME_FRONT.jpg DAD_G9_V6_ACTUAL_CHROME_SIDE.jpg DAD_G9_V6_CHROME_QA.json;do
             content=$(base64 -w0 "/mnt/data/$file")
-            gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/$file" \
-              -f message='Save real Chrome G9 Dad V6 rendering for visual review' \
-              -f content="$content" -f branch="$GITHUB_REF_NAME" >/dev/null
+            path="Character-Vault/Dad/$file"
+            sha=$(gh api "repos/$GH_REPO/contents/$path?ref=$GITHUB_REF_NAME" --jq '.sha' 2>/dev/null || true)
+            if [ -n "$sha" ];then
+              gh api --method PUT "repos/$GH_REPO/contents/$path" \
+                -f message='Update real Chrome G9 Dad V6 rendering for visual review' \
+                -f sha="$sha" -f content="$content" -f branch="$GITHUB_REF_NAME" >/dev/null
+            else
+              gh api --method PUT "repos/$GH_REPO/contents/$path" \
+                -f message='Save real Chrome G9 Dad V6 rendering for visual review' \
+                -f content="$content" -f branch="$GITHUB_REF_NAME" >/dev/null
+            fi
           done
       - name: Publish immutable private V6 and verify roundtrip
         env:
