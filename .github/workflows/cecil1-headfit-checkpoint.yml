@@ -26,40 +26,7 @@ jobs:
           sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
       - name: Save real editable initial checkpoint
         run: |
-          cat > /tmp/stage.py <<'PY'
-          import bpy, json, os, hashlib
-          from pathlib import Path
-          from mathutils import Vector
-          bpy.ops.wm.read_factory_settings(use_empty=True)
-          out=Path('/tmp/cecil-out');out.mkdir(exist_ok=True)
-          report={}
-          for label,path in [('Cecil','/tmp/Cecil_1_Genesis9_Clean_Male.glb'),('Dad','Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb')]:
-           before=set(bpy.data.objects)
-           bpy.ops.import_scene.gltf(filepath=path)
-           new=set(bpy.data.objects)-before
-           col=bpy.data.collections.new(label+'_Original_Staged');bpy.context.scene.collection.children.link(col)
-           records=[]
-           for o in new:
-            for c in list(o.users_collection):c.objects.unlink(o)
-            col.objects.link(o)
-            rec={'name':o.name,'type':o.type,'matrix':[list(r) for r in o.matrix_world]}
-            if o.type=='MESH':
-             co=[o.matrix_world@v.co for v in o.data.vertices]
-             rec.update(vertices=len(co),bounds=[[min(v[i] for v in co),max(v[i] for v in co)] for i in range(3)])
-            if o.type=='ARMATURE':
-             rec['bones']=[{'name':b.name,'head':list(o.matrix_world@b.head_local),'tail':list(o.matrix_world@b.tail_local)} for b in o.data.bones if any(k in b.name.lower() for k in ['head','neck','eye','shoulder'])]
-             rec['bone_count']=len(o.data.bones)
-            records.append(rec)
-           report[label]=records
-          bpy.ops.file.pack_all()
-          bpy.ops.wm.save_as_mainfile(filepath=str(out/'Cecil1_Dad_SourceStaged.blend'))
-          bpy.ops.export_scene.gltf(filepath=str(out/'Cecil1_Dad_SourceStaged.glb'),export_format='GLB')
-          report['status']='SOURCE-STAGED ONLY. Both original models imported unchanged; alignment, socket removal and attachment pending.'
-          (out/'inventory.json').write_text(json.dumps(report,indent=2))
-          print('MODEL_INVENTORY',json.dumps(report))
-          
-          PY
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python /tmp/stage.py
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_registration_v1.py
       - name: Save private release and verify redownloaded bytes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -68,16 +35,19 @@ jobs:
           set -euo pipefail
           cd /tmp/cecil-out
           sha256sum * > SHA256SUMS.txt
-          tag="cecil1-headfit-initial-${GITHUB_RUN_ID}"
-          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — source-staged editable checkpoint' --notes 'PARTIAL: exact original source models staged together, no body reshaping. Head attachment not finished.'
+          tag="cecil1-headfit-bound-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — registered head, partial neck fit' --notes 'PARTIAL: Dad head registered and bound to Cecil native G9 rig; body below neck unchanged. Neck seam remains open; visual review pending.'
           mkdir /tmp/readback
           gh release download "$tag" --dir /tmp/readback
           cd /tmp/readback
           sha256sum -c SHA256SUMS.txt
           for f in /tmp/cecil-out/*; do cmp "$f" "/tmp/readback/$(basename "$f")"; done
           echo DURABLE_MODEL_READBACK_VERIFIED
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cecil-model-checkpoint
-          path: /tmp/cecil-out/
-          retention-days: 7
+      - name: Render bounded previews after verified model backup
+        run: |
+          timeout 100s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil1_registration.py
+          git config user.name 'Cecil checkpoint'
+          git config user.email 'cecil-checkpoint@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/*_preview.b64
+          git commit -m 'Save actual head-fit front and side previews'
+          git push origin HEAD:feature/cecil1-headfit-checkpoint-20261113
