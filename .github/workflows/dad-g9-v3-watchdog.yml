@@ -21,8 +21,7 @@ jobs:
           set -euo pipefail
           branch='feature/dad-g9-v3-correct-native-20261112'
           for tries in $(seq 1 42);do
-            gh api "repos/$GH_REPO/actions/workflows/dad-g9-v3-correct-native.yml/runs" \
-              -f branch="$branch" -f per_page=10 >/tmp/dad-runs.json || true
+            gh api "repos/$GH_REPO/actions/workflows/dad-g9-v3-correct-native.yml/runs?branch=$branch&per_page=10" >/tmp/dad-runs.json || true
             if [ -s /tmp/dad-runs.json ];then
               result=$(python3 - <<'PY'
           import json
