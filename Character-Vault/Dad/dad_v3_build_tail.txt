@@ -1,220 +1,220 @@
-build	Run actions/checkout@v4	2026-11-13T03:41:22.0064486Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2481993Z Syncing repository: copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2486441Z ##[group]Getting Git version info
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2487612Z Working directory is '/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private'
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2490324Z [command]/usr/bin/git version
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2624341Z git version 2.56.0
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2630906Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2638244Z Temporarily overriding HOME='/home/runner/work/_temp/baa9691e-07b8-4b60-a8ba-241d7a348e27' before making global git config changes
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2640487Z Adding repository directory to the temporary git global config as a safe directory
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2654412Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2727537Z Deleting the contents of '/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private'
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2748043Z ##[group]Initializing the repository
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2749806Z [command]/usr/bin/git init /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2919242Z hint: Using 'master' as the name for the initial branch. This default branch name
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2921762Z hint: will change to "main" in Git 3.0. To configure the initial branch name
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2939342Z hint: to use in all of your new repositories, which will suppress this warning,
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2940843Z hint: call:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2941925Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2942978Z hint: 	git config --global init.defaultBranch <name>
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2944610Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2945688Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2947604Z hint: 'development'. The just-created branch can be renamed via this command:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2948977Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2950065Z hint: 	git branch -m <name>
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2950975Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2952381Z hint: Disable this message with "git config set advice.defaultBranchName false"
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2961927Z Initialized empty Git repository in /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private/.git/
-build	Run actions/checkout@v4	2026-11-13T03:41:22.2967071Z [command]/usr/bin/git remote add origin https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3137794Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3139251Z ##[group]Disabling automatic garbage collection
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3140320Z [command]/usr/bin/git config --local gc.auto 0
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3142239Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3143177Z ##[group]Setting up auth
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3144295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3194927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3686847Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3690492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3875351Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-build	Run actions/checkout@v4	2026-11-13T03:41:22.3915446Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-build	Run actions/checkout@v4	2026-11-13T03:41:22.4212979Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
-build	Run actions/checkout@v4	2026-11-13T03:41:22.4215563Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:22.4216578Z ##[group]Fetching the repository
-build	Run actions/checkout@v4	2026-11-13T03:41:22.4224812Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a78bd6f2939c73fe85e335d8b77aa5ff58ba24b7:refs/remotes/origin/feature/dad-g9-v3-correct-native-20261112
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6037311Z From https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6052493Z  * [new ref]         a78bd6f2939c73fe85e335d8b77aa5ff58ba24b7 -> origin/feature/dad-g9-v3-correct-native-20261112
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6055013Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6055623Z ##[group]Determining the checkout info
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6056238Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6056590Z [command]/usr/bin/git sparse-checkout disable
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6146130Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6204109Z ##[group]Checking out the ref
-build	Run actions/checkout@v4	2026-11-13T03:41:46.6224451Z [command]/usr/bin/git checkout --progress --force -B feature/dad-g9-v3-correct-native-20261112 refs/remotes/origin/feature/dad-g9-v3-correct-native-20261112
-build	Run actions/checkout@v4	2026-11-13T03:41:47.7909436Z Updating files:  21% (172/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:47.9725888Z Updating files:  22% (174/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.2231727Z Updating files:  23% (182/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.2966146Z Updating files:  24% (189/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.5738328Z Updating files:  25% (197/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.5962299Z Updating files:  26% (205/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.5999007Z Updating files:  27% (213/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6034071Z Updating files:  28% (221/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6075456Z Updating files:  29% (229/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6116277Z Updating files:  30% (237/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6154531Z Updating files:  31% (244/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6180828Z Updating files:  32% (252/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6186750Z Updating files:  33% (260/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6198495Z Updating files:  34% (268/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6313052Z Updating files:  35% (276/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.6790394Z Updating files:  35% (281/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.8090557Z Updating files:  36% (284/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.8218733Z Updating files:  37% (292/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.8277903Z Updating files:  38% (300/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.8446634Z Updating files:  39% (307/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:48.8585122Z Updating files:  40% (315/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.0372786Z Updating files:  41% (323/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.0558686Z Updating files:  42% (331/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.0664531Z Updating files:  43% (339/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.0802515Z Updating files:  44% (347/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.1560993Z Updating files:  45% (355/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.2053508Z Updating files:  46% (363/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.2289774Z Updating files:  47% (370/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.2461326Z Updating files:  48% (378/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.2708147Z Updating files:  49% (386/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.2892893Z Updating files:  50% (394/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.3075609Z Updating files:  51% (402/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.3489951Z Updating files:  52% (410/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.3545440Z Updating files:  53% (418/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.3755624Z Updating files:  54% (425/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.3963898Z Updating files:  55% (433/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.4034897Z Updating files:  56% (441/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.4174284Z Updating files:  57% (449/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.6621075Z Updating files:  58% (457/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.7473069Z Updating files:  58% (462/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:49.9389739Z Updating files:  59% (465/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.1736875Z Updating files:  60% (473/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.1759131Z Updating files:  61% (481/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.1817206Z Updating files:  62% (488/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.1936543Z Updating files:  63% (496/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.2013633Z Updating files:  64% (504/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.2024398Z Updating files:  65% (512/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.2091628Z Updating files:  66% (520/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.2243971Z Updating files:  67% (528/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.2453750Z Updating files:  68% (536/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.3574212Z Updating files:  69% (544/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.4294299Z Updating files:  70% (551/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.5178804Z Updating files:  71% (559/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.6141808Z Updating files:  72% (567/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.6372789Z Updating files:  73% (575/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.7261571Z Updating files:  73% (577/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.8453059Z Updating files:  74% (583/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:50.9569568Z Updating files:  75% (591/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.0591067Z Updating files:  76% (599/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.1143011Z Updating files:  77% (606/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.1557377Z Updating files:  78% (614/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.1697357Z Updating files:  79% (622/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.3946249Z Updating files:  80% (630/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.6580301Z Updating files:  81% (638/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7543991Z Updating files:  81% (642/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7594695Z Updating files:  82% (646/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7609130Z Updating files:  83% (654/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7695948Z Updating files:  84% (662/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7700326Z Updating files:  85% (669/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7703901Z Updating files:  86% (677/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7710447Z Updating files:  87% (685/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7715219Z Updating files:  88% (693/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7719182Z Updating files:  89% (701/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7723140Z Updating files:  90% (709/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7728194Z Updating files:  91% (717/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7731407Z Updating files:  92% (725/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7735417Z Updating files:  93% (732/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7744135Z Updating files:  94% (740/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7747274Z Updating files:  95% (748/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7750907Z Updating files:  96% (756/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7754379Z Updating files:  97% (764/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7757602Z Updating files:  98% (772/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7762311Z Updating files:  99% (780/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7762827Z Updating files: 100% (787/787)
-build	Run actions/checkout@v4	2026-11-13T03:41:51.7763799Z Updating files: 100% (787/787), done.
-build	Run actions/checkout@v4	2026-11-13T03:41:52.3750937Z Switched to a new branch 'feature/dad-g9-v3-correct-native-20261112'
-build	Run actions/checkout@v4	2026-11-13T03:41:52.5374683Z branch 'feature/dad-g9-v3-correct-native-20261112' set up to track 'origin/feature/dad-g9-v3-correct-native-20261112'.
-build	Run actions/checkout@v4	2026-11-13T03:41:52.5574679Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:41:52.5622807Z [command]/usr/bin/git log -1 --format=%H
-build	Run actions/checkout@v4	2026-11-13T03:41:52.5656337Z a78bd6f2939c73fe85e335d8b77aa5ff58ba24b7
-build	Prepare	﻿2026-11-13T03:41:52.6275743Z ##[group]Run set -euo pipefail
-build	Prepare	2026-11-13T03:41:52.6276102Z ^[[36;1mset -euo pipefail^[[0m
-build	Prepare	2026-11-13T03:41:52.6276368Z ^[[36;1mpython3 -m pip install -q numpy pillow selenium^[[0m
-build	Prepare	2026-11-13T03:41:52.6276654Z ^[[36;1msudo mkdir -p /mnt/data^[[0m
-build	Prepare	2026-11-13T03:41:52.6276887Z ^[[36;1msudo chown "$(id -u):$(id -g)" /mnt/data^[[0m
-build	Prepare	2026-11-13T03:41:52.6277230Z ^[[36;1mpython3 -m py_compile Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
-build	Prepare	2026-11-13T03:41:52.6297481Z shell: /usr/bin/bash -e {0}
-build	Prepare	2026-11-13T03:41:52.6297708Z ##[endgroup]
-build	Restore true DAZ G9 neutral and masculine original images	﻿2026-11-13T03:42:06.2842876Z ##[group]Run set -euo pipefail
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2843459Z ^[[36;1mset -euo pipefail^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2843884Z ^[[36;1mgh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2844587Z ^[[36;1m  --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2845151Z ^[[36;1mgh release download Dazgen9 \^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2845609Z ^[[36;1m  --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip \^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2846248Z ^[[36;1m  --pattern IM00086958-02_Genesis9StarterEssentials2Of3.zip --dir /mnt/data^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2847318Z ^[[36;1mecho 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2848748Z ^[[36;1mecho '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2850127Z ^[[36;1mecho '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371  /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip' | sha256sum -c^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2869954Z shell: /usr/bin/bash -e {0}
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2870170Z env:
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2872447Z   GH_TOKEN: ***
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2872697Z   GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2872978Z ##[endgroup]
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:48.7483861Z /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip: OK
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:49.3817347Z /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip: OK
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:49.8564352Z /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip: OK
-build	Build genuine male shape and check topology plus original male photographic textures	﻿2026-11-13T03:42:49.8597033Z ##[group]Run set -euo pipefail
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8597313Z ^[[36;1mset -euo pipefail^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8597586Z ^[[36;1mpython3 Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8597873Z ^[[36;1mpython3 - <<'PY'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598080Z ^[[36;1mimport json,hashlib,base64,re^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598314Z ^[[36;1mfrom pathlib import Path^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598533Z ^[[36;1mr=Path('/mnt/data')^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598750Z ^[[36;1mn='Dad_G9_Male_Stout_Age73_Body_V3'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8599018Z ^[[36;1mqa=json.loads((r/(n+'_QA.json')).read_text())^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8599345Z ^[[36;1massert qa['nativeG9Bones']==138 and qa['meshVertices']==25772^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8599660Z ^[[36;1massert qa['noClothingMorphs'] is True^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8600112Z ^[[36;1massert qa['geometryContinuityMaximumEdge_m']<.16^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8600562Z ^[[36;1massert qa['maleSkin04']['Body']['sha256']=='14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601025Z ^[[36;1mfor k,m in qa['nativeMorphs'].items():^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601354Z ^[[36;1m  assert m['file'] is None or '/Genesis 9/Base/Morphs/Daz 3D/' in m['file'],m^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601715Z ^[[36;1mhtml=(r/(n+'_ChromeViewer.html')).read_text()^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601964Z ^[[36;1mglb=(r/(n+'.glb')).read_bytes()^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8602408Z ^[[36;1membedded=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html,re.S)^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8602957Z ^[[36;1massert embedded and base64.b64decode(''.join(embedded.group(1).split()))==glb^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8603537Z ^[[36;1massert glb[:4]==b'glTF'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8603814Z ^[[36;1mprint('DAD_V3_NO_CLOTHING_MORPHS_AND_REAL_MALE_TEXTURES_PASS')^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8604101Z ^[[36;1mPY^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8621282Z shell: /usr/bin/bash -e {0}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8621495Z ##[endgroup]
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7546021Z DAZ_NATIVE_BODY_MORPH Masculine {'file': 'Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf', 'native_deltas': 20119, 'weight': 1.0}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7590351Z DAZ_NATIVE_BODY_MORPH Stocky {'file': None, 'native_deltas': 0, 'weight': 0.74}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7633810Z DAZ_NATIVE_BODY_MORPH Portly {'file': None, 'native_deltas': 0, 'weight': 0.48}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7677624Z DAZ_NATIVE_BODY_MORPH Older {'file': None, 'native_deltas': 0, 'weight': 0.65}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7721064Z DAZ_NATIVE_BODY_MORPH Heavy {'file': None, 'native_deltas': 0, 'weight': 0.22}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7739323Z MALE_TEXTURE_REGIONS_AVAILABLE ['G9Masculine04_Arms_D_1004.jpg', 'G9Masculine04_Body_D_1002.jpg', 'G9Masculine04_Head_D_1001.jpg', 'G9Masculine04_Legs_D_1003.jpg', 'G9Masculine04_Nails_D_1005.jpg']
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8168414Z Traceback (most recent call last):
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8169548Z   File "/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private/Character-Vault/Dad/build_dad_g9_stout_73_v3.py", line 123, in <module>
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8171826Z     assert len(candidates)==1,('Authentic male texture missing',fn,candidates)
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8172265Z            ^^^^^^^^^^^^^^^^^^
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8172675Z AssertionError: ('Authentic male texture missing', 'Masculine04_Arms_D_', [])
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8615772Z ##[error]Process completed with exit code 1.
-build	Post Run actions/checkout@v4	﻿2026-11-13T03:42:51.8732476Z Post job cleanup.
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9520214Z [command]/usr/bin/git version
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9616788Z git version 2.56.0
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9668219Z Temporarily overriding HOME='/home/runner/work/_temp/b218cf46-0fa4-489e-94c2-894a9a43869c' before making global git config changes
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9669658Z Adding repository directory to the temporary git global config as a safe directory
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9672325Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9677507Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9734236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0036179Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0075388Z http.https://github.com/.extraheader
-build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0087037Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0141260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0501036Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0572140Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-build	Complete job	﻿2026-11-13T03:42:52.1112427Z Cleaning up orphan processes
-build	Complete job	2026-11-13T03:42:52.1394550Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Run actions/checkout@v4	2026-11-13T03:44:29.6313497Z Updating files:  43% (339/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.6513134Z Updating files:  44% (347/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.7459983Z Updating files:  45% (355/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.8115741Z Updating files:  46% (363/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.8450693Z Updating files:  47% (370/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.8679148Z Updating files:  48% (378/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.8999959Z Updating files:  49% (386/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.9224772Z Updating files:  50% (394/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.9461800Z Updating files:  51% (402/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:29.9982836Z Updating files:  52% (410/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.0054227Z Updating files:  53% (418/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.0333305Z Updating files:  54% (425/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.0605863Z Updating files:  55% (433/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.0698445Z Updating files:  56% (441/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.0883951Z Updating files:  57% (449/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.4994381Z Updating files:  58% (457/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.5152555Z Updating files:  58% (464/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.7563932Z Updating files:  59% (465/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8579004Z Updating files:  60% (473/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8614774Z Updating files:  61% (481/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8676968Z Updating files:  62% (488/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8770067Z Updating files:  63% (496/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8840322Z Updating files:  64% (504/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8884941Z Updating files:  65% (512/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.8967392Z Updating files:  66% (520/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.9169292Z Updating files:  67% (528/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:30.9360055Z Updating files:  68% (536/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.0243995Z Updating files:  69% (544/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.0392241Z Updating files:  70% (551/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.0563509Z Updating files:  71% (559/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.0736254Z Updating files:  72% (567/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.0895755Z Updating files:  73% (575/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.1056923Z Updating files:  74% (583/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.1219158Z Updating files:  75% (591/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.1363800Z Updating files:  76% (599/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.1564596Z Updating files:  77% (606/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.1860133Z Updating files:  78% (614/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.1947222Z Updating files:  79% (622/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.2542697Z Updating files:  80% (630/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4565231Z Updating files:  81% (638/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4884372Z Updating files:  81% (644/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4955889Z Updating files:  82% (646/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4975380Z Updating files:  83% (654/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4981008Z Updating files:  84% (662/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4987487Z Updating files:  85% (669/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.4992568Z Updating files:  86% (677/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5001102Z Updating files:  87% (685/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5007646Z Updating files:  88% (693/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5013724Z Updating files:  89% (701/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5018838Z Updating files:  90% (709/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5025517Z Updating files:  91% (717/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5029894Z Updating files:  92% (725/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5035308Z Updating files:  93% (732/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5046705Z Updating files:  94% (740/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5050843Z Updating files:  95% (748/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5055538Z Updating files:  96% (756/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5063400Z Updating files:  97% (764/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5065433Z Updating files:  98% (772/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5071539Z Updating files:  99% (780/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5075028Z Updating files: 100% (787/787)
+build	Run actions/checkout@v4	2026-11-13T03:44:31.5075676Z Updating files: 100% (787/787), done.
+build	Run actions/checkout@v4	2026-11-13T03:44:32.2083854Z Switched to a new branch 'feature/dad-g9-v3-correct-native-20261112'
+build	Run actions/checkout@v4	2026-11-13T03:44:32.2085137Z branch 'feature/dad-g9-v3-correct-native-20261112' set up to track 'origin/feature/dad-g9-v3-correct-native-20261112'.
+build	Run actions/checkout@v4	2026-11-13T03:44:32.2419854Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:44:32.2496410Z [command]/usr/bin/git log -1 --format=%H
+build	Run actions/checkout@v4	2026-11-13T03:44:32.2547649Z 41513bdaf6ba1fb5a5f94eb1d3f7a5cb6d9c37f3
+build	Prepare	﻿2026-11-13T03:44:32.3677069Z ##[group]Run set -euo pipefail
+build	Prepare	2026-11-13T03:44:32.3677525Z ^[[36;1mset -euo pipefail^[[0m
+build	Prepare	2026-11-13T03:44:32.3677860Z ^[[36;1mpython3 -m pip install -q numpy pillow selenium^[[0m
+build	Prepare	2026-11-13T03:44:32.3678224Z ^[[36;1msudo mkdir -p /mnt/data^[[0m
+build	Prepare	2026-11-13T03:44:32.3678521Z ^[[36;1msudo chown "$(id -u):$(id -g)" /mnt/data^[[0m
+build	Prepare	2026-11-13T03:44:32.3678961Z ^[[36;1mpython3 -m py_compile Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
+build	Prepare	2026-11-13T03:44:32.3705734Z shell: /usr/bin/bash -e {0}
+build	Prepare	2026-11-13T03:44:32.3706036Z ##[endgroup]
+build	Restore true DAZ G9 neutral and masculine original images	﻿2026-11-13T03:44:42.7249537Z ##[group]Run set -euo pipefail
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7249909Z ^[[36;1mset -euo pipefail^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7250283Z ^[[36;1mgh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7333677Z ^[[36;1m  --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7334405Z ^[[36;1mgh release download Dazgen9 \^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7335098Z ^[[36;1m  --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip \^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7336004Z ^[[36;1m  --pattern IM00086958-02_Genesis9StarterEssentials2Of3.zip --dir /mnt/data^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7337287Z ^[[36;1mecho 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7338906Z ^[[36;1mecho '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7340610Z ^[[36;1mecho '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371  /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip' | sha256sum -c^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7367623Z shell: /usr/bin/bash -e {0}
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7367909Z env:
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7370878Z   GH_TOKEN: ***
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7371192Z   GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:42.7371548Z ##[endgroup]
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:56.5769796Z /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip: OK
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:57.3880922Z /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip: OK
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:44:57.9958467Z /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip: OK
+build	Build genuine male shape and check topology plus original male photographic textures	﻿2026-11-13T03:44:58.0000236Z ##[group]Run set -euo pipefail
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0000574Z ^[[36;1mset -euo pipefail^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0000916Z ^[[36;1mpython3 Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0001276Z ^[[36;1mpython3 - <<'PY'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0001533Z ^[[36;1mimport json,hashlib,base64,re^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0001824Z ^[[36;1mfrom pathlib import Path^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0002087Z ^[[36;1mr=Path('/mnt/data')^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0002622Z ^[[36;1mn='Dad_G9_Male_Stout_Age73_Body_V3'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0003008Z ^[[36;1mqa=json.loads((r/(n+'_QA.json')).read_text())^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0003423Z ^[[36;1massert qa['nativeG9Bones']==138 and qa['meshVertices']==25772^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0004071Z ^[[36;1massert qa['noClothingMorphs'] is True^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0004430Z ^[[36;1massert qa['geometryContinuityMaximumEdge_m']<.16^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0004998Z ^[[36;1massert qa['maleSkin04']['Body']['sha256']=='14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0005581Z ^[[36;1mfor k,m in qa['nativeMorphs'].items():^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0005993Z ^[[36;1m  assert m['file'] is None or '/Genesis 9/Base/Morphs/Daz 3D/' in m['file'],m^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0006410Z ^[[36;1mhtml=(r/(n+'_ChromeViewer.html')).read_text()^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0006714Z ^[[36;1mglb=(r/(n+'.glb')).read_bytes()^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0007273Z ^[[36;1membedded=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html,re.S)^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0007940Z ^[[36;1massert embedded and base64.b64decode(''.join(embedded.group(1).split()))==glb^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0008354Z ^[[36;1massert glb[:4]==b'glTF'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0008705Z ^[[36;1mprint('DAD_V3_NO_CLOTHING_MORPHS_AND_REAL_MALE_TEXTURES_PASS')^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0009060Z ^[[36;1mPY^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0031253Z shell: /usr/bin/bash -e {0}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:44:58.0031541Z ##[endgroup]
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.4444426Z DAZ_NATIVE_BODY_MORPH Masculine {'file': 'Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf', 'native_deltas': 20119, 'weight': 1.0}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.4507782Z DAZ_NATIVE_BODY_MORPH Stocky {'file': None, 'native_deltas': 0, 'weight': 0.74}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.4565557Z DAZ_NATIVE_BODY_MORPH Portly {'file': None, 'native_deltas': 0, 'weight': 0.48}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.4624060Z DAZ_NATIVE_BODY_MORPH Older {'file': None, 'native_deltas': 0, 'weight': 0.65}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.4682516Z DAZ_NATIVE_BODY_MORPH Heavy {'file': None, 'native_deltas': 0, 'weight': 0.22}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.5275378Z DAZ_G9_MASCULINE04_REAL_SKIN_PASS {'Arms': {'path': 'Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Arms_D_1004.jpg', 'sha256': '638662909956285fc62d078b31036cb59b99fb422d093ad574d7b0cf67989171', 'image': 5, 'texture': 5}, 'Head': {'path': 'Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Head_D_1001.jpg', 'sha256': 'd051d41419cfa944025e27239a271267acc0a932f09c29c2f6171cc4638aad8e', 'image': 7, 'texture': 7}, 'Legs': {'path': 'Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Legs_D_1003.jpg', 'sha256': '682bee02132e3af0a520f57062df0e808f9ff4050f690821202ed368d54154cd', 'image': 8, 'texture': 8}, 'Body': {'path': 'Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Body_D_1002.jpg', 'sha256': '14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712', 'image': 9, 'texture': 9}, 'Nails': {'path': 'Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Nails_D_1005.jpg', 'sha256': '33019703ceef99b67a82e2add8fa10fe8410e643e85fed947f5188f8189f780c', 'image': 6, 'texture': 6}}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:00.5570600Z GEOMETRY_CONTINUITY_NO_CLOTHING_MORPHS_PASS 0.03695155680179596
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:02.0365284Z DAD_G9_BODY_V3_BUILT {"nativeG9Bones": 138, "meshVertices": 25772, "nativeMorphs": {"Masculine": {"file": "Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf", "native_deltas": 20119, "weight": 1.0}, "Stocky": {"file": null, "native_deltas": 0, "weight": 0.74}, "Portly": {"file": null, "native_deltas": 0, "weight": 0.48}, "Older": {"file": null, "native_deltas": 0, "weight": 0.65}, "Heavy": {"file": null, "native_deltas": 0, "weight": 0.22}}, "geometricFallbacks": ["broad shoulders geometric adjustment", "fuller waist geometric adjustment", "heavier torso geometric adjustment"], "headAttached": false, "ageTarget": 73, "maleSkin04": {"Arms": {"path": "Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Arms_D_1004.jpg", "sha256": "638662909956285fc62d078b31036cb59b99fb422d093ad574d7b0cf67989171", "image": 5, "texture": 5}, "Head": {"path": "Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Head_D_1001.jpg", "sha256": "d051d41419cfa944025e27239a271267acc0a932f09c29c2f6171cc4638aad8e", "image": 7, "texture": 7}, "Legs": {"path": "Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Legs_D_1003.jpg", "sha256": "682bee02132e3af0a520f57062df0e808f9ff4050f690821202ed368d54154cd", "image": 8, "texture": 8}, "Body": {"path": "Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Body_D_1002.jpg", "sha256": "14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712", "image": 9, "texture": 9}, "Nails": {"path": "Content/Runtime/Textures/DAZ/Characters/Genesis9/Base/Masculine_04/G9Masculine04_Nails_D_1005.jpg", "sha256": "33019703ceef99b67a82e2add8fa10fe8410e643e85fed947f5188f8189f780c", "image": 6, "texture": 6}}, "geometryContinuityMaximumEdge_m": 0.03695155680179596, "noClothingMorphs": true, "slouchRequiresRigPose": true, "ownerApproved": false, "GLBSHA256": "124bc7bce859c3ec58cb4c1f8becc7e86857a0408c5f706157f3623a3bb07e98", "HTMLSHA256": "781a07446fadc8595f10ae63b0c5992d7972538bd9f559e670e029ccdfb10da2"}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:45:02.3872148Z DAD_V3_NO_CLOTHING_MORPHS_AND_REAL_MALE_TEXTURES_PASS
+build	Independently render actual HTML WebGL viewer in Chrome	﻿2026-11-13T03:45:02.4060980Z ##[group]Run set -euo pipefail
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4061369Z ^[[36;1mset -euo pipefail^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4061624Z ^[[36;1mpython3 - <<'PY'^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4061891Z ^[[36;1mfrom selenium import webdriver^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4062264Z ^[[36;1mfrom selenium.webdriver.chrome.options import Options^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4063078Z ^[[36;1mfrom selenium.webdriver.common.by import By^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4063407Z ^[[36;1mfrom pathlib import Path^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4063682Z ^[[36;1mfrom PIL import Image^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4063932Z ^[[36;1mimport io,json,time^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4064185Z ^[[36;1mopts=Options()^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4065023Z ^[[36;1mfor flag in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=790,1000']:^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4065938Z ^[[36;1m  opts.add_argument(flag)^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4066247Z ^[[36;1md=webdriver.Chrome(options=opts)^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4066582Z ^[[36;1mtry:^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4066917Z ^[[36;1m  p=Path('/mnt/data/Dad_G9_Male_Stout_Age73_Body_V3_ChromeViewer.html')^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4067307Z ^[[36;1m  d.get(p.as_uri())^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4067569Z ^[[36;1m  timeout=time.time()+25^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4067845Z ^[[36;1m  while time.time()<timeout:^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4068200Z ^[[36;1m    if d.execute_script('return !!window.__YAN_V6_SCENE'):break^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4068564Z ^[[36;1m    time.sleep(.6)^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4068947Z ^[[36;1m  else:raise RuntimeError('GLB scene did not initialize in real Chrome WebGL')^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4069405Z ^[[36;1m  buttons=d.find_elements(By.TAG_NAME,'button')^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4069728Z ^[[36;1m  for button in buttons:^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4070074Z ^[[36;1m    if button.text.strip().lower() in ('full body','fullbody'):^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4070453Z ^[[36;1m      button.click();time.sleep(.6);break^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4071065Z ^[[36;1m  nodes=d.execute_script("let out=[];window.__YAN_V6_SCENE.traverse(o=>{if(o.isMesh)out.push({name:o.name,visible:o.visible})});return out")^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4071652Z ^[[36;1m  assert nodes^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4071932Z ^[[36;1m  canvas=d.find_element(By.TAG_NAME,'canvas')^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4072669Z ^[[36;1m  shot=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4073080Z ^[[36;1m  shot.thumbnail((640,820))^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4073491Z ^[[36;1m  shot.save('/mnt/data/DAD_G9_V3_ACTUAL_CHROME_FRONT.jpg',quality=77,optimize=True)^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4074199Z ^[[36;1m  report={'actualWebGLRendered':True,'meshObjects':len(nodes),'imageSize':shot.size,'ownerApproval':False,'headAttached':False}^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4075174Z ^[[36;1m  Path('/mnt/data/DAD_G9_V3_CHROME_QA.json').write_text(json.dumps(report,indent=2))^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4075633Z ^[[36;1m  print('DAD_G9_V3_REAL_WEBGL_QA_PASS',report)^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4075960Z ^[[36;1mfinally:d.quit()^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4076202Z ^[[36;1mPY^[[0m
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4098471Z shell: /usr/bin/bash -e {0}
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:02.4098746Z ##[endgroup]
+build	Independently render actual HTML WebGL viewer in Chrome	2026-11-13T03:45:21.0114107Z DAD_G9_V3_REAL_WEBGL_QA_PASS {'actualWebGLRendered': True, 'meshObjects': 13, 'imageSize': (640, 481), 'ownerApproval': False, 'headAttached': False}
+build	Record real render evidence on private branch	﻿2026-11-13T03:45:21.0433596Z ##[group]Run set -euo pipefail
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0433981Z ^[[36;1mset -euo pipefail^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0434359Z ^[[36;1mfor file in DAD_G9_V3_ACTUAL_CHROME_FRONT.jpg DAD_G9_V3_CHROME_QA.json;do^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0434798Z ^[[36;1m  content=$(base64 -w0 "/mnt/data/$file")^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0435234Z ^[[36;1m  gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/$file" \^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0435772Z ^[[36;1m    -f message='Save real Chrome G9 Dad V3 rendering for visual review' \^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0436251Z ^[[36;1m    -f content="$content" -f branch="$GITHUB_REF_NAME" >/dev/null^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0436611Z ^[[36;1mdone^[[0m
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0457858Z shell: /usr/bin/bash -e {0}
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0458119Z env:
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0460823Z   GH_TOKEN: ***
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0461133Z   GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Record real render evidence on private branch	2026-11-13T03:45:21.0461471Z ##[endgroup]
+build	Publish immutable private V3 and verify roundtrip	﻿2026-11-13T03:45:23.2242211Z ##[group]Run set -euo pipefail
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2242841Z ^[[36;1mset -euo pipefail^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2243194Z ^[[36;1mtag='dad-g9-stout-age73-body-v3-clean-male-20261112'^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2243614Z ^[[36;1mif gh release view "$tag" >/dev/null 2>&1;then^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2244016Z ^[[36;1m  echo 'Will not overwrite earlier Dad release' >&2;exit 1^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2244358Z ^[[36;1mfi^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2244597Z ^[[36;1mgh release create "$tag" \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2244902Z ^[[36;1m  /mnt/data/Dad_G9_Male_Stout_Age73_Body_V3.glb \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2245302Z ^[[36;1m  /mnt/data/Dad_G9_Male_Stout_Age73_Body_V3_ChromeViewer.html \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2245711Z ^[[36;1m  /mnt/data/Dad_G9_Male_Stout_Age73_Body_V3_QA.json \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2246073Z ^[[36;1m  /mnt/data/DAD_G9_V3_ACTUAL_CHROME_FRONT.jpg \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2246422Z ^[[36;1m  --target "$GITHUB_SHA" --latest=false \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2246831Z ^[[36;1m  --title 'Dad G9 V3 native masculine body and genuine male 04 textures' \^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2248054Z ^[[36;1m  --notes 'Corrected V2 clothing morph disaster: only genuine BaseMasculine native morph used. Broad shoulders/stocky waist with local geometric shaping. Original owner male 04 photographic maps. 138 G9 joints. Dad faithful standalone head NOT attached. Owner visual acceptance pending.'^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2249124Z ^[[36;1mmkdir -p /tmp/dad-v3-readback^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2249605Z ^[[36;1mgh release download "$tag" --pattern 'Dad_G9_Male_Stout_Age73_Body_V3*' --dir /tmp/dad-v3-readback^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2250139Z ^[[36;1mfor file in /mnt/data/Dad_G9_Male_Stout_Age73_Body_V3*;do^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2250544Z ^[[36;1m  cmp "$file" "/tmp/dad-v3-readback/$(basename "$file")"^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2250876Z ^[[36;1mdone^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2251194Z ^[[36;1mecho 'DAD_G9_V3_REAL_MODEL_AND_VIEWER_PRIVATE_RELEASE_READBACK_PASS'^[[0m
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2274131Z shell: /usr/bin/bash -e {0}
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2274404Z env:
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2277153Z   GH_TOKEN: ***
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2277457Z   GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:23.2277794Z ##[endgroup]
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:28.6004234Z https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/dad-g9-stout-age73-body-v3-clean-male-20261112
+build	Publish immutable private V3 and verify roundtrip	2026-11-13T03:45:30.6095189Z DAD_G9_V3_REAL_MODEL_AND_VIEWER_PRIVATE_RELEASE_READBACK_PASS
+build	Post Run actions/checkout@v4	﻿2026-11-13T03:45:30.6215940Z Post job cleanup.
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7180338Z [command]/usr/bin/git version
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7247545Z git version 2.56.0
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7309960Z Temporarily overriding HOME='/home/runner/work/_temp/9d712c0b-8c3e-46dd-aec3-05355e9ef090' before making global git config changes
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7311824Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7353577Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7368250Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7474578Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7885528Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7927127Z http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.7957921Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.8016250Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.8620101Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Run actions/checkout@v4	2026-11-13T03:45:30.8706378Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-11-13T03:45:30.9448166Z Cleaning up orphan processes
+build	Complete job	2026-11-13T03:45:30.9803627Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
