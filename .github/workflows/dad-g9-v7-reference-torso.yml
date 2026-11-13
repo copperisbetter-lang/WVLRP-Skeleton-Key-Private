@@ -78,14 +78,14 @@ jobs:
             d.get(p.as_uri())
             timeout=time.time()+25
             while time.time()<timeout:
-              if d.execute_script('return !!window.__YAN_V7_SCENE'):break
+              if d.execute_script('return !!window.__YAN_V6_SCENE'):break
               time.sleep(.6)
             else:raise RuntimeError('GLB scene did not initialize in real Chrome WebGL')
             buttons=d.find_elements(By.TAG_NAME,'button')
             for button in buttons:
               if button.text.strip().lower() in ('full body','fullbody'):
                 button.click();time.sleep(.6);break
-            nodes=d.execute_script("let out=[];window.__YAN_V7_SCENE.traverse(o=>{if(o.isMesh)out.push({name:o.name,visible:o.visible})});return out")
+            nodes=d.execute_script("let out=[];window.__YAN_V6_SCENE.traverse(o=>{if(o.isMesh)out.push({name:o.name,visible:o.visible})});return out")
             assert nodes
             canvas=d.find_element(By.TAG_NAME,'canvas')
             shot=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
