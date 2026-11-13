@@ -1,0 +1,95 @@
+name: Save Cecil 1 — untouched original Genesis 9 masculine body
+on:
+  push:
+    branches:
+      - feature/cecil-1-g9-clean-20261113
+    paths:
+      - .github/workflows/save-cecil-1-g9.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  save-cecil:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get verified clean G9 masculine source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil-src /tmp/cecil-output
+          gh release download dad-g9-clean-native-masculine-base-20261113 \
+            --pattern 'Dad_G9_CLEAN_Masculine_Base_Unshaped_V1.glb' \
+            --pattern 'Dad_G9_CLEAN_Masculine_Base_Unshaped_V1_ChromeViewer.html' \
+            --pattern 'Dad_G9_CLEAN_Masculine_Base_Unshaped_V1_QA.json' \
+            --dir /tmp/cecil-src
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/cecil-src/Dad_G9_CLEAN_Masculine_Base_Unshaped_V1.glb' | sha256sum -c
+          echo '350fffb248beb0d676ca0d1d69c00dbb313382519364ef6a3f2cd6b8a5590426  /tmp/cecil-src/Dad_G9_CLEAN_Masculine_Base_Unshaped_V1_ChromeViewer.html' | sha256sum -c
+          echo 'ae7fb13ada317a1b415868207447e2dd1b900f747c3ce52778260cf526b3f48c  /tmp/cecil-src/Dad_G9_CLEAN_Masculine_Base_Unshaped_V1_QA.json' | sha256sum -c
+      - name: Preserve identical 3D binary as Cecil 1 and label standalone viewer
+        run: |
+          set -euo pipefail
+          cp /tmp/cecil-src/Dad_G9_CLEAN_Masculine_Base_Unshaped_V1.glb /tmp/cecil-output/Cecil_1_Genesis9_Clean_Male.glb
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, re, base64
+          src=Path('/tmp/cecil-src')
+          dst=Path('/tmp/cecil-output')
+          raw=(dst/'Cecil_1_Genesis9_Clean_Male.glb').read_bytes()
+          sha=hashlib.sha256(raw).hexdigest()
+          assert sha=='2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687'
+          assert raw[:4]==b'glTF'
+          orig=(src/'Dad_G9_CLEAN_Masculine_Base_Unshaped_V1_ChromeViewer.html').read_text()
+          html,n1=re.subn(r'<title>.*?</title>','<title>Cecil 1 — Clean Genesis 9 Masculine Body</title>',orig,count=1,flags=re.S|re.I)
+          html,n2=re.subn(r'<h1>.*?</h1>','<h1>CECIL 1 / GENESIS 9 / CLEAN MASCULINE BASE</h1>',html,count=1,flags=re.S|re.I)
+          assert n1==1 and n2==1
+          pattern=r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>'
+          m=re.search(pattern,html,re.S)
+          assert m,'Embedded original GLB not present'
+          assert base64.b64decode(''.join(m.group(1).split()))==raw,'Viewer model mismatches source'
+          (dst/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html').write_text(html)
+          oldqa=json.loads((src/'Dad_G9_CLEAN_Masculine_Base_Unshaped_V1_QA.json').read_text())
+          assert oldqa['nativeG9Bones']==138
+          assert oldqa['customBodyMorphApplied'] is False
+          assert oldqa['ageMorphApplied'] is False
+          assert set(oldqa['nativeMorphs'])=={'Masculine'}
+          qa=dict(name='Cecil 1',
+              status='Saved unchanged Genesis 9 clean masculine baseline; age 73 styling not applied; head separate',
+              originalModel='Dad_G9_CLEAN_Masculine_Base_Unshaped_V1.glb',
+              exactModelBinaryUnmodified=True,
+              cleanGLBSha256=sha,glbSizeBytes=len(raw),maleNativeMorphOnly=True,
+              sourceHeadAttached=False, bodyAged=False, ownerApprovedAppearance=False,
+              actualWebGLRenderedInOriginalRun=True,
+              originalBuildRun=43526506369,
+              viewerSha256=hashlib.sha256(html.encode()).hexdigest(),
+              originalQA=oldqa)
+          (dst/'Cecil_1_Genesis9_Clean_Male_QA.json').write_text(json.dumps(qa,indent=2))
+          print('CECIL_1_MODEL_BYTES_EXACTLY_MATCH_UNSHAPED_SOURCE',sha,len(raw))
+          PY
+      - name: Save Cecil 1 as NEW private release and independently read back
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='cecil-1-genesis9-clean-masculine-20261113'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Stop: existing Cecil 1 tag; do not overwrite." >&2
+            exit 1
+          fi
+          gh release create "$tag" \
+            /tmp/cecil-output/Cecil_1_Genesis9_Clean_Male.glb \
+            /tmp/cecil-output/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html \
+            /tmp/cecil-output/Cecil_1_Genesis9_Clean_Male_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Cecil 1 — clean unshaped DAZ Genesis 9 masculine body' \
+            --notes 'Cecil 1 preserves the exact original clean DAZ Genesis 9 masculine body GLB, 138-joint rig and male skin. No custom shaping, aging, shoulder/waist/abdomen work, or Dad head attachment. Age-73 likeness is planned later. Previous original and rejected V7 remain untouched. Keep private until interactive asset licensing confirmed.'
+          mkdir -p /tmp/cecil-readback
+          gh release download "$tag" --pattern 'Cecil_1_Genesis9_Clean_Male*' --dir /tmp/cecil-readback
+          for f in /tmp/cecil-output/Cecil_1_Genesis9_Clean_Male*; do
+            cmp "$f" "/tmp/cecil-readback/$(basename "$f")"
+          done
+          echo 'CECIL_1_DURABLE_PRIVATE_RELEASE_AND_EXACT_REDOWNLOAD_PASS'
