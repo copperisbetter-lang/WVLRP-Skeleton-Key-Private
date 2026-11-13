@@ -1,0 +1,27 @@
+name: Private Cecil model inspection transfer
+on:
+  push:
+    branches: [feature/cecil1-headfit-checkpoint-20261113]
+    paths: [.github/workflows/cecil1-transfer.yml]
+permissions:
+  contents: read
+jobs:
+  inputs:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          mkdir -p /tmp/input-models
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp/input-models
+          cp Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb /tmp/input-models/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cecil-original-models
+          path: /tmp/input-models/
+          retention-days: 7
