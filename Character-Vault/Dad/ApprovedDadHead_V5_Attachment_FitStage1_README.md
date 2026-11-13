@@ -1,0 +1,18 @@
+# Dad real-head fitting — Stage 1 (2026-11-12 ET)
+
+**Owner instruction:** Mount the highly accurate stand-alone Dad head (including partial neck/shoulders) onto Genesis 9 V5 natural sturdy MALE body; owner will judge proportions afterward. NEVER replace his distinctive face with generic G9 placeholder. The genuine head is the source of facial likeness. Preserve all originals.
+
+## Exact source geometry and first alignment (verified)
+
+- Approved Dad head GLB originated as uploaded chat attachment `0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb`. SHA256 `9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3` (original owner-supplied; **not yet in private GitHub repo**). 16,298 vertices; 28,717 triangles; 23 Mixamo-style skin joints; upper shoulder patch included; local mesh Y=0..1, head faces local +X, lateral span uses local Z. Preserve original.
+- G9 V5 body is private immutable release `dad-g9-age73-body-v5-natural-sturdy-20261112`. Original has 25,772 UV render vertices, 138 DAZ G9 skeleton joints and authentic Masculine04 textures. Body near y=1.56m has ~0.132m neck width. Crown source body ~1.804m high.
+- Dad imported head at normal local neck level y=0.24 has 0.4152 normalized width. At scale **0.325m/source-unit**, Dad neck is **0.13494m**, close to the 0.132m G9 body. Head local shoulder patch width at y=.02 is 0.705*0.325 = **0.2291m**. Original head remains intact (no permanent cuts).
+- Pre-align reversible transform: rigid uniform scale `0.325`, Y rotation **-90°** so head front +X points to G9 forward +Z; root translation **(0,1.482,-0.030) meters**. At this fit: crown y=1.807m; Dad neck y=(1.482+0.24*.325)=**1.560m**. Rotation matrix (column-major) `[0,0,.325,0, 0,.325,0,0, -.325,0,0,0, 0,1.482,-.030,1]`.
+- Source geometry, skins, textures, original 23-joint rig remained unchanged within newly generated **`Dad_ApprovedHead_G9V5_Aligned_FitStage1.glb`**, SHA256 `b41e774fee49ff82fecd4f4a92e71a3f26e74d8c82266267898f3c0725a079a3`. This is a standalone aligned head ONLY, not welded to body.
+- Measured V5 body socket geometry `Dad_V5_Neck_Socket_Measurements.json` is generated on this branch via the CI workflow `.github/workflows/dad-g9-v5-neck-measure.yml`.
+- **New self-contained mobile fit UI** `Dad_V5_RealHead_FitViewer.html`, SHA256 `c5d83f2eb8822ace08d6c6299423150b368b9a93c891de6002034b3333d63f99`. This exact HTML is available as CHAT ATTACHMENT (not uploaded to GitHub; it embeds owner's private head). The app supports loading already-downloaded owner V5 HTML viewer or V5 GLB via local file picker, combines the REAL G9 body and REAL Dad head for mobile 3D rotation, hides G9 placeholder head, and gives head scale, height, forward/back and lower shoulder trim controls; also exports a combined STATIC fit-preview GLB. **The exported Dad head has not yet been transferred onto G9 skin weights; no permanent seam weld**. Original head and body unchanged. User must approve visual fit before we do true seam weld/weight retarget.
+- Programmatic QA on a **synthetic test 138-joint body** passed: loaded embedded Dad head, selected a fake G9 V5 body through both HTML and GLB formats, exported combined test GLB and imported via trimesh (2 meshes, G9-style skin preserved). Actual owner V5 import and Samsung/WebGL visual performance await owner check; do NOT claim tested with actual V5 3D render in that page or as finished rig.
+
+## Required next
+
+After owner approves size/placement in mobile viewer, make permanent exact 3D G9 neck/shoulder seam, remove youth placeholder G9 face, transfer original Dad head vertices to 138-joint G9 skin weights, preserve original head atlas; validate neck/shoulder motion and animations. Do not generate new person or discard the head.
