@@ -1,220 +1,220 @@
-build	Run actions/checkout@v4	2026-11-13T03:38:06.2365323Z   submodules: false
-build	Run actions/checkout@v4	2026-11-13T03:38:06.2365564Z   set-safe-directory: true
-build	Run actions/checkout@v4	2026-11-13T03:38:06.2365838Z   allow-unsafe-pr-checkout: false
-build	Run actions/checkout@v4	2026-11-13T03:38:06.2366202Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4620744Z Syncing repository: copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4623018Z ##[group]Getting Git version info
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4624590Z Working directory is '/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private'
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4625865Z [command]/usr/bin/git version
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4812282Z git version 2.56.1
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4815551Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4827234Z Temporarily overriding HOME='/home/runner/work/_temp/ef7d1abb-4733-4113-bf75-34eb28fc0135' before making global git config changes
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4828943Z Adding repository directory to the temporary git global config as a safe directory
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4830452Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4883707Z Deleting the contents of '/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private'
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4885587Z ##[group]Initializing the repository
-build	Run actions/checkout@v4	2026-11-13T03:38:06.4886683Z [command]/usr/bin/git init /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5004444Z hint: Using 'master' as the name for the initial branch. This default branch name
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5010369Z hint: will change to "main" in Git 3.0. To configure the initial branch name
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5012204Z hint: to use in all of your new repositories, which will suppress this warning,
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5013272Z hint: call:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5015687Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5016224Z hint: 	git config --global init.defaultBranch <name>
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5016814Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5017408Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5018321Z hint: 'development'. The just-created branch can be renamed via this command:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5019062Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5019499Z hint: 	git branch -m <name>
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5020031Z hint:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5020692Z hint: Disable this message with "git config set advice.defaultBranchName false"
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5022162Z Initialized empty Git repository in /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private/.git/
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5024576Z [command]/usr/bin/git remote add origin https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5121951Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5152591Z ##[group]Disabling automatic garbage collection
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5153479Z [command]/usr/bin/git config --local gc.auto 0
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5165697Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5166470Z ##[group]Setting up auth
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5204477Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5246827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5638132Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5676346Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5887156Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-build	Run actions/checkout@v4	2026-11-13T03:38:06.5924875Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-build	Run actions/checkout@v4	2026-11-13T03:38:06.6122377Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
-build	Run actions/checkout@v4	2026-11-13T03:38:06.6185144Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:06.6186119Z ##[group]Fetching the repository
-build	Run actions/checkout@v4	2026-11-13T03:38:06.6195090Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +dd7906237f95daaa72b18cfba03d8389eeeb8b6c:refs/remotes/origin/feature/dad-g9-v3-correct-native-20261112
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2119347Z From https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2120398Z  * [new ref]         dd7906237f95daaa72b18cfba03d8389eeeb8b6c -> origin/feature/dad-g9-v3-correct-native-20261112
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2122227Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2122857Z ##[group]Determining the checkout info
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2123457Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2124021Z [command]/usr/bin/git sparse-checkout disable
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2183488Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2223070Z ##[group]Checking out the ref
-build	Run actions/checkout@v4	2026-11-13T03:38:28.2225778Z [command]/usr/bin/git checkout --progress --force -B feature/dad-g9-v3-correct-native-20261112 refs/remotes/origin/feature/dad-g9-v3-correct-native-20261112
-build	Run actions/checkout@v4	2026-11-13T03:38:29.5654863Z Updating files:  22% (178/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.6262946Z Updating files:  23% (181/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.7814765Z Updating files:  24% (189/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8762137Z Updating files:  25% (196/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8800617Z Updating files:  26% (204/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8832049Z Updating files:  27% (212/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8874042Z Updating files:  28% (220/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8909303Z Updating files:  29% (228/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8949306Z Updating files:  30% (236/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8974602Z Updating files:  31% (244/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8993857Z Updating files:  32% (251/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.8998637Z Updating files:  33% (259/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:29.9021982Z Updating files:  34% (267/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.0233957Z Updating files:  35% (275/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.0615945Z Updating files:  36% (283/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.0763843Z Updating files:  37% (291/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.0850137Z Updating files:  38% (298/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.0949398Z Updating files:  39% (306/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.1060224Z Updating files:  40% (314/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.2430517Z Updating files:  41% (322/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.2544759Z Updating files:  41% (323/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.2729009Z Updating files:  42% (330/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.2782790Z Updating files:  43% (338/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.2915970Z Updating files:  44% (345/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.3872273Z Updating files:  45% (353/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.3963013Z Updating files:  46% (361/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.4187575Z Updating files:  47% (369/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.4282902Z Updating files:  48% (377/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.4542001Z Updating files:  49% (385/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.4621553Z Updating files:  50% (392/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5033183Z Updating files:  51% (400/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5095039Z Updating files:  52% (408/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5239469Z Updating files:  53% (416/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5421869Z Updating files:  54% (424/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5500340Z Updating files:  55% (432/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5563466Z Updating files:  56% (440/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.5671127Z Updating files:  57% (447/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:30.8501781Z Updating files:  58% (455/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.0737847Z Updating files:  59% (463/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2130504Z Updating files:  60% (471/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2158749Z Updating files:  61% (479/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2191843Z Updating files:  62% (487/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2230406Z Updating files:  63% (494/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2322910Z Updating files:  64% (502/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2339811Z Updating files:  64% (507/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2360938Z Updating files:  65% (510/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2430440Z Updating files:  66% (518/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2637949Z Updating files:  67% (526/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.2817249Z Updating files:  68% (534/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.3758362Z Updating files:  69% (541/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.4588005Z Updating files:  70% (549/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.5548938Z Updating files:  71% (557/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.6592256Z Updating files:  72% (565/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.7706793Z Updating files:  73% (573/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.8687610Z Updating files:  74% (581/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:31.9875383Z Updating files:  75% (588/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.1016435Z Updating files:  76% (596/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.1473622Z Updating files:  77% (604/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.1820696Z Updating files:  78% (612/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.1935796Z Updating files:  79% (620/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.2726387Z Updating files:  80% (628/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.4984551Z Updating files:  80% (633/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7722538Z Updating files:  81% (636/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7755448Z Updating files:  82% (643/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7766972Z Updating files:  83% (651/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7770887Z Updating files:  84% (659/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7775096Z Updating files:  85% (667/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7862102Z Updating files:  86% (675/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7866324Z Updating files:  87% (683/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7870168Z Updating files:  88% (690/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7873703Z Updating files:  89% (698/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7877035Z Updating files:  90% (706/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7881156Z Updating files:  91% (714/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7884024Z Updating files:  92% (722/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7886971Z Updating files:  93% (730/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7894196Z Updating files:  94% (737/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7897779Z Updating files:  95% (745/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7899405Z Updating files:  96% (753/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7902291Z Updating files:  97% (761/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7904998Z Updating files:  98% (769/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7908923Z Updating files:  99% (777/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7909667Z Updating files: 100% (784/784)
-build	Run actions/checkout@v4	2026-11-13T03:38:32.7910092Z Updating files: 100% (784/784), done.
-build	Run actions/checkout@v4	2026-11-13T03:38:33.1355269Z Switched to a new branch 'feature/dad-g9-v3-correct-native-20261112'
-build	Run actions/checkout@v4	2026-11-13T03:38:33.1391964Z branch 'feature/dad-g9-v3-correct-native-20261112' set up to track 'origin/feature/dad-g9-v3-correct-native-20261112'.
-build	Run actions/checkout@v4	2026-11-13T03:38:33.1612116Z ##[endgroup]
-build	Run actions/checkout@v4	2026-11-13T03:38:33.1655358Z [command]/usr/bin/git log -1 --format=%H
-build	Run actions/checkout@v4	2026-11-13T03:38:33.1686662Z dd7906237f95daaa72b18cfba03d8389eeeb8b6c
-build	Prepare	﻿2026-11-13T03:38:33.4646817Z ##[group]Run set -euo pipefail
-build	Prepare	2026-11-13T03:38:33.4647115Z ^[[36;1mset -euo pipefail^[[0m
-build	Prepare	2026-11-13T03:38:33.4647295Z ^[[36;1mpython3 -m pip install -q numpy pillow selenium^[[0m
-build	Prepare	2026-11-13T03:38:33.4647503Z ^[[36;1msudo mkdir -p /mnt/data^[[0m
-build	Prepare	2026-11-13T03:38:33.4647655Z ^[[36;1msudo chown "$(id -u):$(id -g)" /mnt/data^[[0m
-build	Prepare	2026-11-13T03:38:33.4647881Z ^[[36;1mpython3 -m py_compile Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
-build	Prepare	2026-11-13T03:38:33.4666871Z shell: /usr/bin/bash -e {0}
-build	Prepare	2026-11-13T03:38:33.4667017Z ##[endgroup]
-build	Restore true DAZ G9 neutral and masculine original images	﻿2026-11-13T03:38:42.8358472Z ##[group]Run set -euo pipefail
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8358688Z ^[[36;1mset -euo pipefail^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8358881Z ^[[36;1mgh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8359205Z ^[[36;1m  --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8359433Z ^[[36;1mgh release download Dazgen9 \^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8359642Z ^[[36;1m  --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip \^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8359902Z ^[[36;1m  --pattern IM00086958-02_Genesis9StarterEssentials2Of3.zip --dir /mnt/data^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8360330Z ^[[36;1mecho 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8360864Z ^[[36;1mecho '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8422709Z ^[[36;1mecho '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371  /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip' | sha256sum -c^[[0m
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8443417Z shell: /usr/bin/bash -e {0}
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8443576Z env:
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8445286Z   GH_TOKEN: ***
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8445448Z   GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:38:42.8445634Z ##[endgroup]
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:39:08.8354533Z /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip: OK
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:39:09.3903182Z /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip: OK
-build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:39:09.7746011Z /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip: OK
-build	Build genuine male shape and check topology plus original male photographic textures	﻿2026-11-13T03:39:09.7775735Z ##[group]Run set -euo pipefail
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7775935Z ^[[36;1mset -euo pipefail^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7776112Z ^[[36;1mpython3 Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7776296Z ^[[36;1mpython3 - <<'PY'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7776430Z ^[[36;1mimport json,hashlib,base64,re^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7776579Z ^[[36;1mfrom pathlib import Path^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7776716Z ^[[36;1mr=Path('/mnt/data')^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7776853Z ^[[36;1mn='Dad_G9_Male_Stout_Age73_Body_V3'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7777023Z ^[[36;1mqa=json.loads((r/(n+'_QA.json')).read_text())^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7777315Z ^[[36;1massert qa['nativeG9Bones']==138 and qa['meshVertices']==25772^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7777518Z ^[[36;1massert qa['noClothingMorphs'] is True^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7777704Z ^[[36;1massert qa['geometryContinuityMaximumEdge_m']<.16^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7778005Z ^[[36;1massert qa['maleSkin04']['Body']['sha256']=='14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7778478Z ^[[36;1mfor k,m in qa['nativeMorphs'].items():^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7778694Z ^[[36;1m  assert m['file'] is None or '/Genesis 9/Base/Morphs/Daz 3D/' in m['file'],m^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7778920Z ^[[36;1mhtml=(r/(n+'_ChromeViewer.html')).read_text()^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7779087Z ^[[36;1mglb=(r/(n+'.glb')).read_bytes()^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7779376Z ^[[36;1membedded=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html,re.S)^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7779733Z ^[[36;1massert embedded and base64.b64decode(''.join(embedded.group(1).split()))==glb^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7779954Z ^[[36;1massert glb[:4]==b'glTF'^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7780135Z ^[[36;1mprint('DAD_V3_NO_CLOTHING_MORPHS_AND_REAL_MALE_TEXTURES_PASS')^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7780320Z ^[[36;1mPY^[[0m
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7795909Z shell: /usr/bin/bash -e {0}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:09.7796060Z ##[endgroup]
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3165567Z DAZ_NATIVE_BODY_MORPH Masculine {'file': 'Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf', 'native_deltas': 20119, 'weight': 1.0}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3200480Z DAZ_NATIVE_BODY_MORPH Stocky {'file': None, 'native_deltas': 0, 'weight': 0.74}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3228288Z DAZ_NATIVE_BODY_MORPH Portly {'file': None, 'native_deltas': 0, 'weight': 0.48}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3256162Z DAZ_NATIVE_BODY_MORPH Older {'file': None, 'native_deltas': 0, 'weight': 0.65}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3283770Z DAZ_NATIVE_BODY_MORPH Heavy {'file': None, 'native_deltas': 0, 'weight': 0.22}
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3734653Z Traceback (most recent call last):
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3735591Z   File "/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private/Character-Vault/Dad/build_dad_g9_stout_73_v3.py", line 122, in <module>
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3736318Z     assert len(candidates)==1,('Authentic male texture missing',fn,candidates)
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3736744Z            ^^^^^^^^^^^^^^^^^^
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.3737212Z AssertionError: ('Authentic male texture missing', 'Masculine04_Arms_D_1003.jpg', [])
-build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:39:11.4264508Z ##[error]Process completed with exit code 1.
-build	Post Run actions/checkout@v4	﻿2026-11-13T03:39:11.4356023Z Post job cleanup.
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.4960530Z [command]/usr/bin/git version
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5041979Z git version 2.56.1
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5078914Z Temporarily overriding HOME='/home/runner/work/_temp/f3a35d09-fbbe-4422-b255-d164af955926' before making global git config changes
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5079647Z Adding repository directory to the temporary git global config as a safe directory
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5080380Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5136529Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5182101Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5474641Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5509263Z http.https://github.com/.extraheader
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5539580Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5590099Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.5963550Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
-build	Post Run actions/checkout@v4	2026-11-13T03:39:11.6002909Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
-build	Complete job	﻿2026-11-13T03:39:11.6350372Z Cleaning up orphan processes
-build	Complete job	2026-11-13T03:39:11.6570381Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+build	Run actions/checkout@v4	2026-11-13T03:41:22.0064486Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2481993Z Syncing repository: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2486441Z ##[group]Getting Git version info
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2487612Z Working directory is '/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private'
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2490324Z [command]/usr/bin/git version
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2624341Z git version 2.56.0
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2630906Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2638244Z Temporarily overriding HOME='/home/runner/work/_temp/baa9691e-07b8-4b60-a8ba-241d7a348e27' before making global git config changes
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2640487Z Adding repository directory to the temporary git global config as a safe directory
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2654412Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2727537Z Deleting the contents of '/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private'
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2748043Z ##[group]Initializing the repository
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2749806Z [command]/usr/bin/git init /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2919242Z hint: Using 'master' as the name for the initial branch. This default branch name
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2921762Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2939342Z hint: to use in all of your new repositories, which will suppress this warning,
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2940843Z hint: call:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2941925Z hint:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2942978Z hint: 	git config --global init.defaultBranch <name>
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2944610Z hint:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2945688Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2947604Z hint: 'development'. The just-created branch can be renamed via this command:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2948977Z hint:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2950065Z hint: 	git branch -m <name>
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2950975Z hint:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2952381Z hint: Disable this message with "git config set advice.defaultBranchName false"
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2961927Z Initialized empty Git repository in /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private/.git/
+build	Run actions/checkout@v4	2026-11-13T03:41:22.2967071Z [command]/usr/bin/git remote add origin https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3137794Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3139251Z ##[group]Disabling automatic garbage collection
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3140320Z [command]/usr/bin/git config --local gc.auto 0
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3142239Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3143177Z ##[group]Setting up auth
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3144295Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3194927Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3686847Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3690492Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3875351Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Run actions/checkout@v4	2026-11-13T03:41:22.3915446Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Run actions/checkout@v4	2026-11-13T03:41:22.4212979Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+build	Run actions/checkout@v4	2026-11-13T03:41:22.4215563Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:22.4216578Z ##[group]Fetching the repository
+build	Run actions/checkout@v4	2026-11-13T03:41:22.4224812Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +a78bd6f2939c73fe85e335d8b77aa5ff58ba24b7:refs/remotes/origin/feature/dad-g9-v3-correct-native-20261112
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6037311Z From https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6052493Z  * [new ref]         a78bd6f2939c73fe85e335d8b77aa5ff58ba24b7 -> origin/feature/dad-g9-v3-correct-native-20261112
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6055013Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6055623Z ##[group]Determining the checkout info
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6056238Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6056590Z [command]/usr/bin/git sparse-checkout disable
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6146130Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6204109Z ##[group]Checking out the ref
+build	Run actions/checkout@v4	2026-11-13T03:41:46.6224451Z [command]/usr/bin/git checkout --progress --force -B feature/dad-g9-v3-correct-native-20261112 refs/remotes/origin/feature/dad-g9-v3-correct-native-20261112
+build	Run actions/checkout@v4	2026-11-13T03:41:47.7909436Z Updating files:  21% (172/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:47.9725888Z Updating files:  22% (174/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.2231727Z Updating files:  23% (182/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.2966146Z Updating files:  24% (189/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.5738328Z Updating files:  25% (197/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.5962299Z Updating files:  26% (205/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.5999007Z Updating files:  27% (213/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6034071Z Updating files:  28% (221/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6075456Z Updating files:  29% (229/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6116277Z Updating files:  30% (237/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6154531Z Updating files:  31% (244/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6180828Z Updating files:  32% (252/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6186750Z Updating files:  33% (260/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6198495Z Updating files:  34% (268/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6313052Z Updating files:  35% (276/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.6790394Z Updating files:  35% (281/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.8090557Z Updating files:  36% (284/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.8218733Z Updating files:  37% (292/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.8277903Z Updating files:  38% (300/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.8446634Z Updating files:  39% (307/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:48.8585122Z Updating files:  40% (315/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.0372786Z Updating files:  41% (323/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.0558686Z Updating files:  42% (331/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.0664531Z Updating files:  43% (339/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.0802515Z Updating files:  44% (347/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.1560993Z Updating files:  45% (355/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.2053508Z Updating files:  46% (363/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.2289774Z Updating files:  47% (370/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.2461326Z Updating files:  48% (378/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.2708147Z Updating files:  49% (386/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.2892893Z Updating files:  50% (394/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.3075609Z Updating files:  51% (402/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.3489951Z Updating files:  52% (410/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.3545440Z Updating files:  53% (418/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.3755624Z Updating files:  54% (425/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.3963898Z Updating files:  55% (433/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.4034897Z Updating files:  56% (441/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.4174284Z Updating files:  57% (449/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.6621075Z Updating files:  58% (457/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.7473069Z Updating files:  58% (462/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:49.9389739Z Updating files:  59% (465/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.1736875Z Updating files:  60% (473/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.1759131Z Updating files:  61% (481/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.1817206Z Updating files:  62% (488/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.1936543Z Updating files:  63% (496/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.2013633Z Updating files:  64% (504/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.2024398Z Updating files:  65% (512/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.2091628Z Updating files:  66% (520/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.2243971Z Updating files:  67% (528/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.2453750Z Updating files:  68% (536/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.3574212Z Updating files:  69% (544/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.4294299Z Updating files:  70% (551/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.5178804Z Updating files:  71% (559/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.6141808Z Updating files:  72% (567/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.6372789Z Updating files:  73% (575/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.7261571Z Updating files:  73% (577/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.8453059Z Updating files:  74% (583/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:50.9569568Z Updating files:  75% (591/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.0591067Z Updating files:  76% (599/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.1143011Z Updating files:  77% (606/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.1557377Z Updating files:  78% (614/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.1697357Z Updating files:  79% (622/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.3946249Z Updating files:  80% (630/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.6580301Z Updating files:  81% (638/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7543991Z Updating files:  81% (642/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7594695Z Updating files:  82% (646/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7609130Z Updating files:  83% (654/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7695948Z Updating files:  84% (662/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7700326Z Updating files:  85% (669/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7703901Z Updating files:  86% (677/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7710447Z Updating files:  87% (685/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7715219Z Updating files:  88% (693/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7719182Z Updating files:  89% (701/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7723140Z Updating files:  90% (709/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7728194Z Updating files:  91% (717/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7731407Z Updating files:  92% (725/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7735417Z Updating files:  93% (732/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7744135Z Updating files:  94% (740/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7747274Z Updating files:  95% (748/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7750907Z Updating files:  96% (756/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7754379Z Updating files:  97% (764/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7757602Z Updating files:  98% (772/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7762311Z Updating files:  99% (780/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7762827Z Updating files: 100% (787/787)
+build	Run actions/checkout@v4	2026-11-13T03:41:51.7763799Z Updating files: 100% (787/787), done.
+build	Run actions/checkout@v4	2026-11-13T03:41:52.3750937Z Switched to a new branch 'feature/dad-g9-v3-correct-native-20261112'
+build	Run actions/checkout@v4	2026-11-13T03:41:52.5374683Z branch 'feature/dad-g9-v3-correct-native-20261112' set up to track 'origin/feature/dad-g9-v3-correct-native-20261112'.
+build	Run actions/checkout@v4	2026-11-13T03:41:52.5574679Z ##[endgroup]
+build	Run actions/checkout@v4	2026-11-13T03:41:52.5622807Z [command]/usr/bin/git log -1 --format=%H
+build	Run actions/checkout@v4	2026-11-13T03:41:52.5656337Z a78bd6f2939c73fe85e335d8b77aa5ff58ba24b7
+build	Prepare	﻿2026-11-13T03:41:52.6275743Z ##[group]Run set -euo pipefail
+build	Prepare	2026-11-13T03:41:52.6276102Z ^[[36;1mset -euo pipefail^[[0m
+build	Prepare	2026-11-13T03:41:52.6276368Z ^[[36;1mpython3 -m pip install -q numpy pillow selenium^[[0m
+build	Prepare	2026-11-13T03:41:52.6276654Z ^[[36;1msudo mkdir -p /mnt/data^[[0m
+build	Prepare	2026-11-13T03:41:52.6276887Z ^[[36;1msudo chown "$(id -u):$(id -g)" /mnt/data^[[0m
+build	Prepare	2026-11-13T03:41:52.6277230Z ^[[36;1mpython3 -m py_compile Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
+build	Prepare	2026-11-13T03:41:52.6297481Z shell: /usr/bin/bash -e {0}
+build	Prepare	2026-11-13T03:41:52.6297708Z ##[endgroup]
+build	Restore true DAZ G9 neutral and masculine original images	﻿2026-11-13T03:42:06.2842876Z ##[group]Run set -euo pipefail
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2843459Z ^[[36;1mset -euo pipefail^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2843884Z ^[[36;1mgh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 \^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2844587Z ^[[36;1m  --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2845151Z ^[[36;1mgh release download Dazgen9 \^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2845609Z ^[[36;1m  --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip \^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2846248Z ^[[36;1m  --pattern IM00086958-02_Genesis9StarterEssentials2Of3.zip --dir /mnt/data^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2847318Z ^[[36;1mecho 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2848748Z ^[[36;1mecho '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2850127Z ^[[36;1mecho '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371  /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip' | sha256sum -c^[[0m
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2869954Z shell: /usr/bin/bash -e {0}
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2870170Z env:
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2872447Z   GH_TOKEN: ***
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2872697Z   GH_REPO: copperisbetter-lang/WVLRP-Skeleton-Key-Private
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:06.2872978Z ##[endgroup]
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:48.7483861Z /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip: OK
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:49.3817347Z /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip: OK
+build	Restore true DAZ G9 neutral and masculine original images	2026-11-13T03:42:49.8564352Z /mnt/data/IM00086958-02_Genesis9StarterEssentials2Of3.zip: OK
+build	Build genuine male shape and check topology plus original male photographic textures	﻿2026-11-13T03:42:49.8597033Z ##[group]Run set -euo pipefail
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8597313Z ^[[36;1mset -euo pipefail^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8597586Z ^[[36;1mpython3 Character-Vault/Dad/build_dad_g9_stout_73_v3.py^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8597873Z ^[[36;1mpython3 - <<'PY'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598080Z ^[[36;1mimport json,hashlib,base64,re^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598314Z ^[[36;1mfrom pathlib import Path^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598533Z ^[[36;1mr=Path('/mnt/data')^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8598750Z ^[[36;1mn='Dad_G9_Male_Stout_Age73_Body_V3'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8599018Z ^[[36;1mqa=json.loads((r/(n+'_QA.json')).read_text())^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8599345Z ^[[36;1massert qa['nativeG9Bones']==138 and qa['meshVertices']==25772^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8599660Z ^[[36;1massert qa['noClothingMorphs'] is True^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8600112Z ^[[36;1massert qa['geometryContinuityMaximumEdge_m']<.16^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8600562Z ^[[36;1massert qa['maleSkin04']['Body']['sha256']=='14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601025Z ^[[36;1mfor k,m in qa['nativeMorphs'].items():^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601354Z ^[[36;1m  assert m['file'] is None or '/Genesis 9/Base/Morphs/Daz 3D/' in m['file'],m^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601715Z ^[[36;1mhtml=(r/(n+'_ChromeViewer.html')).read_text()^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8601964Z ^[[36;1mglb=(r/(n+'.glb')).read_bytes()^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8602408Z ^[[36;1membedded=re.search(r'<script id="glbData" type="application/octet-stream">\s*([A-Za-z0-9+/=\r\n]+)\s*</script>',html,re.S)^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8602957Z ^[[36;1massert embedded and base64.b64decode(''.join(embedded.group(1).split()))==glb^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8603537Z ^[[36;1massert glb[:4]==b'glTF'^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8603814Z ^[[36;1mprint('DAD_V3_NO_CLOTHING_MORPHS_AND_REAL_MALE_TEXTURES_PASS')^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8604101Z ^[[36;1mPY^[[0m
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8621282Z shell: /usr/bin/bash -e {0}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:49.8621495Z ##[endgroup]
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7546021Z DAZ_NATIVE_BODY_MORPH Masculine {'file': 'Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf', 'native_deltas': 20119, 'weight': 1.0}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7590351Z DAZ_NATIVE_BODY_MORPH Stocky {'file': None, 'native_deltas': 0, 'weight': 0.74}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7633810Z DAZ_NATIVE_BODY_MORPH Portly {'file': None, 'native_deltas': 0, 'weight': 0.48}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7677624Z DAZ_NATIVE_BODY_MORPH Older {'file': None, 'native_deltas': 0, 'weight': 0.65}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7721064Z DAZ_NATIVE_BODY_MORPH Heavy {'file': None, 'native_deltas': 0, 'weight': 0.22}
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.7739323Z MALE_TEXTURE_REGIONS_AVAILABLE ['G9Masculine04_Arms_D_1004.jpg', 'G9Masculine04_Body_D_1002.jpg', 'G9Masculine04_Head_D_1001.jpg', 'G9Masculine04_Legs_D_1003.jpg', 'G9Masculine04_Nails_D_1005.jpg']
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8168414Z Traceback (most recent call last):
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8169548Z   File "/home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private/Character-Vault/Dad/build_dad_g9_stout_73_v3.py", line 123, in <module>
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8171826Z     assert len(candidates)==1,('Authentic male texture missing',fn,candidates)
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8172265Z            ^^^^^^^^^^^^^^^^^^
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8172675Z AssertionError: ('Authentic male texture missing', 'Masculine04_Arms_D_', [])
+build	Build genuine male shape and check topology plus original male photographic textures	2026-11-13T03:42:51.8615772Z ##[error]Process completed with exit code 1.
+build	Post Run actions/checkout@v4	﻿2026-11-13T03:42:51.8732476Z Post job cleanup.
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9520214Z [command]/usr/bin/git version
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9616788Z git version 2.56.0
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9668219Z Temporarily overriding HOME='/home/runner/work/_temp/b218cf46-0fa4-489e-94c2-894a9a43869c' before making global git config changes
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9669658Z Adding repository directory to the temporary git global config as a safe directory
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9672325Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/WVLRP-Skeleton-Key-Private/WVLRP-Skeleton-Key-Private
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9677507Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+build	Post Run actions/checkout@v4	2026-11-13T03:42:51.9734236Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0036179Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0075388Z http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0087037Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0141260Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0501036Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+build	Post Run actions/checkout@v4	2026-11-13T03:42:52.0572140Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+build	Complete job	﻿2026-11-13T03:42:52.1112427Z Cleaning up orphan processes
+build	Complete job	2026-11-13T03:42:52.1394550Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
