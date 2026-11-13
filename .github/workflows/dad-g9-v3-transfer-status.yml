@@ -1,0 +1,35 @@
+name: Diagnose private Dad G9 viewer attachment transfer
+on:
+  push:
+    branches: [feature/dad-g9-v3-correct-native-20261112]
+    paths:
+      - .github/workflows/dad-g9-v3-transfer-status.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Retrieve exact transfer failure/success and save to private source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          b='feature/dad-g9-v3-correct-native-20261112'
+          gh api "repos/$GH_REPO/actions/workflows/dad-g9-v3-viewer-artifact-transfer.yml/runs?branch=$b&per_page=5" > /tmp/runs.json
+          python3 - <<'PY'
+          import json
+          a=json.load(open('/tmp/runs.json')).get('workflow_runs',[])
+          print([(x['id'],x['status'],x.get('conclusion')) for x in a])
+          open('/tmp/runid','w').write(str(a[0]['id']) if a else '')
+          PY
+          id=$(cat /tmp/runid)
+          if [ -n "$id" ];then gh run view "$id" --log >/tmp/log.txt 2>&1 || true;fi
+          tail -n 160 /tmp/log.txt > /tmp/output.txt || true
+          data=$(base64 -w0 /tmp/output.txt)
+          gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/DAD_G9_VIEWER_TRANSFER_LOG.txt" \
+            -f message='Save transfer result so direct ChatGPT viewer path can be diagnosed' \
+            -f content="$data" -f branch="$b" >/dev/null
