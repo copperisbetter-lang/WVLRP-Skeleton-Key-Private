@@ -4,6 +4,7 @@ on:
     branches: [feature/dad-g9-v3-correct-native-20261112]
     paths:
       - .github/workflows/dad-g9-v3-watchdog.yml
+      - Character-Vault/Dad/build_dad_g9_stout_73_v3.py
   workflow_dispatch:
 permissions:
   actions: read
