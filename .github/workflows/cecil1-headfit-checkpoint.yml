@@ -35,8 +35,8 @@ jobs:
           set -euo pipefail
           cd /tmp/cecil-out
           sha256sum * > SHA256SUMS.txt
-          tag="cecil1-headfit-bound-${GITHUB_RUN_ID}"
-          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — registered head, partial neck fit' --notes 'PARTIAL: Dad head registered and bound to Cecil native G9 rig; body below neck unchanged. Neck seam remains open; visual review pending.'
+          tag="cecil1-headfit-joined-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — joined neck candidate' --notes 'Joined neck candidate, native G9 rig, unchanged body proportions and preserved face/chin. Owner approval and motion review pending.'
           mkdir /tmp/readback
           gh release download "$tag" --dir /tmp/readback
           cd /tmp/readback
