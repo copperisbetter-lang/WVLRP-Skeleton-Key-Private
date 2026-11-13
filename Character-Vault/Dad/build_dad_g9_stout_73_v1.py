@@ -91,7 +91,10 @@ with zipfile.ZipFile(DAZ) as z:
 height=float(np.ptp(base[:,1]));native=float(np.ptp(vertices[:,1]))*0.01
 factor=height/native
 assert .88<factor<1.15,(height,native,factor)
-v=(base+movement[mapping]*0.01*factor).astype(np.float32)
+# IMPORTANT: prior Yan V8 GLB surface was derived from a feminine/manual face source.
+# Rebuild from true original NEUTRAL DAZ Genesis9 native vertices first, THEN add
+# authentic BaseMasculine and body morphology. Reuse only topology/rig/materials.
+v=((vertices+movement)[mapping]*0.01*factor).astype(np.float32)
 fy=(v[:,1]-v[:,1].min())/np.ptp(v[:,1])
 def bump(y,s):return np.exp(-.5*((fy-y)/s)**2)
 fallback=[]
@@ -125,7 +128,7 @@ m["weights"]=[0,0,0]
 for node in g["nodes"]:
  if node.get("mesh")==0:node["weights"]=[0,0,0]
 m.setdefault("extras",{})["dadG9BodyV1"]={"targetAge":73,"nativeMorphs":selected,"fallbacks":fallback,
- "headAttached":False,"nativeSkeletonJoints":138,"femalePreviewSkinStillPresent":True,
+ "headAttached":False,"nativeSkeletonJoints":138,"sourcePreviewSkinStillPresent":True,
  "bodyOnly":True,"ownerApproved":False}
 g["asset"]["generator"]="Original Genesis9 rig 138 joints / Dad stout male body fit test"
 g["buffers"][0]["byteLength"]=len(buf)
