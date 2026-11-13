@@ -1,6 +1,7 @@
+import os
 import bpy,bmesh,math,json
 from mathutils import Vector
-ROOT='/workspace/scratch/67fea088cf27/'
+ROOT=os.path.abspath(os.environ.get('DAD_WORKSPACE',os.getcwd()))+'/'
 bpy.ops.wm.open_mainfile(filepath=ROOT+'work/fit_initial.blend')
 body=bpy.data.objects['Dad_Genesis9_Body'];head=bpy.data.objects['Dad_Approved_Head'];rig=bpy.data.objects['Dad_Genesis9_Rig']
 # Retain original face/chin; raise head to leave natural neck clearance.
