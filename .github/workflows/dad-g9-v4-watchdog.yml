@@ -1,0 +1,77 @@
+name: Dad G9 V4 return real Actions result into source
+on:
+  push:
+    branches: [feature/dad-g9-v4-stout-proportions-20261112]
+    paths:
+      - .github/workflows/dad-g9-v4-watchdog.yml
+      - Character-Vault/Dad/build_dad_g9_stout_73_v4.py
+  workflow_dispatch:
+permissions:
+  actions: read
+  contents: write
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Capture V4 build state and errors, without guessing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          branch='feature/dad-g9-v4-stout-proportions-20261112'
+          for tries in $(seq 1 42);do
+            gh api "repos/$GH_REPO/actions/workflows/dad-g9-v4-stout-proportions.yml/runs?branch=$branch&per_page=10" >/tmp/dad-runs.json || true
+            if [ -s /tmp/dad-runs.json ];then
+              result=$(python3 - <<'PY'
+          import json
+          try:
+            runs=json.load(open('/tmp/dad-runs.json'))['workflow_runs']
+            if runs:
+              r=runs[0]
+              print(str(r['id'])+'|'+str(r['status'])+'|'+str(r.get('conclusion')))
+          except Exception:pass
+          PY
+              )
+              if [[ "$result" == *'|completed|'* ]];then break;fi
+            fi
+            sleep 10
+          done
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          try:
+            runs=json.load(open('/tmp/dad-runs.json'))['workflow_runs']
+          except Exception:runs=[]
+          report={'buildRuns':[{k:r.get(k) for k in ('id','run_number','head_sha','status','conclusion','html_url','created_at')} for r in runs[:5]]}
+          Path('/tmp/dad_v4_actual_status.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report,indent=2))
+          PY
+          run_id=$(python3 - <<'PY'
+          import json
+          a=json.load(open('/tmp/dad-runs.json')).get('workflow_runs',[])
+          print(a[0]['id'] if a else '')
+          PY
+          )
+          if [ -n "$run_id" ];then
+            gh run view "$run_id" --log >/tmp/build.log 2>&1 || true
+            tail -n 220 /tmp/build.log > /tmp/dad_v4_build_tail.txt
+          fi
+          for file in /tmp/dad_v4_actual_status.json /tmp/dad_v4_build_tail.txt;do
+            if [ -f "$file" ];then
+              name=$(basename "$file")
+              b64=$(base64 -w0 "$file")
+              sha=$(gh api "repos/$GH_REPO/contents/Character-Vault/Dad/$name?ref=$branch" --jq '.sha' 2>/dev/null || true)
+              if [ -n "$sha" ];then
+                gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/$name" \
+                  -f message='Update exact V4 Dad build status and log tail' \
+                  -f content="$b64" -f sha="$sha" -f branch="$branch" >/dev/null
+              else
+                gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/$name" \
+                  -f message='Save exact V4 Dad build status and log tail' \
+                  -f content="$b64" -f branch="$branch" >/dev/null
+              fi
+            fi
+          done
+          echo DAD_V4_EXACT_BUILD_DIAGNOSTIC_RECORDED
