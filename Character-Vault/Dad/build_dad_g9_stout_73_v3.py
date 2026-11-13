@@ -115,9 +115,9 @@ assert np.isfinite(v).all()
 MALE_MAPS={}
 with zipfile.ZipFile(DAZ2) as malezip:
  members=malezip.namelist()
- for region,udim,texid in [('Arms','1003',5),('Head','1001',7),
-                           ('Legs','1004',8),('Body','1002',9)]:
-  fn='Masculine04_'+region+'_D_'
+ for region,udim,texid in [('Arms','1004',5),('Head','1001',7),
+                           ('Legs','1003',8),('Body','1002',9),('Nails','1005',6)]:
+  fn='G9Masculine04_'+region+'_D_'
   candidates=[name for name in members if name.split('/')[-1].lower().startswith(fn.lower()) and name.lower().endswith('.jpg')]
   if len(candidates)!=1:print('MALE_TEXTURE_REGIONS_AVAILABLE',[x.split('/')[-1] for x in members if 'masculine04_' in x.lower() and '_d_' in x.lower()][:100],flush=True)
   assert len(candidates)==1,('Authentic male texture missing',fn,candidates)
