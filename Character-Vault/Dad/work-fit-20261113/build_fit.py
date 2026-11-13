@@ -1,6 +1,7 @@
+import os
 import bpy,bmesh,math,json,numpy as np
 from mathutils import Vector,Matrix
-ROOT='/workspace/scratch/67fea088cf27/'
+ROOT=os.path.abspath(os.environ.get('DAD_WORKSPACE',os.getcwd()))+'/'
 bpy.ops.wm.open_mainfile(filepath=ROOT+'work/body_original.blend')
 body=next(o for o in bpy.data.objects if o.type=='MESH' and len(o.data.vertices)>20000)
 rig=next(o for o in bpy.data.objects if o.type=='ARMATURE')
