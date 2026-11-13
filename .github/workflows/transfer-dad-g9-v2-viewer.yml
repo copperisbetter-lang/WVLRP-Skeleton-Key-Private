@@ -1,0 +1,54 @@
+name: Transfer verified Dad G9 V2 viewer to ChatGPT (private)
+on:
+  push:
+    branches: [feature/dad-g9-stout-73-20261112]
+    paths:
+      - .github/workflows/transfer-dad-g9-v2-viewer.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  direct-viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Download existing completed private V2 release viewer and model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-transfer
+          gh release download dad-g9-stout-age73-body-v2-neutral-20261112 \
+            --pattern Dad_G9_Male_Stout_Age73_Body_V1_ChromeViewer.html \
+            --pattern Dad_G9_Male_Stout_Age73_Body_V1_QA.json \
+            --dir /tmp/dad-transfer
+          test -s /tmp/dad-transfer/Dad_G9_Male_Stout_Age73_Body_V1_ChromeViewer.html
+          test -s /tmp/dad-transfer/Dad_G9_Male_Stout_Age73_Body_V1_QA.json
+          grep -q 'glbData' /tmp/dad-transfer/Dad_G9_Male_Stout_Age73_Body_V1_ChromeViewer.html
+          ls -lh /tmp/dad-transfer
+      - name: Make an authorized private transfer artifact
+        id: attached
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dad-G9-V2-Private-Viewer
+          path: /tmp/dad-transfer/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: Record artifact ID in private repository for one-click chat transfer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          ARTIFACT_ID: ${{ steps.attached.outputs.artifact-id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          printf '{"artifact_id":%s,"run_id":%s,"name":"Dad-G9-V2-Private-Viewer"}\n' "$ARTIFACT_ID" "$RUN_ID" > /tmp/dad-transfer-pointer.json
+          content=$(base64 -w0 /tmp/dad-transfer-pointer.json)
+          gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/DAD_G9_V2_TRANSFER_POINTER.json" \
+            -f message='Record verified Dad V2 viewer artifact pointer' \
+            -f content="$content" \
+            -f branch="$GITHUB_REF_NAME" >/dev/null
+          cat /tmp/dad-transfer-pointer.json
