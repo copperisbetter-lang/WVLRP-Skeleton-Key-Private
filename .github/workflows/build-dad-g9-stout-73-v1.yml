@@ -59,7 +59,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          tag='dad-g9-stout-age73-body-v1-20261112'
+          tag='dad-g9-stout-age73-body-v2-neutral-20261112'
           if gh release view "$tag" >/dev/null 2>&1; then
             echo 'Do not overwrite an earlier Dad release' >&2
             exit 1
@@ -69,7 +69,7 @@ jobs:
             /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1_ChromeViewer.html \
             /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1_QA.json \
             --target "$GITHUB_SHA" --latest=false \
-            --title 'Dad authentic Genesis 9 male age 73 stout body (draft V1)' \
+            --title 'Dad authentic Genesis 9 neutral-source male age 73 stout body (draft V2)' \
             --notes 'REAL original owner DAZ Genesis9 rig and male source body, 138 G9 joints. Stocky broad-shouldered age-73 target. Temporary source preview face/skin only. Approved Dad head is NOT attached, slouch/bone ERC and final male skin require later work. Owner visual acceptance pending; private build.'
           mkdir -p /tmp/dad-readback
           gh release download "$tag" --pattern 'Dad_G9_Male_Stout_Age73_Body_V1*' --dir /tmp/dad-readback
