@@ -1,0 +1,48 @@
+name: Measure Dad V5 neck and shoulder socket for approved Dad head
+on:
+  push:
+    branches: [feature/dad-g9-v5-natural-sturdy-20261112]
+    paths:
+      - Character-Vault/Dad/measure_v5_neck_socket.py
+      - .github/workflows/dad-g9-v5-neck-measure.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download immutable original V5 G9 GLB, never modify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-body
+          gh release download dad-g9-age73-body-v5-natural-sturdy-20261112 \
+            --pattern Dad_G9_Male_Stout_Age73_Body_V5.glb --dir /tmp/dad-body
+          python3 -m pip install -q numpy
+      - name: Measure real G9 head, neck and shoulder mesh
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Dad/measure_v5_neck_socket.py
+      - name: Commit fit input report on feature branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          file='Dad_V5_Neck_Socket_Measurements.json'
+          path="Character-Vault/Dad/$file"
+          content=$(base64 -w0 "/tmp/dad-body/$file")
+          sha=$(gh api "repos/$GH_REPO/contents/$path?ref=$GITHUB_REF_NAME" --jq '.sha' 2>/dev/null || true)
+          if [ -n "$sha" ];then
+            gh api --method PUT "repos/$GH_REPO/contents/$path" -f content="$content" \
+              -f sha="$sha" -f message='Update verified Dad V5 neck shoulder measurements' -f branch="$GITHUB_REF_NAME" >/dev/null
+          else
+            gh api --method PUT "repos/$GH_REPO/contents/$path" -f content="$content" \
+              -f message='Save verified Dad V5 neck shoulder measurements' -f branch="$GITHUB_REF_NAME" >/dev/null
+          fi
+          echo DAD_G9_V5_NECK_MEASUREMENT_SAVED
