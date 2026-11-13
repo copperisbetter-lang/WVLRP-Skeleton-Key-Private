@@ -15,17 +15,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p /tmp/dad-source Character-Vault/Dad/fit-source
-          gh release download dad-g9-age73-body-v7-mature-torso-20261113 --pattern '*.glb' --dir /tmp/dad-source
+          gh release download dad-g9-age73-body-v7-mature-torso-20261113 --pattern '*ChromeViewer.html' --dir /tmp/dad-source
           python - <<'PY'
-          import pathlib,base64,hashlib,json
-          p=next(pathlib.Path('/tmp/dad-source').glob('*.glb'))
-          b=p.read_bytes()
-          assert hashlib.sha256(b).hexdigest()=='0458827512efc02669d85daab78e7c2b0110f26d2f5b802a9714e3e6080f6f1f'
+          import pathlib,re,json
+          p=next(pathlib.Path('/tmp/dad-source').glob('*.html'))
+          s=p.read_text()
+          s=re.sub(r'(<script id="glbData" type="application/octet-stream">)[\\s\\S]*?(</script>)',r'\\1MODEL_PLACEHOLDER\\2',s)
+          assert 'MODEL_PLACEHOLDER' in s
           dest=pathlib.Path('Character-Vault/Dad/fit-source')
-          s=base64.b64encode(b).decode()
-          for i in range(0,len(s),400000):
-              (dest/f'body.b64.part{i//400000:03d}').write_text(s[i:i+400000])
-          (dest/'source.json').write_text(json.dumps({'filename':p.name,'sha256':hashlib.sha256(b).hexdigest(),'parts':(len(s)+399999)//400000,'status':'rejected silhouette source; refit required'}))
+          for i in range(0,len(s),100000):
+              (dest/f'viewer.part{i//100000:03d}').write_text(s[i:i+100000])
+          (dest/'viewer.json').write_text(json.dumps({'parts':(len(s)+99999)//100000}))
           PY
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
