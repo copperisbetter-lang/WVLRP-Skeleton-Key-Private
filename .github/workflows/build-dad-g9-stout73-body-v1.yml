@@ -1,0 +1,72 @@
+name: Build Dad genuine Genesis 9 stocky 73-year-old male body V1
+on:
+  push:
+    branches: [feature/dad-g9-stout-73-20261112]
+    paths:
+      - Character-Vault/Dad-G9-Body/build_dad_g9_male_73_v1.py
+      - .github/workflows/build-dad-g9-stout73-body-v1.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  dad-g9-body:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Dad-G9-Body/build_dad_g9_male_73_v1.py
+          sparse-checkout-cone-mode: false
+      - name: Verify builder and setup original source lab
+        run: |
+          set -euo pipefail
+          python3 -m py_compile Character-Vault/Dad-G9-Body/build_dad_g9_male_73_v1.py
+          python3 -m pip install -q numpy
+          sudo mkdir -p /mnt/data
+          sudo chown "$(id -u):$(id -g)" /mnt/data
+      - name: Restore only PRIVATE owner-original verified DAZ Genesis 9 sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /mnt/data
+          gh release download Dazgen9 --pattern IM00086958-01_Genesis9StarterEssentials1Of3.zip --dir /mnt/data
+          echo 'ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6  /mnt/data/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' | sha256sum -c
+          echo '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  /mnt/data/IM00086958-01_Genesis9StarterEssentials1Of3.zip' | sha256sum -c
+      - name: Build real DAZ native 73yo stout male body with all G9 bones
+        run: |
+          set -euo pipefail
+          python3 -u Character-Vault/Dad-G9-Body/build_dad_g9_male_73_v1.py
+          test -s /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1.glb
+          test -s /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1_ChromeViewer.html
+          python3 - <<'PY'
+          import json
+          j=json.load(open('/mnt/data/Dad_G9_Male_Stout_Age73_Body_V1_QA.json'))
+          assert j['genuineGenesis9'] and j['boneCount']==138 and j['meshVertices']==25772
+          assert j['nativeDazMorphs']['Masculine']['vertex_deltas']>1000
+          assert j['ageReference']==73 and not j['headApprovedYetAttached']
+          print('DAD_NATIVE_DAZ_73_STOUT_BODY_QA_PASS',flush=True)
+          PY
+      - name: Preserve full GLB, self-contained phone viewer and manifest in immutable PRIVATE release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=dad-g9-stout73-body-v1-20261112
+          if gh release view "$tag" >/dev/null 2>&1;then
+            echo 'Release already exists: refusing overwrite of saved Dad baseline' >&2;exit 1
+          fi
+          gh release create "$tag" /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1.glb /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1_ChromeViewer.html /mnt/data/Dad_G9_Male_Stout_Age73_Body_V1_QA.json --target "$GITHUB_SHA" --latest=false --title 'Dad REAL G9 73yo stocky broad-shouldered male BODY - first review' --notes 'Genuine DAZ Genesis9 neutral source and original DAZ male morph with optional Stocky / Portly / Older / Heavy native deltas when present. Original 138 bone rig intact. Body fit/proportion prototype ONLY. The user-approved photogrammetry Dad head is preserved separately and NOT attached or modified. Texture and generic G9 head are provisional. No public deployment or game license clearance claimed.'
+          mkdir -p /tmp/dad-readback
+          gh release download "$tag" --pattern 'Dad_G9_Male_Stout_Age73_Body_V1*' --dir /tmp/dad-readback
+          for suffix in .glb _ChromeViewer.html _QA.json;do
+            f="Dad_G9_Male_Stout_Age73_Body_V1$suffix"
+            cmp "/mnt/data/$f" "/tmp/dad-readback/$f"
+            sha256sum "/mnt/data/$f"
+          done
+          echo 'DAD_G9_BODY_PRIVATE_RELEASE_VERIFIED'
