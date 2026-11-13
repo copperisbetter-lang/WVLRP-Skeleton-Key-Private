@@ -1,0 +1,218 @@
+{
+  "v1_sha": "aecb9c1302972f064011506dc323349b785bd3e78ca81c38e18adea40a409a51",
+  "v2_sha": "f088ca635a642cd35c9702fbe56ebb022aa3b17e96bf23ba90d376fa07091f62",
+  "vertex_count": 25772,
+  "triangles": 50312,
+  "same_triangle_indices": true,
+  "v1_xyz_bounds": [
+    [
+      -0.6544377207756042,
+      -0.012228360399603844,
+      -0.15721558034420013
+    ],
+    [
+      0.6544377207756042,
+      1.8097751140594482,
+      0.19106252491474152
+    ]
+  ],
+  "v2_xyz_bounds": [
+    [
+      -0.6903190016746521,
+      -0.013130590319633484,
+      -0.15914881229400635
+    ],
+    [
+      0.6903190016746521,
+      1.809958815574646,
+      0.19830408692359924
+    ]
+  ],
+  "vertex_displacement_m": {
+    "0": 6.504388147732243e-05,
+    "25": 0.006575129460543394,
+    "50": 0.012964907102286816,
+    "75": 0.030755136162042618,
+    "90": 0.03650953993201256,
+    "95": 0.03758033365011215,
+    "99": 0.03847967088222504,
+    "99.9": 0.0435645654797554,
+    "100": 0.04725112020969391
+  },
+  "v1_edge_length_m": {
+    "0": 2.7377331207389943e-05,
+    "25": 0.0037926596123725176,
+    "50": 0.008826176635921001,
+    "75": 0.01744857057929039,
+    "90": 0.03995361551642418,
+    "95": 0.051494427025318146,
+    "99": 0.07673825323581696,
+    "99.9": 0.09043464064598083,
+    "100": 0.1060648187994957
+  },
+  "v2_edge_length_m": {
+    "0": 2.4217757527367212e-05,
+    "25": 0.004023782908916473,
+    "50": 0.009233464486896992,
+    "75": 0.017842011526226997,
+    "90": 0.03999008238315582,
+    "95": 0.051712751388549805,
+    "99": 0.07668088376522064,
+    "99.9": 0.09072756767272949,
+    "100": 0.10617572069168091
+  },
+  "edge_stretch_factor_v2_over_v1": {
+    "0": 0.5085534453392029,
+    "25": 1.0030896663665771,
+    "50": 1.0397266149520874,
+    "75": 1.0780318975448608,
+    "90": 1.1214467287063599,
+    "95": 1.1578259468078613,
+    "99": 1.2489992380142212,
+    "99.9": 1.3742014169692993,
+    "100": 2.0058786869049072
+  },
+  "edges_stretched_over_2x": 2,
+  "edges_stretched_over_5x": 0,
+  "edges_stretched_over_10x": 0,
+  "edges_over_0_15m_v2": 0,
+  "v2_morphs": {
+    "targetAge": 73,
+    "nativeMorphs": {
+      "Masculine": {
+        "file": "Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Masculine 9/BaseMasculine_body_bs_Body.dsf",
+        "native_deltas": 20119,
+        "weight": 1.0
+      },
+      "Stocky": {
+        "file": "Content/data/Daz 3D/Genesis 9 Starter Essentials/G9 Base Bra/Morphs/Daz 3D/Base/body_bs_BodyStocky.dsf",
+        "native_deltas": 5382,
+        "weight": 0.74
+      },
+      "Portly": {
+        "file": "Content/data/Daz 3D/Genesis 9 Starter Essentials/G9 Base Bra/Morphs/Daz 3D/Base/body_bs_BodyPortly.dsf",
+        "native_deltas": 5382,
+        "weight": 0.48
+      },
+      "Older": {
+        "file": "Content/data/Daz 3D/Genesis 9 Starter Essentials/G9 Base Bra/Morphs/Daz 3D/Base/body_bs_BodyOlder.dsf",
+        "native_deltas": 5382,
+        "weight": 0.65
+      },
+      "Heavy": {
+        "file": "Content/data/Daz 3D/Genesis 9 Starter Essentials/G9 Base Bra/Morphs/Daz 3D/Base/body_bs_BodyHeavy.dsf",
+        "native_deltas": 5382,
+        "weight": 0.22
+      }
+    },
+    "fallbacks": [],
+    "headAttached": false,
+    "nativeSkeletonJoints": 138,
+    "sourcePreviewSkinStillPresent": true,
+    "bodyOnly": true,
+    "ownerApproved": false
+  },
+  "materials": [
+    {
+      "name": "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+      "baseColorTexture": 6
+    },
+    {
+      "name": "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+      "baseColorTexture": 6
+    },
+    {
+      "name": "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+      "baseColorTexture": 8
+    },
+    {
+      "name": "YanV3 Mouth Cavity original",
+      "baseColorTexture": 2
+    },
+    {
+      "name": "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+      "baseColorTexture": 5
+    },
+    {
+      "name": "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+      "baseColorTexture": 7
+    },
+    {
+      "name": "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+      "baseColorTexture": 9
+    },
+    {
+      "name": "NativeDAZ G9 EyeMoisture Left original clear moisture",
+      "baseColorTexture": 1
+    },
+    {
+      "name": "NativeDAZ G9 Eye Left gray iris",
+      "baseColorTexture": 1
+    },
+    {
+      "name": "NativeDAZ G9 Eye Right gray iris",
+      "baseColorTexture": 1
+    },
+    {
+      "name": "NativeDAZ G9 EyeMoisture Right original clear moisture",
+      "baseColorTexture": 1
+    },
+    {
+      "name": "Eyebrow Eyebrows_Secondary Authentic DAZ source",
+      "baseColorTexture": 3
+    },
+    {
+      "name": "Eyebrow Eyebrows_Primary Authentic DAZ source",
+      "baseColorTexture": 3
+    },
+    {
+      "name": "Eyelash Eyelashes Lower Authentic DAZ source",
+      "baseColorTexture": 4
+    },
+    {
+      "name": "Eyelash Eyelashes Upper Authentic DAZ source",
+      "baseColorTexture": 4
+    },
+    {
+      "name": "YanV6 Authentic Brown Hair RE-FIT",
+      "baseColorTexture": 10
+    }
+  ],
+  "mesh_skin_attributes": {
+    "POSITION": 25772,
+    "NORMAL": 25772,
+    "TEXCOORD_0": 25772,
+    "JOINTS_0": 25772,
+    "WEIGHTS_0": 25772,
+    "COLOR_0": 25772
+  },
+  "skins_count": 1,
+  "skin_joints_count": 138,
+  "left_vertex_displacement_m": {
+    "0": 6.504388147732243e-05,
+    "25": 0.006514706648886204,
+    "50": 0.012740048579871655,
+    "75": 0.030626073479652405,
+    "90": 0.036503273993730545,
+    "95": 0.03757264092564583,
+    "99": 0.03847651928663254,
+    "99.9": 0.04351752623915672,
+    "100": 0.04725111275911331
+  },
+  "left_edges_over_15cm_v2": 0,
+  "left_v2_edge_p99_m": 0.025624530389904976,
+  "right_vertex_displacement_m": {
+    "0": 0.0001942553644767031,
+    "25": 0.006650642026215792,
+    "50": 0.013187973760068417,
+    "75": 0.030822347849607468,
+    "90": 0.036521680653095245,
+    "95": 0.03758592903614044,
+    "99": 0.03848439082503319,
+    "99.9": 0.043568745255470276,
+    "100": 0.04725112020969391
+  },
+  "right_edges_over_15cm_v2": 0,
+  "right_v2_edge_p99_m": 0.07998088747262955,
+  "bad_triangle_centroids": []
+}
