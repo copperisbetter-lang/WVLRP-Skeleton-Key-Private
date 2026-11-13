@@ -1,6 +1,7 @@
+import os
 import bpy,math,json,numpy as np
 from mathutils import Quaternion
-R='/workspace/scratch/67fea088cf27/'
+R=os.path.abspath(os.environ.get('DAD_WORKSPACE',os.getcwd()))+'/'
 bpy.ops.wm.open_mainfile(filepath=R+'work/Dad_G9_Joined_Fit.blend');o=bpy.data.objects['Dad_Joined_Genesis9'];rig=bpy.data.objects['Dad_Genesis9_Rig']
 head=rig.pose.bones['DAZ_G9_head'];original=head.rotation_quaternion.copy();head.rotation_mode='QUATERNION';rot=head.bone.matrix_local.to_quaternion()
 report=[];baseline=None
