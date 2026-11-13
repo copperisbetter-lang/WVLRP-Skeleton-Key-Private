@@ -111,6 +111,30 @@ if not selected["Heavy"]["native_deltas"]:
  w=.012*bump(.52,.21)*np.clip(np.abs(v[:,0])/.15,0,1)
  v[:,0]+=np.sign(v[:,0])*w;fallback.append("heavier torso geometric adjustment")
 assert np.isfinite(v).all()
+# Original owner-owned DAZ Genesis9 MASCULINE 04 skin images, never Yan's female skin.
+MALE_MAPS={}
+with zipfile.ZipFile(DAZ2) as malezip:
+ members=malezip.namelist()
+ for region,udim,texid in [('Arms','1003',5),('Head','1001',7),
+                           ('Legs','1004',8),('Body','1002',9)]:
+  fn='Masculine04_'+region+'_D_'+udim+'.jpg'
+  candidates=[name for name in members if name.split('/')[-1].lower()==fn.lower()]
+  assert len(candidates)==1,('Authentic male texture missing',fn,candidates)
+  raw=malezip.read(candidates[0])
+  assert len(raw)>10000 and raw[:2]==b'\xff\xd8',('Bad JPEG',fn)
+  if region=='Body':
+   assert sha(raw)=='14a766efd4316d0aa004e5b2bfbf65b2af0416d4a34dd839fef06b71fe0ea712','Original masculine torso hash mismatch'
+  assert texid<len(g['textures']),(texid,len(g['textures']))
+  imgindex=g['textures'][texid]['source']
+  while len(buf)%4:buf.append(0)
+  off=len(buf);buf.extend(raw)
+  g['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(raw)})
+  g['images'][imgindex].pop('uri',None)
+  g['images'][imgindex]['bufferView']=len(g['bufferViews'])-1
+  g['images'][imgindex]['mimeType']='image/jpeg'
+  MALE_MAPS[region]={'path':candidates[0],'sha256':sha(raw),'image':imgindex,'texture':texid}
+print('DAZ_G9_MASCULINE04_REAL_SKIN_PASS',MALE_MAPS,flush=True)
+
 tri=np.concatenate([read_accessor(p["indices"]).reshape(-1,3) for p in parts]).astype(np.int32)
 def normals(pos):
  p=pos[tri];cross=np.cross(p[:,1]-p[:,0],p[:,2]-p[:,0])
@@ -126,7 +150,20 @@ def append_array(arr):
  g["accessors"].append({"bufferView":len(g["bufferViews"])-1,"byteOffset":0,"componentType":5126,"count":len(arr),"type":"VEC3","min":arr.min(axis=0).tolist(),"max":arr.max(axis=0).tolist()})
  return len(g["accessors"])-1
 pi=append_array(v);ni=append_array(normals(v))
-for p in parts:p["attributes"]["POSITION"]=pi;p["attributes"]["NORMAL"]=ni
+for p in parts:
+ p["attributes"]["POSITION"]=pi
+ p["attributes"]["NORMAL"]=ni
+ # Undo old Yan blush/makeup baked in glTF vertex colors
+ p["attributes"].pop("COLOR_0",None)
+# Fail-fast continuity check. Clothing morphs must never tear native body triangles.
+verts=v[tri]
+e=np.concatenate([np.linalg.norm(verts[:,1]-verts[:,0],axis=1),
+                  np.linalg.norm(verts[:,2]-verts[:,1],axis=1),
+                  np.linalg.norm(verts[:,0]-verts[:,2],axis=1)])
+assert float(e.max())<.16,('Torn mesh, unusually long edge',float(e.max()))
+assert float(np.percentile(e,99.9))<.12
+assert all((o['file'] is None or '/Genesis 9/Base/Morphs/Daz 3D/' in o['file']) for o in selected.values())
+print('GEOMETRY_CONTINUITY_NO_CLOTHING_MORPHS_PASS',float(e.max()),flush=True)
 m["weights"]=[0,0,0]
 for node in g["nodes"]:
  if node.get("mesh")==0:node["weights"]=[0,0,0]
@@ -152,7 +189,7 @@ html=html[:match.start(2)]+enc+html[match.end(2):]
 assert base64.b64decode(re.search(pattern,html,re.S).group(2))==out
 (ROOT/(NAME+"_ChromeViewer.html")).write_text(html)
 qa={"nativeG9Bones":138,"meshVertices":len(v),"nativeMorphs":selected,"geometricFallbacks":fallback,"headAttached":False,
- "ageTarget":73,"maleSkinReplacementChecked":True,"slouchRequiresRigPose":True,
+ "ageTarget":73,"maleSkin04":MALE_MAPS,"geometryContinuityMaximumEdge_m":float(e.max()),"noClothingMorphs":True,"slouchRequiresRigPose":True,
  "ownerApproved":False,"GLBSHA256":sha(out),"HTMLSHA256":sha(html.encode())}
 (ROOT/(NAME+"_QA.json")).write_text(json.dumps(qa,indent=2))
 print("DAD_G9_BODY_V3_BUILT",json.dumps(qa),flush=True)
