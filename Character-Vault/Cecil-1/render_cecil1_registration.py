@@ -2,7 +2,7 @@ import bpy,json,base64
 from pathlib import Path
 from mathutils import Vector
 out=Path('/tmp/cecil-out')
-bpy.ops.wm.open_mainfile(filepath=str(out/'Cecil1_Dad_HeadFit_PARTIAL.blend'))
+bpy.ops.wm.open_mainfile(filepath=str(out/'Cecil1_Dad_HeadFit_JoinedCandidate.blend'))
 s=bpy.context.scene;s.render.engine='CYCLES';s.cycles.samples=8;s.cycles.use_denoising=False
 s.render.resolution_x=480;s.render.resolution_y=640;s.render.resolution_percentage=100
 s.world=bpy.data.worlds.new('PreviewWorld');s.world.use_nodes=True;s.world.node_tree.nodes['Background'].inputs[0].default_value=(.18,.18,.18,1)
