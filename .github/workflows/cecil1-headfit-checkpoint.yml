@@ -11,6 +11,8 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
       - name: Verify original binaries and install Blender
         env:
           GH_TOKEN: ${{ github.token }}
@@ -21,7 +23,7 @@ jobs:
           echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
           echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
           sudo apt-get update -qq
-          sudo apt-get install -y blender >/tmp/blender-install.log 2>&1
+          sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
       - name: Save real editable initial checkpoint
         run: |
           cat > /tmp/stage.py <<'PY'
@@ -57,7 +59,7 @@ jobs:
           print('MODEL_INVENTORY',json.dumps(report))
           
           PY
-          blender -b --python /tmp/stage.py
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python /tmp/stage.py
       - name: Save private release and verify redownloaded bytes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -74,3 +76,8 @@ jobs:
           sha256sum -c SHA256SUMS.txt
           for f in /tmp/cecil-out/*; do cmp "$f" "/tmp/readback/$(basename "$f")"; done
           echo DURABLE_MODEL_READBACK_VERIFIED
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cecil-model-checkpoint
+          path: /tmp/cecil-out/
+          retention-days: 7
