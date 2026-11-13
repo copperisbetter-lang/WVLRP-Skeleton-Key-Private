@@ -1,0 +1,25 @@
+[
+  {
+    "mean_head_vertex_displacement_m": 0.0,
+    "head_turn_deg": 0,
+    "neck_max_edge_m": 0.06370014480964463,
+    "finite": true
+  },
+  {
+    "mean_head_vertex_displacement_m": 0.04468498717513341,
+    "head_turn_deg": -25,
+    "neck_max_edge_m": 0.06370014480964463,
+    "finite": true
+  },
+  {
+    "mean_head_vertex_displacement_m": 0.044684987855548974,
+    "head_turn_deg": 25,
+    "neck_max_edge_m": 0.06370014480964463,
+    "finite": true
+  },
+  {
+    "export_reimport_rigs": [
+      138
+    ]
+  }
+]
