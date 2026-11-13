@@ -62,14 +62,73 @@ unchanged=all(p in now for p in original if p[2]<cut-1e-6)
 assert unchanged
 qa={'status':'PARTIAL head registration and native G9 binding; open neck seam needs joining and visual approval','rig_bones':138,'body_below_socket_exactly_unchanged':unchanged,'body_socket_z':cut,'head_cut_z':cut+.003,'head_uniform_scale':scale,'head_z_offset':offset_z,'source_originals_sha_verified':True,'face_nonuniform_sculpt':False,'head_original_vertices':len(src),'head_retained_vertices':len(head.data.vertices),'seam_finished':False}
 (out/'QA.json').write_text(json.dumps(qa,indent=2));print('FIT_QA',json.dumps(qa))
+# Correct imported scan shader using its original color image, without repainting.
+for m in head.data.materials:
+ if not m.use_nodes:continue
+ bs=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')
+ print('HEAD_SHADER',m.name,[(n.name,n.image.name if n.image else None) for n in m.node_tree.nodes if n.type=='TEX_IMAGE'])
+ for key in ['Metallic','Normal']:
+  for link in list(bs.inputs[key].links):m.node_tree.links.remove(link)
+ bs.inputs['Metallic'].default_value=0;bs.inputs['Roughness'].default_value=.8
+ tex=m.node_tree.nodes.get('Image Texture')
+ if tex and tex.type=='TEX_IMAGE':m.node_tree.links.new(tex.outputs['Color'],bs.inputs['Base Color'])
+# Join a narrow neck transition while preserving all face/chin points above 1.56 m.
+preserved_face=[tuple(v.co) for v in head.data.vertices if v.co.z>=1.56]
+bpy.ops.object.select_all(action='DESELECT');body.select_set(True);head.select_set(True)
+bpy.context.view_layer.objects.active=body;bpy.ops.object.join()
+head=body;body.name='Cecil1_Dad_Joined_NeckCandidate'
+bm=bmesh.new();bm.from_mesh(body.data)
+uv=bm.loops.layers.uv.active
+rings=[]
+for z in [cut,cut+.003]:
+ vs=[v for v in bm.verts if abs(v.co.z-z)<1e-5]
+ bmesh.ops.remove_doubles(bm,verts=vs,dist=1e-6)
+ rings.append([v for v in bm.verts if abs(v.co.z-z)<1e-5 and any(e.is_boundary for e in v.link_edges)])
+low,high=rings
+assert min(len(low),len(high))>10,[len(low),len(high)]
+cy=sum(v.co.y for v in low)/len(low)
+def angle(v):return math.atan2(v.co.y-cy,v.co.x)
+def nearest_angle(a,seq):
+ return min(seq,key=lambda u:abs(math.atan2(math.sin(angle(u)-a),math.cos(angle(u)-a))))
+old={v:v.co.copy() for v in high}
+for v in high:
+ u=nearest_angle(angle(v),low);v.co.x=u.co.x;v.co.y=u.co.y
+# Blend only the scan lower neck, below preserved face/chin zone.
+for v in bm.verts:
+ if cut+.00301<v.co.z<1.56:
+  u=nearest_angle(angle(v),high)
+  t=(1.56-v.co.z)/(1.56-cut-.003)
+  v.co.x=(1-t)*v.co.x+t*u.co.x;v.co.y=(1-t)*v.co.y+t*u.co.y
+low.sort(key=angle);high.sort(key=angle)
+attrs={v:(next(iter(v.link_loops))[uv].uv.copy(),next(iter(v.link_loops)).face.material_index) for v in low+high}
+i=j=0;faces=0
+while i<len(low) or j<len(high):
+ a=low[i%len(low)];b=high[j%len(high)]
+ an=angle(low[(i+1)%len(low)])+(2*math.pi if i+1>=len(low) else 0)
+ bn=angle(high[(j+1)%len(high)])+(2*math.pi if j+1>=len(high) else 0)
+ if i<len(low) and (j>=len(high) or an<bn):vs=(a,low[(i+1)%len(low)],b);i+=1
+ else:vs=(a,high[(j+1)%len(high)],b);j+=1
+ f=bm.faces.new(vs);f.material_index=attrs[b][1];faces+=1
+ for l in f.loops:
+  near=l.vert if l.vert in attrs and l.vert in high else min(high,key=lambda u:(u.co-l.vert.co).length)
+  l[uv].uv=attrs[near][0]
+bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+seam_open=sum(1 for e in bm.edges if e.is_boundary and all(cut-1e-5<=v.co.z<=cut+.00301 for v in e.verts))
+bm.to_mesh(body.data);bm.free()
+after=set(tuple(v.co) for v in body.data.vertices)
+assert all(p in after for p in preserved_face),'Face/chin changed'
+assert all(p in after for p in original if p[2]<cut-1e-6),'Body changed'
+qa.update(status='Joined-neck candidate, not owner approved; texture seam and motion review pending',seam_finished=seam_open==0,open_neck_boundary_edges=seam_open,neck_bridge_triangles=faces,face_chin_above_1_56_preserved=True,body_below_socket_exactly_unchanged=True)
+print('JOIN_QA',json.dumps(qa))
+
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'Cecil1_Dad_HeadFit_PARTIAL.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'Cecil1_Dad_HeadFit_JoinedCandidate.blend'))
 bpy.ops.object.select_all(action='DESELECT')
 for o in [body,head,rig]:o.select_set(True)
-bpy.ops.export_scene.gltf(filepath=str(out/'Cecil1_Dad_HeadFit_PARTIAL.glb'),use_selection=True,export_format='GLB',export_animations=False)
+bpy.ops.export_scene.gltf(filepath=str(out/'Cecil1_Dad_HeadFit_JoinedCandidate.glb'),use_selection=True,export_format='GLB',export_animations=False)
 # Reimport the delivered GLB in a clean scene.
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(out/'Cecil1_Dad_HeadFit_PARTIAL.glb'))
+bpy.ops.import_scene.gltf(filepath=str(out/'Cecil1_Dad_HeadFit_JoinedCandidate.glb'))
 rigs=[o for o in bpy.data.objects if o.type=='ARMATURE']
 assert len(rigs)==1 and len(rigs[0].data.bones)==138
 qa['glb_reimport_single_138_bone_rig']=True
