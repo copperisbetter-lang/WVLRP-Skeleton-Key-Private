@@ -1,0 +1,306 @@
+{
+  "title": "Dad Avatar Source and Fit Backup",
+  "date": "2026-11-13",
+  "scope": "Locally mounted conversation uploads and generated fitting assets only; GitHub V1-V7 model releases and Issue #29 saved separately",
+  "approved_master_head": "0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb",
+  "agreed_body_reference_image": "9624.png",
+  "latest_v7_comparison_screenshot": "9822.jpg",
+  "known_unfinished_work": [
+    "Attach approved Dad head and partial shoulders to G9 body",
+    "Adjust body reference likeness",
+    "Rig head onto G9 138-joint armature",
+    "Improve actual viewer and mobile delivery"
+  ],
+  "files": [
+    {
+      "name": "0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb",
+      "bytes": 5007800,
+      "sha256": "9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3"
+    },
+    {
+      "name": "1794534000926.jpeg",
+      "bytes": 119880,
+      "sha256": "414fcc0b3013a572d98c152773ace11830e3e1219b81290e07e611baccb03a52"
+    },
+    {
+      "name": "1794536808654.jpeg",
+      "bytes": 116844,
+      "sha256": "88bb077719fc8d12f3717c876c25d40a96e3711aad8cd5e01b86e806dae35a03"
+    },
+    {
+      "name": "1794539523775.jpeg",
+      "bytes": 115589,
+      "sha256": "2d5c5be2bfea0aaebf4b7e6faaa722150fd36de02cb044d0ef808f6e6e0bb80d"
+    },
+    {
+      "name": "1794539717629.jpeg",
+      "bytes": 132302,
+      "sha256": "547b186eeea52da531ff85c593518cff24e8919bf4bec7922d54c21326095869"
+    },
+    {
+      "name": "1794542561863.jpeg",
+      "bytes": 113055,
+      "sha256": "d7a4e54df18ccee2d2faaff379d428eecc3438544dceef7ca795969a9ad2feb5"
+    },
+    {
+      "name": "1794546330668.jpeg",
+      "bytes": 126722,
+      "sha256": "7005432838f35d924062173facce8f6e961aa4f1e2d51e632908f4b75c4ec39d"
+    },
+    {
+      "name": "9624.png",
+      "bytes": 162169,
+      "sha256": "3ff172306b79d21529ac65e96ad828581cc83a6488b3a5b865893f11845c9ed5"
+    },
+    {
+      "name": "9788.jpg",
+      "bytes": 103105,
+      "sha256": "f3b755156969106febc42e3e000856d9fa39bf485d425c42f397b8a62c2c9d8e"
+    },
+    {
+      "name": "9804.jpg",
+      "bytes": 113055,
+      "sha256": "d7a4e54df18ccee2d2faaff379d428eecc3438544dceef7ca795969a9ad2feb5"
+    },
+    {
+      "name": "9819.jpg",
+      "bytes": 114727,
+      "sha256": "cc5d62e454154ae665fd762b55c4315662f081959dfe3a61cbf75dc5961d3390"
+    },
+    {
+      "name": "9822.jpg",
+      "bytes": 115993,
+      "sha256": "662ccaab86ae697e97dc79428fcd318e49ab75a967f9b2e5ed6c404d8dca9b6e"
+    },
+    {
+      "name": "DAD_HEAD_FIT.html",
+      "bytes": 6700862,
+      "sha256": "61b3b8607e61fa5b1df9793676f53425ef92b97cb7a24a19cbee2647e1d769df"
+    },
+    {
+      "name": "DAD_HEAD_FIT_Android.zip",
+      "bytes": 4687059,
+      "sha256": "8f1c9e6e7852b85aef990d1248d2da01b8f3322438241e813df9891f2deeb4a0"
+    },
+    {
+      "name": "DAD_HEAD_FIT_FIXED.html",
+      "bytes": 6742525,
+      "sha256": "51fb8ba41d684346b27771cb90ba9f4d248e6d1534b615898a892bd84c63b92f"
+    },
+    {
+      "name": "DAD_HEAD_FIT_FIXED_js_check.js",
+      "bytes": 18946,
+      "sha256": "c15eb47209436ea555c61d23b8f677efddfc825c92ef2e117af06d937d0b7db6"
+    },
+    {
+      "name": "DAD_HEAD_FIT_extracted.js",
+      "bytes": 18252,
+      "sha256": "141f465413cdd7af66fa30696876527f0ff66d68739ef2f21ece28a73b8c29ac"
+    },
+    {
+      "name": "DAD_V5_2D_BODY_BASE.jpg",
+      "bytes": 24156,
+      "sha256": "b83f48b3c8900bee887cb4088b83734890aa0016757860330e515b04b82ddfd9"
+    },
+    {
+      "name": "DAD_V5_HEAD_SIZE_ONE_TAP.html",
+      "bytes": 444226,
+      "sha256": "b47c4a90e682aadb80b9aa95c1b160c7ee3597239c6bfaa250288bfc3d4ec28b"
+    },
+    {
+      "name": "DAD_V5_HEAD_SIZE_ONE_TAP.js",
+      "bytes": 2448,
+      "sha256": "4dc57ae1f28a25eaa72f6ee3778fef253702a5055f84ba5e7c1d3d37f80a7096"
+    },
+    {
+      "name": "DAD_V5_HEAD_SIZE_ORIGINAL.png",
+      "bytes": 133790,
+      "sha256": "563ea4be65f79ac05834f81866bba2b39610d69af159f92bc68996f1b5b26a60"
+    },
+    {
+      "name": "DAD_V5_HEAD_SIZE_PHONE.png",
+      "bytes": 137515,
+      "sha256": "d7840e00ea6cdfb6e978d11b23ff899dde7d9a1dcd2dfc5ed19b17b68fc2649c"
+    },
+    {
+      "name": "Dad_ApprovedHead_G9V5_Aligned_FitStage1.glb",
+      "bytes": 5008272,
+      "sha256": "b41e774fee49ff82fecd4f4a92e71a3f26e74d8c82266267898f3c0725a079a3"
+    },
+    {
+      "name": "Dad_ApprovedHead_G9V5_Fit_Stage1_Report.json",
+      "bytes": 1780,
+      "sha256": "99624d34d2d48143176480cf9ec1ea8c8f9427f8e017975258f525183f172394"
+    },
+    {
+      "name": "Dad_Colored_3D_Viewer.html",
+      "bytes": 6856637,
+      "sha256": "31479c45c5890521d150d813d4f4ed3b3527d5117c1dbbf93c540d86c0ab40da"
+    },
+    {
+      "name": "Dad_Colored_Face_Test_1.glb",
+      "bytes": 5133056,
+      "sha256": "88d96012c55f095b2b92bb19b6bba5dde8395fca721f5bdf003c46d2e04aef3b"
+    },
+    {
+      "name": "Dad_Colored_Face_Test_2.glb",
+      "bytes": 5368260,
+      "sha256": "ec923e1f65dc63f8c547e0bd0007e1b6bc28c7abe700052df8c7b78131a63808"
+    },
+    {
+      "name": "Dad_Face_Comparison_Viewer.html",
+      "bytes": 6989625,
+      "sha256": "ea2fb840c580a84072e949bd517db316d5b740516e9f1d43f3319050e49ac986"
+    },
+    {
+      "name": "Dad_Face_Test_2_Viewer.html",
+      "bytes": 7170235,
+      "sha256": "4fcbbda7072255961535c0a8fe5311312e2692be856cf25236ef5d236cc6c432"
+    },
+    {
+      "name": "Dad_Fixed_Viewer_Phone_Preview.png",
+      "bytes": 154956,
+      "sha256": "68232a44ecbf8fff8181b9a265e94392b1eb39b1a15133c33d9ed724000fcec2"
+    },
+    {
+      "name": "Dad_Head_Transparent_Fit.png",
+      "bytes": 283215,
+      "sha256": "d3327f643393df49e67c288a4802c399015497653be69da351e2a3dd0b957be8"
+    },
+    {
+      "name": "Dad_MasterHead_Mesh_Measurements.json",
+      "bytes": 3915,
+      "sha256": "c8fc147a77137d82bb49a1b6928d4d853cc7a7f266472531f03ae0da824f9d39"
+    },
+    {
+      "name": "Dad_V5_Head_On_Body_Front_Preview.jpg",
+      "bytes": 27718,
+      "sha256": "bf4ef98be4a2323606b0513974453f3606dfd44b579a1960169fc6d451568b26"
+    },
+    {
+      "name": "Dad_V5_Head_Proportion_Check.png",
+      "bytes": 237883,
+      "sha256": "eeb46505ba195b3677f44a67af8591ec64f57889b69bc7d1309ae352831c9cbe"
+    },
+    {
+      "name": "Dad_V5_Photo_Body_Reference.jpg",
+      "bytes": 25676,
+      "sha256": "dadc64b0551ce1a7a0ef31e0dd53bceab0bb865479b19e70551115aeb15338a7"
+    },
+    {
+      "name": "Dad_V5_RealHead_FitViewer.html",
+      "bytes": 6700862,
+      "sha256": "61b3b8607e61fa5b1df9793676f53425ef92b97cb7a24a19cbee2647e1d769df"
+    },
+    {
+      "name": "New_Upload_3D_Viewer.html",
+      "bytes": 6689634,
+      "sha256": "a47e24d715f85bceb7f82aec9bec9ad15cd166a43c0e02caaabd16d8f5064d97"
+    },
+    {
+      "name": "New_Upload_Body_Preview.png",
+      "bytes": 404625,
+      "sha256": "88278326a9c019f45340f2b1f819f1a2fff60545ebd3d79e8d604aeedfd886aa"
+    },
+    {
+      "name": "New_Upload_Face_Preview.png",
+      "bytes": 404625,
+      "sha256": "88278326a9c019f45340f2b1f819f1a2fff60545ebd3d79e8d604aeedfd886aa"
+    },
+    {
+      "name": "align_dad_head_to_g9v5.py",
+      "bytes": 3819,
+      "sha256": "a39d972bbf9eaac2552ebf27fb1552611b66f75a55bde3f5327940722f83ea5d"
+    },
+    {
+      "name": "b3e9348e-0b7c-47ae-8f08-0cf0ee52a9e2.glb",
+      "bytes": 5133056,
+      "sha256": "3eb7680f6f934df6baac7fa0c238f36e2cccfd34a5a21ca13bb87f52249d69c7"
+    },
+    {
+      "name": "build_dad_2d_compare.py",
+      "bytes": 7541,
+      "sha256": "8aca4261e3c7c8919e921d5ceb52cd14a61c540cae8a0b8b6f082c938698c78c"
+    },
+    {
+      "name": "build_dad_g9_stout_73_v1.py",
+      "bytes": 11084,
+      "sha256": "27254f23b1cf9fbf3b196ba7aa40126045317404c78bbbf33a4e71f394cab18e"
+    },
+    {
+      "name": "dad_atlas_crop.png",
+      "bytes": 645752,
+      "sha256": "ab3e40c6bdcbc0ad6bc1a2dde6b445f886d843da1d34de77f9283f10de51d6ea"
+    },
+    {
+      "name": "dad_atlas_face_large.png",
+      "bytes": 619451,
+      "sha256": "32f48e00df25320b0a63c006128cdba1daf4ea155f04cf5c3a1c1319f54e61ce"
+    },
+    {
+      "name": "dad_eye_detail.png",
+      "bytes": 332790,
+      "sha256": "5cac877245539864d01de840e5b30620974958c2a5f7dc917fad985ad92c8c93"
+    },
+    {
+      "name": "dad_face_depth.png",
+      "bytes": 138367,
+      "sha256": "02f1ab9d7061b87135c7b64aa042326befc746129ae59d83131d41eae39faf85"
+    },
+    {
+      "name": "dad_face_unwrap.png",
+      "bytes": 470757,
+      "sha256": "618f11ee67c760cbb2b9a040136177396be4488571a67592b886d59c3c293c1c"
+    },
+    {
+      "name": "dad_head_blankscreen_repro.png",
+      "bytes": 9483,
+      "sha256": "c57c410eb69ca13f4c9f7c301cc9a098b471f73b6501c44cd5245def9d31a20a"
+    },
+    {
+      "name": "dad_texture_0.png",
+      "bytes": 2398609,
+      "sha256": "81c0fdab01efb79197235e108192b6fedb220bd81679cfbb6a129ea3de2ddee8"
+    },
+    {
+      "name": "dad_texture_1.png",
+      "bytes": 3009340,
+      "sha256": "5ea52a85923b34d4880cd745ab472b6f29ce3bf36f6262e0674fdb3a94225bf7"
+    },
+    {
+      "name": "dad_texture_2.png",
+      "bytes": 2038456,
+      "sha256": "5532aa02bf0d284dd453b3f220b95c427382fc0fa7451c5459384ab74341000e"
+    },
+    {
+      "name": "dad_texture_comparison_test2.jpg",
+      "bytes": 113682,
+      "sha256": "191ae1af836c720732746290e50138f9f3d763f6de8f96ff8a3525afb9086e18"
+    },
+    {
+      "name": "make_dad_headfit_viewer.py",
+      "bytes": 24120,
+      "sha256": "76eade8dbacff4f4e33c0528cc212b350704ce94df5cba5ecaf6bdca5f621eff"
+    },
+    {
+      "name": "make_dad_quick_visual_fit.py",
+      "bytes": 3514,
+      "sha256": "95ee5188fb2d78e60cf5a356fca7ba8fdfe5ba409be78bb9ab969c9ac8453090"
+    },
+    {
+      "name": "new_upload_texture_0.png",
+      "bytes": 514615,
+      "sha256": "4b8dfd63d7ea0c07ba32de2bd1998ca616398ed7297062fe1a91aec3162211f5"
+    },
+    {
+      "name": "new_upload_texture_1.png",
+      "bytes": 521079,
+      "sha256": "3eba137dc38336740116efc345dc7c05b34f3742f0f51348e53047770adc097b"
+    },
+    {
+      "name": "new_upload_texture_2.png",
+      "bytes": 326709,
+      "sha256": "e2291dfe52c412b6b7cfd8adacef8d6dec707966026a5cc0be8a856bdf16d27c"
+    }
+  ]
+}
