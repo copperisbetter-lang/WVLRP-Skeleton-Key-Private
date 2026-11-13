@@ -1,0 +1,606 @@
+{
+  "fileName": "Dad_G9_Male_Stout_Age73_Body_V5.glb",
+  "meshUnits": "meters",
+  "height_m": 1.804412,
+  "globalBounds_m": [
+    [
+      -0.7008113861083984,
+      -0.0011189032811671495,
+      -0.1511913686990738
+    ],
+    [
+      0.7008113861083984,
+      1.803293228149414,
+      0.16192400455474854
+    ]
+  ],
+  "skinnedJointCount": 138,
+  "vertexCount": 25772,
+  "bodyRegionMaterials": [
+    [
+      0,
+      0,
+      "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+    ],
+    [
+      1,
+      1,
+      "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+    ],
+    [
+      2,
+      2,
+      "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+    ],
+    [
+      3,
+      3,
+      "YanV3 Mouth Cavity original"
+    ],
+    [
+      4,
+      4,
+      "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+    ],
+    [
+      5,
+      5,
+      "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+    ],
+    [
+      6,
+      6,
+      "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+    ]
+  ],
+  "joints": [
+    {
+      "i": 55,
+      "name": "DAZ_G9_l_eyelidupper",
+      "translation": [
+        0.031653475016355515,
+        0.06167101860046387,
+        0.08489764481782913
+      ],
+      "matrix": null
+    },
+    {
+      "i": 57,
+      "name": "DAZ_G9_r_eyelidupper",
+      "translation": [
+        -0.031653475016355515,
+        0.06167101860046387,
+        0.08489764481782913
+      ],
+      "matrix": null
+    },
+    {
+      "i": 65,
+      "name": "DAZ_G9_lipuppermiddle",
+      "translation": [
+        0.0,
+        -0.003320932388305664,
+        0.11108953505754471
+      ],
+      "matrix": null
+    },
+    {
+      "i": 66,
+      "name": "DAZ_G9_l_lipupper",
+      "translation": [
+        0.01578318327665329,
+        -0.005514383316040039,
+        0.10476403683423996
+      ],
+      "matrix": null
+    },
+    {
+      "i": 67,
+      "name": "DAZ_G9_r_lipupper",
+      "translation": [
+        -0.01578318327665329,
+        -0.005514383316040039,
+        0.10476403683423996
+      ],
+      "matrix": null
+    },
+    {
+      "i": 76,
+      "name": "DAZ_G9_upperteeth",
+      "translation": [
+        0.0,
+        -8.463859558105469e-06,
+        0.08095145970582962
+      ],
+      "matrix": null
+    },
+    {
+      "i": 78,
+      "name": "DAZ_G9_upperfacerig",
+      "translation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "matrix": null
+    },
+    {
+      "i": 94,
+      "name": "DAZ_G9_l_upperarmtwist1",
+      "translation": [
+        0.03372320532798767,
+        -0.03742647171020508,
+        0.0020014792680740356
+      ],
+      "matrix": null
+    },
+    {
+      "i": 95,
+      "name": "DAZ_G9_l_upperarmtwist2",
+      "translation": [
+        0.09671886265277863,
+        -0.10494053363800049,
+        0.0037675946950912476
+      ],
+      "matrix": null
+    },
+    {
+      "i": 97,
+      "name": "DAZ_G9_r_upperarmtwist1",
+      "translation": [
+        -0.03372320532798767,
+        -0.03742647171020508,
+        0.0020014792680740356
+      ],
+      "matrix": null
+    },
+    {
+      "i": 98,
+      "name": "DAZ_G9_r_upperarmtwist2",
+      "translation": [
+        -0.09671886265277863,
+        -0.10494053363800049,
+        0.0037675946950912476
+      ],
+      "matrix": null
+    },
+    {
+      "i": 99,
+      "name": "DAZ_G9_head",
+      "translation": [
+        0.0,
+        0.06991922855377197,
+        0.0008909851312637329
+      ],
+      "matrix": null
+    },
+    {
+      "i": 110,
+      "name": "DAZ_G9_l_upperarm",
+      "translation": [
+        0.13541892170906067,
+        -0.007857680320739746,
+        -0.00862860307097435
+      ],
+      "matrix": null
+    },
+    {
+      "i": 111,
+      "name": "DAZ_G9_r_upperarm",
+      "translation": [
+        -0.13541892170906067,
+        -0.007857680320739746,
+        -0.00862860307097435
+      ],
+      "matrix": null
+    },
+    {
+      "i": 112,
+      "name": "DAZ_G9_neck2",
+      "translation": [
+        0.0,
+        0.06449925899505615,
+        0.02459285594522953
+      ],
+      "matrix": null
+    },
+    {
+      "i": 119,
+      "name": "DAZ_G9_neck1",
+      "translation": [
+        0.0,
+        0.14749526977539062,
+        0.005202200263738632
+      ],
+      "matrix": null
+    },
+    {
+      "i": 122,
+      "name": "DAZ_G9_spine4",
+      "translation": [
+        0.0,
+        0.1327953338623047,
+        -0.013093002140522003
+      ],
+      "matrix": null
+    },
+    {
+      "i": 131,
+      "name": "DAZ_G9_spine3",
+      "translation": [
+        0.0,
+        0.07981395721435547,
+        -0.012339303269982338
+      ],
+      "matrix": null
+    },
+    {
+      "i": 134,
+      "name": "DAZ_G9_spine2",
+      "translation": [
+        0.0,
+        0.08391284942626953,
+        -0.0034039467573165894
+      ],
+      "matrix": null
+    },
+    {
+      "i": 136,
+      "name": "DAZ_G9_spine1",
+      "translation": [
+        0.0,
+        0.0191190242767334,
+        -0.01347259245812893
+      ],
+      "matrix": null
+    }
+  ],
+  "sliceMeasurements": [
+    {
+      "Y_m": 1.36,
+      "coreVertices": 41,
+      "xBounds_m": [
+        -0.16205,
+        0.16205
+      ],
+      "zBounds_m": [
+        -0.15019,
+        0.1151
+      ],
+      "corePercentileXspan_m": 0.30271,
+      "corePercentileZspan_m": 0.26529,
+      "medianZ_m": 0.10128
+    },
+    {
+      "Y_m": 1.38,
+      "coreVertices": 36,
+      "xBounds_m": [
+        -0.16085,
+        0.16085
+      ],
+      "zBounds_m": [
+        -0.14652,
+        0.10482
+      ],
+      "corePercentileXspan_m": 0.29025,
+      "corePercentileZspan_m": 0.25134,
+      "medianZ_m": 0.08629
+    },
+    {
+      "Y_m": 1.4,
+      "coreVertices": 43,
+      "xBounds_m": [
+        -0.15676,
+        0.15676
+      ],
+      "zBounds_m": [
+        -0.14427,
+        0.09423
+      ],
+      "corePercentileXspan_m": 0.31147,
+      "corePercentileZspan_m": 0.23848,
+      "medianZ_m": 0.08112
+    },
+    {
+      "Y_m": 1.42,
+      "coreVertices": 49,
+      "xBounds_m": [
+        -0.1683,
+        0.1683
+      ],
+      "zBounds_m": [
+        -0.13816,
+        0.08387
+      ],
+      "corePercentileXspan_m": 0.30326,
+      "corePercentileZspan_m": 0.22196,
+      "medianZ_m": 0.07235
+    },
+    {
+      "Y_m": 1.44,
+      "coreVertices": 60,
+      "xBounds_m": [
+        -0.163,
+        0.163
+      ],
+      "zBounds_m": [
+        -0.13152,
+        0.06913
+      ],
+      "corePercentileXspan_m": 0.30115,
+      "corePercentileZspan_m": 0.19847,
+      "medianZ_m": 0.05999
+    },
+    {
+      "Y_m": 1.46,
+      "coreVertices": 80,
+      "xBounds_m": [
+        -0.16314,
+        0.16314
+      ],
+      "zBounds_m": [
+        -0.12773,
+        0.05596
+      ],
+      "corePercentileXspan_m": 0.29506,
+      "corePercentileZspan_m": 0.18011,
+      "medianZ_m": 0.04269
+    },
+    {
+      "Y_m": 1.48,
+      "coreVertices": 73,
+      "xBounds_m": [
+        -0.16662,
+        0.16662
+      ],
+      "zBounds_m": [
+        -0.11853,
+        0.03852
+      ],
+      "corePercentileXspan_m": 0.30942,
+      "corePercentileZspan_m": 0.15366,
+      "medianZ_m": 0.01647
+    },
+    {
+      "Y_m": 1.5,
+      "coreVertices": 87,
+      "xBounds_m": [
+        -0.16996,
+        0.16996
+      ],
+      "zBounds_m": [
+        -0.10794,
+        0.03308
+      ],
+      "corePercentileXspan_m": 0.32086,
+      "corePercentileZspan_m": 0.14004,
+      "medianZ_m": -0.01938
+    },
+    {
+      "Y_m": 1.52,
+      "coreVertices": 100,
+      "xBounds_m": [
+        -0.14766,
+        0.14766
+      ],
+      "zBounds_m": [
+        -0.09395,
+        0.03735
+      ],
+      "corePercentileXspan_m": 0.29104,
+      "corePercentileZspan_m": 0.12914,
+      "medianZ_m": -0.04799
+    },
+    {
+      "Y_m": 1.54,
+      "coreVertices": 62,
+      "xBounds_m": [
+        -0.09409,
+        0.09409
+      ],
+      "zBounds_m": [
+        -0.08419,
+        0.04364
+      ],
+      "corePercentileXspan_m": 0.17721,
+      "corePercentileZspan_m": 0.12564,
+      "medianZ_m": -0.04208
+    },
+    {
+      "Y_m": 1.56,
+      "coreVertices": 72,
+      "xBounds_m": [
+        -0.06742,
+        0.06742
+      ],
+      "zBounds_m": [
+        -0.07373,
+        0.08425
+      ],
+      "corePercentileXspan_m": 0.13199,
+      "corePercentileZspan_m": 0.13862,
+      "medianZ_m": 0.00507
+    },
+    {
+      "Y_m": 1.58,
+      "coreVertices": 116,
+      "xBounds_m": [
+        -0.06469,
+        0.06469
+      ],
+      "zBounds_m": [
+        -0.06623,
+        0.10619
+      ],
+      "corePercentileXspan_m": 0.12549,
+      "corePercentileZspan_m": 0.17109,
+      "medianZ_m": 0.05347
+    },
+    {
+      "Y_m": 1.6,
+      "coreVertices": 229,
+      "xBounds_m": [
+        -0.06863,
+        0.06863
+      ],
+      "zBounds_m": [
+        -0.06435,
+        0.11192
+      ],
+      "corePercentileXspan_m": 0.13031,
+      "corePercentileZspan_m": 0.17274,
+      "medianZ_m": 0.07852
+    },
+    {
+      "Y_m": 1.62,
+      "coreVertices": 470,
+      "xBounds_m": [
+        -0.07464,
+        0.07464
+      ],
+      "zBounds_m": [
+        -0.06469,
+        0.11572
+      ],
+      "corePercentileXspan_m": 0.14243,
+      "corePercentileZspan_m": 0.16434,
+      "medianZ_m": 0.09785
+    },
+    {
+      "Y_m": 1.64,
+      "coreVertices": 450,
+      "xBounds_m": [
+        -0.09219,
+        0.09219
+      ],
+      "zBounds_m": [
+        -0.07249,
+        0.12388
+      ],
+      "corePercentileXspan_m": 0.17424,
+      "corePercentileZspan_m": 0.17523,
+      "medianZ_m": 0.07772
+    },
+    {
+      "Y_m": 1.66,
+      "coreVertices": 440,
+      "xBounds_m": [
+        -0.09919,
+        0.09919
+      ],
+      "zBounds_m": [
+        -0.08635,
+        0.127
+      ],
+      "corePercentileXspan_m": 0.19304,
+      "corePercentileZspan_m": 0.18539,
+      "medianZ_m": 0.00417
+    },
+    {
+      "Y_m": 1.68,
+      "coreVertices": 803,
+      "xBounds_m": [
+        -0.10213,
+        0.10213
+      ],
+      "zBounds_m": [
+        -0.09226,
+        0.1116
+      ],
+      "corePercentileXspan_m": 0.1899,
+      "corePercentileZspan_m": 0.13769,
+      "medianZ_m": 0.084
+    },
+    {
+      "Y_m": 1.7,
+      "coreVertices": 285,
+      "xBounds_m": [
+        -0.09555,
+        0.09555
+      ],
+      "zBounds_m": [
+        -0.09657,
+        0.10475
+      ],
+      "corePercentileXspan_m": 0.16934,
+      "corePercentileZspan_m": 0.18841,
+      "medianZ_m": 0.08276
+    },
+    {
+      "Y_m": 1.72,
+      "coreVertices": 126,
+      "xBounds_m": [
+        -0.08486,
+        0.08486
+      ],
+      "zBounds_m": [
+        -0.09609,
+        0.10431
+      ],
+      "corePercentileXspan_m": 0.16806,
+      "corePercentileZspan_m": 0.19694,
+      "medianZ_m": 0.06729
+    },
+    {
+      "Y_m": 1.74,
+      "coreVertices": 126,
+      "xBounds_m": [
+        -0.08267,
+        0.08267
+      ],
+      "zBounds_m": [
+        -0.09344,
+        0.09946
+      ],
+      "corePercentileXspan_m": 0.16317,
+      "corePercentileZspan_m": 0.18875,
+      "medianZ_m": 0.05422
+    },
+    {
+      "Y_m": 1.76,
+      "coreVertices": 89,
+      "xBounds_m": [
+        -0.07738,
+        0.07738
+      ],
+      "zBounds_m": [
+        -0.08008,
+        0.09131
+      ],
+      "corePercentileXspan_m": 0.14984,
+      "corePercentileZspan_m": 0.1698,
+      "medianZ_m": 0.03491
+    },
+    {
+      "Y_m": 1.78,
+      "coreVertices": 56,
+      "xBounds_m": [
+        -0.0613,
+        0.0613
+      ],
+      "zBounds_m": [
+        -0.06879,
+        0.06735
+      ],
+      "corePercentileXspan_m": 0.11838,
+      "corePercentileZspan_m": 0.13554,
+      "medianZ_m": 0.00706
+    },
+    {
+      "Y_m": 1.8,
+      "coreVertices": 42,
+      "xBounds_m": [
+        -0.03717,
+        0.03717
+      ],
+      "zBounds_m": [
+        -0.04106,
+        0.03984
+      ],
+      "corePercentileXspan_m": 0.07108,
+      "corePercentileZspan_m": 0.08045,
+      "medianZ_m": 5e-05
+    }
+  ],
+  "note": "Slice min/max include head+neck and potentially arm geometry; use centerline radius subfilter for neck sections."
+}
