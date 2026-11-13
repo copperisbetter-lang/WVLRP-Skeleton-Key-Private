@@ -1,0 +1,41 @@
+name: Diagnose rejected Dad G9 body V1 V2 triangles and anatomy
+on:
+  push:
+    branches: [feature/dad-g9-stout-73-20261112]
+    paths:
+      - Character-Vault/Dad/diagnose_dad_g9_v1_v2.py
+      - .github/workflows/dad-g9-rejected-v2-diagnostic.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m pip install -q numpy
+      - name: Retrieve V1 and V2 private official outputs for structural analysis
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dadqa/v1 /tmp/dadqa/v2
+          gh release download dad-g9-stout-age73-body-v1-20261112 \
+            --pattern Dad_G9_Male_Stout_Age73_Body_V1.glb --dir /tmp/dadqa/v1
+          gh release download dad-g9-stout-age73-body-v2-neutral-20261112 \
+            --pattern Dad_G9_Male_Stout_Age73_Body_V1.glb --dir /tmp/dadqa/v2
+          python3 Character-Vault/Dad/diagnose_dad_g9_v1_v2.py
+      - name: Store exact analyzed geometry report in private branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          base64 -w0 /tmp/dadqa/report.json >/tmp/report.b64
+          gh api --method PUT "repos/$GH_REPO/contents/Character-Vault/Dad/DAD_V1_V2_REJECTION_GEOMETRY_REPORT.json" \
+            -f message="Save structural root-cause diagnostic for rejected Dad G9 V2" \
+            -f content="$(cat /tmp/report.b64)" \
+            -f branch="$GITHUB_REF_NAME" > /dev/null
+          echo 'DAD_GEOMETRY_ROOT_CAUSE_REPORT_SAVED'
