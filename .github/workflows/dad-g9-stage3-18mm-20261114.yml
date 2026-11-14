@@ -1,0 +1,46 @@
+name: Dad G9 Stage3 lower entire preserved scan 18mm
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage3-18mm-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stage3:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch exact verified Stage2 saved editable model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-g9-stage3-input
+          gh release download dad-g9-shoulders-stage2-43636305134 --pattern 'Dad_G9_Original_Shoulders_HeadReplacement_Working.blend' --dir /tmp/dad-g9-stage3-input
+          echo '84135f3aa7000920dfa7c4d4d758697fb8fc834f3a3bb4d389199d22c0827fc2  /tmp/dad-g9-stage3-input/Dad_G9_Original_Shoulders_HeadReplacement_Working.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
+      - name: Lower entire original Dad scan 18mm without resculpt / shape change
+        run: |
+          set -euo pipefail
+          blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/lower_dad_scan_g9_stage3_18mm_20261114.py
+      - name: Save new genuine private Stage3 binary checkpoint and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-g9-stage3-out
+          sha256sum *.blend *.glb *.json > SHA256SUMS.txt
+          tag="dad-g9-lowered-18mm-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-g9-stage3-out/* --target "$GITHUB_SHA" --latest=false --title 'Dad G9 Stage3 - preserved whole Dad scan shifted down 18mm (not final)' --notes 'New owner-requested lower alignment of head/neck/shoulders on genuine DAZ G9 body. All original scan vertices and face, beard, chin, neck, shoulders preserve shape with 18mm rigid translation. Original Stage2 release untouched. Lower scanned shoulder edge still needs shirt concealment. Owner approval pending.'
+          mkdir -p /tmp/dad-g9-stage3-readback
+          gh release download "$tag" --dir /tmp/dad-g9-stage3-readback
+          (cd /tmp/dad-g9-stage3-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-g9-stage3-out/*; do cmp "$f" "/tmp/dad-g9-stage3-readback/$(basename "$f")"; done
+          echo DAD_G9_STAGE3_LOWER_18MM_GENUINE_BLENDER_GLB_RELEASE_VERIFIED
