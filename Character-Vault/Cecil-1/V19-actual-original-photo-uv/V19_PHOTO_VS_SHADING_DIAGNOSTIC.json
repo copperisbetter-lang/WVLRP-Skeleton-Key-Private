@@ -1,0 +1,25 @@
+{
+  "status": "V19 material diagnostic only, no mesh changes or new model",
+  "source_file": "/tmp/cecil19/Cecil1_Dad_CorrectedNeckNormals_V18.blend",
+  "material_count": 9,
+  "source_original_vertices": 33672,
+  "photographic_material_names": {
+    "6": "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "7": "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+    "8": "NeckTransition_OriginalBorderColors"
+  },
+  "original_skin_image_names": {
+    "6": [
+      "Native DAZ Genesis9 Feminine 04 G9Feminine04_Body_D_1002.jpg"
+    ],
+    "7": [
+      "Image_1",
+      "Image_0",
+      "Image_2"
+    ],
+    "8": [
+      "Cecil1_Dad_OriginalBorder_NeckBlend"
+    ]
+  },
+  "reference": "V18 corrected face winding, original skin pixels and UVs unchanged; shader emission removes shading and shadows."
+}
