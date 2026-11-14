@@ -1,0 +1,98 @@
+name: Dad Forge measured fit checkpoint
+on:
+  push:
+    branches: [feature/dad-forge-head-swap-20261113]
+    paths: [.github/workflows/dad-forge-checkpoint-02.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load verified editable checkpoint and official Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download dad-forge-checkpoint-01-43560163070 --pattern source-inspection.blend --dir Character-Vault/Dad-Forge/checkpoint-01
+          echo "2ec7d337d889ea3f8f86152884e202896d76253743744043d94417bbe6543348  Character-Vault/Dad-Forge/checkpoint-01/source-inspection.blend" | sha256sum -c -
+          curl -L --fail --retry 2 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Build measured fit preserving original head vertices
+        run: |
+          cat > Character-Vault/Dad-Forge/fit_checkpoint_02.py <<'PY'
+          import bpy,bmesh,json,pathlib,math,hashlib
+          from mathutils import Matrix,Vector
+          root=pathlib.Path.cwd(); out=root/'Character-Vault/Dad-Forge/checkpoint-02'; out.mkdir(parents=True,exist_ok=True)
+          bpy.ops.wm.open_mainfile(filepath=str(root/'Character-Vault/Dad-Forge/checkpoint-01/source-inspection.blend'))
+          body=next(o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('body__tripo'))
+          head=next(o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('head__tripo'))
+          rig=next(o for o in bpy.data.objects if o.type=='ARMATURE' and o.name.startswith('body__'))
+          # Retain the original body rig and unmodified head mesh data/UVs.
+          original_coords=[tuple(v.co) for v in head.data.vertices]
+          scale=.215; translation=(-.015,-.009,.942)
+          world=Matrix.Translation(translation)@Matrix.Scale(scale,4)@head.matrix_world
+          head.parent=None; head.matrix_world=world
+          for mod in list(head.modifiers): head.modifiers.remove(mod)
+          for vg in list(head.vertex_groups): head.vertex_groups.remove(vg)
+          groups={n:head.vertex_groups.new(name=n) for n in ['mixamorigHead','mixamorigNeck','mixamorigSpine2']}
+          for v in head.data.vertices:
+           p=world@v.co
+           # Face/chin/beard in the forward portion are rigidly protected.
+           if p.z>=.82 or (p.x>.045 and p.z>.735): weights={'mixamorigHead':1.0}
+           elif p.z>=.745:
+            t=max(0,min(1,(p.z-.745)/.075)); weights={'mixamorigHead':t,'mixamorigNeck':1-t}
+           else:
+            t=max(0,min(1,(p.z-.684)/.061)); weights={'mixamorigNeck':t,'mixamorigSpine2':1-t}
+           for n,w in weights.items():
+            if w>0: groups[n].add([v.index],w,'REPLACE')
+          mod=head.modifiers.new('Existing Forge body skeleton','ARMATURE'); mod.object=rig
+          head.parent=rig; head.matrix_world=world
+          # Cut only the central original head/neck above measured upper collar level.
+          bm=bmesh.new();bm.from_mesh(body.data)
+          remove=[v for v in bm.verts if (body.matrix_world@v.co).z>.80 and abs((body.matrix_world@v.co).y+.009)<.215]
+          removed=len(remove);bmesh.ops.delete(bm,geom=remove,context='VERTS');bm.to_mesh(body.data);bm.free();body.data.update()
+          for o in list(bpy.data.objects):
+           if o not in [body,head,rig] and (o.type in ['MESH','ARMATURE']): bpy.data.objects.remove(o,do_unlink=True)
+          # Avoid erroneous COLOR_0 multiplication of the original photographic texture.
+          for mat in head.data.materials:
+           if mat and mat.use_nodes:
+            tex=next((n for n in mat.node_tree.nodes if n.type=='TEX_IMAGE' and n.image),None)
+            bsdf=next((n for n in mat.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+            if tex and bsdf: mat.node_tree.links.new(tex.outputs['Color'],bsdf.inputs['Base Color'])
+          assert original_coords==[tuple(v.co) for v in head.data.vertices]
+          report={'status':'PARTIAL — MEASURED HEAD FIT; SHIRT AND MOTION QA PENDING','uniform_scale':scale,'translation':translation,'original_head_local_vertices_unchanged':True,'original_head_vertices':len(original_coords),'body_old_head_vertices_removed':removed,'rig_bones':len(rig.data.bones),'cut_world_z':.80,'cut_half_width':.215,'limitations':['No physical button-up shirt yet; neck/shoulder seam not concealed','Motion weights provisional; head/arms/seated fishing visual QA pending','Not approved for game deployment']}
+          bpy.ops.wm.save_as_mainfile(filepath=str(out/'dad-forge-fit-partial.blend'))
+          bpy.ops.object.select_all(action='DESELECT')
+          for o in [body,head,rig]:o.select_set(True)
+          bpy.context.view_layer.objects.active=rig
+          bpy.ops.export_scene.gltf(filepath=str(out/'dad-forge-fit-partial.glb'),export_format='GLB',use_selection=True,export_animations=False)
+          (out/'fit-manifest.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          
+          PY
+          blender -b -t 2 --python-exit-code 1 --python Character-Vault/Dad-Forge/fit_checkpoint_02.py
+      - name: Independently reimport rigged GLB
+        run: |
+          blender -b -t 2 --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath='Character-Vault/Dad-Forge/checkpoint-02/dad-forge-fit-partial.glb'); rigs=[o for o in bpy.data.objects if o.type=='ARMATURE']; assert len(rigs)==1; assert len(rigs[0].data.bones)==23; meshes=[o for o in bpy.data.objects if o.type=='MESH']; assert len(meshes)==2; assert all(any(m.type=='ARMATURE' for m in o.modifiers) for o in meshes); print('PASS independent GLB import: two skinned meshes, existing 23-bone rig')"
+      - name: Save actual blend and GLB privately and verify downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          dir="Character-Vault/Dad-Forge/checkpoint-02"
+          tag="dad-forge-fit-02-${GITHUB_RUN_ID}"
+          sha256sum "$dir/"* > "$dir/SHA256SUMS"
+          gh release create "$tag" "$dir/"* --target "$GITHUB_SHA" --title "Dad Forge measured head fit — PARTIAL, shirt pending" --notes "Actual editable blend and rigged GLB. Original head local vertices unchanged; uniform scale 0.215, translation (-0.015,-0.009,0.942). Existing 23-bone Forge rig. Independent GLB reimport passed. Shoulder seam exposed/jagged pending physical button-up shirt and seam work. Motion QA and phone viewer still pending. Not approved for game deployment."
+          mkdir /tmp/readback
+          gh release download "$tag" --dir /tmp/readback
+          for f in "$dir/"*; do cmp "$f" "/tmp/readback/$(basename "$f")"; done
+          echo "Independent download/byte comparison passed: $tag" > "$dir/verification.txt"
+          git config user.name "Dad Forge checkpoint"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Dad-Forge/fit_checkpoint_02.py "$dir/fit-manifest.json" "$dir/SHA256SUMS" "$dir/verification.txt"
+          git commit -m "Preserve measured rigged Dad Forge fit and verified private binary release"
+          git push origin HEAD:feature/dad-forge-head-swap-20261113
