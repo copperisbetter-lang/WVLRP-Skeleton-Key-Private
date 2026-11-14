@@ -63,8 +63,8 @@ trim(body,native_neck_top,True)
 trim(head,scan_lower_cut,False)
 # Restore *natural* geometry of Cecil neck from below scalp all the way up.
 # Do not add new polygons or any fixed cylindrical bridge to the beard.
-assert all(tuple(p) in {tuple(v.co) for v in body.data.vertices}
-           for p in original if p[2]<native_neck_top-1e-5)
+native_present={tuple(v.co) for v in body.data.vertices}
+assert all(tuple(p) in native_present for p in original if p[2]<native_neck_top-1e-5)
 # Original approved head remains exactly unchanged above z=1.56.
 head_protected={tuple(p) for p in head_before if p[2]>=1.56}
 head_after={tuple(v.co) for v in head.data.vertices}
