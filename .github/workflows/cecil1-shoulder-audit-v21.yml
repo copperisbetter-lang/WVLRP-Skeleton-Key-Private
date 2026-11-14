@@ -1,0 +1,60 @@
+name: Cecil 1 V21 - Measure ORIGINAL Head and Partial Shoulders (read only)
+on:
+  push:
+    branches: [feature/cecil1-neck-graft-v21-20261113]
+    paths:
+      - '.github/workflows/cecil1-shoulder-audit-v21.yml'
+      - 'Character-Vault/Cecil-1/measure_original_head_shoulders_v21.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  source-shoulder-measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch pristine body, verify BOTH original model hashes, install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern 'Cecil_1_Genesis9_Clean_Male.glb' --dir /tmp
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender > /tmp/blender-install.log 2>&1
+      - name: Run read-only original shoulder cross sections and four real rendered views
+        run: |
+          set -euo pipefail
+          blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/measure_original_head_shoulders_v21.py
+          test -s /tmp/cecil21-shoulder-audit/V21_ORIGINAL_HEAD_SHOULDER_MEASUREMENTS.json
+      - name: Publish measurements and real source images in a PRIVATE GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/cecil21-shoulder-audit
+          sha256sum *.json *.png > SHA256SUMS.txt
+          tag="cecil1-original-shoulder-measure-v21-${GITHUB_RUN_ID}"
+          gh release create "$tag" ./*.json ./*.png ./SHA256SUMS.txt --target "$GITHUB_SHA" --latest=false \
+            --title 'Dad ORIGINAL partial shoulders versus Cecil 1 - measurement audit, no model edits' \
+            --notes 'Owner Doug proposed preserving more of actual scanned shoulder anatomy. Exact ORIGINAL SHA verified, 15 head/body cross sections, 4 real Blender views. Do not alter original models or imply acceptance.'
+          mkdir -p /tmp/v21readback
+          gh release download "$tag" --dir /tmp/v21readback
+          cd /tmp/v21readback
+          sha256sum -c SHA256SUMS.txt
+      - name: Commit concise JSON readout to safe separate source branch
+        run: |
+          set -euo pipefail
+          mkdir -p Character-Vault/Cecil-1/V21-original-shoulder-review
+          cp /tmp/cecil21-shoulder-audit/V21_ORIGINAL_HEAD_SHOULDER_MEASUREMENTS.json Character-Vault/Cecil-1/V21-original-shoulder-review/
+          git config user.name 'Dad scan shoulder audit'
+          git config user.email 'cecil-source-audit@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V21-original-shoulder-review
+          git commit -m 'Save verified 15-section original Dad shoulder vs Cecil body measurements'
+          git push origin HEAD:feature/cecil1-neck-graft-v21-20261113
