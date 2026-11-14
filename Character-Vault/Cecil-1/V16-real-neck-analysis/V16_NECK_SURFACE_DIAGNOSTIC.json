@@ -1,0 +1,25 @@
+{
+  "status": "READ ONLY V16 neck surface and orientation diagnosis",
+  "model": "Cecil1_Dad_Joined_NeckCandidate",
+  "source_file": "/tmp/cecil16/Cecil1_Dad_LocalScanPatches_V14.blend",
+  "model_meshes": 1,
+  "original_vertex_count": 33672,
+  "original_materials": [
+    "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin Sea",
+    "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFi",
+    "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV3 Mouth Cavity original",
+    "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+    "NeckTransition_OriginalBorderColors"
+  ],
+  "boundary_edge_count_neck_band": 1668,
+  "boundary_edge_adjacent_face_material_counts": {
+    "7": 1668
+  },
+  "no_edit_to_original_geometry": true,
+  "not_a_new_character": true,
+  "read_me": "Neutral emission shows missing facets without photographic textures. Orientation view RED means backfacing surface. Segmentation view MAGENTA=scan, BLUE=G9 body, CYAN=bridge."
+}
