@@ -1,3 +1,4 @@
+raise RuntimeError('V21 old neck graft HALTED: owner approved preserving original partial Dad shoulders under an always-worn button-up shirt. Run measure_original_head_shoulders_v21.py and design clothing-concealed fit instead.')
 """Cecil 1 + Dad V21: replace broken lower photogrammetry neck with a clean,
 skinned Genesis 9 neck graft. EXPERIMENTAL: render-review before owner approval.
 
