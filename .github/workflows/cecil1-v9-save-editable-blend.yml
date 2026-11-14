@@ -1,0 +1,60 @@
+name: Cecil 1 V9 preserve editable Blender with corrected original face color
+on:
+  push:
+    branches: [feature/cecil1-v8-head-color-correction-20261113]
+    paths: [.github/workflows/cecil1-v9-save-editable-blend.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint-blend:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download known V8 editable project, verify original SHA and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9-blend
+          gh release download 'cecil1-contoured-neck-v8-43538492082' \
+            --pattern 'Cecil1_Dad_ContouredNeck_Overlay_V8.blend' --dir /tmp/v9-blend
+          mv /tmp/v9-blend/Cecil1_Dad_ContouredNeck_Overlay_V8.blend /tmp/v9-blend/V8.blend
+          echo 'd95d8c7b2a0e49217644428ed9e508f669f4c38820e5183fed658c6b4639fc39  /tmp/v9-blend/V8.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/v9-blender-install.log 2>&1
+      - name: Remove only the darkening color layer from editable head
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/create_v9_editable_color_fixed_blend.py
+      - name: Reopen saved editable Blender file and validate restored image/rig
+        run: |
+          set -euo pipefail
+          cat >/tmp/verify-v9.blender.py <<'PY'
+          import bpy,json
+          from pathlib import Path
+          bpy.ops.wm.open_mainfile(filepath='/tmp/v9-blend/Cecil1_Dad_V9_Editable_SkinColorFixed.blend')
+          head=next(o for o in bpy.data.objects if o.type=='MESH' and o.name.startswith('Dad_Approved_OriginalBeard_SeparateSurface'))
+          rigs=[o for o in bpy.data.objects if o.type=='ARMATURE']
+          assert len(rigs)==1 and len(rigs[0].data.bones)==138
+          assert len(head.data.color_attributes)==0
+          assert any(n.type=='TEX_IMAGE' and n.image is not None for m in head.data.materials if m.use_nodes for n in m.node_tree.nodes)
+          print('EDITABLE_V9_REOPEN_SHA_AND_HEAD_COLOR_CHECK_PASS',flush=True)
+          PY
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python /tmp/verify-v9.blender.py
+      - name: Upload standalone V9 Blender checkpoint to SAME private V9 release, re-download exact bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='cecil1-v9-original-head-skin-restored-43540082686'
+          gh release upload "$tag" /tmp/v9-blend/Cecil1_Dad_V9_Editable_SkinColorFixed.blend /tmp/v9-blend/Cecil1_Dad_V9_Editable_QA.json
+          mkdir /tmp/v9-blend-readback
+          gh release download "$tag" --pattern 'Cecil1_Dad_V9_Editable*' --dir /tmp/v9-blend-readback
+          for f in /tmp/v9-blend/Cecil1_Dad_V9_Editable*; do cmp "$f" "/tmp/v9-blend-readback/$(basename "$f")"; done
+          echo V9_EDITABLE_BLEND_CHECKPOINT_SAVED_AND_READBACK_VERIFIED
