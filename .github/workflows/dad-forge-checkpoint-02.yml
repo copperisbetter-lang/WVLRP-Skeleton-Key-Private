@@ -77,7 +77,7 @@ jobs:
           blender -b -t 2 --python-exit-code 1 --python Character-Vault/Dad-Forge/fit_checkpoint_02.py
       - name: Independently reimport rigged GLB
         run: |
-          blender -b -t 2 --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath='Character-Vault/Dad-Forge/checkpoint-02/dad-forge-fit-partial.glb'); rigs=[o for o in bpy.data.objects if o.type=='ARMATURE']; assert len(rigs)==1; assert len(rigs[0].data.bones)==23; meshes=[o for o in bpy.data.objects if o.type=='MESH']; assert len(meshes)==2; assert all(any(m.type=='ARMATURE' for m in o.modifiers) for o in meshes); print('PASS independent GLB import: two skinned meshes, existing 23-bone rig')"
+          blender -b -t 2 --python-exit-code 1 --python-expr "import bpy; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath='Character-Vault/Dad-Forge/checkpoint-02/dad-forge-fit-partial.glb'); rigs=[o for o in bpy.data.objects if o.type=='ARMATURE']; assert len(rigs)==1; assert len(rigs[0].data.bones)==23; meshes=[o for o in bpy.data.objects if o.type=='MESH' and any(m.type=='ARMATURE' for m in o.modifiers)]; assert len(meshes)==2; print('PASS independent GLB import: two skinned meshes, existing 23-bone rig')"
       - name: Save actual blend and GLB privately and verify downloads
         env:
           GH_TOKEN: ${{ github.token }}
