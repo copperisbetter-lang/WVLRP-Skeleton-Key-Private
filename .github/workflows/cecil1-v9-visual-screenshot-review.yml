@@ -1,0 +1,44 @@
+name: Cecil1 V9 inspect genuine Chrome skin screenshot
+on:
+  push:
+    branches: [feature/cecil1-v8-head-color-correction-20261113]
+    paths: [.github/workflows/cecil1-v9-visual-screenshot-review.yml]
+permissions:
+  contents: write
+jobs:
+  save-image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Verify actual V9 Chrome screenshot and save JPEG for visual inspection
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/v9-chrome-review
+          gh release download 'cecil1-v9-original-head-skin-restored-43540082686' --pattern '*HEAD.png' --dir /tmp/v9-chrome-review
+          echo '69eb0decc8ab8cb325dc9d0629271ceec95e454b2c8d7103782c05c1b379509a  /tmp/v9-chrome-review/V9_RESTORED_HEAD.png' | sha256sum -c
+          echo 'efef41acf60814402c5aca2d2c05ecdcce9ab9a70273945642c71c20e321cce5  /tmp/v9-chrome-review/V8_BLACK_HEAD.png' | sha256sum -c
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          dest=Path('Character-Vault/Cecil-1/V9-actual-Chrome-visual')
+          dest.mkdir(parents=True,exist_ok=True)
+          for x in ('V8_BLACK_HEAD','V9_RESTORED_HEAD'):
+              im=Image.open('/tmp/v9-chrome-review/'+x+'.png').convert('RGB')
+              jpg=Path('/tmp/v9-chrome-review/'+x+'.jpg')
+              im.save(jpg,quality=88,subsampling=0,optimize=True)
+              (dest/(x+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+              print('REAL_CHROME_BEFORE_AFTER_SAVED',x,jpg.stat().st_size)
+          PY
+          git config user.name 'Cecil color QA'
+          git config user.email 'cecil-color@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V9-actual-Chrome-visual
+          git commit -m 'Save real Chrome before/after images from V9 skin repair'
+          git push origin HEAD:feature/cecil1-v8-head-color-correction-20261113
+          echo V9_ACTUAL_CHROME_SCREENSHOTS_READBACK_READY
