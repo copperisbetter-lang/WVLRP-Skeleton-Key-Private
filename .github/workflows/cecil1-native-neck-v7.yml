@@ -1,0 +1,63 @@
+name: Cecil 1 + Dad V7 original native neck without skirt
+on:
+  push:
+    branches: [feature/cecil1-natural-neck-overlay-v7-20261113]
+    paths: [.github/workflows/cecil1-native-neck-v7.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Verify original binaries and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
+      - name: Save real editable initial checkpoint
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_native_neck_overlap_v7.py
+      - name: Save private release and verify redownloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/cecil-out
+          sha256sum * > SHA256SUMS.txt
+          tag="cecil1-native-neck-v7-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — V7 unbridged overlapping native neck prototype' --notes 'New two-surface unbridged prototype: genuine Cecil G9 neck, genuine Dad head/beard; NOT watertight; visual review needed. No fake beard bridge and pristine originals unmodified.'
+          mkdir /tmp/readback
+          gh release download "$tag" --dir /tmp/readback
+          cd /tmp/readback
+          sha256sum -c SHA256SUMS.txt
+          for f in /tmp/cecil-out/*; do cmp "$f" "/tmp/readback/$(basename "$f")"; done
+          echo DURABLE_MODEL_READBACK_VERIFIED
+      - name: Render REAL front/side/underchin/back views AFTER model backup
+        run: |
+          set -euo pipefail
+          timeout 190s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil1_native_neck_v7.py
+      - name: Upload real 4-view inspection renders and verify original bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-native-neck-v7-${GITHUB_RUN_ID}"
+          gh release upload "$tag" /tmp/cecil-out/front.png /tmp/cecil-out/right.png /tmp/cecil-out/underchin.png /tmp/cecil-out/back.png
+          mkdir /tmp/repair-preview-readback
+          gh release download "$tag" --pattern '*.png' --dir /tmp/repair-preview-readback
+          for f in /tmp/cecil-out/*.png; do
+            cmp "$f" "/tmp/repair-preview-readback/$(basename "$f")"
+          done
+          echo 'CECIL_V7_REAL_4_VIEW_PREVIEW_READBACK_VERIFIED'
