@@ -1,0 +1,46 @@
+name: Dad G9 stage2 measured body head replacement / original shoulders
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage2-preserve-shoulders-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  stage2:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve verified original prefit and Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-g9-stage2-input
+          gh release download dad-g9-uncut-shoulders-43635465367 --pattern 'Dad_G9_Uncut_Head_Shoulders_Prefit.blend' --dir /tmp/dad-g9-stage2-input
+          echo 'cd25893f8b66871a29e1073b6896f9e1b1c4d8b72899ac8fbab43199c01e93db  /tmp/dad-g9-stage2-input/Dad_G9_Uncut_Head_Shoulders_Prefit.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
+      - name: Cut ONLY duplicate G9 head on working copy, preserve original Dad scanned shoulders
+        run: |
+          set -euo pipefail
+          blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/replace_g9_head_keep_original_dad_shoulders_stage2.py
+      - name: Save REAL stage2 private release with independent GLB and BLEND byte verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-g9-stage2
+          sha256sum *.blend *.glb *.json > SHA256SUMS.txt
+          tag="dad-g9-shoulders-stage2-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-g9-stage2/* --target "$GITHUB_SHA" --latest=false --title 'Dad + native DAZ G9 Stage 2 — entire original scanned shoulders (NOT FINAL)' --notes 'Duplicate G9 head cut at measured socket on WORKING COPY ONLY; entire authentic Dad scan face, neck and shoulders retained without geometry modification; existing original photo shader connected; neck seam, shirt, clavicle weights and motion remain unverified.'
+          mkdir -p /tmp/dad-g9-stage2-readback
+          gh release download "$tag" --dir /tmp/dad-g9-stage2-readback
+          (cd /tmp/dad-g9-stage2-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-g9-stage2/*; do cmp "$f" "/tmp/dad-g9-stage2-readback/$(basename "$f")"; done
+          echo GENUINE_WORKING_DAD_G9_HEAD_REPLACEMENT_PRIVATE_RELEASE_CHECKED
