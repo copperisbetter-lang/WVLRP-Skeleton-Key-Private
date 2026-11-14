@@ -5,8 +5,8 @@ No model edits. Avoid old intrusive mobile overlay and oversized button UI.
 from pathlib import Path
 import base64,hashlib,json,re
 
-SRC=Path('/tmp/dad-g9-stage3-viewer-input')
-DST=Path('/tmp/dad-g9-stage3-viewer-output')
+SRC=Path('/tmp/dad-g9-viewer-input')
+DST=Path('/tmp/dad-g9-viewer-output')
 MODEL=SRC/'Dad_G9_Stage3_Lowered_18mm_Working.glb'
 TEMPLATE=SRC/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html'
 MODEL_SHA='9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981'
