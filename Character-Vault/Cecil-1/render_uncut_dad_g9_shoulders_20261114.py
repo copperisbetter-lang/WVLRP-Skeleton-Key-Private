@@ -14,6 +14,7 @@ body=next(o for o in bpy.data.objects if o.type=='MESH' and 'G9_Cecil1_Body' in 
 body.hide_render=True
 preview=body.copy();preview.data=body.data.copy();bpy.context.collection.objects.link(preview)
 preview.name='DISPOSABLE_RENDER_G9_NECK_SOCKET_CLONE'
+preview.hide_render=False
 bm=bmesh.new();bm.from_mesh(preview.data)
 bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
                       dist=0.,plane_co=(0,0,1.522),plane_no=(0,0,1),
