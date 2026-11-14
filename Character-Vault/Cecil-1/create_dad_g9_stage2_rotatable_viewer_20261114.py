@@ -11,7 +11,7 @@ TEMPLATE=SRC/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html'
 MODEL_SHA='fc1de59927ff2031dc63a06656897b1e669465106906692bb289e24013d15493'
 TEMPLATE_SHA='4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8'
 FILENAME='Dad_G9_Stage2_Rotatable_3D_Viewer.html'
-PATTERN=r'(<script id="glbData" type="application/octet-stream">\\s*)([A-Za-z0-9+/=\\r\\n]+?)(\\s*</script>)'
+PATTERN=r'(<script id="glbData" type="application/octet-stream">\s*)([A-Za-z0-9+/=\r\n]+?)(\s*</script>)'
 def sha(x):return hashlib.sha256(x).hexdigest()
 model=MODEL.read_bytes();source=TEMPLATE.read_bytes()
 assert sha(model)==MODEL_SHA and len(model)==14066300 and model[:4]==b'glTF'
@@ -21,7 +21,7 @@ m=re.search(PATTERN,html,re.S)
 assert m,'No embedded original GLB present'
 html=html[:m.start(2)]+base64.b64encode(model).decode('ascii')+html[m.end(2):]
 html,n1=re.subn(r'<title>.*?</title>','<title>Dad + Genesis 9 - Stage 2 Actual 3D Review</title>',html,count=1,flags=re.S|re.I)
-html,n2=re.subn(r'<h1(?:\\s[^>]*)?>.*?</h1>','<h1>DAD + GENESIS 9 - REAL STAGE 2 3D</h1>',html,count=1,flags=re.S|re.I)
+html,n2=re.subn(r'<h1(?:\s[^>]*)?>.*?</h1>','<h1>DAD + GENESIS 9 - REAL STAGE 2 3D</h1>',html,count=1,flags=re.S|re.I)
 assert n1==1 and n2==1
 overlay="""
 <style>
