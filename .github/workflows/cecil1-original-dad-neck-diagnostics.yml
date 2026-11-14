@@ -1,0 +1,68 @@
+name: Inspect original Dad full neck scan before another attachment attempt
+on:
+  push:
+    branches: [feature/cecil1-dad-original-neck-source-inspection-20261113]
+    paths: [.github/workflows/cecil1-original-dad-neck-diagnostics.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify original head and native Cecil body, install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/source-inspection
+          gh release download 'cecil-1-genesis9-clean-masculine-20261113' --pattern 'Cecil_1_Genesis9_Clean_Male.glb' --dir /tmp/source-inspection
+          mv /tmp/source-inspection/Cecil_1_Genesis9_Clean_Male.glb /tmp/original-g9.glb
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/original-g9.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/scan-inspection-install.log 2>&1
+      - name: Extract original uncropped scan neck metrics and six actual Blender renders
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages timeout 225 blender --background --python-exit-code 1 --python Character-Vault/Cecil-1/inspect_approved_original_scan_neck.py
+      - name: Publish private untouched-source mesh geometry inspection report and six renders
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-original-source-neck-inspection-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/source-inspection/*.png /tmp/source-inspection/SOURCE_NECK_DIAGNOSTICS.json \
+            --title 'Diagnostic ONLY: original approved Dad full uncropped neck and shoulders' --latest=false \
+            --target "$GITHUB_SHA" --notes 'Six original scan geometry diagnostics and upper body overlay previews, not a new model or approved fit.'
+          mkdir /tmp/original-inspection-readback
+          gh release download "$tag" --dir /tmp/original-inspection-readback
+          for f in /tmp/source-inspection/*; do cmp "$f" "/tmp/original-inspection-readback/$(basename "$f")"; done
+          echo 'ORIGINAL_DAD_FULL_SCAN_NECK_DIAGNOSTICS_SAVED_AND_VERIFIED'
+      - name: Save real small pictures in a text-readable private GitHub review folder
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          src=Path('/tmp/source-inspection')
+          dst=Path('Character-Vault/Cecil-1/Original-head-full-neck-review')
+          dst.mkdir(parents=True,exist_ok=True)
+          for f in sorted(src.glob('*.png')):
+            im=Image.open(f).convert('RGB')
+            jpg=src/(f.stem+'.jpg')
+            im.save(jpg,quality=84,optimize=True,subsampling=0)
+            (dst/(f.stem+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+            print('SOURCE_NECK_JPEG_SAVED',f.stem,jpg.stat().st_size,flush=True)
+          (dst/'SOURCE_NECK_DIAGNOSTICS.json').write_bytes((src/'SOURCE_NECK_DIAGNOSTICS.json').read_bytes())
+          PY
+          git config user.name 'Cecil Head Source Auditor'
+          git config user.email 'cecil-source@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/Original-head-full-neck-review
+          git commit -m 'Save genuine original Dad uncropped neck source geometry diagnostic pictures'
+          git push origin HEAD:feature/cecil1-dad-original-neck-source-inspection-20261113
