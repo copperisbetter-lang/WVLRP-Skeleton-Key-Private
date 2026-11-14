@@ -1,0 +1,65 @@
+name: Dad G9 Stage2 real four-angle photo and neck QA
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage2-render-review-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Checkpointed Stage2 model download and validation
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-g9-stage2-review
+          gh release download dad-g9-shoulders-stage2-43636305134 --pattern 'Dad_G9_Original_Shoulders_HeadReplacement_Working.blend' --dir /tmp/dad-g9-stage2-review
+          echo '84135f3aa7000920dfa7c4d4d758697fb8fc834f3a3bb4d389199d22c0827fc2  /tmp/dad-g9-stage2-review/Dad_G9_Original_Shoulders_HeadReplacement_Working.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil >/tmp/blender-install.log 2>&1
+      - name: True Blender front/right/back/underchin render of Stage2
+        run: |
+          set -euo pipefail
+          timeout 210s blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_dad_g9_stage2_20261114.py
+      - name: Upload real images to private Stage2 release with readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='dad-g9-shoulders-stage2-43636305134'
+          gh release upload "$tag" /tmp/dad-g9-stage2-views/front.png /tmp/dad-g9-stage2-views/right.png /tmp/dad-g9-stage2-views/back.png /tmp/dad-g9-stage2-views/underchin.png
+          mkdir -p /tmp/dad-g9-stage2-views-verified
+          gh release download "$tag" --pattern '*.png' --dir /tmp/dad-g9-stage2-views-verified
+          for f in /tmp/dad-g9-stage2-views/*.png; do cmp "$f" "/tmp/dad-g9-stage2-views-verified/$(basename "$f")"; done
+          echo STAGE2_PRIVATE_ACTUAL_VIEWS_INDEPENDENTLY_VERIFIED
+      - name: Archive true compressed view images for independent review
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          src=Path('/tmp/dad-g9-stage2-views')
+          dst=Path('Character-Vault/Cecil-1/20261114-stage2-original-dad-face-QA')
+          dst.mkdir(parents=True,exist_ok=True)
+          for n in ('front','right','back','underchin'):
+              im=Image.open(src/(n+'.png')).convert('RGB')
+              jpg=src/(n+'.jpg')
+              im.save(jpg,quality=85,optimize=True)
+              (dst/(n+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+              print('STAGE2_REAL_QA_IMAGE',n,jpg.stat().st_size)
+          PY
+          git config user.name 'Dad G9 Stage2 visual QA'
+          git config user.email 'dad-g9-stage2-qa@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/20261114-stage2-original-dad-face-QA
+          git commit -m 'Archive true four-angle Stage2 Dad facial photo and shoulder fit render'
+          git push origin HEAD:feature/dad-g9-preserve-shoulders-20261114
