@@ -80,7 +80,9 @@ def native_radius(dx,dy):
   u=cross2(px,py,dx,dy)/denom
   if rad>0 and -.000001<=u<=1.000001:hits.append(rad)
  assert hits,('Cannot map native G9 neck radius',dx,dy)
- return min(hits)
+ # Choose the OUTERMOST silhouette: the source G9 ring can have internal crossings
+ # near the neck cap, and min(hits) collapses all surface into 1–12mm core!
+ return max(hits)
 # V13 FIX: V13 accidentally projected EVERY lower-neck vertex onto the
 # OUTER ring, collapsing the whole 3D neck into one degenerate cylinder.
 # Instead measure both ring radii and apply a PROPORTIONAL scale to each
@@ -104,6 +106,7 @@ for j in range(720):
  native_radii.append(native_radius(dx,dy))
  scan_radii.append(source_radius(dx,dy))
 ratios=[nr/sr for nr,sr in zip(native_radii,scan_radii)]
+print('V13_RING_RADIUS_DEBUG',json.dumps(dict(native_range=[min(native_radii),max(native_radii)],source_range=[min(scan_radii),max(scan_radii)],ratio_range=[min(ratios),max(ratios)])),flush=True)
 assert .25<min(ratios) and max(ratios)<2.0,(min(ratios),max(ratios))
 def target_radial_xy(x,y):
  angle=math.atan2(y-hcy,x-hcx)%(2*math.pi)
