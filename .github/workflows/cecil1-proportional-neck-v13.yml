@@ -87,3 +87,5 @@ jobs:
           echo 'V13_ACTUAL_PREVIEW_REVIEW_FILES_SAVED'
 
 # Validate newly constructed bridge independently from inherited open scan edges.
+
+# V13 rerun after correcting inner-neck intersection vs actual silhouette.
