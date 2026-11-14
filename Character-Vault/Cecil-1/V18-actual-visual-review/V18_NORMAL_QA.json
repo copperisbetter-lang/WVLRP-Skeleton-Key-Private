@@ -1,0 +1,69 @@
+{
+  "status": "V18 corrected inward neck normals only; visually NOT owner-approved, scan holes and folds remain",
+  "source": "SHA-verified V14 saved blender, with V17 numeric normal orientation analysis",
+  "changed_face_winding_by_category": {
+    "source_lower_neck": 2069,
+    "source_rear_side_neck": 1877,
+    "source_mid_nape": 330,
+    "bridge": 495
+  },
+  "face_winding_reversed_total": 4771,
+  "source_vertex_positions_preserved": true,
+  "source_body_materials_untouched": true,
+  "approved_Dad_face_beard_hair_above_z_1_665_geometry_unmoved": true,
+  "original_photo_uvs_preserved_per_corner": true,
+  "original_vertex_count": 33672,
+  "final_vertex_count": 33672,
+  "source_face_count": 62834,
+  "final_face_count": 62821,
+  "unchanged_open_edge_count": 4177,
+  "original_138_bone_G9_armature_untouched": true,
+  "normals_before": {
+    "native": {
+      "total": 302,
+      "inward": 0,
+      "outward": 250
+    },
+    "bridge": {
+      "total": 495,
+      "inward": 459,
+      "outward": 0
+    },
+    "scan_lower_back": {
+      "total": 3099,
+      "inward": 2971,
+      "outward": 70
+    },
+    "scan_lower_front": {
+      "total": 1486,
+      "inward": 975,
+      "outward": 324
+    }
+  },
+  "normals_after": {
+    "native": {
+      "total": 302,
+      "inward": 0,
+      "outward": 250
+    },
+    "bridge": {
+      "total": 495,
+      "inward": 0,
+      "outward": 459
+    },
+    "scan_lower_back": {
+      "total": 3099,
+      "inward": 0,
+      "outward": 3041
+    },
+    "scan_lower_front": {
+      "total": 1486,
+      "inward": 0,
+      "outward": 1299
+    }
+  },
+  "remaining_source_mesh_holes": true,
+  "full_animation_testing_pending": true,
+  "blend_sha256": "180c168b1fda6e5e8ea452bfa5d7b06c31ad87fc0a325a96d8330123794c6f70",
+  "glb_sha256": "c724b5031c1c3e6c3d92c9c76e66caade9e265a03439c3a15f730ce6211339d3"
+}
