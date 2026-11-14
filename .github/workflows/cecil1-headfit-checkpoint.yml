@@ -26,7 +26,7 @@ jobs:
           sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
       - name: Save real editable initial checkpoint
         run: |
-          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_head_attached_review_v4.py
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_verified_uv_v5.py
       - name: Save private release and verify redownloaded bytes
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,7 +35,7 @@ jobs:
           set -euo pipefail
           cd /tmp/cecil-out
           sha256sum * > SHA256SUMS.txt
-          tag="cecil1-head-attached-review-${GITHUB_RUN_ID}"
+          tag="cecil1-head-attached-uv-${GITHUB_RUN_ID}"
           gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — closed neck candidate' --notes 'Closed neck candidate, native G9 rig, unchanged body proportions and preserved face/chin. Owner approval and motion review pending.'
           mkdir /tmp/readback
           gh release download "$tag" --dir /tmp/readback
@@ -45,7 +45,7 @@ jobs:
           echo DURABLE_MODEL_READBACK_VERIFIED
       - name: Render bounded previews after verified model backup
         run: |
-          sed -i 's/Cecil1_Dad_HeadFit_JoinedCandidate/Cecil1_Dad_HeadAttached_Review/g' Character-Vault/Cecil-1/render_cecil1_registration.py
+          sed -i 's/Cecil1_Dad_HeadFit_JoinedCandidate/Cecil1_Dad_HeadAttached_UVVerified/g' Character-Vault/Cecil-1/render_cecil1_registration.py
           sed -i 's/s.cycles.samples=8/s.cycles.samples=24/; s/resolution_x=480/resolution_x=600/; s/resolution_y=640/resolution_y=800/' Character-Vault/Cecil-1/render_cecil1_registration.py
           timeout 100s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil1_registration.py
           git config user.name 'Cecil checkpoint'
@@ -59,7 +59,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          tag="cecil1-head-attached-review-${GITHUB_RUN_ID}"
+          tag="cecil1-head-attached-uv-${GITHUB_RUN_ID}"
           gh release upload "$tag" /tmp/cecil-out/front.png /tmp/cecil-out/side.png
           mkdir /tmp/preview-readback
           gh release download "$tag" --pattern '*.png' --dir /tmp/preview-readback
