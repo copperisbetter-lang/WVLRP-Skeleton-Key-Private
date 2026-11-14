@@ -1,0 +1,212 @@
+{
+  "status": "READ ONLY",
+  "geometry_modified": false,
+  "native_neck_cut_z": 1.5286636352539062,
+  "native_ring_center": [
+    -3.3397838229038677e-12,
+    0.030947898216850935
+  ],
+  "material_names": {
+    "6": "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "7": "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+    "8": "NeckTransition_OriginalBorderColors"
+  },
+  "source_scan_head_material": "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+  "bmesh_all_vertices": 33672,
+  "all_faces": 62834,
+  "normals_by_original_material_region": {
+    "material6_z1.450-1.525_front": {
+      "faces": 88,
+      "inward": 0,
+      "outward": 76,
+      "tangent": 12,
+      "inward_pct": 0.0,
+      "mean_radial_normal": 0.4439
+    },
+    "material6_z1.450-1.525_side": {
+      "faces": 64,
+      "inward": 0,
+      "outward": 24,
+      "tangent": 40,
+      "inward_pct": 0.0,
+      "mean_radial_normal": 0.148
+    },
+    "material6_z1.450-1.525_back": {
+      "faces": 150,
+      "inward": 0,
+      "outward": 150,
+      "tangent": 0,
+      "inward_pct": 0.0,
+      "mean_radial_normal": 0.6332
+    },
+    "material7_z1.525-1.539_front": {
+      "faces": 115,
+      "inward": 105,
+      "outward": 0,
+      "tangent": 10,
+      "inward_pct": 91.3,
+      "mean_radial_normal": -0.5124
+    },
+    "material7_z1.525-1.539_side": {
+      "faces": 35,
+      "inward": 34,
+      "outward": 0,
+      "tangent": 1,
+      "inward_pct": 97.1,
+      "mean_radial_normal": -0.8049
+    },
+    "material7_z1.525-1.539_back": {
+      "faces": 136,
+      "inward": 122,
+      "outward": 0,
+      "tangent": 14,
+      "inward_pct": 89.7,
+      "mean_radial_normal": -0.5212
+    },
+    "material7_z1.539-1.565_front": {
+      "faces": 1371,
+      "inward": 870,
+      "outward": 324,
+      "tangent": 177,
+      "inward_pct": 63.5,
+      "mean_radial_normal": -0.1466
+    },
+    "material7_z1.539-1.565_side": {
+      "faces": 306,
+      "inward": 300,
+      "outward": 3,
+      "tangent": 3,
+      "inward_pct": 98.0,
+      "mean_radial_normal": -0.8176
+    },
+    "material7_z1.539-1.565_back": {
+      "faces": 662,
+      "inward": 638,
+      "outward": 1,
+      "tangent": 23,
+      "inward_pct": 96.4,
+      "mean_radial_normal": -0.6223
+    },
+    "material7_z1.565-1.600_front": {
+      "faces": 1817,
+      "inward": 464,
+      "outward": 1307,
+      "tangent": 46,
+      "inward_pct": 25.5,
+      "mean_radial_normal": 0.3105
+    },
+    "material7_z1.565-1.600_side": {
+      "faces": 345,
+      "inward": 345,
+      "outward": 0,
+      "tangent": 0,
+      "inward_pct": 100.0,
+      "mean_radial_normal": -0.852
+    },
+    "material7_z1.565-1.600_back": {
+      "faces": 315,
+      "inward": 313,
+      "outward": 2,
+      "tangent": 0,
+      "inward_pct": 99.4,
+      "mean_radial_normal": -0.8584
+    },
+    "material7_z1.600-1.640_front": {
+      "faces": 2330,
+      "inward": 714,
+      "outward": 1497,
+      "tangent": 119,
+      "inward_pct": 30.6,
+      "mean_radial_normal": 0.2427
+    },
+    "material7_z1.600-1.640_side": {
+      "faces": 494,
+      "inward": 417,
+      "outward": 62,
+      "tangent": 15,
+      "inward_pct": 84.4,
+      "mean_radial_normal": -0.6461
+    },
+    "material7_z1.600-1.640_back": {
+      "faces": 806,
+      "inward": 802,
+      "outward": 2,
+      "tangent": 2,
+      "inward_pct": 99.5,
+      "mean_radial_normal": -0.8402
+    },
+    "material7_z1.640-1.700_front": {
+      "faces": 2869,
+      "inward": 346,
+      "outward": 2380,
+      "tangent": 143,
+      "inward_pct": 12.1,
+      "mean_radial_normal": 0.5211
+    },
+    "material7_z1.640-1.700_side": {
+      "faces": 995,
+      "inward": 231,
+      "outward": 688,
+      "tangent": 76,
+      "inward_pct": 23.2,
+      "mean_radial_normal": 0.379
+    },
+    "material7_z1.640-1.700_back": {
+      "faces": 1608,
+      "inward": 783,
+      "outward": 818,
+      "tangent": 7,
+      "inward_pct": 48.7,
+      "mean_radial_normal": 0.018
+    },
+    "material7_z1.700-1.800_front": {
+      "faces": 4842,
+      "inward": 743,
+      "outward": 3721,
+      "tangent": 378,
+      "inward_pct": 15.3,
+      "mean_radial_normal": 0.4422
+    },
+    "material7_z1.700-1.800_side": {
+      "faces": 1561,
+      "inward": 585,
+      "outward": 789,
+      "tangent": 187,
+      "inward_pct": 37.5,
+      "mean_radial_normal": 0.0834
+    },
+    "material7_z1.700-1.800_back": {
+      "faces": 1946,
+      "inward": 791,
+      "outward": 1078,
+      "tangent": 77,
+      "inward_pct": 40.6,
+      "mean_radial_normal": 0.098
+    },
+    "material8_z1.525-1.539_front": {
+      "faces": 191,
+      "inward": 173,
+      "outward": 0,
+      "tangent": 18,
+      "inward_pct": 90.6,
+      "mean_radial_normal": -0.655
+    },
+    "material8_z1.525-1.539_side": {
+      "faces": 98,
+      "inward": 97,
+      "outward": 0,
+      "tangent": 1,
+      "inward_pct": 99.0,
+      "mean_radial_normal": -0.6064
+    },
+    "material8_z1.525-1.539_back": {
+      "faces": 206,
+      "inward": 189,
+      "outward": 0,
+      "tangent": 17,
+      "inward_pct": 91.7,
+      "mean_radial_normal": -0.6125
+    }
+  },
+  "important": "If scan neck surface is inward-facing but facial scan is outward, isolate neck orientation only; avoid global face reversal."
+}
