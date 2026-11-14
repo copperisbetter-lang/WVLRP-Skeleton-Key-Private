@@ -1,0 +1,130 @@
+name: Cecil 1 V11 natural neck interactive viewer with genuine skin validation
+on:
+  push:
+    branches:
+      - feature/cecil1-tapered-original-neck-v11-20261113
+    paths:
+      - .github/workflows/cecil1-natural-neck-v11-viewer.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve EXACT private 3D model and working offline viewer runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil-viewer-input /tmp/cecil-viewer-output
+          gh release download 'cecil1-tapered-original-neck-v11-43542228794' \
+            --pattern 'Cecil1_Dad_TaperedNaturalNeck_V11.glb' --dir /tmp/cecil-viewer-input
+          gh release download 'cecil-1-genesis9-clean-masculine-20261113' \
+            --pattern 'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' --dir /tmp/cecil-viewer-input
+          echo '830146302e589d99f046d377248cab93e5d5d72db0082dcf50f060f83c14d324  /tmp/cecil-viewer-input/Cecil1_Dad_TaperedNaturalNeck_V11.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/cecil-viewer-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Embed unchanged attached Dad GLB in actual standalone 3D viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/create_cecil1_natural_neck_v11_viewer.py
+      - name: REAL Chrome WebGL load and touch-orbit drag test
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 - <<'PY'
+          import hashlib, io, json, time
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          from PIL import Image, ImageChops, ImageStat
+          out=Path('/tmp/cecil-viewer-output')
+          html=out/'Cecil1_Dad_NaturalNeck_V11_Rotate_3D.html'
+          opts=Options()
+          for flag in ['--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl',
+              '--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader',
+              '--allow-file-access-from-files','--window-size=900,1050']:
+              opts.add_argument(flag)
+          opts.set_capability('goog:loggingPrefs', {'browser':'ALL'})
+          driver=webdriver.Chrome(options=opts)
+          try:
+              driver.get(html.as_uri())
+              deadline=time.monotonic()+75
+              meshes=[]
+              while time.monotonic()<deadline:
+                  meshes=driver.execute_script("""var s=window.__YAN_V6_SCENE;var a=[];
+                  if(s&&s.traverse)s.traverse(o=>{if(o.isMesh)a.push({name:o.name,visible:o.visible})});
+                  return a;""")
+                  if meshes:break
+                  time.sleep(1)
+              if not meshes:
+                  logs=driver.get_log('browser')
+                  raise RuntimeError('3D model did not initialize; browser logs: '+json.dumps(logs[-10:])[:3500])
+              canvas=driver.find_element(By.TAG_NAME,'canvas')
+              time.sleep(2)
+              before=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              standard_deviation=sum(ImageStat.Stat(before).stddev)/3
+              assert standard_deviation>3, ('Canvas appears blank',standard_deviation)
+              ActionChains(driver).move_to_element(canvas).click_and_hold().move_by_offset(115,50).release().perform()
+              time.sleep(2)
+              after=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              change=sum(ImageStat.Stat(ImageChops.difference(before,after)).mean)/3
+              after.thumbnail((840,900))
+              after.save(out/'Cecil1_Dad_V11_Viewer_RealChrome.png')
+              qa_path=out/'Cecil1_Dad_NaturalNeck_V11_3D_QA.json'
+              qa=json.loads(qa_path.read_text())
+              qa.update(actualChromeWebGL=True,meshCount=len(meshes),
+                  renderedCanvasStdDev=standard_deviation,
+                  cameraOrbitDragScreenshotMeanChange=change,
+                  orbitGestureTested=True,
+                  screenshot='Cecil1_Dad_V11_Viewer_RealChrome.png')
+              # Orbit visual change proves controls receive the pointer drag. 
+              # Report actual result; fail if canvas looks identical after dragging.
+              assert change>.10, ('Rotation drag did not visibly update rendered model',change)
+              qa['interactive_webgl_test_passed']=True
+              # V8 previously passed WebGL rotation with an entirely BLACK FACE.
+              # Explicit V11 Face-view chromatic QA ensures this never happens again.
+              face_button=driver.find_element(By.XPATH,"//button[normalize-space()='Face']")
+              face_button.click()
+              time.sleep(2.5)
+              face_png=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              face_png.save(out/'Cecil1_Dad_V11_ActualChromeFace.png')
+              ww,hh=face_png.size
+              crop=face_png.crop((int(ww*.30),int(hh*.15),int(ww*.70),int(hh*.66)))
+              skin_pixels=sum(1 for rr,gg,bb in crop.getdata() if rr>95 and rr>gg+7 and gg>bb+3)
+              qa['face_original_skin_warm_pixels']=skin_pixels
+              qa['actualChromeFaceColorVerified']=skin_pixels>3500
+              assert skin_pixels>3500,('Head may still render as a black mask!',skin_pixels)
+              print('CECIL_V11_FACE_SKIN_REAL_CHROME_PASS',skin_pixels,flush=True)
+              qa_path.write_text(json.dumps(qa,indent=2))
+              print('CECIL1_INTERACTIVE_WEBGL_AND_ROTATION_TEST_PASS',json.dumps({
+                  'meshCount':len(meshes),'canvasStdDev':standard_deviation,'dragDifference':change}),flush=True)
+          finally:
+              driver.quit()
+          PY
+      - name: Create distinct PRIVATE 3D viewer release; redownload and byte-check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='cecil1-natural-neck-v11-interactive-viewer-43542228794'
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Do not overwrite earlier viewer release" >&2; exit 1
+          fi
+          gh release create "$tag" /tmp/cecil-viewer-output/* --target "$GITHUB_SHA" \
+            --latest=false --title 'CECIL 1 + DAD — interactive rotate/zoom V11 natural neck fit and skin photo QA' \
+            --notes 'Standalone OFFLINE viewer with actual V11 genuine original beard/face & tapered neck, independently Chrome-tested color and rotation; model still requires owner approval and seam refinements.'
+          mkdir -p /tmp/cecil-viewer-readback
+          gh release download "$tag" --dir /tmp/cecil-viewer-readback
+          for f in /tmp/cecil-viewer-output/*; do
+              cmp "$f" "/tmp/cecil-viewer-readback/$(basename "$f")"
+          done
+          echo 'CECIL1_REAL_INTERACTIVE_3D_VIEWER_RELEASE_READBACK_VERIFIED'
