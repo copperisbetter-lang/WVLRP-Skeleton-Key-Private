@@ -1,0 +1,92 @@
+name: Cecil Dad V18 fix verified inward neck face orientation, preserve real scan
+on:
+  push:
+    branches: [feature/cecil1-neck-normal-correction-v18-20261113]
+    paths: [.github/workflows/cecil1-neck-winding-repair-v18.yml]
+permissions:
+  contents: write
+jobs:
+  correct:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve exact V14 original checkpoint and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil18/V18
+          gh release download 'cecil1-v14-local-neck-holes-43550442291' \
+            --pattern 'Cecil1_Dad_LocalScanPatches_V14.blend' --dir /tmp/cecil18
+          echo 'aebbe061d6997e057cc385b26d5f9a65d9212079ff56f0231ae9117913a3d9e9  /tmp/cecil18/Cecil1_Dad_LocalScanPatches_V14.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/cecil18-apt.log 2>&1
+      - name: Correct only verified inverted scan neck and bridge faces preserving UV
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/repair_inward_neck_face_winding_v18.py
+      - name: SAVE early verified actual BLEND GLB and QA before renders
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v18-corrected-neck-normals-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil18/V18/*.blend /tmp/cecil18/V18/*.glb /tmp/cecil18/V18/V18_NORMAL_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Cecil Dad V18 corrected scan neck face orientation ONLY — awaiting owner review' \
+            --notes 'Reverse only measured inward faces in photo scan lower neck and inward-facing 495-face neck bridge. Preserve original G9 body, face/beard/hair vertices and all photo UV corner mappings. Source holes still exist. No owner approval.'
+          mkdir -p /tmp/cecil18/verified
+          gh release download "$tag" --dir /tmp/cecil18/verified
+          for f in /tmp/cecil18/V18/*.blend /tmp/cecil18/V18/*.glb /tmp/cecil18/V18/*.json; do
+            cmp "$f" "/tmp/cecil18/verified/$(basename "$f")"
+          done
+          echo V18_ACTUAL_BLEND_GLB_SAVED_EARLY_READBACK_VERIFIED
+      - name: Render actual Blender front/profile/nape/underbeard and four zoom close-ups
+        run: |
+          set -euo pipefail
+          timeout 240s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/render_cecil_neck_v18.py
+          for n in front right underchin back neck_right_close neck_left_close neck_rear_close neck_under_close; do
+            test -s "/tmp/cecil18/V18/$n.png"
+          done
+      - name: Release, reverify and archive real eight V18 views in private review folder
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v18-corrected-neck-normals-${GITHUB_RUN_ID}"
+          gh release upload "$tag" /tmp/cecil18/V18/*.png
+          mkdir -p /tmp/cecil18/verified-renders
+          gh release download "$tag" --pattern '*.png' --dir /tmp/cecil18/verified-renders
+          for f in /tmp/cecil18/V18/*.png; do
+            cmp "$f" "/tmp/cecil18/verified-renders/$(basename "$f")"
+          done
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          folder=Path('/tmp/cecil18/V18')
+          target=Path('Character-Vault/Cecil-1/V18-actual-visual-review')
+          target.mkdir(parents=True,exist_ok=True)
+          for png in sorted(folder.glob('*.png')):
+            im=Image.open(png).convert('RGB')
+            jpg=folder/(png.stem+'.jpg')
+            im.save(jpg,quality=88,optimize=True,subsampling=0)
+            (target/(png.stem+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+            print('V18_REAL_BLENDER_VISUAL_REVIEW_READY',png.stem,jpg.stat().st_size,flush=True)
+          (target/'V18_NORMAL_QA.json').write_bytes((folder/'V18_NORMAL_QA.json').read_bytes())
+          PY
+          git config user.name 'Cecil Dad verified neck normals'
+          git config user.email 'cecil-normals@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V18-actual-visual-review
+          git commit -m 'Save V18 real eight closeup face-winding correction inspection images'
+          git push origin HEAD:feature/cecil1-neck-normal-correction-v18-20261113
+          echo V18_REAL_EIGHT_RENDER_CHECKPOINT_READBACK_VERIFIED
