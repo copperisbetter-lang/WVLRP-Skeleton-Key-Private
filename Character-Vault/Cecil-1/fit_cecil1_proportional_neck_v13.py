@@ -367,13 +367,13 @@ qa['motion_tests_finite']=True
 print('MOTION_QA',json.dumps(qa['motion_tests']),flush=True)
 
 bpy.ops.file.pack_all()
-bpy.ops.wm.save_as_mainfile(filepath=str(out/'Cecil1_Dad_AnatomicalNeck_V13.blend'))
+bpy.ops.wm.save_as_mainfile(filepath=str(out/'Cecil1_Dad_ProportionalNeck_V13.blend'))
 bpy.ops.object.select_all(action='DESELECT')
 for o in [body,head,rig]:o.select_set(True)
-bpy.ops.export_scene.gltf(filepath=str(out/'Cecil1_Dad_AnatomicalNeck_V13.glb'),use_selection=True,export_format='GLB',export_animations=False)
+bpy.ops.export_scene.gltf(filepath=str(out/'Cecil1_Dad_ProportionalNeck_V13.glb'),use_selection=True,export_format='GLB',export_animations=False)
 # Reimport the delivered GLB in a clean scene.
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(out/'Cecil1_Dad_AnatomicalNeck_V13.glb'))
+bpy.ops.import_scene.gltf(filepath=str(out/'Cecil1_Dad_ProportionalNeck_V13.glb'))
 rigs=[o for o in bpy.data.objects if o.type=='ARMATURE']
 assert len(rigs)==1 and len(rigs[0].data.bones)==138
 # Validate the EXPORTED model's coincident material/UV border vertices under poses.
