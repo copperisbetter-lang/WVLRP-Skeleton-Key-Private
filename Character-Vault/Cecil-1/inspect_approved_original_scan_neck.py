@@ -75,6 +75,7 @@ world.node_tree.nodes['Background'].inputs[0].default_value=(.22,.22,.22,1)
 bpy.context.scene.world=world
 bpy.context.scene.render.engine='CYCLES'
 bpy.context.scene.cycles.samples=12
+bpy.context.scene.cycles.use_denoising=False
 bpy.context.scene.render.resolution_x=640
 bpy.context.scene.render.resolution_y=760
 bpy.context.scene.render.resolution_percentage=100
