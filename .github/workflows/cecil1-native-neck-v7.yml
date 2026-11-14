@@ -61,3 +61,5 @@ jobs:
             cmp "$f" "/tmp/repair-preview-readback/$(basename "$f")"
           done
           echo 'CECIL_V7_REAL_4_VIEW_PREVIEW_READBACK_VERIFIED'
+
+# Rebuild with linear-time source-coordinate verification in fit script
