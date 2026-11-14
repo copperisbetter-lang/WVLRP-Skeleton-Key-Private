@@ -48,7 +48,7 @@ for mat in head.data.materials:
    mat.node_tree.links.remove(link)
   bs.inputs['Metallic'].default_value=0
   bs.inputs['Roughness'].default_value=.82
-head.data.color_attributes.clear()
+for attr in list(head.data.color_attributes):head.data.color_attributes.remove(attr)
 coords=[tuple(v.co) for v in head.data.vertices]
 zvals=[p[2] for p in coords]
 quantiles=sorted(zvals)
