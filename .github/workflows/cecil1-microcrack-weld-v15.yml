@@ -1,0 +1,91 @@
+name: Cecil Dad V15 precision split-edge weld and eight real neck renders
+on:
+  push:
+    branches: [feature/cecil1-microcrack-weld-v15-20261113]
+    paths: [.github/workflows/cecil1-microcrack-weld-v15.yml]
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve exact V14 immutable mesh and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil15/V15
+          gh release download 'cecil1-v14-local-neck-holes-43550442291' \
+            --pattern 'Cecil1_Dad_LocalScanPatches_V14.blend' --dir /tmp/cecil15
+          echo 'aebbe061d6997e057cc385b26d5f9a65d9212079ff56f0231ae9117913a3d9e9  /tmp/cecil15/Cecil1_Dad_LocalScanPatches_V14.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/cecil15-install.log 2>&1
+      - name: Blender weld only genuinely split source neck edges with strict topology QA
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/precision_weld_neck_v15.py
+      - name: Backup verified real BLEND GLB QA BEFORE expensive renders
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v15-precision-neck-weld-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil15/V15/*.blend /tmp/cecil15/V15/*.glb \
+            /tmp/cecil15/V15/V15_WELD_QA.json --target "$GITHUB_SHA" --latest=false \
+            --title "Cecil Dad V15 precision weld test only — not owner-approved" \
+            --notes "Source V14 unchanged; below-beard scan boundary weld only, genuine original skin/face/body preserved. Requires owner visual review and further major hole retopo."
+          mkdir -p /tmp/cecil15/verified
+          gh release download "$tag" --dir /tmp/cecil15/verified
+          for f in /tmp/cecil15/V15/*.blend /tmp/cecil15/V15/*.glb /tmp/cecil15/V15/*.json; do
+            cmp "$f" "/tmp/cecil15/verified/$(basename "$f")"
+          done
+          echo 'V15 वास्तविक_SAVE_EARLY_READBACK_VERIFIED'
+      - name: Render eight REAL Blender views, four zoomed neck details
+        run: |
+          set -euo pipefail
+          timeout 240s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/render_cecil_neck_v15.py
+          for n in front right underchin back neck_right_close neck_left_close neck_rear_close neck_under_close; do
+            test -s "/tmp/cecil15/V15/$n.png"
+          done
+      - name: Save actual visual evidence in release and private branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v15-precision-neck-weld-${GITHUB_RUN_ID}"
+          gh release upload "$tag" /tmp/cecil15/V15/*.png
+          mkdir -p /tmp/cecil15/verified-previews
+          gh release download "$tag" --pattern '*.png' --dir /tmp/cecil15/verified-previews
+          for f in /tmp/cecil15/V15/*.png; do
+            cmp "$f" "/tmp/cecil15/verified-previews/$(basename "$f")"
+          done
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import base64
+          src=Path('/tmp/cecil15/V15')
+          dst=Path('Character-Vault/Cecil-1/V15-actual-visual-review')
+          dst.mkdir(parents=True,exist_ok=True)
+          for png in sorted(src.glob('*.png')):
+            jpg=src/(png.stem+'.jpg')
+            Image.open(png).convert('RGB').save(jpg,quality=87,optimize=True,subsampling=0)
+            (dst/(png.stem+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+            print('V15_REAL_RENDER_REVIEW_FILE',png.stem,jpg.stat().st_size,flush=True)
+          (dst/'V15_WELD_QA.json').write_bytes((src/'V15_WELD_QA.json').read_bytes())
+          PY
+          git config user.name 'Cecil 1 neck defect repair'
+          git config user.email 'cecil-neck@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V15-actual-visual-review
+          git commit -m 'Save 8 actual V15 Blender review views; only precision neck weld'
+          git push origin HEAD:feature/cecil1-microcrack-weld-v15-20261113
+          echo V15_REAL_VIEWS_REMOTE_VERIFIED
