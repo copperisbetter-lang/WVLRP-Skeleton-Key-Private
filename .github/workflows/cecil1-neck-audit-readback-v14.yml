@@ -1,0 +1,28 @@
+name: Expose original V13 actual neck defect JSON for surgical review
+on:
+  push:
+    branches: [feature/cecil1-neck-defect-audit-v14-20261113]
+    paths: [.github/workflows/cecil1-neck-audit-readback-v14.yml]
+permissions:
+  contents: write
+jobs:
+  show:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy real source diagnostic JSON from verified private release to private repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          d='Character-Vault/Cecil-1/V14-neck-audit'
+          mkdir -p "$d"
+          gh release download 'cecil1-v13-geometry-defect-audit-43549877269' \
+            --pattern 'V13_NECK_TOPOLOGY_DIAGNOSTIC.json' --dir "$d"
+          python3 -m json.tool "$d/V13_NECK_TOPOLOGY_DIAGNOSTIC.json" >/dev/null
+          git config user.name 'Cecil neck forensic diagnostics'
+          git config user.email 'cecil-audit@users.noreply.github.com'
+          git add "$d"
+          git commit -m 'Archive exact Blender V13 boundary loops, positions and sizes for surgical audit'
+          git push origin HEAD:feature/cecil1-neck-defect-audit-v14-20261113
