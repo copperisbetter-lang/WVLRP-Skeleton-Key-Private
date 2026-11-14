@@ -1,0 +1,58 @@
+name: Cecil 1 Dad V9 correct black head, actual Chrome before-after QA
+on:
+  push:
+    branches:
+      - feature/cecil1-v8-head-color-correction-20261113
+    paths:
+      - .github/workflows/cecil1-v9-restore-head-color.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fix-color:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve exact original V8 model and both offline viewers
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil-v9-input /tmp/cecil-v9-output
+          gh release download 'cecil1-contoured-neck-v8-43538492082' \
+            --pattern 'Cecil1_Dad_ContouredNeck_Overlay_V8.glb' --dir /tmp/cecil-v9-input
+          gh release download 'cecil1-contoured-neck-v8-interactive-viewer-43538492082' \
+            --pattern 'Cecil1_Dad_ContouredNeck_V8_Rotate_3D.html' --dir /tmp/cecil-v9-input
+          gh release download 'cecil-1-genesis9-clean-masculine-20261113' \
+            --pattern 'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' --dir /tmp/cecil-v9-input
+          echo '46c333240b459dd2550f38e24f949004ac8f3ad649f03386c93331f2d537b6e9  /tmp/cecil-v9-input/Cecil1_Dad_ContouredNeck_Overlay_V8.glb' | sha256sum -c
+          echo 'a11a1eb8ded842064267c33fb908a57a35323b798b3fb755ef539f47b531c753  /tmp/cecil-v9-input/Cecil1_Dad_ContouredNeck_V8_Rotate_3D.html' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/cecil-v9-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Remove unwanted black vertex-color multiplication without touching ANY geometry
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/fix_v8_black_head_vertex_colors_v9.py
+          python3 Character-Vault/Cecil-1/build_cecil_v9_head_color_viewer.py
+      - name: LIVE Chrome compare V8 black vs V9 actual original photo color
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 Character-Vault/Cecil-1/qa_v9_head_color_chrome.py
+      - name: Release new V9 actual model, viewer and before-after images, verify bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v9-original-head-skin-restored-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil-v9-output/* --target "$GITHUB_SHA" \
+            --latest=false --title "Cecil 1 + Dad V9: genuine head skin restored in 3D" \
+            --notes "Actual V8 3D geometry/UV/rig/texture BIN unchanged; removed extra scan COLOR_0 vertex-color darkening factor from head mesh ONLY. Original photo skin visible in Chrome. Not yet owner-approved; side/back neck transition still needs refinement. Preserve original sources."
+          mkdir /tmp/v9-readback
+          gh release download "$tag" --dir /tmp/v9-readback
+          for f in /tmp/cecil-v9-output/*; do cmp "$f" "/tmp/v9-readback/$(basename "$f")"; done
+          echo CECIL_V9_REAL_HEAD_COLOR_BROWSER_AND_DURABLE_MODEL_READBACK_VERIFIED
