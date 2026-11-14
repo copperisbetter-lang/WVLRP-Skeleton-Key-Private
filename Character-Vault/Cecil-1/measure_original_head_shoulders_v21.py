@@ -47,7 +47,7 @@ def qtile(values,q):
  s=sorted(values)
  if not s:return None
  t=q*(len(s)-1);a=int(math.floor(t));b=int(math.ceil(t))
- return s[a]*(b-t)+s[b]*(t-a)
+ return s[a] if a==b else s[a]*(b-t)+s[b]*(t-a)
 # Mesh plane sections: faces crossing the horizontal plane, not vertices
 # near it. Quantile widths resist ragged triangular flaps and loose scraps.
 def section(mesh,z):
