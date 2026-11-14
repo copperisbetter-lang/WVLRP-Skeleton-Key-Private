@@ -1,4 +1,5 @@
 name: Dad Genesis 9 Stage2 offline touch-rotatable 3D viewer
+# Retry after fixed GLB data regex in builder
 on:
   push:
     branches: [feature/dad-g9-preserve-shoulders-20261114]
