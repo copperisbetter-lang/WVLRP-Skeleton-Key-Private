@@ -1,0 +1,78 @@
+name: Dad Forge private source checkpoint
+on:
+  push:
+    branches: [feature/dad-forge-head-swap-20261113]
+    paths: [.github/workflows/dad-forge-checkpoint-01.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Blender
+        run: sudo apt-get update -qq && sudo apt-get install -y blender
+      - name: Inspect immutable originals and save editable checkpoint
+        run: |
+          cat > /tmp/inspect_dad.py <<'PY'
+          import bpy, os, json, hashlib, pathlib
+          from mathutils import Vector
+          root=pathlib.Path.cwd()
+          out=root/'Character-Vault/Dad-Forge/checkpoint-01'
+          out.mkdir(parents=True,exist_ok=True)
+          bpy.ops.object.select_all(action='SELECT')
+          bpy.ops.object.delete(use_global=False)
+          sources=[('body','b3e9348e-0b7c-47ae-8f08-0cf0ee52a9e2 (1).glb'),('head','0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb')]
+          report={'status':'PARTIAL — SOURCE INSPECTION ONLY; no cuts or fitted hybrid','sources':{},'objects':[]}
+          for label,filename in sources:
+           p=root/'Character-Vault/Cecil-1'/filename
+           data=p.read_bytes()
+           report['sources'][label]={'path':str(p.relative_to(root)),'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+           before=set(bpy.data.objects)
+           bpy.ops.import_scene.gltf(filepath=str(p))
+           added=set(bpy.data.objects)-before
+           for ob in added:
+            ob.name=label+'__'+ob.name
+            info={'name':ob.name,'type':ob.type,'matrix_world':[list(r) for r in ob.matrix_world]}
+            if ob.type=='MESH':
+             vs=[ob.matrix_world@v.co for v in ob.data.vertices]
+             info.update(vertices=len(vs),triangles=sum(len(p.vertices)-2 for p in ob.data.polygons),bounds=[[min(v[i] for v in vs) for i in range(3)],[max(v[i] for v in vs) for i in range(3)]],groups=[g.name for g in ob.vertex_groups],materials=[m.name for m in ob.data.materials if m])
+            elif ob.type=='ARMATURE':
+             info['bones']=[{'name':b.name,'head':list(ob.matrix_world@b.head_local),'tail':list(ob.matrix_world@b.tail_local),'parent':b.parent.name if b.parent else None} for b in ob.data.bones]
+            report['objects'].append(info)
+          bpy.ops.wm.save_as_mainfile(filepath=str(out/'source-inspection.blend'))
+          (out/'inspection.json').write_text(json.dumps(report,indent=2))
+          print(json.dumps(report))
+          
+          PY
+          blender -b -t 2 --python /tmp/inspect_dad.py
+      - name: Save private release and independently verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          tag="dad-forge-checkpoint-01-${GITHUB_RUN_ID}"
+          dir="Character-Vault/Dad-Forge/checkpoint-01"
+          sha256sum "$dir/source-inspection.blend" "$dir/inspection.json" > "$dir/SHA256SUMS"
+          gh release create "$tag" "$dir/source-inspection.blend" "$dir/inspection.json" "$dir/SHA256SUMS" --target "$GITHUB_SHA" --title "Dad Forge source inspection checkpoint — NOT FITTED" --notes "Private editable source-inspection checkpoint. Originals imported unchanged. No head replacement, shirt, motion QA or finished viewer claimed."
+          mkdir /tmp/readback
+          gh release download "$tag" --dir /tmp/readback
+          cmp "$dir/source-inspection.blend" /tmp/readback/source-inspection.blend
+          cmp "$dir/inspection.json" /tmp/readback/inspection.json
+          printf '%s\n' "Verified independent release download: $tag" > "$dir/verification.txt"
+          python3 - <<'PY'
+          import pathlib,base64
+          root=pathlib.Path('Character-Vault/Dad-Forge/checkpoint-01/transfer')
+          root.mkdir(parents=True,exist_ok=True)
+          for label,name in [('body','b3e9348e-0b7c-47ae-8f08-0cf0ee52a9e2 (1).glb'),('head','0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb')]:
+              text=base64.b64encode((pathlib.Path('Character-Vault/Cecil-1')/name).read_bytes()).decode()
+              for i in range(0,len(text),450000):
+                  (root/(label+'-'+str(i//450000).zfill(2)+'.txt')).write_text(text[i:i+450000])
+          PY
+          git config user.name "Dad Forge checkpoint"
+          git config user.email "actions@users.noreply.github.com"
+          git add "$dir/inspection.json" "$dir/SHA256SUMS" "$dir/verification.txt" "$dir/transfer"
+          git commit -m "Save measured Dad Forge source checkpoint and private transfer data"
+          git push origin HEAD:feature/dad-forge-head-swap-20261113
