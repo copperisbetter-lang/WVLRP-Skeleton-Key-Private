@@ -1,0 +1,34 @@
+name: Cecil1 V8 diagnose black head texture in real exported GLB
+on:
+  push:
+    branches: [feature/cecil1-v8-head-color-correction-20261113]
+    paths: [.github/workflows/cecil1-v8-head-material-diagnostics.yml]
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download original approved head, good V6 viewer model and black V8 model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/diagnostics
+          cp Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb /tmp/diagnostics/original-head.glb
+          gh release download 'cecil1-contoured-neck-v8-43538492082' --pattern 'Cecil1_Dad_ContouredNeck_Overlay_V8.glb' --dir /tmp/diagnostics
+          mv /tmp/diagnostics/Cecil1_Dad_ContouredNeck_Overlay_V8.glb /tmp/diagnostics/cecil-v8.glb
+          gh release download 'cecil1-beard-neck-undercut-v6-43536258429' --pattern 'Cecil1_Dad_BeardNeck_Undercut_V6.glb' --dir /tmp/diagnostics
+          mv /tmp/diagnostics/Cecil1_Dad_BeardNeck_Undercut_V6.glb /tmp/diagnostics/cecil-v6.glb
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  /tmp/diagnostics/original-head.glb' | sha256sum -c
+          echo '46c333240b459dd2550f38e24f949004ac8f3ad649f03386c93331f2d537b6e9  /tmp/diagnostics/cecil-v8.glb' | sha256sum -c
+          echo '48d5f7b3953cad5a8df6ce2f198f125eb91e0994079f5d051c0c4744e198f61e  /tmp/diagnostics/cecil-v6.glb' | sha256sum -c
+      - name: Inspect glTF image colors and material references
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow
+          python3 Character-Vault/Cecil-1/inspect_v8_glb_materials.py
