@@ -19,7 +19,7 @@ TEMPLATE = SRC / "Cecil_1_Genesis9_Clean_Male_ChromeViewer.html"
 EXPECTED_MODEL = "f97e3b7f16f5a97e865460da7bc282a0014cb82294aa01218ccf0f5292070830"
 EXPECTED_TEMPLATE = "4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8"
 NAME = "Cecil1_Dad_HeadFit_Interactive_3D_Viewer.html"
-PATTERN = r'(<script id="glbData" type="application/octet-stream">\\s*)([A-Za-z0-9+/=\\r\\n]+?)(\\s*</script>)'
+PATTERN = r'(<script id="glbData" type="application/octet-stream">\s*)([A-Za-z0-9+/=\r\n]+?)(\s*</script>)'
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
@@ -42,7 +42,7 @@ def main():
         html, count=1, flags=re.I | re.S)
     assert title_count == 1
     html, heading_count = re.subn(
-        r"<h1(?:\\s[^>]*)?>.*?</h1>",
+        r"<h1(?:\s[^>]*)?>.*?</h1>",
         "<h1>CECIL 1 + DAD — 3D HEAD-FIT VIEWER</h1>",
         html, count=1, flags=re.I | re.S)
     assert heading_count == 1
