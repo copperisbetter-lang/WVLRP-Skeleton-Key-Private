@@ -21,7 +21,7 @@ bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
                       clear_outer=True,clear_inner=False)
 bm.to_mesh(preview.data);bm.free()
 s=bpy.context.scene
-s.render.engine='CYCLES';s.cycles.samples=14
+s.render.engine='CYCLES';s.cycles.samples=14;s.cycles.use_denoising=False
 s.render.resolution_x=680;s.render.resolution_y=760;s.render.resolution_percentage=100
 s.render.image_settings.file_format='PNG'
 s.render.film_transparent=False
