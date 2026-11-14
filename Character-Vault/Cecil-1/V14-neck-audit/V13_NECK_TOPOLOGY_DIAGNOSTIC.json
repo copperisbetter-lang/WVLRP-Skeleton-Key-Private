@@ -1,0 +1,1574 @@
+{
+  "status": "DIAGNOSTIC ONLY: NO MESH MODIFIED",
+  "objectName": "Cecil1_Dad_Joined_NeckCandidate",
+  "meshes": [
+    {
+      "name": "Cecil1_Dad_Joined_NeckCandidate",
+      "vertices": 33672,
+      "faces": 62760
+    }
+  ],
+  "vertices": 33672,
+  "edges": 96393,
+  "faces": 62760,
+  "boundaryEdges": 4261,
+  "looseEdges": 0,
+  "nonmanifoldEdges": 4261,
+  "boundaryComponentsTotal": 97,
+  "componentsTop30": [
+    {
+      "vertices": 323,
+      "edges": 323,
+      "zMin": 1.538,
+      "zMax": 1.59447,
+      "xMin": -0.08268,
+      "xMax": 0.0769,
+      "yMin": -0.13433,
+      "yMax": 0.084,
+      "averageZ": 1.5578,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 323
+      },
+      "topZbands": [
+        [
+          1.55,
+          94
+        ],
+        [
+          1.56,
+          85
+        ],
+        [
+          1.54,
+          54
+        ],
+        [
+          1.57,
+          54
+        ],
+        [
+          1.58,
+          26
+        ],
+        [
+          1.59,
+          10
+        ]
+      ]
+    },
+    {
+      "vertices": 163,
+      "edges": 163,
+      "zMin": 1.71123,
+      "zMax": 1.80247,
+      "xMin": -0.02854,
+      "xMax": 0.086,
+      "yMin": -0.11502,
+      "yMax": -0.02114,
+      "averageZ": 1.75898,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 163
+      },
+      "topZbands": [
+        [
+          1.8,
+          31
+        ],
+        [
+          1.72,
+          29
+        ],
+        [
+          1.79,
+          25
+        ],
+        [
+          1.73,
+          24
+        ],
+        [
+          1.75,
+          13
+        ],
+        [
+          1.78,
+          13
+        ]
+      ]
+    },
+    {
+      "vertices": 157,
+      "edges": 157,
+      "zMin": 1.6225,
+      "zMax": 1.72437,
+      "xMin": -0.07783,
+      "xMax": 0.01778,
+      "yMin": -0.14861,
+      "yMax": -0.02103,
+      "averageZ": 1.66012,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 157
+      },
+      "topZbands": [
+        [
+          1.6300000000000001,
+          59
+        ],
+        [
+          1.72,
+          15
+        ],
+        [
+          1.62,
+          13
+        ],
+        [
+          1.71,
+          13
+        ],
+        [
+          1.7,
+          11
+        ],
+        [
+          1.6400000000000001,
+          10
+        ]
+      ]
+    },
+    {
+      "vertices": 137,
+      "edges": 137,
+      "zMin": 1.64471,
+      "zMax": 1.76278,
+      "xMin": -0.00857,
+      "xMax": 0.07845,
+      "yMin": 0.03995,
+      "yMax": 0.10105,
+      "averageZ": 1.70651,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 137
+      },
+      "topZbands": [
+        [
+          1.76,
+          32
+        ],
+        [
+          1.6500000000000001,
+          24
+        ],
+        [
+          1.6600000000000001,
+          17
+        ],
+        [
+          1.75,
+          12
+        ],
+        [
+          1.71,
+          9
+        ],
+        [
+          1.68,
+          9
+        ]
+      ]
+    },
+    {
+      "vertices": 130,
+      "edges": 130,
+      "zMin": 1.62509,
+      "zMax": 1.72715,
+      "xMin": 0.00278,
+      "xMax": 0.08588,
+      "yMin": -0.14861,
+      "yMax": -0.01442,
+      "averageZ": 1.6709,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 130
+      },
+      "topZbands": [
+        [
+          1.6400000000000001,
+          29
+        ],
+        [
+          1.6300000000000001,
+          27
+        ],
+        [
+          1.72,
+          22
+        ],
+        [
+          1.7,
+          9
+        ],
+        [
+          1.71,
+          9
+        ],
+        [
+          1.69,
+          7
+        ]
+      ]
+    },
+    {
+      "vertices": 126,
+      "edges": 126,
+      "zMin": 1.64244,
+      "zMax": 1.76533,
+      "xMin": -0.08543,
+      "xMax": -0.00295,
+      "yMin": 0.03421,
+      "yMax": 0.10105,
+      "averageZ": 1.70372,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 126
+      },
+      "topZbands": [
+        [
+          1.6500000000000001,
+          32
+        ],
+        [
+          1.76,
+          20
+        ],
+        [
+          1.75,
+          16
+        ],
+        [
+          1.74,
+          10
+        ],
+        [
+          1.68,
+          8
+        ],
+        [
+          1.6600000000000001,
+          6
+        ]
+      ]
+    },
+    {
+      "vertices": 117,
+      "edges": 117,
+      "zMin": 1.72432,
+      "zMax": 1.7958,
+      "xMin": -0.08969,
+      "xMax": -0.02453,
+      "yMin": -0.04288,
+      "yMax": 0.07384,
+      "averageZ": 1.76326,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 117
+      },
+      "topZbands": [
+        [
+          1.79,
+          23
+        ],
+        [
+          1.76,
+          21
+        ],
+        [
+          1.74,
+          15
+        ],
+        [
+          1.75,
+          15
+        ],
+        [
+          1.78,
+          15
+        ],
+        [
+          1.73,
+          13
+        ]
+      ]
+    },
+    {
+      "vertices": 116,
+      "edges": 116,
+      "zMin": 1.67586,
+      "zMax": 1.77395,
+      "xMin": -0.08497,
+      "xMax": -0.01211,
+      "yMin": -0.09474,
+      "yMax": -0.02435,
+      "averageZ": 1.72885,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 116
+      },
+      "topZbands": [
+        [
+          1.77,
+          20
+        ],
+        [
+          1.76,
+          15
+        ],
+        [
+          1.7,
+          14
+        ],
+        [
+          1.69,
+          12
+        ],
+        [
+          1.68,
+          11
+        ],
+        [
+          1.75,
+          10
+        ]
+      ]
+    },
+    {
+      "vertices": 103,
+      "edges": 103,
+      "zMin": 1.55696,
+      "zMax": 1.65582,
+      "xMin": -0.07628,
+      "xMax": 0.00346,
+      "yMin": 0.04413,
+      "yMax": 0.09437,
+      "averageZ": 1.61749,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 103
+      },
+      "topZbands": [
+        [
+          1.6500000000000001,
+          35
+        ],
+        [
+          1.6400000000000001,
+          12
+        ],
+        [
+          1.57,
+          11
+        ],
+        [
+          1.56,
+          9
+        ],
+        [
+          1.6,
+          8
+        ],
+        [
+          1.58,
+          7
+        ]
+      ]
+    },
+    {
+      "vertices": 102,
+      "edges": 102,
+      "zMin": 1.53862,
+      "zMax": 1.63445,
+      "xMin": -0.07595,
+      "xMax": -0.02062,
+      "yMin": -0.09532,
+      "yMax": -0.00305,
+      "averageZ": 1.58827,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 102
+      },
+      "topZbands": [
+        [
+          1.6300000000000001,
+          22
+        ],
+        [
+          1.55,
+          20
+        ],
+        [
+          1.56,
+          10
+        ],
+        [
+          1.59,
+          9
+        ],
+        [
+          1.58,
+          9
+        ],
+        [
+          1.61,
+          8
+        ]
+      ]
+    },
+    {
+      "vertices": 95,
+      "edges": 95,
+      "zMin": 1.55404,
+      "zMax": 1.64073,
+      "xMin": 0.04788,
+      "xMax": 0.08169,
+      "yMin": -0.11226,
+      "yMax": 0.00739,
+      "averageZ": 1.59328,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 95
+      },
+      "topZbands": [
+        [
+          1.56,
+          23
+        ],
+        [
+          1.6400000000000001,
+          11
+        ],
+        [
+          1.6,
+          10
+        ],
+        [
+          1.57,
+          10
+        ],
+        [
+          1.62,
+          9
+        ],
+        [
+          1.59,
+          9
+        ]
+      ]
+    },
+    {
+      "vertices": 91,
+      "edges": 91,
+      "zMin": 1.64183,
+      "zMax": 1.69631,
+      "xMin": 0.05962,
+      "xMax": 0.09079,
+      "yMin": -0.02552,
+      "yMax": 0.07342,
+      "averageZ": 1.66296,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 91
+      },
+      "topZbands": [
+        [
+          1.6500000000000001,
+          43
+        ],
+        [
+          1.69,
+          16
+        ],
+        [
+          1.68,
+          12
+        ],
+        [
+          1.6600000000000001,
+          7
+        ],
+        [
+          1.67,
+          7
+        ],
+        [
+          1.6400000000000001,
+          5
+        ]
+      ]
+    },
+    {
+      "vertices": 89,
+      "edges": 89,
+      "zMin": 1.57079,
+      "zMax": 1.65841,
+      "xMin": 0.02043,
+      "xMax": 0.07373,
+      "yMin": 0.00901,
+      "yMax": 0.09332,
+      "averageZ": 1.62645,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 89
+      },
+      "topZbands": [
+        [
+          1.6500000000000001,
+          31
+        ],
+        [
+          1.58,
+          15
+        ],
+        [
+          1.6600000000000001,
+          10
+        ],
+        [
+          1.6300000000000001,
+          7
+        ],
+        [
+          1.6400000000000001,
+          7
+        ],
+        [
+          1.62,
+          5
+        ]
+      ]
+    },
+    {
+      "vertices": 89,
+      "edges": 89,
+      "zMin": 1.57804,
+      "zMax": 1.6343,
+      "xMin": -0.02206,
+      "xMax": 0.06151,
+      "yMin": -0.13553,
+      "yMax": -0.0949,
+      "averageZ": 1.61104,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 89
+      },
+      "topZbands": [
+        [
+          1.6300000000000001,
+          30
+        ],
+        [
+          1.61,
+          13
+        ],
+        [
+          1.62,
+          13
+        ],
+        [
+          1.59,
+          12
+        ],
+        [
+          1.6,
+          11
+        ],
+        [
+          1.58,
+          10
+        ]
+      ]
+    },
+    {
+      "vertices": 84,
+      "edges": 84,
+      "zMin": 1.752,
+      "zMax": 1.80156,
+      "xMin": -0.00941,
+      "xMax": 0.0648,
+      "yMin": -0.0401,
+      "yMax": 0.08577,
+      "averageZ": 1.77547,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 84
+      },
+      "topZbands": [
+        [
+          1.76,
+          24
+        ],
+        [
+          1.77,
+          22
+        ],
+        [
+          1.79,
+          18
+        ],
+        [
+          1.8,
+          10
+        ],
+        [
+          1.78,
+          9
+        ],
+        [
+          1.75,
+          1
+        ]
+      ]
+    },
+    {
+      "vertices": 83,
+      "edges": 83,
+      "zMin": 1.5457,
+      "zMax": 1.65771,
+      "xMin": -0.00742,
+      "xMax": 0.05018,
+      "yMin": 0.04991,
+      "yMax": 0.09606,
+      "averageZ": 1.60509,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 83
+      },
+      "topZbands": [
+        [
+          1.6500000000000001,
+          10
+        ],
+        [
+          1.58,
+          9
+        ],
+        [
+          1.57,
+          8
+        ],
+        [
+          1.6,
+          8
+        ],
+        [
+          1.6400000000000001,
+          8
+        ],
+        [
+          1.55,
+          7
+        ]
+      ]
+    },
+    {
+      "vertices": 82,
+      "edges": 82,
+      "zMin": 1.54497,
+      "zMax": 1.63066,
+      "xMin": -0.05557,
+      "xMax": -0.00321,
+      "yMin": -0.12767,
+      "yMax": -0.04913,
+      "averageZ": 1.59,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 82
+      },
+      "topZbands": [
+        [
+          1.61,
+          13
+        ],
+        [
+          1.62,
+          12
+        ],
+        [
+          1.55,
+          12
+        ],
+        [
+          1.59,
+          10
+        ],
+        [
+          1.6,
+          10
+        ],
+        [
+          1.58,
+          8
+        ]
+      ]
+    },
+    {
+      "vertices": 79,
+      "edges": 79,
+      "zMin": 1.57002,
+      "zMax": 1.64634,
+      "xMin": -0.09106,
+      "xMax": -0.03583,
+      "yMin": -0.01029,
+      "yMax": 0.0592,
+      "averageZ": 1.61787,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 79
+      },
+      "topZbands": [
+        [
+          1.6400000000000001,
+          28
+        ],
+        [
+          1.6300000000000001,
+          11
+        ],
+        [
+          1.59,
+          10
+        ],
+        [
+          1.58,
+          10
+        ],
+        [
+          1.62,
+          7
+        ],
+        [
+          1.6,
+          4
+        ]
+      ]
+    },
+    {
+      "vertices": 77,
+      "edges": 77,
+      "zMin": 1.68263,
+      "zMax": 1.748,
+      "xMin": 0.06998,
+      "xMax": 0.09079,
+      "yMin": -0.02821,
+      "yMax": 0.06738,
+      "averageZ": 1.71519,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 77
+      },
+      "topZbands": [
+        [
+          1.73,
+          13
+        ],
+        [
+          1.74,
+          12
+        ],
+        [
+          1.69,
+          12
+        ],
+        [
+          1.7,
+          11
+        ],
+        [
+          1.71,
+          11
+        ],
+        [
+          1.72,
+          11
+        ]
+      ]
+    },
+    {
+      "vertices": 75,
+      "edges": 75,
+      "zMin": 1.58423,
+      "zMax": 1.64896,
+      "xMin": 0.06593,
+      "xMax": 0.08704,
+      "yMin": -0.05259,
+      "yMax": 0.02727,
+      "averageZ": 1.62878,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 75
+      },
+      "topZbands": [
+        [
+          1.6400000000000001,
+          22
+        ],
+        [
+          1.6500000000000001,
+          17
+        ],
+        [
+          1.6300000000000001,
+          11
+        ],
+        [
+          1.62,
+          7
+        ],
+        [
+          1.59,
+          7
+        ],
+        [
+          1.61,
+          5
+        ]
+      ]
+    },
+    {
+      "vertices": 71,
+      "edges": 71,
+      "zMin": 1.63774,
+      "zMax": 1.68991,
+      "xMin": -0.09369,
+      "xMax": -0.05716,
+      "yMin": 0.00144,
+      "yMax": 0.07021,
+      "averageZ": 1.65688,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 71
+      },
+      "topZbands": [
+        [
+          1.6400000000000001,
+          34
+        ],
+        [
+          1.69,
+          11
+        ],
+        [
+          1.6500000000000001,
+          9
+        ],
+        [
+          1.67,
+          7
+        ],
+        [
+          1.68,
+          7
+        ],
+        [
+          1.6600000000000001,
+          3
+        ]
+      ]
+    },
+    {
+      "vertices": 69,
+      "edges": 69,
+      "zMin": 1.67719,
+      "zMax": 1.74264,
+      "xMin": -0.09341,
+      "xMax": -0.07449,
+      "yMin": -0.03025,
+      "yMax": 0.06329,
+      "averageZ": 1.71095,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 69
+      },
+      "topZbands": [
+        [
+          1.73,
+          12
+        ],
+        [
+          1.72,
+          12
+        ],
+        [
+          1.71,
+          11
+        ],
+        [
+          1.69,
+          10
+        ],
+        [
+          1.7,
+          8
+        ],
+        [
+          1.68,
+          8
+        ]
+      ]
+    },
+    {
+      "vertices": 61,
+      "edges": 61,
+      "zMin": 1.76937,
+      "zMax": 1.80261,
+      "xMin": -0.04195,
+      "xMax": 0.00105,
+      "yMin": -0.04406,
+      "yMax": 0.06269,
+      "averageZ": 1.79342,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 61
+      },
+      "topZbands": [
+        [
+          1.8,
+          36
+        ],
+        [
+          1.79,
+          14
+        ],
+        [
+          1.78,
+          8
+        ],
+        [
+          1.77,
+          3
+        ]
+      ]
+    },
+    {
+      "vertices": 61,
+      "edges": 61,
+      "zMin": 1.63332,
+      "zMax": 1.7092,
+      "xMin": -0.09369,
+      "xMax": -0.07266,
+      "yMin": -0.03664,
+      "yMax": 0.02354,
+      "averageZ": 1.67433,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 61
+      },
+      "topZbands": [
+        [
+          1.69,
+          15
+        ],
+        [
+          1.6400000000000001,
+          12
+        ],
+        [
+          1.7,
+          9
+        ],
+        [
+          1.67,
+          7
+        ],
+        [
+          1.68,
+          7
+        ],
+        [
+          1.71,
+          4
+        ]
+      ]
+    },
+    {
+      "vertices": 60,
+      "edges": 60,
+      "zMin": 1.55498,
+      "zMax": 1.5916,
+      "xMin": -0.00617,
+      "xMax": 0.04973,
+      "yMin": -0.13433,
+      "yMax": -0.09337,
+      "averageZ": 1.57078,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 60
+      },
+      "topZbands": [
+        [
+          1.56,
+          21
+        ],
+        [
+          1.58,
+          15
+        ],
+        [
+          1.57,
+          15
+        ],
+        [
+          1.59,
+          8
+        ],
+        [
+          1.55,
+          1
+        ]
+      ]
+    },
+    {
+      "vertices": 60,
+      "edges": 60,
+      "zMin": 1.44098,
+      "zMax": 1.51673,
+      "xMin": -0.1218,
+      "xMax": 0.1218,
+      "yMin": -0.05478,
+      "yMax": 0.12368,
+      "averageZ": 1.47498,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 60
+      },
+      "topZbands": [
+        [
+          1.46,
+          11
+        ],
+        [
+          1.45,
+          10
+        ],
+        [
+          1.47,
+          8
+        ],
+        [
+          1.52,
+          6
+        ],
+        [
+          1.5,
+          6
+        ],
+        [
+          1.48,
+          6
+        ]
+      ]
+    },
+    {
+      "vertices": 60,
+      "edges": 60,
+      "zMin": 1.44098,
+      "zMax": 1.51673,
+      "xMin": -0.1218,
+      "xMax": 0.1218,
+      "yMin": -0.05478,
+      "yMax": 0.12368,
+      "averageZ": 1.47498,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 60
+      },
+      "topZbands": [
+        [
+          1.46,
+          11
+        ],
+        [
+          1.45,
+          10
+        ],
+        [
+          1.47,
+          8
+        ],
+        [
+          1.48,
+          6
+        ],
+        [
+          1.5,
+          6
+        ],
+        [
+          1.52,
+          6
+        ]
+      ]
+    },
+    {
+      "vertices": 59,
+      "edges": 59,
+      "zMin": 1.76137,
+      "zMax": 1.79362,
+      "xMin": -0.05223,
+      "xMax": -0.01723,
+      "yMin": -0.08044,
+      "yMax": -0.03621,
+      "averageZ": 1.78169,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 59
+      },
+      "topZbands": [
+        [
+          1.79,
+          24
+        ],
+        [
+          1.78,
+          20
+        ],
+        [
+          1.77,
+          12
+        ],
+        [
+          1.76,
+          3
+        ]
+      ]
+    },
+    {
+      "vertices": 57,
+      "edges": 57,
+      "zMin": 1.58616,
+      "zMax": 1.63907,
+      "xMin": -0.08623,
+      "xMax": -0.06582,
+      "yMin": -0.05347,
+      "yMax": 0.00578,
+      "averageZ": 1.62233,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 57
+      },
+      "topZbands": [
+        [
+          1.6300000000000001,
+          20
+        ],
+        [
+          1.6400000000000001,
+          13
+        ],
+        [
+          1.62,
+          8
+        ],
+        [
+          1.61,
+          7
+        ],
+        [
+          1.59,
+          6
+        ],
+        [
+          1.6,
+          3
+        ]
+      ]
+    },
+    {
+      "vertices": 46,
+      "edges": 46,
+      "zMin": 1.73921,
+      "zMax": 1.77322,
+      "xMin": 0.03963,
+      "xMax": 0.08538,
+      "yMin": -0.03356,
+      "yMax": 0.07078,
+      "averageZ": 1.75905,
+      "cycles": true,
+      "edgeDegreeHistogram": {
+        "2": 46
+      },
+      "topZbands": [
+        [
+          1.76,
+          16
+        ],
+        [
+          1.77,
+          15
+        ],
+        [
+          1.75,
+          10
+        ],
+        [
+          1.74,
+          5
+        ]
+      ]
+    }
+  ],
+  "boundaryByHeight": [
+    {
+      "zRange": [
+        -10,
+        1.5287
+      ],
+      "boundaryEdges": 1102,
+      "facesTouchingBand": 40113,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 7.426
+    },
+    {
+      "zRange": [
+        1.5287,
+        1.538
+      ],
+      "boundaryEdges": 28,
+      "facesTouchingBand": 868,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 0.111
+    },
+    {
+      "zRange": [
+        1.538,
+        1.55
+      ],
+      "boundaryEdges": 182,
+      "facesTouchingBand": 1521,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 1.024
+    },
+    {
+      "zRange": [
+        1.55,
+        1.565
+      ],
+      "boundaryEdges": 250,
+      "facesTouchingBand": 1574,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 1.703
+    },
+    {
+      "zRange": [
+        1.565,
+        1.58
+      ],
+      "boundaryEdges": 204,
+      "facesTouchingBand": 1368,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 1.152
+    },
+    {
+      "zRange": [
+        1.58,
+        1.605
+      ],
+      "boundaryEdges": 252,
+      "facesTouchingBand": 2124,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 1.368
+    },
+    {
+      "zRange": [
+        1.605,
+        1.64
+      ],
+      "boundaryEdges": 584,
+      "facesTouchingBand": 3649,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 2.885
+    },
+    {
+      "zRange": [
+        1.64,
+        10
+      ],
+      "boundaryEdges": 1861,
+      "facesTouchingBand": 14189,
+      "facesNearZeroArea": 0,
+      "boundaryLengthMeters": 10.015
+    }
+  ],
+  "faceMaterialsAtNeck": {
+    "5": 256,
+    "7": 4512,
+    "8": 495
+  },
+  "materialNames": [
+    "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin Sea",
+    "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFi",
+    "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV3 Mouth Cavity original",
+    "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+    "NeckTransition_OriginalBorderColors"
+  ],
+  "neckSuspiciousFacesTop30": [
+    {
+      "face": 62425,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01724,
+      "minLength": 1.3e-05,
+      "ratio": 1349.32
+    },
+    {
+      "face": 62571,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.02054,
+      "minLength": 1.9e-05,
+      "ratio": 1075.05
+    },
+    {
+      "face": 62525,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.04004,
+      "minLength": 4.2e-05,
+      "ratio": 952.26
+    },
+    {
+      "face": 62524,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.04,
+      "minLength": 4.4e-05,
+      "ratio": 911.09
+    },
+    {
+      "face": 62241,
+      "mat": 7,
+      "z": 1.5412,
+      "maxLength": 0.01489,
+      "minLength": 1.9e-05,
+      "ratio": 779.53
+    },
+    {
+      "face": 62466,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.02929,
+      "minLength": 4.6e-05,
+      "ratio": 636.53
+    },
+    {
+      "face": 62558,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03764,
+      "minLength": 8.3e-05,
+      "ratio": 453.58
+    },
+    {
+      "face": 42101,
+      "mat": 7,
+      "z": 1.5392,
+      "maxLength": 0.00575,
+      "minLength": 1.3e-05,
+      "ratio": 450.17
+    },
+    {
+      "face": 62467,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.02934,
+      "minLength": 7.5e-05,
+      "ratio": 389.17
+    },
+    {
+      "face": 62350,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01902,
+      "minLength": 6.8e-05,
+      "ratio": 279.18
+    },
+    {
+      "face": 62526,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.04019,
+      "minLength": 0.000157,
+      "ratio": 256.44
+    },
+    {
+      "face": 62616,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01213,
+      "minLength": 4.8e-05,
+      "ratio": 254.2
+    },
+    {
+      "face": 62380,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.02564,
+      "minLength": 0.000102,
+      "ratio": 251.51
+    },
+    {
+      "face": 62641,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01165,
+      "minLength": 4.9e-05,
+      "ratio": 236.41
+    },
+    {
+      "face": 62484,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03355,
+      "minLength": 0.000156,
+      "ratio": 214.91
+    },
+    {
+      "face": 62424,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01723,
+      "minLength": 8.2e-05,
+      "ratio": 210.25
+    },
+    {
+      "face": 62617,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01211,
+      "minLength": 6.2e-05,
+      "ratio": 195.8
+    },
+    {
+      "face": 62494,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03388,
+      "minLength": 0.000185,
+      "ratio": 182.73
+    },
+    {
+      "face": 62642,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01163,
+      "minLength": 6.4e-05,
+      "ratio": 181.66
+    },
+    {
+      "face": 62536,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03627,
+      "minLength": 0.000203,
+      "ratio": 178.41
+    },
+    {
+      "face": 62181,
+      "mat": 7,
+      "z": 1.5404,
+      "maxLength": 0.01478,
+      "minLength": 8.3e-05,
+      "ratio": 178.12
+    },
+    {
+      "face": 62306,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01795,
+      "minLength": 0.000102,
+      "ratio": 175.64
+    },
+    {
+      "face": 62429,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01818,
+      "minLength": 0.000105,
+      "ratio": 172.68
+    },
+    {
+      "face": 62482,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03108,
+      "minLength": 0.000189,
+      "ratio": 164.64
+    },
+    {
+      "face": 62266,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.01443,
+      "minLength": 8.8e-05,
+      "ratio": 163.48
+    },
+    {
+      "face": 62491,
+      "mat": 8,
+      "z": 1.5318,
+      "maxLength": 0.03034,
+      "minLength": 0.000191,
+      "ratio": 158.98
+    },
+    {
+      "face": 62397,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.02705,
+      "minLength": 0.000186,
+      "ratio": 145.26
+    },
+    {
+      "face": 62492,
+      "mat": 8,
+      "z": 1.5318,
+      "maxLength": 0.03016,
+      "minLength": 0.000209,
+      "ratio": 144.44
+    },
+    {
+      "face": 62529,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03961,
+      "minLength": 0.000277,
+      "ratio": 143.06
+    },
+    {
+      "face": 62540,
+      "mat": 8,
+      "z": 1.5349,
+      "maxLength": 0.03882,
+      "minLength": 0.000281,
+      "ratio": 138.06
+    }
+  ],
+  "suspiciousNeckFacesTotal": 696,
+  "bandBoundaryVertices": 958,
+  "nonIncidentNearestBoundaryDistancesMeters": {
+    "0.0001": 661,
+    "0.0005": 701,
+    "0.001": 767,
+    "0.002": 870,
+    "0.005": 947
+  },
+  "sourceScanHolesAccepted": false,
+  "ownerApproved": false,
+  "note": "Use component Z and face material to isolate only defects near neck; never global remesh face/beard."
+}
