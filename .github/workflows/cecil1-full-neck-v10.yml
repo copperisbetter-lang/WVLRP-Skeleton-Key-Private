@@ -85,3 +85,5 @@ jobs:
           git commit -m 'Archive real V10 original-neck joined four-angle preview photos'
           git push origin HEAD:feature/cecil1-lower-neck-join-v10-20261113
           echo 'V10_ACTUAL_PREVIEW_REVIEW_FILES_SAVED'
+
+# Validate newly constructed bridge independently from inherited open scan edges.
