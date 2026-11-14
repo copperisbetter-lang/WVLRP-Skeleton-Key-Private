@@ -89,3 +89,5 @@ jobs:
 # Validate newly constructed bridge independently from inherited open scan edges.
 
 # V13 rerun after correcting inner-neck intersection vs actual silhouette.
+
+# Rerun: align Blender output filename with actual V13 render input.
