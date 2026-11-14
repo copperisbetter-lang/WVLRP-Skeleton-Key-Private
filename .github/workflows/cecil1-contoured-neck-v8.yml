@@ -1,0 +1,89 @@
+name: Cecil 1 V8 contoured seam original Dad head over native G9 neck
+on:
+  push:
+    branches: [feature/cecil1-contoured-neck-cut-v8-20261113]
+    paths: [.github/workflows/cecil1-contoured-neck-v8.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Verify original binaries and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
+      - name: Save real editable initial checkpoint
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_contoured_neck_v8.py
+      - name: Save private release and verify redownloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/cecil-out
+          sha256sum * > SHA256SUMS.txt
+          tag="cecil1-contoured-neck-v8-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad — V8 contoured rear head and natural native neck' --notes 'New asymmetric trim: scan neck removed higher behind ears but original front beard retained; G9 neck extended behind. No artificial beard bridge; non-watertight visual candidate until approved.'
+          mkdir /tmp/readback
+          gh release download "$tag" --dir /tmp/readback
+          cd /tmp/readback
+          sha256sum -c SHA256SUMS.txt
+          for f in /tmp/cecil-out/*; do cmp "$f" "/tmp/readback/$(basename "$f")"; done
+          echo DURABLE_MODEL_READBACK_VERIFIED
+      - name: Render REAL front/side/underchin/back views AFTER model backup
+        run: |
+          set -euo pipefail
+          timeout 190s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil1_contoured_neck_v8.py
+      - name: Upload real 4-view inspection renders and verify original bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-contoured-neck-v8-${GITHUB_RUN_ID}"
+          gh release upload "$tag" /tmp/cecil-out/front.png /tmp/cecil-out/right.png /tmp/cecil-out/underchin.png /tmp/cecil-out/back.png
+          mkdir /tmp/repair-preview-readback
+          gh release download "$tag" --pattern '*.png' --dir /tmp/repair-preview-readback
+          for f in /tmp/cecil-out/*.png; do
+            cmp "$f" "/tmp/repair-preview-readback/$(basename "$f")"
+          done
+          echo 'CECIL_V8_REAL_4_VIEW_PREVIEW_READBACK_VERIFIED'
+
+# Rebuild with linear-time source-coordinate verification in fit script
+
+      - name: Save ACTUAL V8 Blender renders in reviewable JPEG base64 on PRIVATE branch
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import base64
+          out=Path("Character-Vault/Cecil-1/V8-real-review")
+          out.mkdir(parents=True,exist_ok=True)
+          for name in ("front","right","underchin","back"):
+              original=Path("/tmp/cecil-out")/(name+".png")
+              im=Image.open(original).convert("RGB")
+              dest=Path("/tmp")/(name+"-v8.jpg")
+              im.save(dest,format="JPEG",quality=88,subsampling=0,optimize=True)
+              (out/(name+".jpg.b64")).write_text(base64.b64encode(dest.read_bytes()).decode("ascii"))
+              print("V8_SAVED_GENUINE_RENDER",name,dest.stat().st_size,flush=True)
+          PY
+          git config user.name 'Cecil V8 review'
+          git config user.email 'cecil-v8-review@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V8-real-review
+          git commit -m 'Archive real Cecil V8 four-angle preview photos for visual review'
+          git push origin HEAD:feature/cecil1-contoured-neck-cut-v8-20261113
