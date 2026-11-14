@@ -28,6 +28,7 @@ jobs:
       - name: Render four REAL source-preserving photographic fit diagnostics
         run: |
           set -euo pipefail
+          echo 'Rendering without unavailable OpenImageDenoiser (fix after first QA runner error)'
           timeout 210s blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_uncut_dad_g9_shoulders_20261114.py
       - name: Save REAL QA image binaries in private release, re-download and verify
         env:
