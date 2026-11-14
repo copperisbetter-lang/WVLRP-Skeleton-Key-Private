@@ -1,0 +1,56 @@
+name: Cecil 1 V7 photo review — expose real Blender views to inspection
+on:
+  push:
+    branches:
+      - feature/cecil1-natural-neck-overlay-v7-20261113
+    paths:
+      - .github/workflows/cecil1-v7-review-previews.yml
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download original four real Blender renders from verified V7 private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil-v7-review
+          gh release download 'cecil1-native-neck-v7-43537794455' --pattern '*.png' --dir /tmp/cecil-v7-review
+          ls -lah /tmp/cecil-v7-review
+          echo '2aaa3e555fa6b932eddfb71893e8e3b9a4e9cee7dcc5206e371894c119890a65  /tmp/cecil-v7-review/front.png' | sha256sum -c
+          echo 'a1dd658e63958ac80d9ec03d7fa5362e56561ca5cd5dd0fd27653af216fa29cc  /tmp/cecil-v7-review/right.png' | sha256sum -c
+          echo '1c1088490dce73cd1d40886e3747daaefdaa4880990433caf2710d5b6cbdc906  /tmp/cecil-v7-review/underchin.png' | sha256sum -c
+          echo '4113efbb9c9d96d5e83599ffef36d7d5021df0c3f0f0ebddbd71ff70852ad805  /tmp/cecil-v7-review/back.png' | sha256sum -c
+      - name: Convert only four real Blender renders to inspectable small jpeg base64
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          origin=Path('/tmp/cecil-v7-review')
+          out=Path('Character-Vault/Cecil-1/V7-real-review')
+          out.mkdir(parents=True,exist_ok=True)
+          for stem in ('front','right','underchin','back'):
+              im=Image.open(origin/(stem+'.png')).convert('RGB')
+              im.thumbnail((610,730))
+              tmp=origin/(stem+'.jpg')
+              im.save(tmp,format='JPEG',quality=88,subsampling=0,optimize=True)
+              (out/(stem+'.jpg.b64')).write_text(base64.b64encode(tmp.read_bytes()).decode('ascii'))
+              print('RENDER_FOR_VISUAL_AUDIT',stem,im.size,tmp.stat().st_size)
+          PY
+      - name: Commit only the actual inspection JPEG contents to private review folder
+        run: |
+          set -euo pipefail
+          git config user.name 'Cecil V7 visual review'
+          git config user.email 'cecil-review@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V7-real-review
+          git commit -m 'Save real V7 four-angle inspection photos for review'
+          git push origin HEAD:feature/cecil1-natural-neck-overlay-v7-20261113
+          echo CECIL_V7_VISUAL_REVIEW_IMAGE_BYTES_SAVED_IN_GITHUB
