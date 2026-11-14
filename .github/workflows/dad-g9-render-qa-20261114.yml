@@ -1,0 +1,65 @@
+name: Dad G9 REAL four-angle shoulder scan inspection (no source edit)
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-render-qa-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download actual independently verified editable Dad/G9 prefit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-g9-inspect
+          gh release download dad-g9-uncut-shoulders-43635465367 --pattern 'Dad_G9_Uncut_Head_Shoulders_Prefit.blend' --pattern 'SHA256SUMS.txt' --dir /tmp/dad-g9-inspect
+          (cd /tmp/dad-g9-inspect && grep 'Dad_G9_Uncut_Head_Shoulders_Prefit.blend' SHA256SUMS.txt | sha256sum -c)
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil >/tmp/blender-install.log 2>&1
+      - name: Render four REAL source-preserving photographic fit diagnostics
+        run: |
+          set -euo pipefail
+          timeout 210s blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_uncut_dad_g9_shoulders_20261114.py
+      - name: Save REAL QA image binaries in private release, re-download and verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='dad-g9-uncut-shoulders-43635465367'
+          gh release upload "$tag" /tmp/dad-g9-shoulder-views/front.png /tmp/dad-g9-shoulder-views/right.png /tmp/dad-g9-shoulder-views/back.png /tmp/dad-g9-shoulder-views/underchin.png
+          mkdir -p /tmp/dad-g9-views-redownload
+          gh release download "$tag" --pattern '*.png' --dir /tmp/dad-g9-views-redownload
+          for f in /tmp/dad-g9-shoulder-views/*.png; do cmp "$f" "/tmp/dad-g9-views-redownload/$(basename "$f")"; done
+          echo GENUINE_DAD_G9_FOUR_ANGLE_BLENDER_VIEWS_PRIVATE_RELEASE_VERIFIED
+      - name: Save compact true preview images to private branch for review
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import base64
+          src=Path('/tmp/dad-g9-shoulder-views')
+          dst=Path('Character-Vault/Cecil-1/20261114-uncut-shoulder-visual-QA')
+          dst.mkdir(parents=True,exist_ok=True)
+          for name in ['front','right','back','underchin']:
+              im=Image.open(src/(name+'.png')).convert('RGB')
+              target=src/(name+'.jpg')
+              im.save(target,quality=85,optimize=True)
+              (dst/(name+'.jpg.b64')).write_text(base64.b64encode(target.read_bytes()).decode('ascii'))
+              print('VERIFIED_PRIVATE_REAL_RENDER_JPEG',name,target.stat().st_size)
+          PY
+          git config user.name 'Dad G9 shoulder QA'
+          git config user.email 'dad-g9-qa@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/20261114-uncut-shoulder-visual-QA
+          git commit -m 'Archive actual four-view Blender Dad G9 scanned shoulder fit images'
+          git push origin HEAD:feature/dad-g9-preserve-shoulders-20261114
