@@ -1,0 +1,87 @@
+name: Cecil Dad V20 local posterior neck fold relax; real closeup QA
+on:
+  push:
+    branches: [feature/cecil1-rear-neck-fold-relax-v20-20261113]
+    paths: [.github/workflows/cecil1-local-rear-neck-relax-v20.yml]
+permissions:
+  contents: write
+jobs:
+  repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve exact V18 normal-corrected Blender source and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil20/V20
+          gh release download 'cecil1-v18-corrected-neck-normals-43554266842' --pattern 'Cecil1_Dad_CorrectedNeckNormals_V18.blend' --dir /tmp/cecil20
+          echo '180c168b1fda6e5e8ea452bfa5d7b06c31ad87fc0a325a96d8330123794c6f70  /tmp/cecil20/Cecil1_Dad_CorrectedNeckNormals_V18.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/cecil20-apt.log 2>&1
+      - name: Smooth ONLY broken posterior scan neck folds with 4.5mm maximum displacement
+        run: |
+          set -euo pipefail
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/relax_scanned_rear_neck_v20.py
+      - name: Save real V20 GLB BLEND and QA BEFORE rendering, verify re-download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v20-posterior-neck-relax-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil20/V20/*.blend /tmp/cecil20/V20/*.glb /tmp/cecil20/V20/V20_NECK_QA.json \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Cecil Dad V20 posterior neck fold relax — owner review needed' \
+            --notes 'Only restrictively smoothed broken posterior scanned neck vertices by <=4.5mm; face/beard/front skin and original native Cecil body untouched. Not finished or approved.'
+          mkdir -p /tmp/cecil20/check
+          gh release download "$tag" --dir /tmp/cecil20/check
+          for f in /tmp/cecil20/V20/*.blend /tmp/cecil20/V20/*.glb /tmp/cecil20/V20/*.json; do
+            cmp "$f" "/tmp/cecil20/check/$(basename "$f")"
+          done
+          echo V20_ACTUAL_MODEL_SAVE_EARLY_READBACK_VERIFIED
+      - name: Render eight actual V20 neck photographs from saved Blender project
+        run: |
+          set -euo pipefail
+          timeout 210s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil_neck_v20.py
+          for n in front right underchin back neck_right_close neck_left_close neck_rear_close neck_under_close; do
+            test -s "/tmp/cecil20/V20/$n.png"
+          done
+      - name: Verify all 8 PNG and commit user-reviewable JPEG images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v20-posterior-neck-relax-${GITHUB_RUN_ID}"
+          gh release upload "$tag" /tmp/cecil20/V20/*.png
+          mkdir -p /tmp/cecil20/verified
+          gh release download "$tag" --pattern '*.png' --dir /tmp/cecil20/verified
+          for f in /tmp/cecil20/V20/*.png; do cmp "$f" "/tmp/cecil20/verified/$(basename "$f")"; done
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import base64
+          folder=Path('/tmp/cecil20/V20')
+          out=Path('Character-Vault/Cecil-1/V20-real-neck-review')
+          out.mkdir(parents=True,exist_ok=True)
+          for png in sorted(folder.glob('*.png')):
+            jpg=folder/(png.stem+'.jpg')
+            Image.open(png).convert('RGB').save(jpg,quality=87,optimize=True,subsampling=0)
+            (out/(png.stem+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+            print('REAL_V20_BLENDER_REVIEW',png.stem,jpg.stat().st_size,flush=True)
+          (out/'V20_NECK_QA.json').write_bytes((folder/'V20_NECK_QA.json').read_bytes())
+          PY
+          git config user.name 'Cecil rear neck repair'
+          git config user.email 'cecil-rearneck@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V20-real-neck-review
+          git commit -m 'Save actual 8 V20 neck rendering closeups for independent acceptance'
+          git push origin HEAD:feature/cecil1-rear-neck-fold-relax-v20-20261113
+          echo V20_ACTUAL_EIGHT_VIEW_RENDER_READBACK_VERIFIED
