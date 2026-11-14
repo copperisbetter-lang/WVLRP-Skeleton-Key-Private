@@ -1,0 +1,87 @@
+name: Cecil 1 V10 genuine original lower neck join (no face mask)
+on:
+  push:
+    branches: [feature/cecil1-lower-neck-join-v10-20261113]
+    paths: [.github/workflows/cecil1-full-neck-v10.yml]
+permissions:
+  contents: write
+jobs:
+  checkpoint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Verify original binaries and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/blender-install.log 2>&1
+      - name: Save real editable initial checkpoint
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/fit_cecil1_natural_full_neck_v10.py
+      - name: Save private release and verify redownloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/cecil-out
+          sha256sum * > SHA256SUMS.txt
+          tag="cecil1-original-full-neck-join-v10-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil-out/* --target "$GITHUB_SHA" --latest=false --title 'Cecil 1 + Dad V10 — actual original scanned full neck base joint candidate' --notes 'Low neck junction at z=1.512 instead of under beard z=1.56, original full head/chin/beard/neck intact; genuine G9 rig. Owner visual acceptance pending, no production use.'
+          mkdir /tmp/readback
+          gh release download "$tag" --dir /tmp/readback
+          cd /tmp/readback
+          sha256sum -c SHA256SUMS.txt
+          for f in /tmp/cecil-out/*; do cmp "$f" "/tmp/readback/$(basename "$f")"; done
+          echo DURABLE_MODEL_READBACK_VERIFIED
+      - name: Render REAL front/side/underchin/back views AFTER model backup
+        run: |
+          set -euo pipefail
+          timeout 190s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_cecil1_full_neck_v10.py
+      - name: Upload real 4-view inspection renders and verify original bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-original-full-neck-join-v10-${GITHUB_RUN_ID}"
+          gh release upload "$tag" /tmp/cecil-out/front.png /tmp/cecil-out/right.png /tmp/cecil-out/underchin.png /tmp/cecil-out/back.png
+          mkdir /tmp/repair-preview-readback
+          gh release download "$tag" --pattern '*.png' --dir /tmp/repair-preview-readback
+          for f in /tmp/cecil-out/*.png; do
+            cmp "$f" "/tmp/repair-preview-readback/$(basename "$f")"
+          done
+          echo 'CECIL_V10_REAL_4_VIEW_PREVIEW_READBACK_VERIFIED'
+
+      - name: Save genuine Blender V10 four-angle preview photos for independent review
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          root=Path('/tmp/cecil-out')
+          dst=Path('Character-Vault/Cecil-1/V10-natural-full-neck-review')
+          dst.mkdir(parents=True,exist_ok=True)
+          for n in ('front','right','underchin','back'):
+              im=Image.open(root/(n+'.png')).convert('RGB')
+              p=root/(n+'.jpg');im.save(p,quality=88,subsampling=0,optimize=True)
+              (dst/(n+'.jpg.b64')).write_text(base64.b64encode(p.read_bytes()).decode('ascii'))
+              print('SAVED_V10_REAL_VIEW',n,p.stat().st_size,flush=True)
+          PY
+          git config user.name 'Cecil V10 neck auditor'
+          git config user.email 'cecil-v10@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V10-natural-full-neck-review
+          git commit -m 'Archive real V10 original-neck joined four-angle preview photos'
+          git push origin HEAD:feature/cecil1-lower-neck-join-v10-20261113
+          echo 'V10_ACTUAL_PREVIEW_REVIEW_FILES_SAVED'
