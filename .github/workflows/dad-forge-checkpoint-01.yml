@@ -13,7 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Blender
-        run: sudo apt-get update -qq && sudo apt-get install -y blender
+        run: |
+          curl -L --fail --retry 2 https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz -o /tmp/blender.tar.xz
+          tar -xJf /tmp/blender.tar.xz -C /tmp
+          echo "/tmp/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
       - name: Inspect immutable originals and save editable checkpoint
         run: |
           cat > /tmp/inspect_dad.py <<'PY'
@@ -47,7 +50,7 @@ jobs:
           print(json.dumps(report))
           
           PY
-          blender -b -t 2 --python /tmp/inspect_dad.py
+          blender -b -t 2 --python-exit-code 1 --python /tmp/inspect_dad.py
       - name: Save private release and independently verify
         env:
           GH_TOKEN: ${{ github.token }}
