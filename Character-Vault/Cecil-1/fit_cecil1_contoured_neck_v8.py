@@ -58,13 +58,16 @@ def back_weight(y):
  return t*t*(3.0-2.0*t)
 def contoured_cut(obj,base,back_raise,keep_upper):
  bm=bmesh.new();bm.from_mesh(obj.data)
+ exact_original_z={v:v.co.z for v in bm.verts} # restore original coordinates byte-exact
  # Make variable cut z=base+back_raise*smoothstep(Y). This discards extra
  # scanned NECK/shoulder skin in back, NOT Dad's upper face/hair/beard.
  for v in bm.verts:v.co.z-=back_raise*back_weight(v.co.y)
  bmesh.ops.bisect_plane(bm,geom=list(bm.verts)+list(bm.edges)+list(bm.faces),
      dist=1e-7,plane_co=(0,0,base),plane_no=(0,0,1),
      clear_inner=keep_upper,clear_outer=not keep_upper)
- for v in bm.verts:v.co.z+=back_raise*back_weight(v.co.y)
+ for v in bm.verts:
+  if v in exact_original_z:v.co.z=exact_original_z[v]
+  else:v.co.z+=back_raise*back_weight(v.co.y)  # newly interpolated ring only
  bm.to_mesh(obj.data);bm.free()
 # Restore native G9 body higher at the BACK of neck but keep placeholder
 # DAZ chin/face cut LOW at front, under original Dad beard.
