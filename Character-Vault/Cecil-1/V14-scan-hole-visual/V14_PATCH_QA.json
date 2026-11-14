@@ -1,0 +1,98 @@
+{
+  "status": "V14 CONSERVATIVE PATCH REVIEW. Owner appearance NOT approved",
+  "source": "V13 real editable Blender exact SHA checked in CI",
+  "original_vertices_untouched": true,
+  "original_face_beard_unmodified": true,
+  "cecil_body_unmodified": true,
+  "source_boundary_edges_before": 4261,
+  "source_boundary_edges_after": 4177,
+  "scan_holes_patched": 5,
+  "added_patch_triangles": 74,
+  "patch_parameters": {
+    "maxComponentEdges": 100,
+    "maxSpanMeters": 0.105,
+    "maxPerimeterMeters": 0.24,
+    "maxZ": 1.665
+  },
+  "loops_patched": [
+    {
+      "boundaryEdges": 6,
+      "diameter": 0.0079,
+      "perimeter": 0.0187,
+      "newTriangles": 4,
+      "zRange": [
+        1.538,
+        1.5404
+      ],
+      "yRange": [
+        0.0399,
+        0.0466
+      ]
+    },
+    {
+      "boundaryEdges": 18,
+      "diameter": 0.0413,
+      "perimeter": 0.0991,
+      "newTriangles": 16,
+      "zRange": [
+        1.538,
+        1.5465
+      ],
+      "yRange": [
+        0.0651,
+        0.0857
+      ]
+    },
+    {
+      "boundaryEdges": 27,
+      "diameter": 0.0405,
+      "perimeter": 0.1511,
+      "newTriangles": 25,
+      "zRange": [
+        1.613,
+        1.6346
+      ],
+      "yRange": [
+        -0.1103,
+        -0.0865
+      ]
+    },
+    {
+      "boundaryEdges": 27,
+      "diameter": 0.0424,
+      "perimeter": 0.1382,
+      "newTriangles": 25,
+      "zRange": [
+        1.6243,
+        1.6541
+      ],
+      "yRange": [
+        0.0172,
+        0.0424
+      ]
+    },
+    {
+      "boundaryEdges": 6,
+      "diameter": 0.0067,
+      "perimeter": 0.0243,
+      "newTriangles": 4,
+      "zRange": [
+        1.538,
+        1.5437
+      ],
+      "yRange": [
+        0.0251,
+        0.028
+      ]
+    }
+  ],
+  "loops_skipped": {
+    "sizeOrZ": 90,
+    "noFill": 2
+  },
+  "major_323_edge_hole_intentionally_not_filled": true,
+  "nonWatertight": true,
+  "rig_bones": 138,
+  "blend_sha256": "aebbe061d6997e057cc385b26d5f9a65d9212079ff56f0231ae9117913a3d9e9",
+  "glb_sha256": "1b26e9219e2b0b3da78ff9958b27840dcba8a1d61bde97555e5824b5c64de518"
+}
