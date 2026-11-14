@@ -1,0 +1,65 @@
+name: Cecil Dad V19 isolate photographic UV vs shadows on repaired neck
+on:
+  push:
+    branches: [feature/cecil1-neck-photo-uv-diagnostic-v19-20261113]
+    paths: [.github/workflows/cecil1-neck-photo-emission-v19.yml]
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Get exact saved V18 model with normal correction; install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil19/review
+          gh release download 'cecil1-v18-corrected-neck-normals-43554266842' --pattern 'Cecil1_Dad_CorrectedNeckNormals_V18.blend' --dir /tmp/cecil19
+          echo '180c168b1fda6e5e8ea452bfa5d7b06c31ad87fc0a325a96d8330123794c6f70  /tmp/cecil19/Cecil1_Dad_CorrectedNeckNormals_V18.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/cecil19-apt.log 2>&1
+      - name: Render original neck photo texture with NO lighting, shadows or normal response
+        run: |
+          set -euo pipefail
+          timeout 195s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_original_photo_unlit_neck_v19.py
+          test "$(find /tmp/cecil19/review -name '*_unlit.png' | wc -l)" -eq 4
+      - name: Save actual original photo emission diagnostic and verified private review images
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='cecil1-v19-source-photo-uv-diagnostic-'${GITHUB_RUN_ID}
+          gh release create "$tag" /tmp/cecil19/review/* --target "$GITHUB_SHA" --latest=false \
+            --title 'Dad neck V19 photo emission diagnostic NO geometry edits' \
+            --notes 'Real original photo UVs and images under emissive lighting; any dark crack now from mapped image/UV, not lighting. Diagnostic only, not a model.'
+          mkdir -p /tmp/cecil19/check
+          gh release download "$tag" --dir /tmp/cecil19/check
+          for f in /tmp/cecil19/review/*; do cmp "$f" "/tmp/cecil19/check/$(basename "$f")"; done
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64
+          from PIL import Image
+          folder=Path('/tmp/cecil19/review')
+          out=Path('Character-Vault/Cecil-1/V19-actual-original-photo-uv')
+          out.mkdir(parents=True,exist_ok=True)
+          for png in sorted(folder.glob('*.png')):
+            jpg=folder/(png.stem+'.jpg')
+            Image.open(png).convert('RGB').save(jpg,quality=88,optimize=True)
+            (out/(png.stem+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+            print('V19_ACTUAL_UNLIT_PHOTO_READY',png.stem,flush=True)
+          (out/'V19_PHOTO_VS_SHADING_DIAGNOSTIC.json').write_bytes((folder/'V19_PHOTO_VS_SHADING_DIAGNOSTIC.json').read_bytes())
+          PY
+          git config user.name 'Cecil neck photograph UV forensic'
+          git config user.email 'cecil-photo-audit@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V19-actual-original-photo-uv
+          git commit -m 'Archive true V19 no-shadows original photo neck closeups'
+          git push origin HEAD:feature/cecil1-neck-photo-uv-diagnostic-v19-20261113
+          echo V19_REAL_UNLIT_PHOTO_DIAGNOSTIC_PERSISTED
