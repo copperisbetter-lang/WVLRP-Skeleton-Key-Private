@@ -1,0 +1,69 @@
+name: Cecil Dad V16 diagnose damaged scan normals vs holes no geometry edits
+on:
+  push:
+    branches: [feature/cecil1-neck-surface-orientation-v16-20261113]
+    paths: [.github/workflows/cecil1-neck-surface-debug-v16.yml]
+permissions:
+  contents: write
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve SHA-verified source V14 Blender file and install Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil16/review
+          gh release download 'cecil1-v14-local-neck-holes-43550442291' --pattern 'Cecil1_Dad_LocalScanPatches_V14.blend' --dir /tmp/cecil16
+          echo 'aebbe061d6997e057cc385b26d5f9a65d9212079ff56f0231ae9117913a3d9e9  /tmp/cecil16/Cecil1_Dad_LocalScanPatches_V14.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/cecil16-apt.log 2>&1
+      - name: Render real head/neck in neutral, backface, and material class diagnostic modes
+        run: |
+          set -euo pipefail
+          timeout 230s env PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 \
+            --python Character-Vault/Cecil-1/render_neck_surface_diagnostics_v16.py
+          test "$(find /tmp/cecil16/review -name '*.png' | wc -l)" -eq 12
+      - name: Publish diagnostic files privately and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="cecil1-v16-diagnostic-only-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/cecil16/review/* --target "$GITHUB_SHA" --latest=false \
+            --title 'V16 forensic material/normal neck renders; original mesh unchanged' \
+            --notes '12 real Blender images: neutral shape, backface red, scan/bridge material separation. NOT a new model, no geometry edits or owner approval.'
+          mkdir /tmp/cecil16/check
+          gh release download "$tag" --dir /tmp/cecil16/check
+          for f in /tmp/cecil16/review/*; do cmp "$f" "/tmp/cecil16/check/$(basename "$f")"; done
+          echo 'V16_NECK_DIAGNOSTIC_REAL_RENDER_READBACK_VERIFIED'
+      - name: Save usable small real images in private repo for inspection
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q pillow
+          python3 - <<'PY'
+          import base64
+          from PIL import Image
+          from pathlib import Path
+          src=Path('/tmp/cecil16/review')
+          dest=Path('Character-Vault/Cecil-1/V16-real-neck-analysis')
+          dest.mkdir(parents=True,exist_ok=True)
+          for png in sorted(src.glob('*.png')):
+            jpg=src/(png.stem+'.jpg')
+            Image.open(png).convert('RGB').save(jpg,quality=85,optimize=True)
+            (dest/(png.stem+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+            print('V16_NECK_ORIENTATION_INSPECTION_READY',png.stem,jpg.stat().st_size,flush=True)
+          (dest/'V16_NECK_SURFACE_DIAGNOSTIC.json').write_bytes((src/'V16_NECK_SURFACE_DIAGNOSTIC.json').read_bytes())
+          PY
+          git config user.name 'Cecil neck forensic analysis'
+          git config user.email 'cecil-neck-analysis@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/V16-real-neck-analysis
+          git commit -m 'Preserve actual 12 geometry/normal/material neck diagnostic images'
+          git push origin HEAD:feature/cecil1-neck-surface-orientation-v16-20261113
