@@ -1,5 +1,5 @@
 name: Dad Genesis 9 Stage3 lowered 18mm compact touch-rotatable viewer
-# Owner requested 18mm lower alignment. New verified model; no facial deformation.
+# Owner requested 18mm lower alignment. Model unchanged. Retry with corrected builder runtime directories.
 on:
   push:
     branches: [feature/dad-g9-preserve-shoulders-20261114]
