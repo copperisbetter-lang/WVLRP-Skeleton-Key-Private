@@ -1,0 +1,65 @@
+name: Dad G9 Stage3 lowered 18mm real front side back QA
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage3-18mm-visual-qa-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download genuine independently verified Stage3 editable Blender model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-g9-stage3-review
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.blend --dir /tmp/dad-g9-stage3-review
+          echo 'fbb8c737c51309a273950ac85da6e31398057ef94e65273cba51b806548d9008  /tmp/dad-g9-stage3-review/Dad_G9_Stage3_Lowered_18mm_Working.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil >/tmp/blender-install.log 2>&1
+      - name: Render four real Blender views of 18mm lowered Dad scan
+        run: |
+          set -euo pipefail
+          timeout 210s blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/render_dad_g9_stage3_18mm_20261114.py
+      - name: Save actual true review images into PRIVATE Stage3 release and verify bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='dad-g9-lowered-18mm-43641845219'
+          gh release upload "$tag" /tmp/dad-g9-stage3-views/front.png /tmp/dad-g9-stage3-views/right.png /tmp/dad-g9-stage3-views/back.png /tmp/dad-g9-stage3-views/underchin.png
+          mkdir -p /tmp/dad-g9-stage3-views-readback
+          gh release download "$tag" --pattern '*.png' --dir /tmp/dad-g9-stage3-views-readback
+          for f in /tmp/dad-g9-stage3-views/*.png; do cmp "$f" "/tmp/dad-g9-stage3-views-readback/$(basename "$f")"; done
+          echo DAD_G9_STAGE3_REAL_FOUR_VIEW_PRIVATE_READBACK_OK
+      - name: Preserve compact real rendered JPEGs on isolated private branch for visual review
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          src=Path('/tmp/dad-g9-stage3-views')
+          dst=Path('Character-Vault/Cecil-1/20261114-stage3-lowered18mm-visual-QA')
+          dst.mkdir(parents=True,exist_ok=True)
+          for n in ('front','right','back','underchin'):
+              im=Image.open(src/(n+'.png')).convert('RGB')
+              path=src/(n+'.jpg')
+              im.save(path,quality=85,optimize=True)
+              (dst/(n+'.jpg.b64')).write_text(base64.b64encode(path.read_bytes()).decode('ascii'))
+              print('REAL_DAD_G9_18MM_RENDER_JPG',n,path.stat().st_size)
+          PY
+          git config user.name 'Dad G9 Stage3 Visual QA'
+          git config user.email 'dad-g9-stage3-qa@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/20261114-stage3-lowered18mm-visual-QA
+          git commit -m 'Archive real Stage3 lowered 18mm front side back underchin renders'
+          git push origin HEAD:feature/dad-g9-preserve-shoulders-20261114
