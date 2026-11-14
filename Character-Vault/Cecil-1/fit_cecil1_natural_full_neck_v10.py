@@ -186,6 +186,14 @@ bridge_uv=bm.loops.layers.uv.new('CecilNeckUV')
 body.data.materials.append(mat);bridge_material=len(body.data.materials)-1
 fractions={v:lp[i] for i,v in enumerate(low)};fractions.update({v:hp[i] for i,v in enumerate(high)})
 low_set=set(low);high_set=set(high)
+# Original scan was ALREADY nonwatertight; do not confuse inherited scan
+# holes with a failed NEW neck ring connection. Compare source edge identity.
+source_open_edges_before={e for e in bm.edges if e.is_boundary}
+ring_edges_before={e for e in source_open_edges_before if all(v in low_set for v in e.verts) or all(v in high_set for v in e.verts)}
+inherited_original_holes=source_open_edges_before-ring_edges_before
+qa['source_open_edges_before_stitching']=len(source_open_edges_before)
+qa['true_cut_ring_edges_before_stitching']=len(ring_edges_before)
+qa['preexisting_source_open_edges_outside_cut_rings']=len(inherited_original_holes)
 qa['neck_texture']='Dedicated atlas interpolating original body and head border colors; no face repaint'
 qa['joined_below_original_beard']=True
 qa['original_scan_preserved_neck_from_z']=head_cut_z
@@ -206,11 +214,23 @@ while i<len(low) or j<len(high):
   if wrap and u<.5:u+=1
   l[bridge_uv].uv=(u,0.0 if l.vert in low_set else 1.0)
 bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
-seam_open=sum(1 for e in bm.edges if e.is_boundary and all(head_cut_z-1e-5<=v.co.z<=cut+1e-5 for v in e.verts))
-seam_nonmanifold=sum(1 for e in bm.edges if not e.is_manifold and all(head_cut_z-1e-5<=v.co.z<=cut+1e-5 for v in e.verts))
+# Check specifically the genuine new bridge and cut-ring boundaries.
+# Unrelated pre-existing open scan edges were NOT created by this operation.
+bridge_edge_set={e for f in bridge_faces for e in f.edges}
+ring_open=sum(e.is_boundary for e in ring_edges_before)
+bridge_open=sum(e.is_boundary for e in bridge_edge_set)
+bridge_nonmanifold=sum(not e.is_manifold for e in bridge_edge_set)
+inherited_source_holes_still_open=sum(e.is_boundary for e in inherited_original_holes)
 bridge_degenerate=sum(f.calc_area()<1e-12 for f in bridge_faces)
-print('TOPOLOGY_QA',json.dumps(dict(open=seam_open,nonmanifold=seam_nonmanifold,degenerate=bridge_degenerate,loops=[len(low),len(high)])),flush=True)
-assert seam_open==0 and seam_nonmanifold==0 and bridge_degenerate==0,'Neck topology validation failed'
+seam_open=ring_open+bridge_open
+seam_nonmanifold=bridge_nonmanifold
+qa['preexisting_source_scan_holes_still_open']=inherited_source_holes_still_open
+qa['original_scan_not_globally_watertight']=inherited_source_holes_still_open>0
+print('TOPOLOGY_QA',json.dumps(dict(new_join_ring_open=ring_open,new_bridge_boundary_edges=bridge_open,
+ new_bridge_nonmanifold=bridge_nonmanifold,inherited_source_holes_still_open=inherited_source_holes_still_open,
+ new_bridge_degenerate=bridge_degenerate,loops=[len(low),len(high)])),flush=True)
+assert ring_open==0 and bridge_open==0 and bridge_nonmanifold==0 and bridge_degenerate==0,'NEW neck bridge geometry invalid'
+assert len(bridge_faces)==len(low)+len(high),'Join triangle count incorrect'
 bm.to_mesh(body.data);bm.free()
 after=set(tuple(v.co) for v in body.data.vertices)
 assert all(p in after for p in preserved_face),'Face/chin changed'
@@ -264,7 +284,7 @@ for name,axis,degrees in [('DAZ_G9_head',(0,0,1),20),('DAZ_G9_head',(0,0,1),-20)
  assert gap<1e-5,('Exported seam separates',gap)
  qa['exported_glb_motion_seam_tests'].append({'bone':name,'degrees':degrees,'max_duplicate_seam_gap_m':gap})
  ev.to_mesh_clear();p.rotation_quaternion=Quaternion();bpy.context.view_layer.update()
-qa['status']='V10 genuine lower-neck junction candidate; closed topology, but appearance and motion owner review still pending.'
+qa['status']='V10 joined low-neck bridge candidate; new seam topology closed, inherited scan holes remain. Visual/motion owner acceptance pending.'
 qa['exported_border_duplicate_groups_tested']=len(duplicates)
 qa['original_material_uv_maps_respected']=True
 qa['dedicated_neck_uv_map']='CecilNeckUV'
