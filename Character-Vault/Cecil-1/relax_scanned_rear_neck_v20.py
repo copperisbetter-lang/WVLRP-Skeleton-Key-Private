@@ -70,7 +70,7 @@ for step in range(niter):
 # split-seam separation increase to <0.5 mm for pairs near identical.
 radialmax=0.;moving=0
 for v in bm.verts:
- p=before[v];d=(v.co-p).length
+ p=before[v];d=math.sqrt(sum((float(v.co[k])-p[k])**2 for k in range(3)))
  radialmax=max(radialmax,d)
  if d>1e-7:moving+=1
  if v not in selected:
