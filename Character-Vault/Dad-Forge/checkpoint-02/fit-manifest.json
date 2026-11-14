@@ -1,0 +1,20 @@
+{
+  "status": "PARTIAL \u2014 MEASURED HEAD FIT; SHIRT AND MOTION QA PENDING",
+  "uniform_scale": 0.215,
+  "translation": [
+    -0.015,
+    -0.009,
+    0.942
+  ],
+  "original_head_local_vertices_unchanged": true,
+  "original_head_vertices": 16298,
+  "body_old_head_vertices_removed": 1819,
+  "rig_bones": 23,
+  "cut_world_z": 0.8,
+  "cut_half_width": 0.215,
+  "limitations": [
+    "No physical button-up shirt yet; neck/shoulder seam not concealed",
+    "Motion weights provisional; head/arms/seated fishing visual QA pending",
+    "Not approved for game deployment"
+  ]
+}
