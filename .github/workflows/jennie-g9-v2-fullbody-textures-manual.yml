@@ -1,5 +1,5 @@
 # PRIVATE build. One owner-approved push trigger for QA. No public model exposure.
-name: Jennie G9 V2 manual 7-skin fullbody real Chrome QA
+name: Jennie G9 V3 7 real skins + 6 native/custom morphs browser QA
 on:
   workflow_dispatch:
   push:
@@ -47,14 +47,25 @@ jobs:
           from pathlib import Path
           import json,hashlib
           p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
-          r=json.loads((p/'VIEWER_V2_FULLBODY_MANIFEST.json').read_text())
+          r=json.loads((p/'VIEWER_V3_FULLBODY_MANIFEST.json').read_text())
           v=p/r['viewer_filename']
-          assert r['full_body_default'] and r['texture_variant_buttons']==7
+          assert r['full_body_default'] and r['texture_variant_buttons']==7 and r['native_morph_sliders']==5 and r['custom_jennie_face_morph_slider']
           assert r['clipping_disabled'] and not r['head_only'] and not r['visual_QA_passed']
           assert hashlib.sha256(v.read_bytes()).hexdigest()==r['viewer_sha256']
           assert v.stat().st_size > 18000000
-          print('PASS V2 SHA + embedded G9 138 bones + texture controls')
+          print('PASS V3 SHA + embedded G9 138 bones + texture controls')
           PY
+      - name: Real mesh/material diagnostics + PRIVATE screen capture before claims
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet selenium pillow
+          python3 tools/debug_jennie_g9_v3_browser.py
+          git config user.name 'WVLRP Jennie private screenshot QA'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_ACTUAL_VISUAL_DIAGNOSTICS.json
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_*.jpg.b64
+          git commit -m 'Store private real Chrome visual proof for Jennie G9 V3' || true
+          git push origin HEAD:feature/jennie-g9-fullbody-textures-20261114
       - name: Real phone-sized Chrome WebGL screenshots MUST show body and face
         run: |
           set -euo pipefail
@@ -69,15 +80,15 @@ jobs:
           p=Character-Vault/Jennie-Gen9/PhotoFace-V1
           tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
           gh release upload "$tag" \
-            "$p/Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html" \
-            "$p/VIEWER_V2_FULLBODY_MANIFEST.json" \
-            "$p/QA_V2/Jennie_G9_V2_ActualChrome_QA.json" \
-            "$p/QA_V2/Jennie_G9_V2_FULLBODY_DefaultSkin.png" \
-            "$p/QA_V2/Jennie_G9_V2_FULLBODY_Skin7.png" \
-            "$p/QA_V2/Jennie_G9_V2_FaceCloseup.png" \
-            "$p/QA_V2/Jennie_G9_V2_SolidGeometryDiagnostic.png" --clobber
+            "$p/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html" \
+            "$p/VIEWER_V3_FULLBODY_MANIFEST.json" \
+            "$p/QA_V3/Jennie_G9_V3_ActualChrome_QA.json" \
+            "$p/QA_V3/Jennie_G9_V3_FULLBODY_DefaultSkin.png" \
+            "$p/QA_V3/Jennie_G9_V3_FULLBODY_Skin7.png" \
+            "$p/QA_V3/Jennie_G9_V3_FaceCloseup.png" \
+            "$p/QA_V3/Jennie_G9_V3_SolidGeometryDiagnostic.png" --clobber
           mkdir -p /tmp/jennie-v2-release-readback
-          gh release download "$tag" --pattern "Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html" --dir /tmp/jennie-v2-release-readback
-          cmp "$p/Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html" \
-            /tmp/jennie-v2-release-readback/Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html
+          gh release download "$tag" --pattern "Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html" --dir /tmp/jennie-v2-release-readback
+          cmp "$p/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html" \
+            /tmp/jennie-v2-release-readback/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html
           echo 'PASS: VERIFIED JENNIE V2 LIVE 3D IN PRIVATE RELEASE, REAL GLB, NO PUBLIC ORIGINALS'
