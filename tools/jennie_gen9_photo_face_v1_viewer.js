@@ -15,7 +15,7 @@ renderer.toneMapping=T.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.16;
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));
 renderer.setSize(canvasHost.clientWidth,canvasHost.clientHeight);
-renderer.localClippingEnabled=true;
+renderer.localClippingEnabled=false; // Whole body must remain visible; previous head-plane hid Jennie.
 canvasHost.appendChild(renderer.domElement);
 const scene=new T.Scene();
 scene.background=new T.Color(0x424540);
@@ -36,14 +36,62 @@ let morphMeshes=[];
 let bodyVariantMeshes=[];
 let hairMeshes=[];
 let loaded=false;
-function setCamera(which='front'){
- let offset;
- if(which==='left')offset=new T.Vector3(headRadius*2.3,.00,headRadius*.23);
- else if(which==='three')offset=new T.Vector3(headRadius*1.1,.03,headRadius*2.4);
- else offset=new T.Vector3(.015,.03,headRadius*2.8);
- camera.position.copy(headCenter).add(offset);
- orbit.target.copy(headCenter);
- camera.lookAt(headCenter);orbit.update();
+let bodyBounds=null,bodyDims=null,defaultSkinMaterials=[],solidDiagnostic=false;
+const facePercent=0.905;
+function setCamera(which='full') {
+ if(!bodyBounds||!bodyDims)return;
+ const full = which!=='face';
+ const center=bodyBounds.getCenter(new T.Vector3());
+ if(!full)center.y=bodyBounds.min.y+bodyDims.y*facePercent;
+ const vert=full?bodyDims.y*1.16:bodyDims.y*.29;
+ const horiz=full?Math.max(bodyDims.x,bodyDims.z)*1.35:Math.max(bodyDims.x,bodyDims.z)*.62;
+ const a=T.MathUtils.degToRad(camera.fov)*.5;
+ const b=Math.atan(Math.tan(a)*camera.aspect);
+ const distance=Math.max(vert/(2*Math.tan(a)),horiz/(2*Math.tan(b)),.17)*1.25;
+ const yaw=which==='side'?Math.PI/2:which==='three'?Math.PI/4:0;
+ camera.position.copy(center).add(new T.Vector3(Math.sin(yaw)*distance,0,Math.cos(yaw)*distance));
+ orbit.target.copy(center);camera.lookAt(center);orbit.update();
+}
+function showSkin(index) {
+ if(index<0||index>=bodyVariantMeshes.length)return;
+ solidDiagnostic=false;
+ for(let i=0;i<bodyVariantMeshes.length;i++) {
+  const mesh=bodyVariantMeshes[i];mesh.material=defaultSkinMaterials[i];
+  mesh.visible=i===index;
+ }
+ for(let i=0;i<bodyVariantMeshes.length;i++){
+  const btn=doc.getElementById('skinVariant'+i);
+  if(btn){btn.classList.toggle('active',i===index);btn.setAttribute('aria-pressed',String(i===index));}
+ }
+ const solid=doc.getElementById('solidCheck');if(solid)solid.classList.remove('active');
+}
+function showSolidGeometry() {
+ solidDiagnostic=true;
+ for(let i=0;i<bodyVariantMeshes.length;i++) {
+  const mesh=bodyVariantMeshes[i];mesh.visible=i===0;
+  mesh.material=(i===0)
+   ?new T.MeshStandardMaterial({color:0xc89b86,roughness:0.95,side:T.DoubleSide})
+   :defaultSkinMaterials[i];
+  const btn=doc.getElementById('skinVariant'+i);if(btn)btn.classList.remove('active');
+ }
+ const solid=doc.getElementById('solidCheck');if(solid)solid.classList.add('active');
+}
+function createTextureControls(){
+ const panel=doc.getElementById('controls');
+ const full=doc.createElement('button');full.id='fullbody';full.textContent='FULL BODY';full.onclick=()=>setCamera('full');panel.appendChild(full);
+ const face=doc.createElement('button');face.id='faceview';face.textContent='FACE ZOOM';face.onclick=()=>setCamera('face');panel.appendChild(face);
+ const textures=doc.createElement('div');textures.id='skinControls';
+ textures.style.cssText='display:flex;flex-wrap:wrap;gap:5px;width:100%;align-items:center;margin-top:4px';
+ const label=doc.createElement('strong');label.textContent='REAL SKIN TEXTURES:';label.style.cssText='font:600 11px system-ui;color:#faf8ef;padding:4px';textures.appendChild(label);
+ for(let i=0;i<bodyVariantMeshes.length;i++){
+  const button=doc.createElement('button');button.id='skinVariant'+i;button.textContent='SKIN '+(i+1);
+  button.title='Use original Genesis 9 source texture/material variant '+(i+1);
+  button.onclick=()=>showSkin(i);textures.appendChild(button);
+ }
+ const solid=doc.createElement('button');solid.id='solidCheck';solid.textContent='GEOMETRY CHECK';
+ solid.title='Temporary untextured diagnostic to check body mesh; does not alter GLB';
+ solid.onclick=showSolidGeometry;textures.appendChild(solid);
+ panel.appendChild(textures);showSkin(0);
 }
 function setMorph(value){
  const weight=Math.max(0,Math.min(1,Number(value)/100));
@@ -76,18 +124,17 @@ function load(){
     scene.add(model);
     const bounds=new T.Box3().setFromObject(model);
     const size=new T.Vector3();bounds.getSize(size);
-    // The figure remains 3D and rigged, but show head only to keep this
-    // a focused face-morph QA viewer, not a full-body figure.
-    const cutY=bounds.min.y+size.y*.823;
-    const headClip=new T.Plane(new T.Vector3(0,1,0),-cutY);
+    bodyBounds=bounds;bodyDims=size;
+    // IMPORTANT: previous face-only clipping incorrectly removed Jennie's head and body.
+    // Do not clip any real geometry; the camera zooms onto the face instead.
     let meshCount=0;
     model.traverse(obj=>{
       if(!obj.isMesh&&!obj.isSkinnedMesh)return;
       meshCount++;
       obj.frustumCulled=false;
       const materials=Array.isArray(obj.material)?obj.material:[obj.material];
-      const clipped=materials.map(mat=>{const c=mat.clone();c.clippingPlanes=[headClip];c.clipShadows=true;c.side=T.DoubleSide;return c;});
-      obj.material=Array.isArray(obj.material)?clipped:clipped[0];
+      // Original DAZ photo UV and texture materials stay intact; diagnostic uses a temporary copy.
+      for(const mat of materials) if(mat) mat.side=T.DoubleSide;
       if(/hair/i.test(obj.name))hairMeshes.push(obj);
       const idx=obj.morphTargetDictionary?.JENNIE_PHOTO_FACE_V1;
       if(Number.isInteger(idx)&&obj.morphTargetInfluences?.length>idx){
@@ -97,22 +144,25 @@ function load(){
     });
     // The original G9 source ships as 7 overlapping photo-skin material
     // variants; never draw all 7 on top of each other (z-fighting).
+    defaultSkinMaterials=bodyVariantMeshes.map(m=>m.material);
     bodyVariantMeshes.forEach((m,i)=>{m.visible=(i===0);});
+    createTextureControls();
     if(!morphMeshes.length){
       status.textContent='Loaded G9 source, but Jennie morph target missing';
       window.__JennieG9QA={loaded:false,error:'missing morph target',meshCount};
       return;
     }
     headCenter.set((bounds.min.x+bounds.max.x)/2,
-      bounds.min.y+size.y*.924,
-      bounds.min.z+size.z*.65);
+      bounds.min.y+size.y*facePercent,
+      (bounds.min.z+bounds.max.z)/2);
     headRadius=Math.max(size.y*.175,.08);
-    setCamera('front');setMorph(100);
-    status.textContent='REAL GENESIS 9 · '+morphMeshes.length+' head/body material variants · 138-bone rig';
+    setCamera('full');setMorph(100);
+    status.textContent='REAL GENESIS 9 · FULL BODY · '+morphMeshes.length+' selectable source textures · 138-bone rig';
     loaded=true;
     window.__JennieG9QA={loaded:true,meshCount,headMorphMeshes:morphMeshes.length,
       morphName:'JENNIE_PHOTO_FACE_V1',morphWeight:1,
-      realGenesis9:true,sourceBones:138,photoSource:'owner uploaded original JPEG',visualApproved:false};
+      realGenesis9:true,sourceBones:138,fullBodyVisible:true,clippingEnabled:false,
+      textureButtons:bodyVariantMeshes.length,photoSource:'owner uploaded original JPEG',visualApproved:false};
     console.log('JENNIE_G9_REAL_MODEL_LOADED',JSON.stringify(window.__JennieG9QA));
  },e=>{
     status.textContent='Could not load G9 GLB: '+String(e);
