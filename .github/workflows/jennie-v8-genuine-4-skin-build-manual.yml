@@ -22,8 +22,8 @@ jobs:
           python-version: '3.11'
       - name: Download authentic DAZ four skin sets from existing private Yan backup
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /tmp
@@ -81,8 +81,8 @@ jobs:
           git push origin HEAD:feature/jennie-g9-v8-authentic-4skin-20261115
       - name: Release independent V8 private 3D viewer and readback verification
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           p=Character-Vault/Jennie-Gen9/PhotoFace-V1
