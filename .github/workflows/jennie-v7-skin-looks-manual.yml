@@ -1,7 +1,7 @@
 # Owner specifically ordered execution: Jennie fullbody genuine 138-bone elbows/knees,
 # source skin texture controls and moving the actual whole body, not just camera zoom.
 # Private model ONLY; one trigger file to avoid recurring Actions-minute usage.
-name: Jennie V7 real G9 elbows knees + whole body MOVE + photo maps
+name: Jennie V7 real full-body skin looks + original G9 motion
 on:
   push:
     branches: [feature/jennie-g9-v7-fullbody-skin-looks-20261115]
@@ -92,7 +92,7 @@ jobs:
             "$p/QA_V7/JENNIE_V7_ELBOWS_KNEES_DEFAULT_SIDE_REAL_BODY.png" \
             "$p/QA_V7/JENNIE_V7_ELBOWS_KNEES_FRONT_REAL_BODY.png" \
             "$p/QA_V7/JENNIE_V7_GENUINE_PHOTO_MATERIALS.png \
-            "$p/QA_V7/JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D.png"" \
+            "$p/QA_V7/JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D.png" \
             "$p/QA_V7/JENNIE_V7_REAL_FACE_ZOOM.png" \
             "$p/QA_V7/JENNIE_V7_ORIGINAL_STANDING_RESET.png" --clobber
           mkdir -p /tmp/jennie-v7-independent
