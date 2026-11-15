@@ -1,0 +1,59 @@
+name: Dad Stage10 real bare neck transition from original protected head
+on:
+  push:
+    branches: [feature/dad-stage10-natural-lower-neck-20261114]
+    paths: [.github/workflows/dad-stage10-natural-neck-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  create:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage10-natural-lower-neck-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Obtain verified original Stage3 GLB and install Pillow
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage10-in /tmp/dad-stage10-out
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.glb --dir /tmp/dad-stage10-in
+          echo '9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981  /tmp/dad-stage10-in/Dad_G9_Stage3_Lowered_18mm_Working.glb' | sha256sum -c
+          python3 -m pip install -q --break-system-packages pillow
+      - name: Construct separate real 138-bone bare neck texture-matched transition without any shirt
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage10_construct_lower_anatomical_neck_20261114.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,struct
+          p=Path('/tmp/dad-stage10-out/Dad_Stage10_Bare_Neck_Clean_Transition_CANDIDATE.glb')
+          b=p.read_bytes()
+          assert b[:4]==b'glTF' and len(b)==struct.unpack_from('<I',b,8)[0]
+          n=struct.unpack_from('<I',b,12)[0]
+          g=json.loads(b[20:20+n])
+          assert len(g['skins'][0]['joints'])==138
+          assert len(g['meshes'])==3
+          assert len(g['materials'])>=2
+          print('NEW_3D_NATIVE_GLTF_SKINNED_138_JOINTS_VERIFIED')
+          PY
+      - name: Private verified actual GLB source release with SHA readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage10-out
+          sha256sum *.glb *.json > SHA256SUMS.txt
+          tag="dad-stage10-anatomic-neck-candidate-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage10-out/* --target "$GITHUB_SHA" --latest=false --title 'Dad G9 Stage10 bare neck reconstruction CANDIDATE not yet owner approved' --notes 'Actually trims only ragged lower scan triangles and adds a geometrically smooth, photo/body-texture-matched new neck connector fully skinned to native 138-bone Genesis 9. Original face, chin, beard, photo UVs unchanged. NOT watertight original fragmented scan, visual and owner QA pending. Absolutely no shirt.'
+          mkdir -p /tmp/dad-stage10-verified
+          gh release download "$tag" --dir /tmp/dad-stage10-verified
+          (cd /tmp/dad-stage10-verified && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage10-out/*; do cmp "$f" "/tmp/dad-stage10-verified/$(basename "$f")"; done
+          echo 'DAD_STAGE10_REAL_BINARY_SHA_VERIFIED'
