@@ -47,14 +47,18 @@ jobs:
           opts=Options()
           for s in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=900,1040'):
               opts.add_argument(s)
+          opts.set_capability('goog:loggingPrefs',{'browser':'ALL'})
           driver=webdriver.Chrome(options=opts)
           try:
               driver.get(file.as_uri())
               meshes=[]
-              for _ in range(70):
+              for _ in range(18):
                   meshes=driver.execute_script("""var sc=window.__YAN_V6_SCENE;var arr=[];if(sc&&sc.traverse)sc.traverse(x=>{if(x.isMesh)arr.push(x.name)});return arr;""")
                   if meshes:break
                   time.sleep(1)
+              print('STAGE9_BROWSER_CONSOLE',driver.get_log('browser'),flush=True)
+              print('STAGE9_MESH_LIST',meshes,flush=True)
+              print('STAGE9_DOCUMENT_PREVIEW',driver.execute_script('return document.body.innerText.slice(0,1800)'),flush=True)
               assert len(meshes)>=4,'Stage9 added real skinned connector not visible'
               canvas=driver.find_element(By.TAG_NAME,'canvas')
               before=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
