@@ -270,7 +270,12 @@ function applyNativePose(elbowsAndKnees=true){
    elbowKneeDelta:Math.abs((leftElbow.y+rightElbow.y-leftKnee.y-rightKnee.y)/2),
    torsoDipRequested:requestedDip,torsoDipCorrection:best.step,
    elbowJointLocations:[leftElbow.toArray(),rightElbow.toArray()],
-   kneeJointLocations:[leftKnee.toArray(),rightKnee.toArray()]};
+   kneeJointLocations:[leftKnee.toArray(),rightKnee.toArray()],
+   hipWorld:jointWorld('hip').toArray(),chestWorld:jointWorld('spine4').toArray(),
+   leftUpperArmWorld:jointWorld('l_upperarm').toArray(),
+   leftHandWorld:jointWorld('l_hand').toArray(),
+   leftThighWorld:jointWorld('l_thigh').toArray(),
+   leftFootWorld:jointWorld('l_foot').toArray()};
  }
  figureRoot.position.add(figureUserShift);
  figureRoot.quaternion.multiply(new T.Quaternion().setFromAxisAngle(
