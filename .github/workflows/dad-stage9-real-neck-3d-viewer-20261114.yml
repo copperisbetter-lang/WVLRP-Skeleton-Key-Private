@@ -1,4 +1,4 @@
-name: Dad Stage9 BARE seam real phone 3D viewer corrected
+name: Dad Stage9 BARE seam real phone 3D viewer JS fixed
 on:
   push:
     branches: [feature/dad-stage9-neck-transition-20261114]
