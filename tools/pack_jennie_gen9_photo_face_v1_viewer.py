@@ -16,9 +16,9 @@ model_b64=base64.b64encode(model.read_bytes()).decode('ascii')
 image1='data:image/jpeg;base64,'+base64.b64encode(jpg1.read_bytes()).decode('ascii')
 image2='data:image/jpeg;base64,'+base64.b64encode(jpg2.read_bytes()).decode('ascii')
 html=r'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="Copyright 2026 WVLRP / The Wild in original contributions only; DAZ and other third-party rights retained.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jennie Genesis9 — Actual 3D Facial Morph V1</title>
+<title>Jennie Genesis 9 — Full Body and 7 Skin Textures V2</title>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;font:14px system-ui;background:#323732;color:#f8faf5}
@@ -47,10 +47,10 @@ button.active{background:#e3eecb;color:#214a39}
 }
 </style>
 </head><body>
-<div id="viewer" aria-label="3D model viewer"></div>
+<div id="viewer" aria-label="Full-body skinned 3D model viewer, with original texture selection"></div>
 <div id="ui">
  <div id="head"><b>JENNIE · GENESIS 9</b>
- <small>Real 3D custom face morph · original photo reference</small></div>
+ <small>Full-body textured 3D · real Jennie face morph · original photo reference</small></div>
  <div id="controls">
    <button id="before">GENESIS 9 ORIGINAL</button>
    <button id="after" class="active">JENNIE MORPH</button>
@@ -65,7 +65,7 @@ button.active{background:#e3eecb;color:#214a39}
 <div id="photoPanel"><img id="reference" alt="Original owner-uploaded photograph of Jennie's face" src="__PHOTO_1__">
 <button id="photo">SWITCH ORIGINAL PHOTO</button></div>
 <div id="status" role="status">Loading real DAZ Genesis 9 skinned character…</div>
-<div id="note">Drag to rotate · Pinch to zoom · Only the face is shown</div>
+<div id="note">Drag to rotate · Pinch to zoom · 7 real skin texture buttons · original DAZ materials</div>
 <script>
 window.__JENNIE_G9_MODEL_DATA__=__MODEL64__;
 window.__JENNIE_G9_PHOTO_1__=__PHOTO1JSON__;
