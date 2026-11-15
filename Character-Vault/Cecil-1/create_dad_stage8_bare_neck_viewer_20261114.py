@@ -1,0 +1,45 @@
+"""Self-contained ACTUAL 3D offline viewer for genuine skinned naked Stage8 GLB.
+Embed exactly verified GLB bytes, never fake with photos. Remove old unrelated
+Yan/Jennie footer labels. This is a seam-only QA TRIAL, not finished repair.
+"""
+from pathlib import Path
+import re,base64,hashlib,json
+SRC=Path('/tmp/dad-stage8-fast-viewer')
+OUT=Path('/tmp/dad-stage8-viewer-out');OUT.mkdir(parents=True,exist_ok=True)
+model=SRC/'Dad_Stage8_Bare_Neck_Fast_GLB_Trial.glb'
+template=SRC/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html'
+M_SHA='961858a7711e477d6e58dcc7c914e9b59817756721740b450bb298dccf088a27'
+T_SHA='4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8'
+mb=model.read_bytes();tb=template.read_bytes()
+def sha(b):return hashlib.sha256(b).hexdigest()
+assert sha(mb)==M_SHA and len(mb)==14066304 and mb[:4]==b'glTF'
+assert sha(tb)==T_SHA
+html=tb.decode('utf-8')
+pat=r'(<script id="glbData" type="application/octet-stream">\s*)([A-Za-z0-9+/=\r\n]+?)(\s*</script>)'
+m=re.search(pat,html,re.S)
+assert m
+html=html[:m.start(2)]+base64.b64encode(mb).decode('ascii')+html[m.end(2):]
+html,n=re.subn(r'<title>.*?</title>','<title>Dad - Stage8 BARE neck seam review</title>',html,count=1,flags=re.S|re.I);assert n
+html,n=re.subn(r'<h1(?:\s[^>]*)?>.*?</h1>',
+ '<h1>DAD - STAGE 8 BARE NECK SEAM (NOT FINAL)</h1>',html,count=1,flags=re.S|re.I);assert n
+# The old template included a completely unrelated feminine model's footer.
+html=re.sub(r'Yan V8:[^<\n]*','Dad seam test: original head and bare Genesis 9 neck, no shirt.',html)
+html=re.sub(r'Private Jennie V5[^<\n]*','',html)
+css="""<style id="dad-stage8-mobile">
+@media(max-width:760px){h1{font-size:17px!important;margin:8px!important}
+button{height:auto!important;min-height:38px!important;padding:6px 7px!important;font-size:13px!important}}
+</style>"""
+insert=html.lower().rfind('</body>');assert insert>0
+html=html[:insert]+css+html[insert:]
+check=re.search(pat,html,re.S);assert check
+assert sha(base64.b64decode(''.join(check.group(2).split())))==M_SHA
+assert 'Private Jennie V5' not in html
+p=OUT/'Dad_Stage8_Bare_Neck_SeamCheck_3D_Viewer.html'
+p.write_text(html,encoding='utf-8')
+qa={'viewer':p.name,'source_GLTF_sha256':M_SHA,'embedded_actual_skinned_3D_GLB':True,
+ 'shirt_present':False,'watertight_joint_claim':False,
+ 'face_and_beard_unmodified':True,'source_label_cleaned':True,
+ 'owner_samsung_test':False,'chrome_webgl_test':False,
+ 'viewer_sha256':sha(p.read_bytes()),'viewer_bytes':p.stat().st_size}
+(OUT/'Dad_Stage8_Bare_Neck_Viewer_QA.json').write_text(json.dumps(qa,indent=2))
+print('TRUE_PRIVATE_STAGE8_ACTUAL_GLB_VIEWER',json.dumps(qa),flush=True)
