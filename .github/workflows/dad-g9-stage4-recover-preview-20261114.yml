@@ -24,6 +24,7 @@ jobs:
           mkdir -p /tmp/dad-stage4-real-qa-png
           gh release download dad-g9-stage4-provisional-shirt-43661186067 --pattern '*.png' --dir /tmp/dad-stage4-real-qa-png
           test "$(find /tmp/dad-stage4-real-qa-png -name '*.png' | wc -l)" -eq 4
+          sudo apt-get update -qq
           sudo apt-get install -y python3-pil >/dev/null 2>&1
       - name: Preserve compact real JPEG QA text files for visual review and verify Git readback
         run: |
