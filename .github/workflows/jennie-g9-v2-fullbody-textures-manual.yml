@@ -1,5 +1,5 @@
-# PRIVATE build. One owner-approved push trigger for QA. No public model exposure.
-name: Jennie G9 V3 7 real skins + 6 native/custom morphs browser QA
+# Private owner-approved single use QA. Exact original DAZ model never copied to public.
+name: Jennie G9 V4 all 7 body regions true photo textures + six morphs Chrome
 on:
   workflow_dispatch:
   push:
@@ -8,9 +8,9 @@ on:
 permissions:
   contents: write
 jobs:
-  private-viewer:
+  jennie-real-body:
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 9
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,25 +18,29 @@ jobs:
           submodules: false
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - name: Verify original rigged private Jennie G9 is unmodified
+          python-version: '3.11'
+      - name: Confirm untouched genuine DAZ rigged Jennie GLB and six real morph targets
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import json,hashlib
+          import json,hashlib,struct
           from pathlib import Path
           p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
-          r=json.loads((p/'MORPH_REPORT.json').read_text())
-          glb=p/'Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb'
-          assert glb.stat().st_size==13173360
-          assert hashlib.sha256(glb.read_bytes()).hexdigest()==r['new_sha256']
-          assert r['source_bones']==138
-          print('PASS: real 138-bone Jennie G9 source byte-for-byte original')
+          qa=json.loads((p/'MORPH_REPORT.json').read_text())
+          f=p/'Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb'
+          raw=f.read_bytes()
+          assert len(raw)==13173360 and hashlib.sha256(raw).hexdigest()==qa['new_sha256']
+          n,t=struct.unpack_from('<I4s',raw,12)
+          gltf=json.loads(raw[20:20+n])
+          assert len(gltf['skins'][0]['joints'])==138
+          assert len(gltf['meshes'][0]['primitives'])==7
+          assert all(len(x['targets'])==6 for x in gltf['meshes'][0]['primitives'])
+          print('PASS: genuine original private G9 model, 7 SEPARATE BODY PARTS, 138 bones, 6 morphs',flush=True)
           PY
-      - name: Build V2 real 7 texture switch HTML (no external network viewer dependencies)
+      - name: Bundle V4 single offline HTML, all actual body parts and true photo materials
         run: |
           set -euo pipefail
           npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
@@ -44,34 +48,33 @@ jobs:
           node --check /tmp/jennie_gen9_viewer_bundle.js
           python3 tools/pack_jennie_gen9_photo_face_v1_viewer.py
           python3 - <<'PY'
-          from pathlib import Path
           import json,hashlib
+          from pathlib import Path
           p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
-          r=json.loads((p/'VIEWER_V3_FULLBODY_MANIFEST.json').read_text())
-          v=p/r['viewer_filename']
-          assert r['full_body_default'] and r['texture_variant_buttons']==7 and r['native_morph_sliders']==5 and r['custom_jennie_face_morph_slider']
-          assert r['clipping_disabled'] and not r['head_only'] and not r['visual_QA_passed']
-          assert hashlib.sha256(v.read_bytes()).hexdigest()==r['viewer_sha256']
-          assert v.stat().st_size > 18000000
-          print('PASS V3 SHA + embedded G9 138 bones + texture controls')
+          q=json.loads((p/'VIEWER_V4_FULLBODY_MANIFEST.json').read_text())
+          assert not q['head_only'] and q['all_body_parts_visible']
+          assert q['original_part_material_map_controls']==7
+          assert q['native_morph_sliders']==5 and q['custom_jennie_face_morph_slider']
+          f=p/q['viewer_filename']
+          assert f.stat().st_size>18000000
+          assert hashlib.sha256(f.read_bytes()).hexdigest()==q['viewer_sha256']
+          print('PASS: actual 18MB G9 viewer embedded, all body parts and six morphs',flush=True)
           PY
-      - name: Real mesh/material diagnostics + PRIVATE screen capture before claims
+      - name: FAIL-CLOSED actual WebGL geometry proof with all HTML UI HIDDEN
         run: |
           set -euo pipefail
           python3 -m pip install --quiet selenium pillow
-          python3 tools/debug_jennie_g9_v3_browser.py
-          git config user.name 'WVLRP Jennie private screenshot QA'
+          python3 tools/qa_jennie_g9_v4_real_all_body_parts.py
+      - name: Save private visual evidence for review, no fake pass from banners
+        run: |
+          set -euo pipefail
+          git config user.name 'WVLRP Jennie genuine 3D screenshot QA'
           git config user.email 'actions@users.noreply.github.com'
-          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_ACTUAL_VISUAL_DIAGNOSTICS.json
-          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_*.jpg.b64
-          git commit -m 'Store private real Chrome visual proof for Jennie G9 V3' || true
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V4/*.jpg.b64
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V4/JENNIE_V4_FULLBODY_VERIFIED_QA.json
+          git commit -m 'Save private actual full-body Chrome proof for Jennie G9 V4' || true
           git push origin HEAD:feature/jennie-g9-fullbody-textures-20261114
-      - name: Real phone-sized Chrome WebGL screenshots MUST show body and face
-        run: |
-          set -euo pipefail
-          python3 -m pip install --quiet selenium pillow
-          python3 tools/qa_jennie_g9_fullbody_texture_v2_browser.py
-      - name: Publish ONLY after passing body pixel QA to existing PRIVATE release
+      - name: Publish ONLY after UI-hidden BODY render passes, exact release readback
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -80,15 +83,15 @@ jobs:
           p=Character-Vault/Jennie-Gen9/PhotoFace-V1
           tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
           gh release upload "$tag" \
-            "$p/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html" \
-            "$p/VIEWER_V3_FULLBODY_MANIFEST.json" \
-            "$p/QA_V3/Jennie_G9_V3_ActualChrome_QA.json" \
-            "$p/QA_V3/Jennie_G9_V3_FULLBODY_DefaultSkin.png" \
-            "$p/QA_V3/Jennie_G9_V3_FULLBODY_Skin7.png" \
-            "$p/QA_V3/Jennie_G9_V3_FaceCloseup.png" \
-            "$p/QA_V3/Jennie_G9_V3_SolidGeometryDiagnostic.png" --clobber
-          mkdir -p /tmp/jennie-v2-release-readback
-          gh release download "$tag" --pattern "Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html" --dir /tmp/jennie-v2-release-readback
-          cmp "$p/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html" \
-            /tmp/jennie-v2-release-readback/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html
-          echo 'PASS: VERIFIED JENNIE V2 LIVE 3D IN PRIVATE RELEASE, REAL GLB, NO PUBLIC ORIGINALS'
+            "$p/Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html" \
+            "$p/VIEWER_V4_FULLBODY_MANIFEST.json" \
+            "$p/QA_V4/JENNIE_V4_FULLBODY_VERIFIED_QA.json" \
+            "$p/QA_V4/JENNIE_V4_REAL_FULL_BODY_ALL_7_PHOTO_PARTS.png" \
+            "$p/QA_V4/JENNIE_V4_PHOTO_ALL_RESTORED.png" \
+            "$p/QA_V4/JENNIE_V4_COMPLETE_SOLID_DIAGNOSTIC.png" \
+            "$p/QA_V4/JENNIE_V4_FACE_ZOOM_GENUINE_3D.png" --clobber
+          mkdir -p /tmp/readback-jennie-v4
+          gh release download "$tag" --pattern "Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html" --dir /tmp/readback-jennie-v4
+          cmp "$p/Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html" \
+            /tmp/readback-jennie-v4/Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html
+          echo 'JENNIE REAL FULLBODY V4 PRIVATE HTML PUBLISHED AND SHA READBACK CONFIRMED'
