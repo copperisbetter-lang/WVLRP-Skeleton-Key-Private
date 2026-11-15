@@ -1,1 +1,3 @@
 OWNER APPROVED 2026-11-14 ET: Spend at most 12 private GitHub Actions job minutes to build and real-Chrome test Jennie Genesis 9 V2 3-foot full-body with 7 source skin textures, face morph sliders, and native 138-bone rig. Job MUST fail closed and not publish viewer if floating eyes/blank body remain. Preserve private originals. This file is the SINGLE private-run trigger. See WVLRP Issue 29.
+
+Second run within owner's 12-minute TOTAL authorization: V3 now exposes all 5 native Genesis9 morphs plus custom Jennie face morph. Preserve private actual WebGL screenshots and mesh/material diagnostics and FAIL if true body silhouette absent; first build used about 81 sec. Approved remaining run must stay under 12-minute job timeout.
