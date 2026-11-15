@@ -1,0 +1,51 @@
+name: Jennie flat chest Genesis9 viewer build
+on:
+  push:
+    branches: [feature/jennie-g9-flat-chest-new-base-20261115]
+    paths: [.github/jennie-flat-chest-build-once.txt]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Retrieve archived genuine DAZ skin maps
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /tmp
+          test $(stat -c%s /tmp/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip) -eq 78839996
+      - name: Build reset-body viewer with four skin textures and six tones
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
+          ./node_modules/.bin/esbuild tools/jennie_g9_flat_chest_skin_viewer.js --bundle --platform=browser --format=iife --target=es2020 --minify --outfile=/tmp/jennie_gen9_viewer_bundle.js
+          node --check /tmp/jennie_gen9_viewer_bundle.js
+          python3 tools/pack_jennie_g9_flat_chest_skin_viewer.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
+          m=json.loads((p/'VIEWER_FLAT_CHEST_4_SKIN_TEXTURE_MANIFEST.json').read_text())
+          assert m['flat_chest_native_shape_morphs_zero']
+          assert m['four_separate_original_pbr_photo_skin_sets'] and m['full_body_photographic_tone_looks']
+          assert (p/m['viewer_filename']).stat().st_size>18000000
+          PY
+      - name: Upload preview artifact and release (pending owner visual approval)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Jennie-Gen9/PhotoFace-V1
+          gh release create jennie-g9-flat-chest-preview-20261115 --title 'Jennie G9 minimum-shape chest preview (owner QA pending)' --notes 'All five inherited G9 body morph weights reset to zero. Flat-chest silhouette NOT yet visually approved. Four genuine skin texture families and six tone looks included.' || true
+          gh release upload jennie-g9-flat-chest-preview-20261115 "$p/Jennie_Genesis9_FLAT_CHEST_4Skins_6Tones_FullBody.html" "$p/VIEWER_FLAT_CHEST_4_SKIN_TEXTURE_MANIFEST.json" --clobber
