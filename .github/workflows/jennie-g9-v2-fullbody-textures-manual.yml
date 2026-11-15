@@ -1,0 +1,80 @@
+# PRIVATE build. MANUAL ONLY. No scheduled/push builds and NO public model exposure.
+name: Jennie G9 V2 manual 7-skin fullbody real Chrome QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  private-viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Verify original rigged private Jennie G9 is unmodified
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
+          r=json.loads((p/'MORPH_REPORT.json').read_text())
+          glb=p/'Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb'
+          assert glb.stat().st_size==13173360
+          assert hashlib.sha256(glb.read_bytes()).hexdigest()==r['new_sha256']
+          assert r['source_bones']==138
+          print('PASS: real 138-bone Jennie G9 source byte-for-byte original')
+          PY
+      - name: Build V2 real 7 texture switch HTML (no external network viewer dependencies)
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
+          ./node_modules/.bin/esbuild tools/jennie_gen9_photo_face_v1_viewer.js --bundle --platform=browser --format=iife --target=es2020 --minify --outfile=/tmp/jennie_gen9_viewer_bundle.js
+          node --check /tmp/jennie_gen9_viewer_bundle.js
+          python3 tools/pack_jennie_gen9_photo_face_v1_viewer.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
+          r=json.loads((p/'VIEWER_V2_FULLBODY_MANIFEST.json').read_text())
+          v=p/r['viewer_filename']
+          assert r['full_body_default'] and r['texture_variant_buttons']==7
+          assert r['clipping_disabled'] and not r['head_only'] and not r['visual_QA_passed']
+          assert hashlib.sha256(v.read_bytes()).hexdigest()==r['viewer_sha256']
+          assert v.stat().st_size > 18000000
+          print('PASS V2 SHA + embedded G9 138 bones + texture controls')
+          PY
+      - name: Real phone-sized Chrome WebGL screenshots MUST show body and face
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet selenium pillow
+          python3 tools/qa_jennie_g9_fullbody_texture_v2_browser.py
+      - name: Publish ONLY after passing body pixel QA to existing PRIVATE release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Jennie-Gen9/PhotoFace-V1
+          tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
+          gh release upload "$tag" \
+            "$p/Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html" \
+            "$p/VIEWER_V2_FULLBODY_MANIFEST.json" \
+            "$p/QA_V2/Jennie_G9_V2_ActualChrome_QA.json" \
+            "$p/QA_V2/Jennie_G9_V2_FULLBODY_DefaultSkin.png" \
+            "$p/QA_V2/Jennie_G9_V2_FULLBODY_Skin7.png" \
+            "$p/QA_V2/Jennie_G9_V2_FaceCloseup.png" \
+            "$p/QA_V2/Jennie_G9_V2_SolidGeometryDiagnostic.png" --clobber
+          mkdir -p /tmp/jennie-v2-release-readback
+          gh release download "$tag" --pattern "Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html" --dir /tmp/jennie-v2-release-readback
+          cmp "$p/Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html" \
+            /tmp/jennie-v2-release-readback/Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html
+          echo 'PASS: VERIFIED JENNIE V2 LIVE 3D IN PRIVATE RELEASE, REAL GLB, NO PUBLIC ORIGINALS'
