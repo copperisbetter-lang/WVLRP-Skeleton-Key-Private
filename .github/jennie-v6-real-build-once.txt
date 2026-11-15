@@ -1,1 +1,3 @@
 Owner instruction: execute real Jennie G9 138-bone elbows-and-knees default pose, complete photo skin regions, six editable morphs, entire figure drag/translation/rotation and camera orbit controls. Private original source intact. Single explicit V6 Chrome WebGL pose/figure movement QA job, hard max 6 runner minutes, no public uploads.
+
+V6 final refinement pass: in native G9 elbows-knees pose counter-rotate actual head bone to original upright standing world orientation, so face camera shows eyes/nose/mouth, not top of scalp. Existing V6 initial test passed body pose and whole-figure drag; rerun exact complete Chrome QA and overwrite same private viewer asset only if head quaternion passes; no original source GLB modified.
