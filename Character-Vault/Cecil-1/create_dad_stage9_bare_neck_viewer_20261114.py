@@ -21,7 +21,7 @@ assert m
 html=html[:m.start(2)]+base64.b64encode(mb).decode('ascii')+html[m.end(2):]
 html,n=re.subn(r'<title>.*?</title>','<title>Dad - Stage9 measured naked neck transition</title>',html,count=1,flags=re.S|re.I);assert n
 html,n=re.subn(r'<h1(?:\s[^>]*)?>.*?</h1>',
- '<h1>DAD - STAGE 8 BARE NECK TRANSITION (SEAM QA)</h1>',html,count=1,flags=re.S|re.I);assert n
+ '<h1>DAD - STAGE 9 BARE NECK TRANSITION (SEAM QA)</h1>',html,count=1,flags=re.S|re.I);assert n
 # The old template included a completely unrelated feminine model's footer.
 html=re.sub(r'Yan V8:[^<\n]*','Dad seam test: original head and bare Genesis 9 neck, no shirt.',html)
 html=re.sub(r'(?i)(?:Private\s+)?Jennie V5[^<\n]*','',html)\nhtml=re.sub(r'(?i)Yan V8[^<\n]*','',html)\nhtml=re.sub(r'(?i)First Genesis 8 visual fit[^<\n]*','',html)
