@@ -1,0 +1,88 @@
+name: Dad Stage4 provisional true 3D Chrome phone viewer
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage4-private-3d-viewer-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-g9-preserve-shoulders-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download SHA-verified real Stage4 model and original viewer template
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage4-viewer-input /tmp/dad-stage4-viewer-output
+          gh release download dad-g9-stage4-provisional-shirt-43661186067 --pattern Dad_G9_Stage4_ShirtFit_PROVISIONAL.glb --dir /tmp/dad-stage4-viewer-input
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad-stage4-viewer-input
+          echo 'be90f30d11cb280924d8e39fc856d404f4c0aa90a07cd333b363aab222c4d1b7  /tmp/dad-stage4-viewer-input/Dad_G9_Stage4_ShirtFit_PROVISIONAL.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad-stage4-viewer-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Embed exact real Stage4 GLB into self-contained 3D viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/create_dad_g9_stage4_shirtfit_viewer_20261114.py
+      - name: Test actual WebGL GLB render and orbit movement in headless Chrome
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import io,time,json
+          from PIL import Image,ImageStat,ImageChops
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          root=Path('/tmp/dad-stage4-viewer-output')
+          src=root/'Dad_G9_Stage4_ShirtFit_PROVISIONAL_3D_Viewer.html'
+          opts=Options()
+          for f in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=900,1000'):
+              opts.add_argument(f)
+          d=webdriver.Chrome(options=opts)
+          try:
+              d.get(src.as_uri())
+              meshes=[]
+              for _ in range(70):
+                  meshes=d.execute_script("""var s=window.__YAN_V6_SCENE;var a=[];if(s&&s.traverse)s.traverse(o=>{if(o.isMesh)a.push(o.name)});return a;""")
+                  if meshes: break
+                  time.sleep(1)
+              assert len(meshes)>=4, 'Real GLB failed to render'
+              canvas=d.find_element(By.TAG_NAME,'canvas')
+              before=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              assert sum(ImageStat.Stat(before).stddev)/3>3,'Blank WebGL scene'
+              ActionChains(d).move_to_element(canvas).click_and_hold().move_by_offset(100,47).release().perform()
+              time.sleep(1)
+              after=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              change=sum(ImageStat.Stat(ImageChops.difference(before,after)).mean)/3
+              assert change>0.1, 'Orbit did not rotate'
+              after.save(root/'Dad_G9_Stage4_Chrome_3D_Actual.png')
+              qa=root/'Dad_G9_Stage4_Viewer_QA.json'
+              j=json.loads(qa.read_text());j.update(chrome_test=True,chrome_mesh_count=len(meshes),orbit_change=change)
+              qa.write_text(json.dumps(j,indent=2))
+              print('STAGE4_CHROME_ACTUAL_REAL_3D_PASS',len(meshes),change,flush=True)
+          finally:
+              d.quit()
+          PY
+      - name: Release actual offline HTML privately and verify entire downloaded bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage4-viewer-output
+          sha256sum * > SHA256SUMS.txt
+          tag="dad-g9-stage4-real-3d-viewer-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage4-viewer-output/* --target "$GITHUB_SHA" --latest=false --title 'Dad G9 Stage4 real 3D provisional shirt-fit viewer' --notes 'Full original Stage4 GLB embedded in offline rotatable HTML and real Chrome WebGL/drag tested. Actual Samsung acceptance pending. Physical shirt is only provisional, no true seam motion acceptance or approval.'
+          mkdir -p /tmp/dad-stage4-viewer-readback
+          gh release download "$tag" --dir /tmp/dad-stage4-viewer-readback
+          (cd /tmp/dad-stage4-viewer-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage4-viewer-output/*; do cmp "$f" "/tmp/dad-stage4-viewer-readback/$(basename "$f")"; done
