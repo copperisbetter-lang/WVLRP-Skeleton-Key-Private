@@ -1,0 +1,1 @@
+One-time requested V7 private Jennie skin options build. Trigger only on creation of this specific file. Preserve V6/source files and fail closed on 3D QA. 2026-11-15.
