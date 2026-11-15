@@ -1,0 +1,36 @@
+name: Dad Stage11 isolate EXACT source of rear patch in real WebGL
+on:
+  push:
+    branches: [feature/dad-neck-rear-patch-isolation-20261114]
+    paths: [.github/workflows/dad-stage11-rear-patch-source-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  isolate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-neck-rear-patch-isolation-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Get EXACT working real Stage11 viewer previously Chrome tested
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-isolate-input
+          gh release download dad-stage11-natural-rear-3d-viewer-43668453321 --pattern Dad_Stage11_Rear_Seam_3D_Viewer.html --dir /tmp/dad-isolate-input
+          python3 -m pip install -q selenium pillow
+      - name: Capture genuine back closeups while hiding each actual mesh individually
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage11_rear_patch_isolation_chrome_20261114.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage11-rear-patch-isolation
+          git commit -m 'Archive real WebGL patch isolation views Dad scan vs G9 vs new neck'
+          git pull --rebase origin feature/dad-neck-rear-patch-isolation-20261114
+          git push origin HEAD:feature/dad-neck-rear-patch-isolation-20261114
