@@ -1,0 +1,36 @@
+name: Dad Stage9 unshirted source scan true cut profiles
+on:
+  push:
+    branches: [feature/dad-stage9-neck-transition-20261114]
+    paths: [.github/workflows/dad-stage9-real-scan-cross-section-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage9-neck-transition-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Obtain exact untouched original G9 + Dad GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage9-input
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.glb --dir /tmp/dad-stage9-input
+          echo '9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981  /tmp/dad-stage9-input/Dad_G9_Stage3_Lowered_18mm_Working.glb' | sha256sum -c
+      - name: Compute real scan triangle neck slices, no source edits
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage9_analyze_scan_cut_ring.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage9-diagnostics/REAL_SCAN_CUT_RING_PROFILES.json
+          git commit -m 'Record genuine scan triangle neck cut contours to guide neck bridge'
+          git pull --rebase origin feature/dad-stage9-neck-transition-20261114
+          git push origin HEAD:feature/dad-stage9-neck-transition-20261114
