@@ -76,6 +76,47 @@ function showSolidGeometry() {
  }
  const solid=doc.getElementById('solidCheck');if(solid)solid.classList.add('active');
 }
+function createNativeMorphControls(){
+ if(!bodyVariantMeshes.length)return;
+ const primary=bodyVariantMeshes[0];
+ const dict=primary.morphTargetDictionary||{};
+ const originals=Object.entries(dict).filter(([name,index])=>name!=='JENNIE_PHOTO_FACE_V1'&&index<5).sort((a,b)=>a[1]-b[1]);
+ if(originals.length!==5)throw Error('Expected five preserved original native Genesis 9 morph targets, found '+originals.length);
+ const p=doc.createElement('details');p.id='nativeMorphs';
+ p.style.cssText='position:fixed;z-index:24;bottom:54px;right:8px;max-width:min(280px,88vw);max-height:58vh;overflow-y:auto;background:#193d33f1;border:1px solid #a5c6b5;border-radius:10px;padding:8px;pointer-events:auto;color:#f8fcf6;box-shadow:0 4px 15px #0007';
+ const summary=doc.createElement('summary');summary.textContent='5 ORIGINAL GENESIS 9 MORPHS';summary.style.cssText='cursor:pointer;font:700 12px system-ui;padding:6px';
+ p.appendChild(summary);
+ const initial=originals.map(([name,index])=>Number(primary.morphTargetInfluences[index]||0));
+ const setOriginal=(idx,value)=>{
+  for(const mesh of bodyVariantMeshes)mesh.morphTargetInfluences[idx]=value;
+ };
+ for(let i=0;i<originals.length;i++){
+  const [name,index]=originals[i];
+  const row=doc.createElement('label');row.style.cssText='display:block;padding:6px 3px;font:12px system-ui';
+  const label=doc.createElement('span');label.textContent=name.replace(/_/g,' ');
+  label.style.cssText='display:block;overflow-wrap:anywhere';
+  row.appendChild(label);
+  const slider=doc.createElement('input');slider.id='nativeMorphSlider'+i;
+  slider.type='range';slider.min='-100';slider.max='100';slider.step='1';
+  slider.value=String(Math.round(initial[i]*100));slider.style.cssText='width:190px;max-width:64vw;vertical-align:middle;accent-color:#b6e0d0';
+  const text=doc.createElement('span');text.id='nativeMorphValue'+i;
+  text.textContent=Math.round(initial[i]*100)+'%';text.style.cssText='padding:4px;white-space:nowrap';
+  slider.oninput=()=>{let v=Number(slider.value)/100;setOriginal(index,v);text.textContent=Math.round(v*100)+'%';};
+  row.appendChild(slider);row.appendChild(text);p.appendChild(row);
+ }
+ const reset=doc.createElement('button');reset.id='resetNativeMorphs';reset.textContent='RESTORE ORIGINAL MORPHS';
+ reset.onclick=()=>{
+  for(let i=0;i<originals.length;i++){
+   const idx=originals[i][1],v=initial[i];setOriginal(idx,v);
+   doc.getElementById('nativeMorphSlider'+i).value=String(Math.round(v*100));
+   doc.getElementById('nativeMorphValue'+i).textContent=Math.round(v*100)+'%';
+  }
+ };
+ p.appendChild(reset);doc.body.appendChild(p);
+ window.__JENNIE_NATIVE_MORPH_INFO__={names:originals.map(x=>x[0]),defaultWeights:initial,
+  getCurrent:()=>originals.map(x=>Number(primary.morphTargetInfluences[x[1]]))};
+}
+window.__JennieCameraCheck=()=>({position:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov});
 function createTextureControls(){
  const panel=doc.getElementById('controls');
  const full=doc.createElement('button');full.id='fullbody';full.textContent='FULL BODY';full.onclick=()=>setCamera('full');panel.appendChild(full);
@@ -147,6 +188,7 @@ function load(){
     defaultSkinMaterials=bodyVariantMeshes.map(m=>m.material);
     bodyVariantMeshes.forEach((m,i)=>{m.visible=(i===0);});
     createTextureControls();
+    createNativeMorphControls();
     if(!morphMeshes.length){
       status.textContent='Loaded G9 source, but Jennie morph target missing';
       window.__JennieG9QA={loaded:false,error:'missing morph target',meshCount};
@@ -162,7 +204,8 @@ function load(){
     window.__JennieG9QA={loaded:true,meshCount,headMorphMeshes:morphMeshes.length,
       morphName:'JENNIE_PHOTO_FACE_V1',morphWeight:1,
       realGenesis9:true,sourceBones:138,fullBodyVisible:true,clippingEnabled:false,
-      textureButtons:bodyVariantMeshes.length,photoSource:'owner uploaded original JPEG',visualApproved:false};
+      textureButtons:bodyVariantMeshes.length,nativeMorphSliders:5,customJennieMorphSlider:true,
+      photoSource:'owner uploaded original JPEG',visualApproved:false};
     console.log('JENNIE_G9_REAL_MODEL_LOADED',JSON.stringify(window.__JennieG9QA));
  },e=>{
     status.textContent='Could not load G9 GLB: '+String(e);
