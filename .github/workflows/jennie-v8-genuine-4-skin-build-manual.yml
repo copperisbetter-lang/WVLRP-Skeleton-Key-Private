@@ -1,0 +1,97 @@
+name: Jennie V8 real DAZ Genesis9 four skin textures plus original six tones
+on:
+  push:
+    branches: [feature/jennie-g9-v8-authentic-4skin-20261115]
+    paths: [.github/jennie-v8-real-skins-build-once.txt]
+permissions:
+  contents: write
+jobs:
+  four-true-skins-and-original-tones:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Download authentic DAZ four skin sets from existing private Yan backup
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GH_REPO: \${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /tmp
+          test $(stat -c%s /tmp/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip) -eq 78839996
+      - name: Validate original untouched 138 bone Jennie G9 model
+        run: |
+          set -euo pipefail
+          python3 -m py_compile tools/pack_jennie_g9_v8_4_actual_skin_textures.py tools/qa_jennie_g9_v8_authentic_skin_phone.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib
+          p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb')
+          b=p.read_bytes()
+          assert len(b)==13173360
+          assert hashlib.sha256(b).hexdigest()=='478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c'
+          PY
+      - name: Bundle the real four DAZ female skin atlas sets and original six tone controls
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
+          ./node_modules/.bin/esbuild tools/jennie_g9_v8_authentic_feminine_skin_viewer.js --bundle --platform=browser --format=iife --target=es2020 --minify --outfile=/tmp/jennie_gen9_viewer_bundle.js
+          node --check /tmp/jennie_gen9_viewer_bundle.js
+          python3 tools/pack_jennie_g9_v8_4_actual_skin_textures.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
+          m=json.loads((p/'VIEWER_V8_NATIVE_G9_4_SKIN_TEXTURE_MANIFEST.json').read_text())
+          assert m['four_separate_original_pbr_photo_skin_sets']
+          assert len(m['skin_texture_families'])==5
+          for family,parts in m['skin_texture_source_maps'].items():
+           assert len(parts)==5
+           for region in ['Head','Body','Legs','Arms','Nails']:
+            assert parts[region].get('D'),(family,region)
+          assert m['full_body_photographic_tone_looks'] and m['native_elbows_knees_pose_default'] and m['original_native_138_joints']
+          assert m['source_glb_unchanged'] and m['entire_model_drag_and_move_controls'] and m['native_morph_sliders']==5
+          v=p/m['viewer_filename']
+          assert v.stat().st_size>18000000
+          assert hashlib.sha256(v.read_bytes()).hexdigest()==m['viewer_sha256']
+          print('REAL_JENNIE_V8_FOUR_DAZ_TEXTURES_PLUS_TONES_PACKAGED',v.stat().st_size,flush=True)
+          PY
+      - name: Headless Chrome phone-size true 3D skin pixel changes and skeleton movement QA
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 tools/qa_jennie_g9_v8_authentic_skin_phone.py
+      - name: Archive QA privately, source originals untouched
+        run: |
+          set -euo pipefail
+          git config user.name "WVLRP Jennie G9 authentic texture QA"
+          git config user.email "actions@users.noreply.github.com"
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V8/JENNIE_V8_REAL_NATIVE_ELBOW_KNEE_QA.json
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V8/JENNIE_V8_REAL_G9_FEMININE_*.png
+          git commit -m 'Save real Jennie G9 four photographic skins phone-render QA evidence'
+          git push origin HEAD:feature/jennie-g9-v8-authentic-4skin-20261115
+      - name: Release independent V8 private 3D viewer and readback verification
+        env:
+          GH_TOKEN: \${{ github.token }}
+          GH_REPO: \${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Jennie-Gen9/PhotoFace-V1
+          tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
+          gh release upload "$tag" \
+            "$p/Jennie_Genesis9_V8_Feminine_4ActualSkinTextures_6Tones_FullBody_ElbowsKnees.html" \
+            "$p/VIEWER_V8_NATIVE_G9_4_SKIN_TEXTURE_MANIFEST.json" \
+            "$p/QA_V8/JENNIE_V8_REAL_NATIVE_ELBOW_KNEE_QA.json" --clobber
+          mkdir -p /tmp/v8-readback
+          gh release download "$tag" --pattern "Jennie_Genesis9_V8_Feminine_4ActualSkinTextures_6Tones_FullBody_ElbowsKnees.html" --dir /tmp/v8-readback
+          cmp "$p/Jennie_Genesis9_V8_Feminine_4ActualSkinTextures_6Tones_FullBody_ElbowsKnees.html" /tmp/v8-readback/Jennie_Genesis9_V8_Feminine_4ActualSkinTextures_6Tones_FullBody_ElbowsKnees.html
+          echo 'VERIFIED PRIVATE JENNIE GENESIS9 V8 ACTUAL PHOTOGRAPHIC SKIN TEXTURES RELEASE'
