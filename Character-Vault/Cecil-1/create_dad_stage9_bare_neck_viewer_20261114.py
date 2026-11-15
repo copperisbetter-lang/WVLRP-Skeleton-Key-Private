@@ -29,6 +29,26 @@ button{height:auto!important;min-height:38px!important;padding:6px 7px!important
 </style>"""
 insert=html.lower().rfind('</body>');assert insert>0
 html=html[:insert]+css+html[insert:]
+# Safe *DOM-only* cleanup. Never regex over original minified JavaScript.
+dom_clean = """<script id="dad-stage9-footer-clean">
+(function() {
+  function tidy() {
+    for (const el of document.querySelectorAll('p,small,span,footer,div')) {
+      if (el.children.length) continue;
+      const s = el.textContent || '';
+      if (/Jennie V5|Yan V8|First Genesis 8|CLEAN GENESIS 9 MASCULINE BASE/i.test(s)) {
+        el.textContent = 'Dad Stage 9: bare neck and shoulder seam inspection. No shirt. Not final.';
+      }
+    }
+  }
+  document.addEventListener('DOMContentLoaded', function() {
+    tidy();
+    new MutationObserver(tidy).observe(document.body, {childList:true,characterData:true,subtree:true});
+  });
+})();
+</script>"""
+idx=html.lower().rfind('</body>')
+html=html[:idx]+dom_clean+html[idx:]
 check=re.search(pat,html,re.S);assert check
 assert sha(base64.b64decode(''.join(check.group(2).split())))==M_SHA
 p=OUT/'Dad_Stage9_Clean_Neck_Seam_3D_Viewer.html'
