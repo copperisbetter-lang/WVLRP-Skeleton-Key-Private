@@ -1,0 +1,715 @@
+{
+  "backup_bytes": 78839996,
+  "zip_entries": 23,
+  "all_zip_paths": [
+    {
+      "path": "G9_First_Real_Base_Figure_Source_Inspection.zip",
+      "bytes": 1507328
+    },
+    {
+      "path": "YAN_SOURCE_BACKUP_POLICY.md",
+      "bytes": 4552
+    },
+    {
+      "path": "Yan_G9_Original_DAZ_SkinUV_Assets.zip",
+      "bytes": 221732
+    },
+    {
+      "path": "Yan_Genesis9_V4_Authentic_Brows_Lashes_ChromeViewer.html",
+      "bytes": 9204488
+    },
+    {
+      "path": "Yan_Genesis9_V4_Authentic_Brows_Lashes_FaceTest.glb",
+      "bytes": 6379904
+    },
+    {
+      "path": "Yan_Genesis9_V6_RealSkins_SeamFix_HairRefit.glb",
+      "bytes": 7288484
+    },
+    {
+      "path": "Yan_Genesis9_V6_RealSkins_SeamFix_HairRefit_ChromeViewer.html",
+      "bytes": 12783738
+    },
+    {
+      "path": "Yan_Genesis9_V7_RealSkins_NewHair_LashCorrection.glb",
+      "bytes": 7887912
+    },
+    {
+      "path": "Yan_Genesis9_V7_RealSkins_NewHair_LashCorrection_ChromeViewer.html",
+      "bytes": 13588031
+    },
+    {
+      "path": "Yan_Genesis9_V8_Original_Morph_Application_Report.json",
+      "bytes": 33301
+    },
+    {
+      "path": "Yan_Genesis9_V8_Three_Genuine_DAZ_Head_Morphs.glb",
+      "bytes": 9147312
+    },
+    {
+      "path": "Yan_Genesis9_V8_Three_Genuine_DAZ_Head_Morphs_Viewer.html",
+      "bytes": 15279743
+    },
+    {
+      "path": "Yan_Genesis9_V9_Face_Source_Audit.json",
+      "bytes": 1857
+    },
+    {
+      "path": "Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb",
+      "bytes": 11031012
+    },
+    {
+      "path": "Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html",
+      "bytes": 17807085
+    },
+    {
+      "path": "Yan_V5_Genuine_4Skin_DAZ_Hair_Assets.zip",
+      "bytes": 3301849
+    },
+    {
+      "path": "Yan_V7_PocolovHair06_GLTF_Source.zip",
+      "bytes": 863651
+    },
+    {
+      "path": "Yan_V8_Verified_Original_G9_Head_Morphs.zip",
+      "bytes": 923105
+    },
+    {
+      "path": "build_yan_g9_v6_seamfix.py",
+      "bytes": 13571
+    },
+    {
+      "path": "build_yan_g9_v7_pocolov_hair.py",
+      "bytes": 10839
+    },
+    {
+      "path": "build_yan_g9_v8_authentic_head_morphs.py",
+      "bytes": 20080
+    },
+    {
+      "path": "build_yan_g9_v9_full_feminine_head.py",
+      "bytes": 12381
+    },
+    {
+      "path": "YAN_V1_V9_ARCHIVE_MANIFEST.json",
+      "bytes": 4175
+    }
+  ],
+  "candidate_map_paths": [
+    {
+      "path": "Yan_G9_Original_DAZ_SkinUV_Assets.zip",
+      "bytes": 221732,
+      "compressed_bytes": 221802
+    },
+    {
+      "path": "Yan_Genesis9_V6_RealSkins_SeamFix_HairRefit.glb",
+      "bytes": 7288484,
+      "compressed_bytes": 5592354
+    },
+    {
+      "path": "Yan_Genesis9_V6_RealSkins_SeamFix_HairRefit_ChromeViewer.html",
+      "bytes": 12783738,
+      "compressed_bytes": 7869878
+    },
+    {
+      "path": "Yan_Genesis9_V7_RealSkins_NewHair_LashCorrection.glb",
+      "bytes": 7887912,
+      "compressed_bytes": 5938873
+    },
+    {
+      "path": "Yan_Genesis9_V7_RealSkins_NewHair_LashCorrection_ChromeViewer.html",
+      "bytes": 13588031,
+      "compressed_bytes": 8256514
+    },
+    {
+      "path": "Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb",
+      "bytes": 11031012,
+      "compressed_bytes": 7935271
+    },
+    {
+      "path": "Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html",
+      "bytes": 17807085,
+      "compressed_bytes": 10468102
+    },
+    {
+      "path": "Yan_V5_Genuine_4Skin_DAZ_Hair_Assets.zip",
+      "bytes": 3301849,
+      "compressed_bytes": 3297446
+    },
+    {
+      "path": "build_yan_g9_v9_full_feminine_head.py",
+      "bytes": 12381,
+      "compressed_bytes": 5212
+    }
+  ],
+  "matching_source_lines": [
+    {
+      "path": "YAN_SOURCE_BACKUP_POLICY.md",
+      "matching_lines": [
+        "**DO NOT call any Yan face owner-approved.** Owner rejects all V1\u2013V9 facial appearances. V9's supposedly feminine full-face variants still look unattractive to owner; do not continue claiming that the DAZ starter morphs solve the face. The model remains a work-in-progress.",
+        "- Owner likes real photographic skin texture appearance from V5/V6. Preserve DAZ Feminine skins 01\u201304 and three tone choices Natural, Warm, Golden.",
+        "- V5: actual authentic DAZ skin maps, but visible outlines along body material/UV regions, hair fit wrong, ugly facial shape.",
+        "- V9: owner source-authentic BaseFeminine full head, Kat+100% Feminine, Amala. V1 baked makeup color removed; unapproved old hairs, brows, lashes hidden; inherited eye presentation remains unsatisfactory. Owner rejects V9 screenshots.",
+        "- V9 viewer `Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html` SHA256 **4bee0567019c9ce0758f5cb1f576ff3db4b2be0eb21093562b77dfed6f433b3b**.",
+        "- V9 native GLB `Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb` SHA256 **e89979f9a6fe1dcb4b3fcc73b435b2e282124e43f9e6cd3d6a2c62c4e07fcbc6**.",
+        "1. Do not continue superficial hair, eyelashes, or color tweaks to rescue rejected V9 face. Fully investigate professionally designed, actual Genesis 9 feminine facial morphs or true photo-transfer pipeline (Face Transfer 2 needs DAZ Studio on desktop and has license/save restrictions)."
+      ]
+    },
+    {
+      "path": "Yan_Genesis9_V8_Original_Morph_Application_Report.json",
+      "matching_lines": [
+        "          \"target\": \"BaseFeminine_head_bs_Head\",",
+        "          \"source\": \"Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Feminine 9/BaseFeminine_head_bs_Head.dsf\",",
+        "          \"target\": \"BaseFeminine_head_bs_Head\",",
+        "          \"source\": \"Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Feminine 9/BaseFeminine_head_bs_Head.dsf\",",
+        "          \"target\": \"BaseFeminine_head_bs_Head\",",
+        "          \"source\": \"Content/data/Daz 3D/Genesis 9/Base/Morphs/Daz 3D/Base Feminine 9/BaseFeminine_head_bs_Head.dsf\","
+      ]
+    },
+    {
+      "path": "Yan_Genesis9_V9_Face_Source_Audit.json",
+      "matching_lines": [
+        "  \"native_feminine_source\": \"BaseFeminine_head_bs_Head.dsf\",",
+        "    \"Feminine\",",
+        "    \"KatFeminine\",",
+        "    \"Feminine\": {",
+        "    \"KatFeminine\": {"
+      ]
+    },
+    {
+      "path": "build_yan_g9_v6_seamfix.py",
+      "matching_lines": [
+        "    J['textures'].append({'source':len(J['images'])-1,'sampler':0})",
+        "    return len(J['textures'])-1",
+        "    key=f'G9Feminine{family:02d}_{region}_D_{udim}.jpg'",
+        "    source_maps[(region,'D')]=tex_jpeg(SKIN.read(key), 'Native DAZ Genesis9 Feminine 04 '+key)",
+        "for mat in J['materials']:",
+        "            mat['name']=f'YanV6 {region} Genuine DAZ Feminine 04 Photographic Skin SeamFixed'",
+        "            pbr=mat.setdefault('pbrMetallicRoughness',{})",
+        "            pbr['baseColorTexture']={'index':source_maps[(r,'D')]}",
+        "            pbr['roughnessFactor']=0.96",
+        "            pbr.pop('metallicRoughnessTexture', None)",
+        "            mat.pop('normalTexture', None)",
+        "# embedded texture",
+        "J['materials'].append({'name':'YanV6 Authentic Brown Hair RE-FIT','doubleSided':True,'alphaMode':'MASK','alphaCutoff':.10,",
+        "                       'pbrMetallicRoughness':{'baseColorTexture':{'index':htex},'baseColorFactor':[1,1,1,1],'metallicFactor':0.0,'roughnessFactor':.9}})",
+        "attrs={'POSITION':acc(hair,'VEC3',5126),'NORMAL':acc(norm,'VEC3',5126),'TEXCOORD_0':acc(uv_new,'VEC2',5126),",
+        "                   'primitives':[{'attributes':attrs,'indices':ind,'material':len(J['materials'])-1,'mode':4}]})",
+        "                  'Yan V6: original DAZ Genesis 9 photographic skin families 01\u201304 with seam-line cleanup and refitted brown hair. Diffuse photographic maps are preserved; normal/roughness seams from V5 are removed for a cleaner mobile preview.')",
+        "                  'Yan V6: body outline seams from V5 are removed, and the original brown hair mesh is lowered and tilted for better forehead coverage. Switch Skin 01\u201304 and tone options; inspect Front / Side / Face.')",
+        "        key=f'G9Feminine{fam:02d}_{region}_D_{udim}.jpg'",
+        "  <span>Tone:</span><button id=\"yanToneNatural\" aria-pressed=\"true\">Natural</button><button id=\"yanToneWarm\">Warm</button><button id=\"yanToneGolden\">Golden</button>",
+        "addon=r'''<script type=\"application/json\" id=\"yanV6RealPhotoAssets\">__REAL_DAZ_TEXTURES_JSON__</script>",
+        "  let model=null; let family=4; let tone='Natural'; let epoch=0;",
+        "  function btnPressed(){for(let i=1;i<=4;i++)document.getElementById('yanSkin'+i).setAttribute('aria-pressed',String(family===i)); for(let t of Object.keys(tones))document.getElementById('yanTone'+t).setAttribute('aria-pressed',String(tone===t));}",
+        "  function useTexture(proto,img){if(!proto||!img) return null; let t=proto.clone(); t.image=img; t.needsUpdate=true; return t;}",
+        "  function updateTone(){const [r,g,b]=tones[tone]; for(let mat of Object.values(matMap)){mat.color.setRGB(r,g,b); mat.roughness=.96; mat.metalness=0; mat.needsUpdate=true;} btnPressed();}",
+        "  async function setSkin(fam){const version=++epoch; family=fam; btnPressed(); status('Loading genuine DAZ feminine photographic skin '+String(fam).padStart(2,'0')+'\u2026'); try{for(let [region,mat] of Object.entries(matMap)){ if(version!==epoch)return; let src=regions[region]; let o=original[region]; let diff=await imgData(fam,src); if(version!==epoch)return; if(!diff)throw new Error('Missing original DAZ albedo '+region+' Family '+fam); mat.map=useTexture(o.map,diff); mat.normalMap=null; mat.roughnessMap=null; mat.metalnessMap=null; mat.roughness=.96; mat.metalness=0; mat.needsUpdate=true;} upda",
+        "  function initialize(){model=window.__YAN_V6_SCENE; if(!model){requestAnimationFrame(initialize); return;} model.traverse(obj=>{if(!obj.isMesh)return; const materials=Array.isArray(obj.material)?obj.material:[obj.material]; for(let mat of materials){ if(!mat)continue; const found=/^YanV6 (Fingernails|Toenails|Legs|Arms|Head|Body) Genuine DAZ/.exec(mat.name||''); if(!found)continue; const region=found[1]; matMap[region]=mat; original[region]={map:mat.map}; mat.normalMap=null; mat.roughnessMap=null; mat.metalnessMap=null; mat.roughness=.96; mat.metalness=0; mat.needsUpdate=true; }}); if(Object.",
+        "</script>'''.replace('__REAL_DAZ_TEXTURES_JSON__', script_data)"
+      ]
+    },
+    {
+      "path": "build_yan_g9_v7_pocolov_hair.py",
+      "matching_lines": [
+        "assert 'Lower' in J['materials'][lower['material']]['name']",
+        "assert 'Upper' in J['materials'][upper['material']]['name']",
+        "mat=J['materials'][upper['material']]",
+        "def texture(rgba,name):",
+        " J['textures'].append({'name':name,'source':len(J['images'])-1,'sampler':0})",
+        " return len(J['textures'])-1",
+        "# Original texture sheets: gray hair pattern + source alpha from genuine texture masks.",
+        "base_mask=Image.open(io.BytesIO(orig.read('hairdst/Hair_Texture_A.jpg'))).convert('L')",
+        "base_col=Image.open(io.BytesIO(orig.read('hairdst/Hair_Texture_Black.jpg'))).convert('L')",
+        " return texture(Image.fromarray(rgb,'RGBA'),name)",
+        "texC=adapt_hair(base_col.convert('RGB'),base_mask,'Original Pocolov Hair06 cap texture, Light Brown')",
+        " normals=np.zeros_like(p)",
+        " for k in range(3):np.add.at(normals,tris[:,k],c)",
+        " lengths=np.linalg.norm(normals,axis=1);lengths[lengths<1e-8]=1",
+        " normals/=lengths[:,None]",
+        " attrs={'POSITION':accessor(p,'VEC3',5126),'NORMAL':accessor(normals,'VEC3',5126),",
+        " J['materials'].append({'name':'YanV7 Pocolov Hair06 Genuine '+name+' LightBrown',",
+        "   'pbrMetallicRoughness':{'baseColorTexture':{'index':tid},'baseColorFactor':[1,1,1,1],'metallicFactor':0,'roughnessFactor':.75}})",
+        " prims.append({'attributes':attrs,'indices':accessor(tris.reshape(-1,1),'SCALAR',5125,34963),'material':len(J['materials'])-1,'mode':4})",
+        " 'skinStatus':'Existing real Genesis9 01/02/03/04 skin and tone selection retained from V6',",
+        "html=html.replace('Yan V6: seam-fixed DAZ photo skin and refitted brown hair loaded. Select 01\u201304 or change tone.',",
+        "                  'Yan V7: new source-original Pocolov Hair06 3D hair; misaligned lower lashes disabled. 4 real DAZ skins and tone buttons retained. Owner visual review pending.')",
+        "html=html.replace('Yan V6: body outline seams from V5 are removed, and the original brown hair mesh is lowered and tilted for better forehead coverage. Switch Skin 01\u201304 and tone options; inspect Front / Side / Face.',",
+        "                  'Yan V7: genuine alternate light-brown layered hair fitted with face clearance; only original misaligned lower-lash primitive disabled. Choose skin 01-04 and tone, inspect Front / Face / Side.')"
+      ]
+    },
+    {
+      "path": "build_yan_g9_v8_authentic_head_morphs.py",
+      "matching_lines": [
+        "Source-only face rebuild: original DAZ Genesis9 vertex topology, native Base Feminine",
+        "base_fem_head=morph_deltas(dson(BASE,'BaseFeminine_head_bs_Head.dsf'))",
+        "base_fem_body=morph_deltas(dson(BASE,'BaseFeminine_body_bs_Body.dsf'))",
+        "# Original polygon + exact material/UDIM duplication yields direct input vertex ID",
+        "    material=int(poly[1])",
+        "        key=(int(old),override.get((pi,corner),int(old)),material)",
+        "old_norm=get_accessor(shared_attr['NORMAL'])",
+        "    # bundled actual BaseFeminine also in original subset",
+        "    # DAZ native controller determines native base feminine head weight.",
+        "    if not any(a['target']=='BaseFeminine_head_bs_Head' for a in applied):",
+        "        raise RuntimeError('Head morph recipe missing base feminine head')",
+        "# Actual source body triangle indices used for smooth morph normal recomputation.",
+        "# Original vertices already have per-material UV seams and normals; recompute target",
+        "# normals separately using original polygons for shader consistency.",
+        "    morph_targets.append({'POSITION':append_accessor(delta),'NORMAL':append_accessor(delta_norm)})",
+        "# Original DAZ material choices 01-04 unaffected, original eyes retained.",
+        "# family switching, then add native head-preset selection before material bar.",
+        "html=html.replace('Yan V6: original DAZ Genesis 9 photographic skin families 01\u201304 with seam-line cleanup and refitted brown hair. Diffuse photographic maps are preserved; normal/roughness seams from V5 are removed for a cleaner mobile preview.',",
+        "html=html.replace('Yan V6: body outline seams from V5 are removed, and the original brown hair mesh is lowered and tilted for better forehead coverage. Switch Skin 01\u201304 and tone options; inspect Front / Side / Face.',",
+        "   status('Yan V8 \u2022 original DAZ '+name+' head morph selected \u2022 photographic DAZ skin 01\u201304 available \u2022 face only, no hair');"
+      ]
+    },
+    {
+      "path": "build_yan_g9_v9_full_feminine_head.py",
+      "matching_lines": [
+        "\"\"\"Yan V9: source-verified feminine facial foundation, native eyes restored, REMOVE synthetic makeup.",
+        "OUT_GLB=ROOT/'Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb'",
+        "OUT_HTML=ROOT/'Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html'",
+        "female_head=deltas('BaseFeminine_head_bs_Head.dsf')",
+        "female_body=deltas('BaseFeminine_body_bs_Body.dsf')",
+        "# TRUE DAZ base feminine morph, no manual contours or V1 makeup.",
+        "# Kat authored face with genuine feminine base head at 100% instead of 75%; precisely +25% original DAZ BaseFeminine morph, NO manual sculpt.",
+        "# Official Amala full feminine head retained as another source-authentic option, no Laura masculine head.",
+        "choices=OrderedDict([('Feminine',full_fem),('KatFeminine',kat_full),('Amala',amala)])",
+        "# Smooth normal updates on each exact original mesh; create separate morph POSITION+NORMAL deltas.",
+        "base_norm=accessor(body_p[0]['attributes']['NORMAL'])",
+        " targets.append({'POSITION':new_accessor(delta.astype(np.float32)),'NORMAL':new_accessor(newnorm.astype(np.float32))})",
+        "body['weights']=[0.0,1.0,0.0] # Default Kat + complete native DAZ feminine head; no subjective manual sculpt",
+        "body['extras']={'original_source_morphs':['BaseFeminine_head_bs_Head','Kat_head_bs_Head','Amala_head_bs_Head'], 'KatFeminine':'original Kat character recipe, but BaseFeminine_head 100% instead of 75%', 'removed_old_manual_face_sculpt':True,'removed_all_V1_vertex_color_makeup':True}",
+        "J['asset']['generator']='Yan G9 V9 original DAZ full feminine facial morph, old manual makeup removed, original eye positions restored'",
+        " 'source':'Genuine owner Genesis 9 DAZ Starter Essentials, original Kat/Amala head morphs and full BaseFeminine head',",
+        " 'faceFoundation':'True full DAZ BaseFeminine head + Kat Feminine blend',",
+        " 'fullFaceIncluded':True,'faces':['Feminine','KatFeminine','Amala'],",
+        "html=html.replace('Yan Genesis 9 V8 \u2014 Actual DAZ Laura, Kat & Amala Head Morphs','Yan Genesis 9 V9 \u2014 Actual DAZ Full Feminine Face Rebuild')",
+        "html=html.replace('Yan \u00b7 Genesis 9 \u00b7 V8 \u00b7 3 Genuine DAZ Faces','Yan \u00b7 Genesis 9 \u00b7 V9 \u00b7 Full Feminine Face')",
+        "                  'Yan V9: original DAZ full Base Feminine / Kat full feminine / Amala head shapes, DAZ skin 01\u201304, V1 artificial makeup fully removed, original unsqueezed G9 eyes. Old hair and incorrect lashes hidden.')",
+        "                  'Yan V9: original DAZ full feminine head, Kat + 100% DAZ feminine head, Amala. Old V1 facial color overlay removed, native eye spacing restored; face first, no old hair.')",
+        "html=html.replace('<strong>REAL DAZ FACE:</strong>','<strong>FEMININE FACE:</strong>')",
+        "html=html.replace('<button type=\"button\" id=\"yanHeadLaura\">Laura</button>','<button type=\"button\" id=\"yanHeadFeminine\">Full Feminine</button>')",
+        "html=html.replace('<button type=\"button\" id=\"yanHeadKat\" aria-pressed=\"true\">Kat</button>','<button type=\"button\" id=\"yanHeadKatFeminine\" aria-pressed=\"true\">Kat + Feminine</button>')",
+        "html=html.replace(\"const names=['Laura','Kat','Amala'];\", \"const names=['Feminine','KatFeminine','Amala'];\")",
+        "html=html.replace(\"setHead('Kat')\", \"setHead('KatFeminine')\")",
+        "html=html.replace('\u2022 face only, no hair', '\u2022 complete feminine face; old hair hidden')",
+        "assert all(f'id=\"yanHead{x}\"' in html for x in ['Feminine','KatFeminine','Amala'])",
+        "assert \"const names=['Feminine','KatFeminine','Amala']\" in html",
+        "OUT_REPORT.write_text(json.dumps({'input_sha256':hashlib.sha256(raw).hexdigest(),'source_package_sha256':'4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745','native_feminine_source':'BaseFeminine_head_bs_Head.dsf','head_morphs':list(choices),'morph_face_bounds':face_metrics,'eye_x_position_restoration_factor_range':[float(fac.min()),float(fac.max())],'original_dirty_makeup_color_attribute_removed':all('COLOR_0' not in p['attributes'] for p in body_p),'GLB_sha256':hashlib.sha256(glb).hexdigest(),'HTML_sha256':hashlib.sha256(html.encode()).hexdigest(),'original_head_vertex_count':"
+      ]
+    },
+    {
+      "path": "YAN_V1_V9_ARCHIVE_MANIFEST.json",
+      "matching_lines": [
+        "      \"name\": \"Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb\",",
+        "      \"name\": \"Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html\",",
+        "      \"name\": \"build_yan_g9_v9_full_feminine_head.py\","
+      ]
+    }
+  ],
+  "Yan_V5_glb_bytes": 7514904,
+  "Yan_V5_glb_sha256": "075c9b7a185ae801aa352b5b0926395a644aabdc1ee90ae01ba7b62d6f30dee6",
+  "Yan_V5_images": [
+    {
+      "index": 0,
+      "name": "Yan V3 provisional procedural warm skin -- native DAZ albedo unavailable",
+      "mimeType": "image/png",
+      "uri": null,
+      "bufferView": 0
+    },
+    {
+      "index": 1,
+      "name": "Recolored authentic DAZ Genesis 9 Eye 07 diffuse; grey iris appearance",
+      "mimeType": "image/png",
+      "uri": null,
+      "bufferView": 1
+    },
+    {
+      "index": 2,
+      "name": "Native DAZ Genesis 9 Mouth Diffuse",
+      "mimeType": "image/png",
+      "uri": null,
+      "bufferView": 2
+    },
+    {
+      "index": 3,
+      "name": "DAZ_Original_BrowStyle09_LightBrown_DAZ_Original_Opacity",
+      "mimeType": "image/png",
+      "uri": null,
+      "bufferView": 26
+    },
+    {
+      "index": 4,
+      "name": "DAZ_G9_Original_Eyelashes01_C_Alpha",
+      "mimeType": "image/png",
+      "uri": null,
+      "bufferView": 27
+    },
+    {
+      "index": 5,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Head_D_1001.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 42
+    },
+    {
+      "index": 6,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Head_NM_1001.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 43
+    },
+    {
+      "index": 7,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Head_R_1001.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 44
+    },
+    {
+      "index": 8,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Legs_D_1003.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 45
+    },
+    {
+      "index": 9,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Legs_NM_1003.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 46
+    },
+    {
+      "index": 10,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Legs_R_1003.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 47
+    },
+    {
+      "index": 11,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Nails_D_1005.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 48
+    },
+    {
+      "index": 12,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Nails_R_1005.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 49
+    },
+    {
+      "index": 13,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Arms_D_1004.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 50
+    },
+    {
+      "index": 14,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Arms_NM_1004.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 51
+    },
+    {
+      "index": 15,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Arms_R_1004.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 52
+    },
+    {
+      "index": 16,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Body_D_1002.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 53
+    },
+    {
+      "index": 17,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Body_NM_1002.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 54
+    },
+    {
+      "index": 18,
+      "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Body_R_1002.jpg",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 55
+    },
+    {
+      "index": 19,
+      "name": "Original Cinemorph.org Realistic Brown Hair diffuse",
+      "mimeType": "image/jpeg",
+      "uri": null,
+      "bufferView": 56
+    }
+  ],
+  "Yan_V5_textures": [
+    {
+      "sampler": 0,
+      "source": 0
+    },
+    {
+      "sampler": 0,
+      "source": 1
+    },
+    {
+      "sampler": 0,
+      "source": 2
+    },
+    {
+      "name": "DAZ_Original_BrowStyle09_LightBrown_DAZ_Original_Opacity",
+      "source": 3,
+      "sampler": 0
+    },
+    {
+      "name": "DAZ_G9_Original_Eyelashes01_C_Alpha",
+      "source": 4,
+      "sampler": 0
+    },
+    {
+      "source": 5,
+      "sampler": 0
+    },
+    {
+      "source": 6,
+      "sampler": 0
+    },
+    {
+      "source": 7,
+      "sampler": 0
+    },
+    {
+      "source": 8,
+      "sampler": 0
+    },
+    {
+      "source": 9,
+      "sampler": 0
+    },
+    {
+      "source": 10,
+      "sampler": 0
+    },
+    {
+      "source": 11,
+      "sampler": 0
+    },
+    {
+      "source": 12,
+      "sampler": 0
+    },
+    {
+      "source": 13,
+      "sampler": 0
+    },
+    {
+      "source": 14,
+      "sampler": 0
+    },
+    {
+      "source": 15,
+      "sampler": 0
+    },
+    {
+      "source": 16,
+      "sampler": 0
+    },
+    {
+      "source": 17,
+      "sampler": 0
+    },
+    {
+      "source": 18,
+      "sampler": 0
+    },
+    {
+      "source": 19,
+      "sampler": 0
+    }
+  ],
+  "Yan_V5_materials": [
+    {
+      "index": 0,
+      "name": "YanV5 Fingernails Genuine DAZ Feminine 04 Photographic Skin",
+      "baseColorTexture": {
+        "index": 11
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 1,
+      "name": "YanV5 Toenails Genuine DAZ Feminine 04 Photographic Skin",
+      "baseColorTexture": {
+        "index": 11
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 2,
+      "name": "YanV5 Legs Genuine DAZ Feminine 04 Photographic Skin",
+      "baseColorTexture": {
+        "index": 8
+      },
+      "normalTexture": {
+        "index": 9,
+        "scale": 0.4
+      },
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 3,
+      "name": "YanV3 Mouth Cavity original",
+      "baseColorTexture": {
+        "index": 2
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 4,
+      "name": "YanV5 Arms Genuine DAZ Feminine 04 Photographic Skin",
+      "baseColorTexture": {
+        "index": 13
+      },
+      "normalTexture": {
+        "index": 14,
+        "scale": 0.4
+      },
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 5,
+      "name": "YanV5 Head Genuine DAZ Feminine 04 Photographic Skin",
+      "baseColorTexture": {
+        "index": 5
+      },
+      "normalTexture": {
+        "index": 6,
+        "scale": 0.53
+      },
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 6,
+      "name": "YanV5 Body Genuine DAZ Feminine 04 Photographic Skin",
+      "baseColorTexture": {
+        "index": 16
+      },
+      "normalTexture": {
+        "index": 17,
+        "scale": 0.4
+      },
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 7,
+      "name": "NativeDAZ G9 EyeMoisture Left original clear moisture",
+      "baseColorTexture": {
+        "index": 1
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 8,
+      "name": "NativeDAZ G9 Eye Left gray iris",
+      "baseColorTexture": {
+        "index": 1
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 9,
+      "name": "NativeDAZ G9 Eye Right gray iris",
+      "baseColorTexture": {
+        "index": 1
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 10,
+      "name": "NativeDAZ G9 EyeMoisture Right original clear moisture",
+      "baseColorTexture": {
+        "index": 1
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 11,
+      "name": "Eyebrow Eyebrows_Secondary Authentic DAZ source",
+      "baseColorTexture": {
+        "index": 3
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 12,
+      "name": "Eyebrow Eyebrows_Primary Authentic DAZ source",
+      "baseColorTexture": {
+        "index": 3
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 13,
+      "name": "Eyelash Eyelashes Lower Authentic DAZ source",
+      "baseColorTexture": {
+        "index": 4
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 14,
+      "name": "Eyelash Eyelashes Upper Authentic DAZ source",
+      "baseColorTexture": {
+        "index": 4
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    },
+    {
+      "index": 15,
+      "name": "YanV5 Authentic Uploaded CC BY 4.0 Brown Hair PREVIEW FIT",
+      "baseColorTexture": {
+        "index": 19
+      },
+      "normalTexture": null,
+      "occlusionTexture": null,
+      "extras": null
+    }
+  ],
+  "Yan_V5_glb_extensions": [],
+  "Yan_V5_mesh_count": 5
+}
