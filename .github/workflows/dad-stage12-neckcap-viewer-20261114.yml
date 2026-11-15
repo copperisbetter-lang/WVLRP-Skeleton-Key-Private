@@ -1,0 +1,126 @@
+name: Dad Stage12 BARE seam real phone 3D viewer JS fixed
+on:
+  push:
+    branches: [feature/dad-stage12-remove-g9-neck-cap-20261114]
+    paths: [.github/workflows/dad-stage12-neckcap-viewer-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage12-remove-g9-neck-cap-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch exact Stage12 real BARE GLB and original working HTML viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage12-fast-viewer /tmp/dad-stage12-viewer-out
+          gh release download dad-stage12-neck-cap-corrected-43668675342 --pattern Dad_Stage12_Bare_Neck_Clean_Transition_CANDIDATE.glb --dir /tmp/dad-stage12-fast-viewer
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad-stage12-fast-viewer
+          echo '048d878aca52b2307e69c8631e4195d9017ab686739b9f2775c9576a729440ca  /tmp/dad-stage12-fast-viewer/Dad_Stage12_Bare_Neck_Clean_Transition_CANDIDATE.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad-stage12-fast-viewer/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Embed unchanged GLB into self-contained phone rotatable 3D viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/create_dad_stage12_neck_viewer_20261114.py
+      - name: Verify actual real WebGL load, visible model and orbit drag in Chrome
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          from PIL import Image, ImageStat, ImageChops
+          import io,time,json
+          root=Path('/tmp/dad-stage12-viewer-out')
+          file=root/'Dad_Stage12_Neck_Cap_Seam_Check_3D_Viewer.html'
+          opts=Options()
+          for s in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=900,1040'):
+              opts.add_argument(s)
+          opts.set_capability('goog:loggingPrefs',{'browser':'ALL'})
+          driver=webdriver.Chrome(options=opts)
+          try:
+              driver.get(file.as_uri())
+              meshes=[]
+              for _ in range(18):
+                  meshes=driver.execute_script("""var sc=window.__YAN_V6_SCENE;var arr=[];if(sc&&sc.traverse)sc.traverse(x=>{if(x.isMesh)arr.push(x.name)});return arr;""")
+                  if meshes:break
+                  time.sleep(1)
+              print('STAGE12_BROWSER_CONSOLE',driver.get_log('browser'),flush=True)
+              print('STAGE12_MESH_LIST',meshes,flush=True)
+              print('STAGE12_DOCUMENT_PREVIEW',driver.execute_script('return document.body.innerText.slice(0,1800)'),flush=True)
+              assert len(meshes)>=4,'Stage12 added real skinned connector not visible'
+              canvas=driver.find_element(By.TAG_NAME,'canvas')
+              before=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              std=sum(ImageStat.Stat(before).stddev)/3
+              assert std>3,'Blank WebGL'
+              ActionChains(driver).move_to_element(canvas).click_and_hold().move_by_offset(105,46).release().perform()
+              time.sleep(1.3)
+              after=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+              movement=sum(ImageStat.Stat(ImageChops.difference(before,after)).mean)/3
+              assert movement>.1,'orbit failed'
+              after.save(root/'Dad_Stage12_Bare_Seam_Actual_Chrome_3D.png')
+              # Capture real close-up seam previews using actual viewer controls.
+              from PIL import Image
+              import base64
+              shots=Path('Character-Vault/Cecil-1/stage12-diagnostics/3D-REAL-SEAM-VIEWS')
+              shots.mkdir(parents=True,exist_ok=True)
+              for name in ('Face','Back','Side'):
+                  try:
+                      button=driver.find_element(By.XPATH,"//button[normalize-space()='"+name+"']")
+                      button.click()
+                      time.sleep(.55)
+                      canvas=driver.find_element(By.TAG_NAME,'canvas')
+                      screenshot=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+                      jpg=root/('Dad_Stage12_Chrome_'+name+'.jpg')
+                      screenshot.save(jpg,quality=83,optimize=True)
+                      (shots/(name.lower()+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+                      print('DAD_STAGE12_REAL_3D_VIEW',name,jpg.stat().st_size,flush=True)
+                  except Exception as e:
+                      print('SEAM_CLOSEUP_CAPTURE_SKIPPED',name,str(e)[:150],flush=True)
+
+              qa=root/'Dad_Stage12_Bare_Neck_Viewer_QA.json'
+              data=json.loads(qa.read_text())
+              data.update(chrome_webgl_test=True,chrome_mesh_count=len(meshes),
+                  viewport_std=std,orbit_delta=movement,model_visual_smoke_test_pass=True)
+              qa.write_text(json.dumps(data,indent=2))
+              print('REAL_STAGE12_NAKED_SEAM_3D_VIEWER_CHROME_PASS',len(meshes),movement,flush=True)
+          finally:
+              driver.quit()
+          PY
+      - name: Preserve real Selenium QA screenshots in private branch
+        run: |
+          set -euo pipefail
+          if [ -e Character-Vault/Cecil-1/stage12-diagnostics/3D-REAL-SEAM-VIEWS/face.jpg.b64 ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add Character-Vault/Cecil-1/stage12-diagnostics/3D-REAL-SEAM-VIEWS
+            git commit -m 'Preserve actual Stage12 bare neck 3D browser closeups'
+            git pull --rebase origin feature/dad-stage12-remove-g9-neck-cap-20261114
+            git push origin HEAD:feature/dad-stage12-remove-g9-neck-cap-20261114
+          fi
+      - name: Save complete viewer in private Release and verify readback SHA256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage12-viewer-out
+          sha256sum * > SHA256SUMS.txt
+          tag="dad-stage12-neck-cap-3d-viewer-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage12-viewer-out/* --target "$GITHUB_SHA" --latest=false --title 'Dad bare neck Stage12 trial, real rotatable 3D viewer for seam inspection' --notes 'Contains exact new private skinned GLB trial with NO SHIRT. Not final watertight/approved. Browser Chrome orbit confirmed. Original face/chin/UVs preserved and Stage3 untouched.'
+          mkdir -p /tmp/dad-stage12-viewer-readback
+          gh release download "$tag" --dir /tmp/dad-stage12-viewer-readback
+          (cd /tmp/dad-stage12-viewer-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage12-viewer-out/*; do cmp "$f" "/tmp/dad-stage12-viewer-readback/$(basename "$f")"; done
+          echo VERIFIED_PRIVATE_DAD_STAGE12_BARE_SEAM_BROWSER_3D_VIEWER
