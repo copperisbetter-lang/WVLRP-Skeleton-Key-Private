@@ -98,9 +98,9 @@ function createQuickCameraControls(){
  button('quickFull','BODY',()=>{closePanels();setCamera('full');});
  button('quickZoomIn','ZOOM +',()=>zoomBy(.7));
  button('quickZoomOut','ZOOM −',()=>zoomBy(1.35));
- button('quickMore','MOVE / MORPHS',()=>{const e=doc.getElementById('quickExtras');e.hidden=!e.hidden;});
+ button('quickMore','MOVE / MORPHS',()=>{const e=doc.getElementById('quickExtras');e.style.display=(e.style.display==='none'?'flex':'none');});
  const extras=doc.createElement('div');extras.id='quickExtras';extras.hidden=true;
- extras.style.cssText='display:flex;width:100%;gap:5px;justify-content:center;flex-wrap:wrap';
+ extras.style.cssText='display:none;width:100%;gap:5px;justify-content:center;flex-wrap:wrap';
  const extra=(id,label,cb)=>{const e=doc.createElement('button');e.id=id;e.textContent=label;
  e.style.cssText='min-height:36px;padding:6px 10px;font:700 12px system-ui';e.onclick=cb;extras.appendChild(e);};
  extra('quickLeft','ROTATE ◀',()=>rotateView(-24));
