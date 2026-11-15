@@ -229,6 +229,8 @@ function load(){
     bodyVariantMeshes.forEach(m=>{m.visible=true;m.frustumCulled=false;});
     createTextureControls();
     createNativeMorphControls();
+    if(hairMeshes.length===0){const b=doc.getElementById('hair');if(b){b.disabled=true;b.textContent='NO HAIR IN BASE';b.title='No rigged hair mesh in this original G9 source';}}
+
     // Instrument actual per-mesh render state; never claim success just from a loading status.
     window.__JENNIE_G9_DEBUG__=()=>({
       sceneBounding:({min:bodyBounds.min.toArray(),max:bodyBounds.max.toArray(),size:bodyDims.toArray()}),
@@ -273,6 +275,7 @@ function load(){
  });
 }
 try{load()}catch(e){status.textContent='Viewer error: '+String(e);window.__JennieG9QA={loaded:false,error:String(e)};}
+window.__JENNIE_RENDER_NOW__=()=>{orbit.update();renderer.render(scene,camera);};
 function draw(){
  requestAnimationFrame(draw);
  orbit.update();renderer.render(scene,camera);
