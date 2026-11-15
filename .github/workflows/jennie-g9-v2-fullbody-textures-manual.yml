@@ -1,7 +1,10 @@
-# PRIVATE build. MANUAL ONLY. No scheduled/push builds and NO public model exposure.
+# PRIVATE build. One owner-approved push trigger for QA. No public model exposure.
 name: Jennie G9 V2 manual 7-skin fullbody real Chrome QA
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/jennie-g9-fullbody-textures-20261114]
+    paths: ['.github/jennie-g9-v2-owner-approved-build-request.txt']
 permissions:
   contents: write
 jobs:
