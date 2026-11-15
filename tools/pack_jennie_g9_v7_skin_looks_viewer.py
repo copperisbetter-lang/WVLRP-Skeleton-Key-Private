@@ -80,7 +80,7 @@ html=html.replace('__PHOTO_1__',image1).replace('__PHOTO1JSON__',json.dumps(imag
 html=html.replace('__BUNDLE__',bundle)
 assert 'JENNIE_PHOTO_FACE_V1' in html
 assert len(html)>len(model_b64)
-target=OUT/'Jennie_Genesis9_V7_Elbows_Knees_FullBody_Move_6Morphs_Viewer.html'
+target=OUT/'Jennie_Genesis9_V7_FullBody_6SkinLooks_ElbowsKnees_Move_6Morphs_Viewer.html'
 target.write_text(html)
 v={
  'kind':'Actual DAZ Genesis 9 rigged custom morph 3D; NOT AI-generated picture',
@@ -91,7 +91,7 @@ v={
  'original_photo1_sha256':report['owner_reference_photo_sha256'],
  'original_photo2_sha256':report['owner_second_reference_photo_sha256'],
  'head_only':False,'original_model_preserved':True,
- 'full_body_default':True,'texture_variant_buttons':0,'original_part_material_map_controls':7,'all_body_parts_visible':True,'native_morph_sliders':5,'custom_jennie_face_morph_slider':True,'clipping_disabled':True,
+ 'full_body_default':True,'texture_variant_buttons':6,'full_body_photographic_tone_looks':True,'skin_look_photo_uv_source_preserved':True,'original_part_material_map_controls':7,'all_body_parts_visible':True,'native_morph_sliders':5,'custom_jennie_face_morph_slider':True,'clipping_disabled':True,
  'android_touch_zoom_to_cursor':True,'two_finger_pan':True,'face_focus_button':True,'direct_quick_morph_panel':True,
  'native_elbows_knees_pose_default':True,'original_native_138_joints':True,
  'entire_model_drag_and_move_controls':True,'knee_and_elbow_pose_adjustment':True,
