@@ -713,48 +713,9 @@ function load(){
     for(const mesh of bodyVariantMeshes){
       for(let j=0;j<Math.min(5,mesh.morphTargetInfluences.length);j++)mesh.morphTargetInfluences[j]=0;
     }
-    // Correct breast area in MESH LOCAL coordinates, not world-space bounding boxes.
-    // Use the skinned skeleton's chest and collar joints as anatomical landmarks.
-    // Never edit thighs or pelvis; keep all source skin weights and UVs intact.
-    model.updateMatrixWorld(true);
-    const boneList=bodyVariantMeshes[0].skeleton?.bones||[];
-    const chestBone=boneList.find(b=>/chestupper|upperchest|chest/i.test(b.name));
-    const neckBone=boneList.find(b=>/necklower|neck/i.test(b.name));
-    const abdomenBone=boneList.find(b=>/abdomenupper|abdomen/i.test(b.name));
-    let breastEditCount=0;
-    if(chestBone&&neckBone&&abdomenBone){
-      const chestWorld=new T.Vector3(),neckWorld=new T.Vector3(),abdomenWorld=new T.Vector3();
-      chestBone.getWorldPosition(chestWorld);
-      neckBone.getWorldPosition(neckWorld);
-      abdomenBone.getWorldPosition(abdomenWorld);
-      for(const mesh of bodyVariantMeshes){
-        const chest=mesh.worldToLocal(chestWorld.clone());
-        const neck=mesh.worldToLocal(neckWorld.clone());
-        const abdomen=mesh.worldToLocal(abdomenWorld.clone());
-        const vertical=Math.abs(neck.y-abdomen.y);
-        if(vertical<1e-5)continue;
-        const geometry=mesh.geometry.clone(),pos=geometry.getAttribute('position');
-        const centerY=(chest.y+neck.y)*.5;
-        const halfY=vertical*.48;
-        const frontSign=1;
-        const centerZ=chest.z;
-        for(let i=0;i<pos.count;i++){
-          const y=pos.getY(i),z=pos.getZ(i),x=pos.getX(i);
-          const dy=Math.abs((y-centerY)/halfY);
-          if(dy>=1)continue;
-          const dz=(z-centerZ)*frontSign;
-          if(dz<=0)continue;
-          const fade=(1-dy*dy)*(1-dy*dy);
-          const projection=Math.max(0,dz-vertical*.10);
-          if(projection<=0)continue;
-          pos.setZ(i,z-frontSign*projection*.95*fade);
-          breastEditCount++;
-        }
-        if(breastEditCount){pos.needsUpdate=true;geometry.computeVertexNormals();geometry.computeBoundingSphere();}
-        mesh.geometry=geometry;
-      }
-    }
-    window.__JENNIE_CHEST_EDIT__={vertices:breastEditCount,chestBone:chestBone?.name||null,neckBone:neckBone?.name||null,abdomenBone:abdomenBone?.name||null,ownerApproved:false};
+    // Previous attempted breast-geometry edits targeted incorrect vertices and are disabled.
+    // Keep the intact original body mesh until anatomical vertex mapping is verified.
+    window.__JENNIE_CHEST_EDIT__={applied:false,reason:'unsafe vertex selection disabled',ownerApproved:false};
     createAuthenticSkinMaterialFamilies();
     buildSkinLookMaterials();
     createTextureControls();
