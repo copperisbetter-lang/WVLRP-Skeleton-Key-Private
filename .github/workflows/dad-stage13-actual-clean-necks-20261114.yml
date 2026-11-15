@@ -1,0 +1,45 @@
+name: Dad Stage13 authentic unshirted head + G9 without fake connector
+on:
+  push:
+    branches: [feature/dad-stage13-clean-natural-seam-20261114]
+    paths: [.github/workflows/dad-stage13-actual-clean-necks-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage13-clean-natural-seam-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch SHA-verified original Stage3 GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage13-in /tmp/dad-stage13-out
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.glb --dir /tmp/dad-stage13-in
+          echo '9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981  /tmp/dad-stage13-in/Dad_G9_Stage3_Lowered_18mm_Working.glb' | sha256sum -c
+      - name: Surgically trim photo scan rear bottom, keep G9 and NO connector
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage13_clean_raw_head_real_g9_no_connector_20261114.py
+      - name: Save real GLB with private release independent binary readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage13-out
+          sha256sum *.glb *.json > SHA256SUMS.txt
+          tag="dad-stage13-no-fake-neck-seam-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage13-out/* --target "$GITHUB_SHA" --latest=false --title 'Dad G9 Stage13 original real skin, no fake neck bridge' --notes 'Source scan only: lower rear triangle flakes removed; original head/face/chin/beard/photo UVs and real Genesis9 138-bone rig intact. No shirt, no artificial neck patch. Not mathematically watertight or game-ready; true visual QA and owner approval needed.'
+          mkdir -p /tmp/dad-stage13-verified
+          gh release download "$tag" --dir /tmp/dad-stage13-verified
+          (cd /tmp/dad-stage13-verified && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage13-out/*; do cmp "$f" "/tmp/dad-stage13-verified/$(basename "$f")"; done
+          echo VERIFIED_STAGE13_REAL_NAKED_GLB
