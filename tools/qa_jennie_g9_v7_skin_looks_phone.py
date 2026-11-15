@@ -11,7 +11,7 @@ from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 
 R=Path("Character-Vault/Jennie-Gen9/PhotoFace-V1")
-VIEWER=R/"Jennie_Genesis9_V7_Elbows_Knees_FullBody_Move_6Morphs_Viewer.html"
+VIEWER=R/"Jennie_Genesis9_V7_FullBody_6SkinLooks_ElbowsKnees_Move_6Morphs_Viewer.html"
 OUT=R/"QA_V7"
 OUT.mkdir(parents=True,exist_ok=True)
 opts=Options()
