@@ -1,0 +1,37 @@
+name: Dad Stage13 actual zoomed bare neck seven-angle camera QA
+on:
+  push:
+    branches: [feature/dad-stage13-clean-natural-seam-20261114]
+    paths: [.github/workflows/dad-stage13-seven-neck-closeups-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage13-clean-natural-seam-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download and verify exactly approved Stage13 actual WebGL viewer source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage13-qa-input
+          gh release download dad-stage13-original-skin-3d-viewer-43669251511 --pattern Dad_Stage13_Bare_Seam_No_Patch_3D_Viewer.html --dir /tmp/dad-stage13-qa-input
+          echo '38e3fc7971b4593994bd5d01ed2c07ff46cac3296885a96656699763d4af7f2f  /tmp/dad-stage13-qa-input/Dad_Stage13_Bare_Seam_No_Patch_3D_Viewer.html' | sha256sum -c
+          python3 -m pip install -q selenium pillow
+      - name: Real Chrome WebGL 7 angle neck closeup, camera zoom and orbit
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage13_real_3d_neck_orbit_closeups_20261114.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage13-closeup-neck-review
+          git commit -m 'Archive actual Stage13 bare neck 7 head-focused 3D orbit screenshots'
+          git pull --rebase origin feature/dad-stage13-clean-natural-seam-20261114
+          git push origin HEAD:feature/dad-stage13-clean-natural-seam-20261114
