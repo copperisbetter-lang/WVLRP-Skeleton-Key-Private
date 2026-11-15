@@ -91,7 +91,7 @@ jobs:
             "$p/QA_V7/JENNIE_V7_REAL_NATIVE_ELBOW_KNEE_QA.json" \
             "$p/QA_V7/JENNIE_V7_ELBOWS_KNEES_DEFAULT_SIDE_REAL_BODY.png" \
             "$p/QA_V7/JENNIE_V7_ELBOWS_KNEES_FRONT_REAL_BODY.png" \
-            "$p/QA_V7/JENNIE_V7_GENUINE_PHOTO_MATERIALS.png \
+            "$p/QA_V7/JENNIE_V7_GENUINE_PHOTO_MATERIALS.png" \
             "$p/QA_V7/JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D.png" \
             "$p/QA_V7/JENNIE_V7_REAL_FACE_ZOOM.png" \
             "$p/QA_V7/JENNIE_V7_ORIGINAL_STANDING_RESET.png" --clobber
