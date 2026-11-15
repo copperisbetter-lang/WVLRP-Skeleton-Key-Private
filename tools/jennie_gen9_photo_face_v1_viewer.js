@@ -27,7 +27,12 @@ fill.position.set(-3,2,1);scene.add(fill);
 const camera=new T.PerspectiveCamera(34,canvasHost.clientWidth/canvasHost.clientHeight,.005,80);
 const orbit=new OrbitControls(camera,renderer.domElement);
 orbit.enableDamping=true;
-orbit.enablePan=false;
+orbit.enablePan=true;
+orbit.screenSpacePanning=true;
+orbit.zoomToCursor=true;
+orbit.touches.ONE=T.TOUCH.ROTATE;
+orbit.touches.TWO=T.TOUCH.DOLLY_PAN;
+renderer.domElement.style.touchAction='none';
 orbit.minDistance=.12;
 orbit.maxDistance=4;
 let headCenter=new T.Vector3(0,1.67,.04);
@@ -37,20 +42,78 @@ let bodyVariantMeshes=[];
 let hairMeshes=[];
 let loaded=false;
 let bodyBounds=null,bodyDims=null,defaultSkinMaterials=[],solidDiagnostic=false;
-const facePercent=0.905;
+const facePercent=0.90;
+let activeCameraView='full';
 function setCamera(which='full') {
  if(!bodyBounds||!bodyDims)return;
- const full = which!=='face';
+ const face=which==='face';
  const center=bodyBounds.getCenter(new T.Vector3());
- if(!full)center.y=bodyBounds.min.y+bodyDims.y*facePercent;
- const vert=full?bodyDims.y*1.16:bodyDims.y*.29;
- const horiz=full?Math.max(bodyDims.x,bodyDims.z)*1.35:Math.max(bodyDims.x,bodyDims.z)*.62;
+ if(face)center.y=bodyBounds.min.y+bodyDims.y*facePercent;
  const a=T.MathUtils.degToRad(camera.fov)*.5;
  const b=Math.atan(Math.tan(a)*camera.aspect);
- const distance=Math.max(vert/(2*Math.tan(a)),horiz/(2*Math.tan(b)),.17)*1.25;
+ // A true facial crop is targeted at the 3FT figure's HEAD, not its abdomen.
+ // Portrait phones need a narrow horizontal FOV for eyes/head to fit.
+ const vert=face?bodyDims.y*.24:bodyDims.y*1.16;
+ const horiz=face?bodyDims.y*.18:Math.max(bodyDims.x,bodyDims.z)*1.35;
+ const distance=Math.max(vert/(2*Math.tan(a)),horiz/(2*Math.tan(b)),face?.23:.25)*(face?1.04:1.21);
  const yaw=which==='side'?Math.PI/2:which==='three'?Math.PI/4:0;
+ // Reset rotation-damping offsets during an explicit camera framing request.
+ const originalDamping=orbit.enableDamping;orbit.enableDamping=false;
+ orbit.target.copy(center);
  camera.position.copy(center).add(new T.Vector3(Math.sin(yaw)*distance,0,Math.cos(yaw)*distance));
- orbit.target.copy(center);camera.lookAt(center);orbit.update();
+ camera.lookAt(center);camera.updateProjectionMatrix();orbit.update();
+ orbit.enableDamping=originalDamping;
+ activeCameraView=which;
+}
+function zoomBy(factor) {
+ if(!bodyDims)return;
+ const v=camera.position.clone().sub(orbit.target);
+ const desired=T.MathUtils.clamp(v.length()*factor,bodyDims.y*.15,bodyDims.y*5);
+ v.setLength(desired);
+ camera.position.copy(orbit.target).add(v);orbit.update();
+}
+function panBody(dy) {
+ if(!bodyBounds)return;
+ const amt=bodyDims.y*dy,headroom=bodyDims.y*.12;
+ const nextY=T.MathUtils.clamp(orbit.target.y+amt,
+   bodyBounds.min.y-headroom,bodyBounds.max.y+headroom);
+ const diff=nextY-orbit.target.y;
+ orbit.target.y=nextY;camera.position.y+=diff;orbit.update();
+}
+function rotateView(degrees) {
+ if(!bodyBounds)return;
+ const v=camera.position.clone().sub(orbit.target);
+ v.applyAxisAngle(new T.Vector3(0,1,0),T.MathUtils.degToRad(degrees));
+ camera.position.copy(orbit.target).add(v);camera.lookAt(orbit.target);orbit.update();
+}
+function createQuickCameraControls(){
+ const bar=doc.createElement('div');bar.id='quickNav';
+ bar.style.cssText='position:fixed;z-index:26;left:5px;right:5px;bottom:calc(54px + env(safe-area-inset-bottom));display:flex;gap:5px;flex-wrap:wrap;justify-content:center;align-items:center;pointer-events:auto;max-height:28vh;overflow-y:auto';
+ const button=(id,label,cb)=>{const b=doc.createElement('button');b.id=id;b.textContent=label;
+   b.style.cssText='font:700 12px system-ui;min-height:38px;padding:8px 10px;background:#17483bea;box-shadow:0 2px 6px #0007';
+   b.onclick=cb;bar.appendChild(b);return b;};
+ const closePanels=()=>{const d=doc.getElementById('controlDrawer');if(d)d.open=false;
+   const m=doc.getElementById('nativeMorphs');if(m)m.open=false;};
+ button('quickFace','FACE',()=>{closePanels();setCamera('face');});
+ button('quickFull','BODY',()=>{closePanels();setCamera('full');});
+ button('quickZoomIn','ZOOM +',()=>zoomBy(.7));
+ button('quickZoomOut','ZOOM −',()=>zoomBy(1.35));
+ button('quickMore','MOVE / MORPHS',()=>{const e=doc.getElementById('quickExtras');e.hidden=!e.hidden;});
+ const extras=doc.createElement('div');extras.id='quickExtras';extras.hidden=true;
+ extras.style.cssText='display:flex;width:100%;gap:5px;justify-content:center;flex-wrap:wrap';
+ const extra=(id,label,cb)=>{const e=doc.createElement('button');e.id=id;e.textContent=label;
+ e.style.cssText='min-height:36px;padding:6px 10px;font:700 12px system-ui';e.onclick=cb;extras.appendChild(e);};
+ extra('quickLeft','ROTATE ◀',()=>rotateView(-24));
+ extra('quickRight','ROTATE ▶',()=>rotateView(24));
+ extra('quickUp','MOVE ↑',()=>panBody(.14));
+ extra('quickDown','MOVE ↓',()=>panBody(-.14));
+ extra('quickMorphs','6 MORPHS',()=>{
+  let p=doc.getElementById('nativeMorphs');if(p){p.open=!p.open;
+     if(p.open){const d=doc.getElementById('controlDrawer');if(d)d.open=false;}}});
+ extra('quickSkins','PHOTO MAPS',()=>{let p=doc.getElementById('controlDrawer');
+   if(p){p.open=!p.open;const n=doc.getElementById('nativeMorphs');if(n)n.open=false;}});
+ extra('quickReset','RESET CAMERA',()=>{closePanels();setCamera('full');});
+ bar.appendChild(extras);doc.body.appendChild(bar);
 }
 // IMPORTANT: The seven G9 primitives are BODY PARTS, not seven alternate skins.
 // Each one contributes indispensable geometry (head, torso, legs, arms, nails, mouth).
@@ -97,8 +160,8 @@ function createNativeMorphControls(){
  const originals=Object.entries(dict).filter(([name,index])=>name!=='JENNIE_PHOTO_FACE_V1'&&index<5).sort((a,b)=>a[1]-b[1]);
  if(originals.length!==5)throw Error('Expected five preserved original native Genesis 9 morph targets, found '+originals.length);
  const p=doc.createElement('details');p.id='nativeMorphs';
- p.style.cssText='position:fixed;z-index:24;bottom:54px;right:8px;max-width:min(280px,88vw);max-height:58vh;overflow-y:auto;background:#193d33f1;border:1px solid #a5c6b5;border-radius:10px;padding:8px;pointer-events:auto;color:#f8fcf6;box-shadow:0 4px 15px #0007';
- const summary=doc.createElement('summary');summary.textContent='5 ORIGINAL GENESIS 9 MORPHS';summary.style.cssText='cursor:pointer;font:700 12px system-ui;padding:6px';
+ p.style.cssText='position:fixed;z-index:24;bottom:calc(125px + env(safe-area-inset-bottom));right:8px;max-width:min(320px,92vw);max-height:52vh;overflow-y:auto;background:#193d33f1;border:1px solid #a5c6b5;border-radius:10px;padding:8px;pointer-events:auto;color:#f8fcf6;box-shadow:0 4px 15px #0007';
+ const summary=doc.createElement('summary');summary.textContent='6 ADJUSTABLE MORPHS — 5 G9 + JENNIE';summary.style.cssText='cursor:pointer;font:700 12px system-ui;padding:6px';
  p.appendChild(summary);
  const initial=originals.map(([name,index])=>Number(primary.morphTargetInfluences[index]||0));
  const setOriginal=(idx,value)=>{
@@ -126,11 +189,20 @@ function createNativeMorphControls(){
    doc.getElementById('nativeMorphValue'+i).textContent=Math.round(v*100)+'%';
   }
  };
- p.appendChild(reset);doc.body.appendChild(p);
+ p.appendChild(reset);
+ const custom=document.createElement('label');custom.style.cssText='display:block;padding:10px 3px;font:700 12px system-ui';
+ custom.textContent='JENNIE CUSTOM FACE MORPH';
+ const customSlider=document.createElement('input');customSlider.id='jennieFaceMorphSlider';
+ customSlider.type='range';customSlider.min='0';customSlider.max='100';customSlider.value='100';
+ customSlider.style.cssText='width:220px;max-width:78vw;display:block;accent-color:#b6e0d0';
+ customSlider.oninput=()=>setMorph(customSlider.value);
+ custom.appendChild(customSlider);p.appendChild(custom);
+ doc.body.appendChild(p);
  window.__JENNIE_NATIVE_MORPH_INFO__={names:originals.map(x=>x[0]),defaultWeights:initial,
   getCurrent:()=>originals.map(x=>Number(primary.morphTargetInfluences[x[1]]))};
 }
-window.__JennieCameraCheck=()=>({position:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov});
+window.__JennieCameraCheck=()=>({position:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov,
+ view:activeCameraView,panEnabled:orbit.enablePan,zoomToCursor:orbit.zoomToCursor,distance:camera.position.distanceTo(orbit.target)});
 function createTextureControls(){
  const panel=doc.getElementById('controls');
  const full=doc.createElement('button');full.id='fullbody';full.textContent='FULL BODY';full.onclick=()=>setCamera('full');panel.appendChild(full);
@@ -158,6 +230,7 @@ function setMorph(value){
  for(const entry of morphMeshes)entry.object.morphTargetInfluences[entry.index]=weight;
  doc.getElementById('mixText').textContent=Math.round(weight*100)+'%';
  doc.getElementById('mix').value=Math.round(weight*100);
+ const other=doc.getElementById('jennieFaceMorphSlider');if(other)other.value=Math.round(weight*100);
  doc.getElementById('before').classList.toggle('active',weight===0);
  doc.getElementById('after').classList.toggle('active',weight===1);
  if(window.__JennieG9QA)window.__JennieG9QA.morphWeight=weight;
@@ -229,6 +302,7 @@ function load(){
     bodyVariantMeshes.forEach(m=>{m.visible=true;m.frustumCulled=false;});
     createTextureControls();
     createNativeMorphControls();
+    createQuickCameraControls();
     if(hairMeshes.length===0){const b=doc.getElementById('hair');if(b){b.disabled=true;b.textContent='NO HAIR IN BASE';b.title='No rigged hair mesh in this original G9 source';}}
 
     // Instrument actual per-mesh render state; never claim success just from a loading status.
@@ -266,7 +340,8 @@ function load(){
       morphName:'JENNIE_PHOTO_FACE_V1',morphWeight:1,
       realGenesis9:true,sourceBones:138,fullBodyVisible:true,clippingEnabled:false,
       originalPhotoMaterialParts:bodyVariantMeshes.length,allBodyPartsVisible:bodyVariantMeshes.every(m=>m.visible),
-      nativeMorphSliders:5,customJennieMorphSlider:true,figureHeightMetres:bodyDims.y,
+      nativeMorphSliders:5,customJennieMorphSlider:true,quickCameraControls:true,
+      zoomToCursor:orbit.zoomToCursor,panEnabled:orbit.enablePan,figureHeightMetres:bodyDims.y,
       photoSource:'owner uploaded original JPEG',visualApproved:false};
     console.log('JENNIE_G9_REAL_MODEL_LOADED',JSON.stringify(window.__JennieG9QA));
  },e=>{
