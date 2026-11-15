@@ -1,0 +1,68 @@
+name: Dad Stage8 BARE neck seam geometry TRIAL (not finished)
+on:
+  push:
+    branches: [feature/dad-stage8-raw-neck-seam-20261114]
+    paths: [.github/workflows/dad-stage8-bare-neck-projection-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage8-raw-neck-seam-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch VERIFIED original Stage3 unshirted editable Blender model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage8-source /tmp/dad-stage8-output
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.blend --dir /tmp/dad-stage8-source
+          echo 'fbb8c737c51309a273950ac85da6e31398057ef94e65273cba51b806548d9008  /tmp/dad-stage8-source/Dad_G9_Stage3_Lowered_18mm_Working.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender >/tmp/dad-stage8-install.log 2>&1
+      - name: Build and reimport ACTUAL protected unclothed Stage8 seam trial
+        run: |
+          set -euo pipefail
+          blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/stage8_dad_bare_lower_rear_seam_projection_20261114.py
+      - name: Save actual PRIVATE editable and GLB and independent SHA256 readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage8-output
+          sha256sum *.blend *.glb *.json > SHA256SUMS.txt
+          tag="dad-stage8-bare-seam-TRIAL-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage8-output/* --target "$GITHUB_SHA" --latest=false --title 'Dad G9 Stage8 BARE neck seam trial (UNAPPROVED)' --notes 'Unshirted geometry trial ONLY: original face/chin/beard/throat/neck photo UVs unchanged. Shift only lower rear scanned vertices toward real G9 skin on copy. DOES NOT claim full welded watertight seam, motion tests or acceptance. Preserve originals Stage3 release.'
+          mkdir -p /tmp/dad-stage8-readback
+          gh release download "$tag" --dir /tmp/dad-stage8-readback
+          (cd /tmp/dad-stage8-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage8-output/*; do cmp "$f" "/tmp/dad-stage8-readback/$(basename "$f")"; done
+          echo VERIFIED_DAD_BARE_STAGE8_REAL_EDITABLE_AND_GLB
+      - name: Commit exact successful checkpoint status to private branch
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          q=Path('/tmp/dad-stage8-output/STAGE8_BARE_SEAM_TRIAL_QA.json')
+          d=json.loads(q.read_text())
+          run=os.environ['GITHUB_RUN_ID']
+          d['run']=run
+          d['release_url']='https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/releases/tag/dad-stage8-bare-seam-TRIAL-'+run
+          d['release_independent_readback_pass']=True
+          p=Path('Character-Vault/Cecil-1/stage8-raw-seam-diagnostics/STAGE8_TRIAL_LATEST_VERIFIED.json')
+          p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(d,indent=2))
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage8-raw-seam-diagnostics/STAGE8_TRIAL_LATEST_VERIFIED.json
+          git commit -m 'Record real Stage8 unclothed seam-model verified private binary checkpoint'
+          git pull --rebase origin feature/dad-stage8-raw-neck-seam-20261114
+          git push origin HEAD:feature/dad-stage8-raw-neck-seam-20261114
