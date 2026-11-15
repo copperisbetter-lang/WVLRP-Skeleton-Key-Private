@@ -1,0 +1,245 @@
+{
+  "result": "PASS",
+  "genuine_g9_138_native_bones": true,
+  "default_real_elbows_knees_pose": true,
+  "actual_native_joint_names": [
+    "DAZ_G9_hip",
+    "DAZ_G9_spine4",
+    "DAZ_G9_l_thigh",
+    "DAZ_G9_r_thigh",
+    "DAZ_G9_l_shin",
+    "DAZ_G9_r_shin",
+    "DAZ_G9_l_foot",
+    "DAZ_G9_r_foot",
+    "DAZ_G9_l_upperarm",
+    "DAZ_G9_r_upperarm",
+    "DAZ_G9_l_forearm",
+    "DAZ_G9_r_forearm",
+    "DAZ_G9_l_hand",
+    "DAZ_G9_r_hand",
+    "DAZ_G9_neck2",
+    "DAZ_G9_head"
+  ],
+  "elbow_knee_pose": {
+    "actualNativeJoints": [
+      "hip",
+      "spine4",
+      "l_thigh",
+      "r_thigh",
+      "l_shin",
+      "r_shin",
+      "l_foot",
+      "r_foot",
+      "l_upperarm",
+      "r_upperarm",
+      "l_forearm",
+      "r_forearm",
+      "l_hand",
+      "r_hand",
+      "neck2",
+      "head"
+    ],
+    "camera": {
+      "distance": 3.1675396098348667,
+      "fov": 34,
+      "panEnabled": true,
+      "position": [
+        3.1675396098348667,
+        0.15853324331463403,
+        0.0011640964209730024
+      ],
+      "target": [
+        0,
+        0.15853324331463384,
+        0.0011640964209728086
+      ],
+      "view": "pose",
+      "zoomToCursor": true
+    },
+    "chestWorld": [
+      0,
+      0.19429702169995652,
+      0.1609367370629407
+    ],
+    "elbowJointLocations": [
+      [
+        0.11577197941195273,
+        0.05549173938030483,
+        0.21209485740223208
+      ],
+      [
+        -0.11577197941195273,
+        0.05549173938030483,
+        0.21209485740223208
+      ]
+    ],
+    "elbowKneeDelta": 0.02498347876060983,
+    "elbowY": 0.05549173938030483,
+    "figureYawRadians": 0,
+    "headWorldQuaternion": [
+      2.7403322281016183e-17,
+      0,
+      0,
+      1
+    ],
+    "hipWorld": [
+      0,
+      0.2250704833520849,
+      0.00262100133517476
+    ],
+    "kneeJointLocations": [
+      [
+        0.0774674762469186,
+        0.030508260619695,
+        -0.06686944675489
+      ],
+      [
+        -0.0774674762469186,
+        0.030508260619695,
+        -0.06686944675489
+      ]
+    ],
+    "kneeY": 0.030508260619695,
+    "leftFootWorld": [
+      0.08309159930825526,
+      0.014760716047952219,
+      -0.2918343692083563
+    ],
+    "leftHandWorld": [
+      0.12270029336030985,
+      0.04994908822161906,
+      0.3506611363693748
+    ],
+    "leftThighWorld": [
+      0.04116587449758479,
+      0.24404709443930564,
+      -0.03910939835834061
+    ],
+    "leftUpperArmWorld": [
+      0.08718128092003344,
+      0.18544945979812008,
+      0.20299781697298497
+    ],
+    "pose": "elbows-and-knees",
+    "rootPosition": [
+      0,
+      -0.2986667529121895,
+      0
+    ],
+    "standingHeadQuaternion": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "torsoDipCorrection": -18,
+    "torsoDipRequested": 7,
+    "wholeBodyMoved": [
+      0,
+      0,
+      0
+    ]
+  },
+  "true_left_knee_angle_degrees": 78.51110669703914,
+  "true_left_elbow_angle_degrees": 83.24305134794363,
+  "forward_head_orientation_alignment": 1.0,
+  "real_whole_skinned_body_translation_buttons_tested": true,
+  "actual_one_finger_drag_model_tested": true,
+  "original_native_standing_reset_tested": true,
+  "pose_sculpt_joint_slider_tested": true,
+  "genuine_photo_material_region_controls": 7,
+  "full_body_photographic_skin_looks": 6,
+  "deep_skin_look_browser_render_tested": true,
+  "native_five_plus_jennie_custom_six_morph_controls": true,
+  "source_glb_unchanged": true,
+  "physical_owner_phone_tested": false,
+  "chrome_android_size_3d_tested": true,
+  "images": [
+    {
+      "label": "JENNIE_V7_ELBOWS_KNEES_DEFAULT_SIDE_REAL_BODY",
+      "actual_figure_samples": 2634,
+      "span_x": 308,
+      "span_y": 154,
+      "width": 412,
+      "height": 772,
+      "background": [
+        37,
+        41,
+        43
+      ],
+      "image_sha256": "1b3acd334cb8879b1aec25902d8b04b223e6b5abc74beaba2728097cc23a6f85"
+    },
+    {
+      "label": "JENNIE_V7_ELBOWS_KNEES_FRONT_REAL_BODY",
+      "actual_figure_samples": 2114,
+      "span_x": 132,
+      "span_y": 144,
+      "width": 412,
+      "height": 772,
+      "background": [
+        37,
+        41,
+        43
+      ],
+      "image_sha256": "72f6ac88251fe1129bdd830dd8aa25d1af1c05fc8ee676ebc80c43f95eca5944"
+    },
+    {
+      "label": "JENNIE_V7_GENUINE_PHOTO_MATERIALS",
+      "actual_figure_samples": 2114,
+      "span_x": 132,
+      "span_y": 144,
+      "width": 412,
+      "height": 772,
+      "background": [
+        37,
+        41,
+        43
+      ],
+      "image_sha256": "72f6ac88251fe1129bdd830dd8aa25d1af1c05fc8ee676ebc80c43f95eca5944"
+    },
+    {
+      "label": "JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D",
+      "actual_figure_samples": 1544,
+      "span_x": 132,
+      "span_y": 144,
+      "width": 412,
+      "height": 772,
+      "background": [
+        37,
+        41,
+        43
+      ],
+      "image_sha256": "02fd75a8b8a5ffd8fda3e51399b4534ac5ece9b35bec6ef76c06a7ef74663fcb"
+    },
+    {
+      "label": "JENNIE_V7_REAL_FACE_ZOOM",
+      "actual_figure_samples": 23577,
+      "span_x": 350,
+      "span_y": 520,
+      "width": 412,
+      "height": 772,
+      "background": [
+        37,
+        41,
+        43
+      ],
+      "image_sha256": "f47383aee2f8800f46acff870f1a164774c01e0b56f2b46abba16763da40d854"
+    },
+    {
+      "label": "JENNIE_V7_ORIGINAL_STANDING_RESET",
+      "actual_figure_samples": 4981,
+      "span_x": 252,
+      "span_y": 366,
+      "width": 412,
+      "height": 772,
+      "background": [
+        37,
+        41,
+        43
+      ],
+      "image_sha256": "e4873b71234ad774529f1c5886902ed3bb6712221872237ca7b8bb92e3a01d74"
+    }
+  ],
+  "viewer_sha256": "8765865ae3c1730c73389d4b912c711cdfe8c9efb055104d5fa6bba8cd6fac95",
+  "model_sha256": "478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c"
+}
