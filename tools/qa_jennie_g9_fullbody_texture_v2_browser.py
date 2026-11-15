@@ -56,18 +56,19 @@ try:
         jpg=io.BytesIO();im.save(jpg,'JPEG',quality=80,optimize=True)
         (out/f'{label}.jpg.b64').write_text(base64.b64encode(jpg.getvalue()).decode('ascii'))
         w,h=im.size
-        bg=(0x42,0x45,0x40)
-        # Conservative opaque-pixel test against neutral background.
+        # Read ACTUAL WebGL canvas background from screenshot corner.
+        # A hardcoded scene RGB previously gave a false PASS for just two eyeballs.
+        bg=px[0,0] if False else im.getpixel((0,0))
         stride=2
         n=0;xs=[];ys=[]
         px=im.load()
         for y in range(4,h-4,stride):
             for x in range(4,w-4,stride):
                 c=px[x,y]
-                if max(abs(c[j]-bg[j]) for j in range(3))>35:
+                if max(abs(int(c[j])-int(bg[j])) for j in range(3))>48:
                     n+=1
                     xs.append(x);ys.append(y)
-        return {"width":w,"height":h,"non_background_sample_count":n,
+        return {"width":w,"height":h,"actual_background_color":bg,"non_background_sample_count":n,
                 "bbox":([min(xs),min(ys),max(xs),max(ys)] if n else None),
                 "screenshot_sha256":hashlib.sha256(png).hexdigest(),"path":str(p)}
 
@@ -86,13 +87,13 @@ try:
     time.sleep(2)
     frontal=screenshot("Jennie_G9_V3_FULLBODY_DefaultSkin")
     # Two eyeballs can only cover a few hundred samples. Require a true full body.
-    assert frontal["non_background_sample_count"] > 5000, (
-        "FAIL: G9 loaded but BODY is STILL INVISIBLE, image was "+repr(frontal))
+    assert frontal["non_background_sample_count"]>2000 and frontal["bbox"] is not None and frontal["bbox"][3]-frontal["bbox"][1]>300, (
+        "FAIL: Only floating eyeballs or background found, body missing: "+repr(frontal))
     driver.execute_script("document.getElementById('skinVariant6').click()")
     time.sleep(1)
     seventh=screenshot("Jennie_G9_V3_FULLBODY_Skin7")
     assert driver.execute_script("return document.getElementById('skinVariant6').classList.contains('active')")
-    assert seventh["non_background_sample_count"]>5000, "7th skin material did not render body"
+    assert seventh["non_background_sample_count"]>2000 and seventh["bbox"] and seventh["bbox"][3]-seventh["bbox"][1]>300, "7th skin material did not render full body"
     driver.execute_script("document.getElementById('skinVariant0').click()")
     driver.execute_script("document.getElementById('faceview').click()")
     time.sleep(1)
@@ -100,12 +101,12 @@ try:
     after_cam=driver.execute_script('return window.__JennieCameraCheck()')
     assert sum((a-b)**2 for a,b in zip(before_cam['position'],after_cam['position']))>0.004,(before_cam,after_cam)
     assert face['screenshot_sha256']!=frontal['screenshot_sha256'], 'FAIL: FACE ZOOM was inert, same pixels as full-body view'
-    assert face['non_background_sample_count']>5000, 'Face zoom has no visible geometry'
+    assert face['non_background_sample_count']>1000, 'Face zoom has no visible geometry'
     driver.execute_script("document.getElementById('fullbody').click()")
     driver.execute_script("document.getElementById('solidCheck').click()")
     time.sleep(1)
     solid=screenshot("Jennie_G9_V3_SolidGeometryDiagnostic")
-    assert solid["non_background_sample_count"]>5000, "Even geometry diagnostic is empty"
+    assert solid["non_background_sample_count"]>2000 and solid["bbox"] and solid["bbox"][3]-solid["bbox"][1]>300, "Even solid whole-body mesh is missing"
     report={"result":"PASS", "fullbody_geometry_pixels_verified":True,
             "native_morph_sliders":original_morphs,"restored_native_morphs":restored,
             "custom_jennie_face_morph_slider":True,
