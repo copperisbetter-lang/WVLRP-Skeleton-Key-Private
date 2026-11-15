@@ -76,6 +76,12 @@
     "elbowKneeDelta": 0.02498347876060983,
     "elbowY": 0.05549173938030483,
     "figureYawRadians": 0,
+    "headWorldQuaternion": [
+      2.7403322281016183e-17,
+      0,
+      0,
+      1
+    ],
     "hipWorld": [
       0,
       0.2250704833520849,
@@ -120,6 +126,12 @@
       -0.2986667529121895,
       0
     ],
+    "standingHeadQuaternion": [
+      0,
+      0,
+      0,
+      1
+    ],
     "torsoDipCorrection": -18,
     "torsoDipRequested": 7,
     "wholeBodyMoved": [
@@ -130,6 +142,7 @@
   },
   "true_left_knee_angle_degrees": 78.51110669703914,
   "true_left_elbow_angle_degrees": 83.24305134794363,
+  "forward_head_orientation_alignment": 1.0,
   "real_whole_skinned_body_translation_buttons_tested": true,
   "actual_one_finger_drag_model_tested": true,
   "original_native_standing_reset_tested": true,
@@ -142,7 +155,7 @@
   "images": [
     {
       "label": "JENNIE_V6_ELBOWS_KNEES_DEFAULT_SIDE_REAL_BODY",
-      "actual_figure_samples": 1897,
+      "actual_figure_samples": 1904,
       "span_x": 306,
       "span_y": 154,
       "width": 412,
@@ -152,11 +165,11 @@
         69,
         64
       ],
-      "image_sha256": "d21638c79eb6f269bb79963b174d12d28de00a16ae1d2dc9a0aa12f172b82661"
+      "image_sha256": "223c3ea8469de48f57cd074dd9942722198eab5feb5366a9e8347d4354a54f3e"
     },
     {
       "label": "JENNIE_V6_ELBOWS_KNEES_FRONT_REAL_BODY",
-      "actual_figure_samples": 1775,
+      "actual_figure_samples": 1729,
       "span_x": 132,
       "span_y": 144,
       "width": 412,
@@ -166,11 +179,11 @@
         69,
         64
       ],
-      "image_sha256": "5670cb507b32ec450c55bb71e5fb27c7e78000cff9c2e2d700f53d169c755459"
+      "image_sha256": "5edc7edbffd1d70a56cee3914a02261f8536b288701153ed9287045a5bd0605e"
     },
     {
       "label": "JENNIE_V6_GENUINE_PHOTO_MATERIALS",
-      "actual_figure_samples": 1775,
+      "actual_figure_samples": 1729,
       "span_x": 132,
       "span_y": 144,
       "width": 412,
@@ -180,13 +193,13 @@
         69,
         64
       ],
-      "image_sha256": "5670cb507b32ec450c55bb71e5fb27c7e78000cff9c2e2d700f53d169c755459"
+      "image_sha256": "5edc7edbffd1d70a56cee3914a02261f8536b288701153ed9287045a5bd0605e"
     },
     {
       "label": "JENNIE_V6_REAL_FACE_ZOOM",
-      "actual_figure_samples": 19061,
+      "actual_figure_samples": 18386,
       "span_x": 350,
-      "span_y": 490,
+      "span_y": 520,
       "width": 412,
       "height": 772,
       "background": [
@@ -194,7 +207,7 @@
         69,
         64
       ],
-      "image_sha256": "d1946996fcba352d9d9e12e75e9765aad3c7770b653bb16e14c58cf05b67da0f"
+      "image_sha256": "4a68aae2567d26781ab1ba21447e4abb37237b014f73ec973f783e399d270d78"
     },
     {
       "label": "JENNIE_V6_ORIGINAL_STANDING_RESET",
@@ -211,6 +224,6 @@
       "image_sha256": "5ae98e325d39b390ef2a9f8da4ab5eeb379d4d32541f5bbc0acffcac9ef363c4"
     }
   ],
-  "viewer_sha256": "b3076bf439e2ac38dfc5660bffbc5be918c33718cda0e657335519e5b908b7e7",
+  "viewer_sha256": "3ba1e3a0285408105f58158b3f92a48d9c722bcf94f90c9a491c95ff9088d3d6",
   "model_sha256": "478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c"
 }
