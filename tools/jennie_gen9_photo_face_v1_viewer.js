@@ -163,6 +163,8 @@ function load(){
  new GLTFLoader().parse(bytes.buffer,'',gltf=>{
     const model=gltf.scene;
     scene.add(model);
+    window.__JENNIE_G9_SCENE__=scene;
+    window.__JENNIE_G9_MODEL__=model;
     const bounds=new T.Box3().setFromObject(model);
     const size=new T.Vector3();bounds.getSize(size);
     bodyBounds=bounds;bodyDims=size;
@@ -189,6 +191,25 @@ function load(){
     bodyVariantMeshes.forEach((m,i)=>{m.visible=(i===0);});
     createTextureControls();
     createNativeMorphControls();
+    // Instrument actual per-mesh render state; never claim success just from a loading status.
+    window.__JENNIE_G9_DEBUG__=()=>({
+      sceneBounding:({min:bodyBounds.min.toArray(),max:bodyBounds.max.toArray(),size:bodyDims.toArray()}),
+      camera:{position:camera.position.toArray(),target:orbit.target.toArray(),fov:camera.fov},
+      meshes:(()=>{const arr=[];model.traverse(obj=>{if(!obj.isMesh)return;
+        const bb=new T.Box3().setFromObject(obj),geo=obj.geometry;
+        arr.push({name:obj.name,visible:obj.visible,renderOrder:obj.renderOrder,
+          pos:obj.position.toArray(),scale:obj.scale.toArray(),
+          material:Array.isArray(obj.material)?obj.material.map(m=>m.name):obj.material?.name,
+          transparent:Array.isArray(obj.material)?obj.material.map(m=>m.transparent):obj.material?.transparent,
+          opacity:Array.isArray(obj.material)?obj.material.map(m=>m.opacity):obj.material?.opacity,
+          side:Array.isArray(obj.material)?obj.material.map(m=>m.side):obj.material?.side,
+          verts:geo?.getAttribute('position')?.count,faces:geo?.index?.count/3,
+          bounds:{min:bb.min.toArray(),max:bb.max.toArray()},
+          skin:obj.isSkinnedMesh,boneCount:obj.skeleton?.bones?.length, 
+          morphs:Object.keys(obj.morphTargetDictionary||{})});
+      });return arr;})()
+    });
+
     if(!morphMeshes.length){
       status.textContent='Loaded G9 source, but Jennie morph target missing';
       window.__JennieG9QA={loaded:false,error:'missing morph target',meshCount};
