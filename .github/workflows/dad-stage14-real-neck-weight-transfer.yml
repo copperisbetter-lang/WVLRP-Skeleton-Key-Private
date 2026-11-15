@@ -1,0 +1,45 @@
+name: Dad Stage14 real Genesis9 lower-neck seam skin-weight retargeting
+on:
+  push:
+    branches: [feature/dad-stage14-neck-weights-20261114]
+    paths: [.github/workflows/dad-stage14-real-neck-weight-transfer.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage14-neck-weights-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve EXACT Stage13 clean real G9 rigged original scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage14-input /tmp/dad-stage14-output
+          gh release download dad-stage13-no-fake-neck-seam-43669161162 --pattern Dad_Stage13_Clean_Bare_Neck_NO_CONNECTOR.glb --dir /tmp/dad-stage14-input
+          echo '8524c36fe86c78f6939fca129fe96623300d80578e197a18f8abef29f9f96bba  /tmp/dad-stage14-input/Dad_Stage13_Clean_Bare_Neck_NO_CONNECTOR.glb' | sha256sum -c
+      - name: Bind lower original Dad neck to measured native G9 skin weights
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage14_transfer_real_g9_lower_neck_skin_weights.py
+      - name: Persist exact real skinned new neck GLB via private SHA256-verified release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage14-output
+          sha256sum *.glb *.json > SHA256SUMS.txt
+          tag="dad-stage14-real-neck-weight-fit-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage14-output/* --target "$GITHUB_SHA" --latest=false --title 'Dad Stage14 actual original G9 neck skin weight fit (bare model)' --notes 'Stage13 with genuine nearest DAZ G9 neck/shoulder weight influences blended into low scan only. No original face/texture/vertex geometry change, no fake synthetic patch or shirt, no deployment. Motion and watertight join NOT yet approved.'
+          mkdir -p /tmp/dad-stage14-check
+          gh release download "$tag" --dir /tmp/dad-stage14-check
+          (cd /tmp/dad-stage14-check && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage14-output/*; do cmp "$f" "/tmp/dad-stage14-check/$(basename "$f")"; done
+          echo 'STAGE14_G9_NATIVE_SAVED_SKIN_WEIGHTS_SHA_PASS'
