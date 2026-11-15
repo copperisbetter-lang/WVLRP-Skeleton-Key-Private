@@ -43,6 +43,7 @@ let hairMeshes=[];
 let loaded=false;
 let figureRoot=null,poseJoints={},nativeRestQuats=new Map(),figureBasePosition=null,figureBaseQuat=null;
 let poseIsActive=false,poseDebug=null,figureUserShift=new T.Vector3(),figureUserYaw=0;
+let originalHeadWorldQuat=null;
 let draggingModel=false,bodyDragActive=false,lastBodyDragX=0,lastBodyDragY=0;
 
 let bodyBounds=null,bodyDims=null,defaultSkinMaterials=[],solidDiagnostic=false;
@@ -193,6 +194,8 @@ function inspectNativeBones(model){
  figureRoot=model;
  figureBasePosition=model.position.clone();
  figureBaseQuat=model.quaternion.clone();
+ model.updateMatrixWorld(true);
+ originalHeadWorldQuat=poseJoints.head.getWorldQuaternion(new T.Quaternion());
  window.__JENNIE_G9_POSE_BONES__=G9_REQUIRED.map(n=>poseJoints[n].name);
 }
 function restoreNativeJoints(){
@@ -229,7 +232,14 @@ function poseCandidate(torsoDip,legSpread,armSpread,forearmDip){
  aimActualJoint('l_forearm','l_hand',v3( .05,forearmDip,1));
  aimActualJoint('r_forearm','r_hand',v3(-.05,forearmDip,1));
  // Lift Jennie's head from the floor without altering any facial morph or texture.
- aimActualJoint('neck2','head',v3(0,.7,.7));
+ aimActualJoint('neck2','head',v3(0,.92,.27));
+ // Looking forward in the kneeling pose: counteract the 90° hip/spine pitch.
+ // Leave all native head/face morph and skin geometry intact.
+ // The head bone should have the SAME WORLD orientation as standing, while its
+ // neck and body bones remain genuinely bent and posed.
+ const headParentWorld=poseJoints.head.parent.getWorldQuaternion(new T.Quaternion());
+ poseJoints.head.quaternion.copy(headParentWorld.invert().multiply(originalHeadWorldQuat));
+ figureRoot.updateMatrixWorld(true);
  const elbowHeight=(jointWorld('l_forearm').y+jointWorld('r_forearm').y)/2;
  const kneeHeight=(jointWorld('l_shin').y+jointWorld('r_shin').y)/2;
  return {elbowHeight,kneeHeight,delta:elbowHeight-kneeHeight};
@@ -274,6 +284,8 @@ function applyNativePose(elbowsAndKnees=true){
    hipWorld:jointWorld('hip').toArray(),chestWorld:jointWorld('spine4').toArray(),
    leftUpperArmWorld:jointWorld('l_upperarm').toArray(),
    leftHandWorld:jointWorld('l_hand').toArray(),
+   headWorldQuaternion:poseJoints.head.getWorldQuaternion(new T.Quaternion()).toArray(),
+   standingHeadQuaternion:originalHeadWorldQuat.toArray(),
    leftThighWorld:jointWorld('l_thigh').toArray(),
    leftFootWorld:jointWorld('l_foot').toArray()};
  }
