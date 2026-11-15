@@ -1,0 +1,69 @@
+name: Dad G9 Stage6 actual four-angle shirt fit QA
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage6-real-visual-qa-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-g9-preserve-shoulders-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download exact verified Stage6 Blender real model
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-g9-stage6-review
+          gh release download dad-g9-stage6-clean-buttonup-43662535224 --pattern Dad_G9_Stage6_Clean_ButtonUp_WORKING.blend --dir /tmp/dad-g9-stage6-review
+          echo 'cfdf102536295240cfbae9ff60c13bc282ef223dcbdbf7f502bfe118bd4792ed  /tmp/dad-g9-stage6-review/Dad_G9_Stage6_Clean_ButtonUp_WORKING.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-pil >/tmp/dad-stage6-install.log 2>&1
+      - name: Actual Blender render front right back underchin of protected original Dad plus new shirt
+        run: |
+          set -euo pipefail
+          sed -e 's|/tmp/dad-g9-stage3-review/Dad_G9_Stage3_Lowered_18mm_Working.blend|/tmp/dad-g9-stage6-review/Dad_G9_Stage6_Clean_ButtonUp_WORKING.blend|g' \
+              -e 's|/tmp/dad-g9-stage3-views|/tmp/dad-g9-stage6-views|g' \
+              Character-Vault/Cecil-1/render_dad_g9_stage3_18mm_20261114.py >/tmp/dad-g9-stage6-render.py
+          timeout 240s blender -b --python-exit-code 1 --python /tmp/dad-g9-stage6-render.py
+      - name: Save true PNGs to Stage6 private release and verify bytes
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='dad-g9-stage6-clean-buttonup-43662535224'
+          gh release upload "$tag" /tmp/dad-g9-stage6-views/front.png /tmp/dad-g9-stage6-views/right.png /tmp/dad-g9-stage6-views/back.png /tmp/dad-g9-stage6-views/underchin.png
+          mkdir -p /tmp/dad-g9-stage6-readback-views
+          gh release download "$tag" --pattern '*.png' --dir /tmp/dad-g9-stage6-readback-views
+          for f in /tmp/dad-g9-stage6-views/*.png; do cmp "$f" "/tmp/dad-g9-stage6-readback-views/$(basename "$f")"; done
+      - name: Preserve compact real JPEG QA on private branch for visual review
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import base64
+          from pathlib import Path
+          from PIL import Image
+          src=Path('/tmp/dad-g9-stage6-views')
+          dst=Path('Character-Vault/Cecil-1/20261114-stage6-shirtfit-visual-QA')
+          dst.mkdir(parents=True,exist_ok=True)
+          for name in ('front','right','back','underchin'):
+              im=Image.open(src/(name+'.png')).convert('RGB')
+              jpg=src/(name+'.jpg')
+              im.save(jpg,quality=84,optimize=True)
+              (dst/(name+'.jpg.b64')).write_text(base64.b64encode(jpg.read_bytes()).decode('ascii'))
+              print('REAL_STAGE4_DAD_FIT_QA_JPEG',name,jpg.stat().st_size)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Cecil-1/20261114-stage6-shirtfit-visual-QA
+          git commit -m "Archive actual Dad G9 Stage6 shirt shell 4-angle Blender QA"
+          git pull --rebase origin feature/dad-g9-preserve-shoulders-20261114
+          git push origin HEAD:feature/dad-g9-preserve-shoulders-20261114
