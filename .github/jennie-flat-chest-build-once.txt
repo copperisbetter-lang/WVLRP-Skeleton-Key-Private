@@ -3,3 +3,5 @@ Build requested by owner on 2026-11-15. Reset native body morphs; include four G
 Retry build after upper-chest geometry adjustment 90 percent, 2026-11-15.
 
 Rebuild after skeleton-landmark chest targeting correction, avoid thigh deformation.
+
+Build pectoral-bone-weighted breast reduction; do not change thighs.
