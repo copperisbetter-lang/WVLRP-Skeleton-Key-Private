@@ -1,0 +1,33 @@
+name: Jennie V8 audit authentic DAZ Feminine 01 to 04 skin texture maps
+on:
+  push:
+    branches: [feature/jennie-g9-v8-authentic-4skin-20261115]
+    paths: [.github/jennie-v8-skin-audit-once.txt]
+permissions:
+  contents: write
+jobs:
+  audit-private-skin-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download existing PRIVATE exact Yan V5 photographic DAZ skin source and rebuild bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern 'Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip' --dir /tmp
+          gh release download yan-genesis9-v5-authentic-photographic-4-skins-hair-first-fit --pattern 'Yan_Genesis9_V5_4_Real_DAZ_Skins_Hair_FitTest.glb' --dir /tmp
+      - name: Inspect true image files maps and native UV atlas metadata read-only
+        run: |
+          set -euo pipefail
+          python3 tools/jennie_g9_v8_inventory_source.py
+      - name: Save only PRIVATE text audit inventory, no copyrighted binary map republishing
+        run: |
+          set -euo pipefail
+          git config user.name "WVLRP Jennie Skin Asset Audit"
+          git config user.email "actions@users.noreply.github.com"
+          git add Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V8/JENNIE_V8_AUTHENTIC_DAZ_SKIN_SOURCE_AUDIT.json
+          git commit -m "Save verified private four-DAZ-skin asset and material inventory" 
+          git push origin HEAD:feature/jennie-g9-v8-authentic-4skin-20261115
