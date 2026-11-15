@@ -1,0 +1,45 @@
+name: Dad Stage8 FAST real skinned GLB seam TRIAL no Blender dependency
+on:
+  push:
+    branches: [feature/dad-stage8-raw-neck-seam-20261114]
+    paths: [.github/workflows/dad-stage8-fast-native-seam-trial-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage8-raw-neck-seam-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch trusted original shirtless Stage3 skinned GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage8-fast-input /tmp/dad-stage8-fast-out
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.glb --dir /tmp/dad-stage8-fast-input
+          echo '9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981  /tmp/dad-stage8-fast-input/Dad_G9_Stage3_Lowered_18mm_Working.glb' | sha256sum -c
+      - name: Actual native skinned GLB lower rear-seam trial (no changed head/face)
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage8_fast_native_gltf_rearseam_20261114.py
+      - name: Create private verified original geometry GLB trial and re-download byte compare
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage8-fast-out
+          sha256sum *.glb *.json > SHA256SUMS.txt
+          tag="dad-stage8-fast-bare-seam-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage8-fast-out/* --target "$GITHUB_SHA" --latest=false --title 'Dad Stage8 skinned naked neck seam trial; NOT finished' --notes 'Native 138-joint DAZ G9 + original Dad source photo texture. Edited POSITION vertices only in lower rear/side scan on separate new private model. Original Stage3 untouched. UNAPPROVED not watertight; true visual QA required before use.'
+          mkdir -p /tmp/dad-stage8-fast-recheck
+          gh release download "$tag" --dir /tmp/dad-stage8-fast-recheck
+          (cd /tmp/dad-stage8-fast-recheck && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage8-fast-out/*; do cmp "$f" "/tmp/dad-stage8-fast-recheck/$(basename "$f")"; done
+          echo STAGE8_FAST_NAKED_GLB_100_PERCENT_BINARY_BACKUP_VERIFIED
