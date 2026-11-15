@@ -1,0 +1,67 @@
+name: Dad G9 Stage4 protected shirt-shell build
+on:
+  push:
+    branches: [feature/dad-g9-preserve-shoulders-20261114]
+    paths: [.github/workflows/dad-g9-stage4-shirt-provisional-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-g9-preserve-shoulders-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download verified real Stage3 and Blender
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage4-input /tmp/dad-stage4-output
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.blend --dir /tmp/dad-stage4-input
+          echo 'fbb8c737c51309a273950ac85da6e31398057ef94e65273cba51b806548d9008  /tmp/dad-stage4-input/Dad_G9_Stage3_Lowered_18mm_Working.blend' | sha256sum -c
+          sudo apt-get update -qq
+          sudo apt-get install -y blender python3-numpy >/tmp/dad-stage4-install.log 2>&1
+      - name: Build non-destructive physical shirt shell on G9 body copy
+        run: |
+          set -euo pipefail
+          blender -b --python-exit-code 1 --python Character-Vault/Cecil-1/stage4_dad_g9_shirt_shell_PROVISIONAL_20261114.py
+      - name: Save private binaries and independently verify downloaded SHA256
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad-stage4-output
+          sha256sum *.blend *.glb *.json > SHA256SUMS.txt
+          tag="dad-g9-stage4-provisional-shirt-${GITHUB_RUN_ID}"
+          gh release create "$tag" /tmp/dad-stage4-output/* --target "$GITHUB_SHA" --latest=false --title 'Dad G9 Stage4 PROVISIONAL fitted shirt shell' --notes 'Dad original head, beard, chin, neck and shoulders unchanged. G9 torso unchanged. This garment is an experimental shell, not finished button-up; seam/collar/buttons and animation QA pending. No deployment.'
+          mkdir -p /tmp/dad-stage4-readback
+          gh release download "$tag" --dir /tmp/dad-stage4-readback
+          (cd /tmp/dad-stage4-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad-stage4-output/*; do cmp "$f" "/tmp/dad-stage4-readback/$(basename "$f")"; done
+          echo 'REAL_PRIVATE_STAGE4_BINARY_SHA_VERIFIED'
+      - name: Write verified checkpoint marker to private branch
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path('Character-Vault/Cecil-1/STAGE4_SHIRT_SHELL_LATEST_VERIFIED.json')
+          qa=json.loads(Path('/tmp/dad-stage4-output/STAGE4_PROVISIONAL_SHIRT_QA.json').read_text())
+          run=os.environ['GITHUB_RUN_ID']
+          qa.update(github_run_id=run,
+             private_release_tag='dad-g9-stage4-provisional-shirt-'+run,
+             private_release_url='https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/releases/tag/dad-g9-stage4-provisional-shirt-'+run,
+             independently_re_downloaded_sha256_pass=True)
+          p.write_text(json.dumps(qa,indent=2)+'\n')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Cecil-1/STAGE4_SHIRT_SHELL_LATEST_VERIFIED.json
+          git commit -m "Verified Dad Stage4 real Blender and GLB checkpoint"
+          git push origin HEAD:feature/dad-g9-preserve-shoulders-20261114
