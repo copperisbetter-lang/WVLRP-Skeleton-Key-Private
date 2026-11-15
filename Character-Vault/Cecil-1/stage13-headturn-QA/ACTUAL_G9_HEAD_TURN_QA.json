@@ -1,0 +1,14 @@
+{
+  "source": "real exact Chrome Stage13 GLB",
+  "native_bones": 138,
+  "controlled_neck_bone": "DAZ_G9_neck1",
+  "yaw_range_radians": [
+    -0.25,
+    0.25
+  ],
+  "screenshots_saved": 6,
+  "automatic_image_rotation_smoke_test": true,
+  "human_visual_motion_QA_passed": false,
+  "watertight_body_seam": false,
+  "owner_approval": false
+}
