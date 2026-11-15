@@ -1,0 +1,121 @@
+name: Dad Stage15 isolated bare nape contour model viewer and turn QA
+on:
+  push:
+    branches: [feature/dad-stage15-nape-contour-20261115]
+    paths: [.github/workflows/dad-stage15-nape-contour-one-shot.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage15-nape-contour-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download exact Stage14 original real model and canonical G9 private viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad15 /tmp/dad15-out
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/dad15
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad15
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/dad15/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad15/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Build actual new Stage15 GLB and self-contained 3D viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage15_natural_nape_rear_shelf_trim_20261115.py
+      - name: Real Chrome 138-bone G9 neck movement QA and six head closeups
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import io,json,time,base64
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          from PIL import Image,ImageChops,ImageStat
+          root=Path('/tmp/dad15-out')
+          viewer=root/'Dad_Stage15_Bare_Contour_3D_Viewer.html'
+          qa_dir=Path('Character-Vault/Cecil-1/stage15-nape-qa')
+          qa_dir.mkdir(parents=True,exist_ok=True)
+          opts=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=1120,1300'):
+              opts.add_argument(flag)
+          d=webdriver.Chrome(options=opts)
+          try:
+              d.get(viewer.as_uri())
+              bones=[]
+              for _ in range(40):
+                  bones=d.execute_script("""var s=window.__YAN_V6_SCENE;var a=[];if(s)s.traverse(o=>{if(o.isBone)a.push(o.name)});return a;""")
+                  if len(bones)>=120:break
+                  time.sleep(.5)
+              assert len(bones)==138,('native G9 rig lost',len(bones))
+              d.find_element(By.XPATH,"//button[normalize-space()='Face']").click()
+              time.sleep(.6)
+              canvas=d.find_element(By.TAG_NAME,'canvas')
+              def grab(name):
+                  im=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+                  assert sum(ImageStat.Stat(im).stddev)/3>3,('blank WebGL frame',name)
+                  p=qa_dir/(name+'.jpg')
+                  im.save(p,quality=89,optimize=True)
+                  (qa_dir/(name+'.jpg.b64')).write_text(base64.b64encode(p.read_bytes()).decode('ascii'))
+                  print('STAGE15_REAL_3D_FRAME',name,len(p.read_bytes()),flush=True)
+                  return im
+              def neck(angle):
+                  ret=d.execute_script("""var s=window.__YAN_V6_SCENE;var b=null;s.traverse(o=>{if(o.isBone&&o.name==='DAZ_G9_neck1')b=o});if(!b)return null;b.rotation.y=arguments[0];b.updateMatrixWorld(true);s.updateMatrixWorld(true);return [b.name,b.rotation.y];""",angle)
+                  assert isinstance(ret,list) and ret[0]=='DAZ_G9_neck1',ret
+              neutral=grab('stage15_neutral_front')
+              neck(.25);time.sleep(.45);right=grab('stage15_neck_turn_right_14deg')
+              assert sum(ImageStat.Stat(ImageChops.difference(neutral,right)).mean)>0.1
+              neck(-.25);time.sleep(.45);grab('stage15_neck_turn_left_14deg')
+              neck(0.0)
+              for _ in range(4):
+                  ActionChains(d).move_to_element(canvas).click_and_hold().move_by_offset(-140,0).release().perform()
+              time.sleep(.5);grab('stage15_neutral_back')
+              neck(.25);time.sleep(.45);grab('stage15_neck_turn_right_back')
+              neck(-.25);time.sleep(.45);grab('stage15_neck_turn_left_back')
+              neck(0.0)
+              report=json.loads((root/'STAGE15_NAPE_CONTOUR_QA.json').read_text())
+              report.update(actual_webgl_rig_test=True,headturn_plus_minus_14_degrees_actual_browser=True,
+                 screenshots_captured=6,automatic_animation_smoke_test=True,
+                 human_visual_headturn_approval=False,owner_approved=False,watertight_weld=False)
+              (root/'STAGE15_NAPE_CONTOUR_QA.json').write_text(json.dumps(report,indent=2))
+              (qa_dir/'ACTUAL_STAGE15_HEAD_TURN_QA.json').write_text(json.dumps(report,indent=2))
+              print('STAGE15_REAL_G9_HEADTURN_BROWSER_QA_OK',flush=True)
+          finally:d.quit()
+          PY
+      - name: Save actual six screenshots and QA evidence to private working branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage15-nape-qa
+          git commit -m 'Save real Stage15 six-angle bare neck head turn QA'
+          git pull --rebase origin feature/dad-stage15-nape-contour-20261115
+          git push origin HEAD:feature/dad-stage15-nape-contour-20261115
+      - name: Save actual private GLB and HTML release and independently SHA256-verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad15-out
+          sha256sum *.glb *.html *.json > SHA256SUMS.txt
+          tag="dad-stage15-bare-nape-contour-$GITHUB_RUN_ID"
+          gh release create "$tag" ./*.glb ./*.html ./*.json ./SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Dad Stage15 actual unshirted scan nape contour, real 3D QA trial' \
+            --notes 'Isolated lower rear scan-shelf trim of Stage14. No Dad facial/neck coords, beard, original UV, native body, bones or skin weight changes. Chrome head-turn screenshots committed. NOT watertight, production-ready or owner-approved.'
+          mkdir -p /tmp/dad15-check
+          gh release download "$tag" --dir /tmp/dad15-check
+          (cd /tmp/dad15-check && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad15-out/*; do cmp "$f" "/tmp/dad15-check/$(basename "$f")"; done
+          echo 'DAD_STAGE15_GLB_VIEWER_SAVED_VERIFIED'
