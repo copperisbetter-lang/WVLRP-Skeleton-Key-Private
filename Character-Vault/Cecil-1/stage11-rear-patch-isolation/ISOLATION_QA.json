@@ -1,0 +1,23 @@
+{
+  "mesh_names": [
+    "Dad_Original_Head_Neck_AND_Shoulders_Uncut",
+    "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+    "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_1",
+    "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_2",
+    "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_3",
+    "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4",
+    "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5",
+    "Dad_Stage11_Skin_Bridge_True_G9_Skeleton"
+  ],
+  "hide_targets": {
+    "all": [],
+    "no_bridge": [
+      "Dad_Stage11_Skin_Bridge_True_G9_Skeleton"
+    ],
+    "no_scan": [
+      "Dad_Original_Head_Neck_AND_Shoulders_Uncut"
+    ],
+    "no_body": []
+  },
+  "model_untouched": true
+}
