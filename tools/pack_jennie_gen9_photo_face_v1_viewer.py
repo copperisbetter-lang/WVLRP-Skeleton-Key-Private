@@ -18,7 +18,7 @@ image2='data:image/jpeg;base64,'+base64.b64encode(jpg2.read_bytes()).decode('asc
 html=r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="Copyright 2026 WVLRP / The Wild in original contributions only; DAZ and other third-party rights retained.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jennie Genesis 9 — Full Body and 7 Skin Textures V2</title>
+<title>Jennie Genesis 9 — Full Body, 7 Skin Textures and 6 Morphs V3</title>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;font:14px system-ui;background:#323732;color:#f8faf5}
@@ -50,7 +50,7 @@ button.active{background:#e3eecb;color:#214a39}
 <div id="viewer" aria-label="Full-body skinned 3D model viewer, with original texture selection"></div>
 <div id="ui">
  <div id="head"><b>JENNIE · GENESIS 9</b>
- <small>Full-body textured 3D · real Jennie face morph · original photo reference</small></div>
+ <small>Full-body 3D · 7 original skin materials · 5 native + Jennie face morph sliders</small></div>
  <div id="controls">
    <button id="before">GENESIS 9 ORIGINAL</button>
    <button id="after" class="active">JENNIE MORPH</button>
@@ -76,7 +76,7 @@ html=html.replace('__PHOTO_1__',image1).replace('__PHOTO1JSON__',json.dumps(imag
 html=html.replace('__BUNDLE__',bundle)
 assert 'JENNIE_PHOTO_FACE_V1' in html
 assert len(html)>len(model_b64)
-target=OUT/'Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html'
+target=OUT/'Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html'
 target.write_text(html)
 v={
  'kind':'Actual DAZ Genesis 9 rigged custom morph 3D; NOT AI-generated picture',
@@ -87,9 +87,9 @@ v={
  'original_photo1_sha256':report['owner_reference_photo_sha256'],
  'original_photo2_sha256':report['owner_second_reference_photo_sha256'],
  'head_only':False,'original_model_preserved':True,
- 'full_body_default':True,'texture_variant_buttons':7,'clipping_disabled':True,
+ 'full_body_default':True,'texture_variant_buttons':7,'native_morph_sliders':5,'custom_jennie_face_morph_slider':True,'clipping_disabled':True,
  'adjustable_morph_slider':True,'original_gen9_vs_jennie_toggle':True,
  'ThreeJS_bundled':True,'visual_QA_passed':False
 }
-(OUT/'VIEWER_V2_FULLBODY_MANIFEST.json').write_text(json.dumps(v,indent=2))
+(OUT/'VIEWER_V3_FULLBODY_MANIFEST.json').write_text(json.dumps(v,indent=2))
 print('JENNIE_REAL_G9_VIEWER_PACKED',json.dumps(v))
