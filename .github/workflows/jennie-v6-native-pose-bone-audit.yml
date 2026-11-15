@@ -1,0 +1,37 @@
+# Owner-directed Jennie V6 real DAZ G9 skeleton identification. PRIVATE, one-time.
+name: Jennie V6 exact authentic G9 138-bone pose mapping diagnostic
+on:
+  push:
+    branches: [feature/jennie-g9-v6-elbows-knees-20261115]
+    paths: [.github/jennie-v6-bone-layout-once.txt]
+permissions:
+  contents: read
+jobs:
+  identify-native-bones:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          submodules: false
+      - name: Inspect EXACT native Genesis9 skeleton and pose joints from saved model; no output binaries
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,struct,hashlib,pathlib
+          p=pathlib.Path('Character-Vault/Jennie-Gen9/PhotoFace-V1/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb')
+          d=p.read_bytes()
+          assert hashlib.sha256(d).hexdigest()=='478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c'
+          n,k=struct.unpack_from('<I4s',d,12)
+          gl=json.loads(d[20:20+n])
+          ids=gl['skins'][0]['joints']; assert len(ids)==138
+          nodes=gl['nodes']
+          print('JENNIE_G9_ALL_138_NATIVE_BONE_NAMES='+json.dumps([nodes[i].get('name') for i in ids]))
+          terms=['hip','pelvis','abdomen','chest','spine','collar','shldr','shoulder','forearm','hand','wrist','thigh','shin','calf','foot','neck','head']
+          relevant=[{'node':i,'name':nodes[i].get('name'),'translation':nodes[i].get('translation'),
+             'rotation':nodes[i].get('rotation'),'children':nodes[i].get('children')} for i in ids
+             if any(term in nodes[i].get('name','').lower() for term in terms)]
+          print('JENNIE_G9_NATIVE_POSE_JOINTS='+json.dumps(relevant,ensure_ascii=False))
+          print('VERIFIED_JENNIE_G9_REAL_NATIVE_JOINTS=',len(ids))
+          PY
