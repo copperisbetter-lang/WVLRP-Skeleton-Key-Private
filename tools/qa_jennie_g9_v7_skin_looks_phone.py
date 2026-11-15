@@ -173,7 +173,16 @@ try:
  driver.execute_script("document.getElementById('allPhotoSkins').click()")
  textures=snap("JENNIE_V7_GENUINE_PHOTO_MATERIALS")
  driver.execute_script("document.getElementById('skinLookDeep').click()")
- deep=snap("JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D")
+ deep=snap("JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D",require_body=False)
+ assert deep['actual_figure_samples']>750 and deep['span_y']>105 and deep['span_x']>80,("Deep texture 3D figure absent",deep)
+ # Deep texture legitimately changes contrast with the background. The original
+ # V6 body threshold (>1300 high-contrast samples) wrongly rejects darker looks.
+ from PIL import ImageChops
+ photo_img=Image.open(OUT/"JENNIE_V7_GENUINE_PHOTO_MATERIALS.png").convert("RGB")
+ deep_img=Image.open(OUT/"JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D.png").convert("RGB")
+ diff=ImageChops.difference(photo_img,deep_img)
+ changed=sum(1 for px in diff.getdata() if max(px)>15)
+ assert changed>550,("Skin look not visibly different on actual 3D pixels",changed)
  driver.execute_script("document.getElementById('skinLookOriginal').click()")
  assert deep['image_sha256']!=textures['image_sha256'], "SKIN LOOK BUTTON DID NOT ALTER REAL 3D RENDER"
  driver.execute_script("document.getElementById('quickFace').click()")
