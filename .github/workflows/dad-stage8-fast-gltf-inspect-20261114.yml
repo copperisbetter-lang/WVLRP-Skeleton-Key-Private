@@ -1,0 +1,36 @@
+name: Dad Stage8 fallback exact GLB inspection without Blender install
+on:
+  push:
+    branches: [feature/dad-stage8-raw-neck-seam-20261114]
+    paths: [.github/workflows/dad-stage8-fast-gltf-inspect-20261114.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage8-raw-neck-seam-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Get existing exact verified original bare G9 GLB
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-seam8-fast
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.glb --dir /tmp/dad-seam8-fast
+          echo '9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981  /tmp/dad-seam8-fast/Dad_G9_Stage3_Lowered_18mm_Working.glb' | sha256sum -c
+      - name: Inspect GLB actual binary mesh coordinate accessors with Python stdlib
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage8_fast_gltf_geometry_inspect_20261114.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage8-raw-seam-diagnostics/DAD_STAGE8_FAST_GLTF_ACCESSOR_REPORT.json
+          git commit -m 'Verify raw Dad and DAZ mesh layout in GLB for contingency seam repair'
+          git pull --rebase origin feature/dad-stage8-raw-neck-seam-20261114
+          git push origin HEAD:feature/dad-stage8-raw-neck-seam-20261114
