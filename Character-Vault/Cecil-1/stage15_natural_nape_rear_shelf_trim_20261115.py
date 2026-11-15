@@ -46,7 +46,7 @@ def contour(p):
     # Exact earlier Stage13 source rear-depth boundary; do not move head at all.
     rear=smooth(-0.04,0.07,-z)
     lateral=smooth(0.045,0.165,abs(x))
-    prior=1.471+0.041*smooth(-0.10,0.05,0.05-z)
+    prior=1.471+0.041*smooth(0.0,0.15,0.05-z)
     # Curved U-shaped contour: central nape remains down, lateral back
     # shoulder shelf is lifted out of original scan; native G9 stays visible.
     extra=0.051*rear*lateral
