@@ -1,0 +1,101 @@
+# Owner specifically ordered execution: Jennie fullbody genuine 138-bone elbows/knees,
+# source skin texture controls and moving the actual whole body, not just camera zoom.
+# Private model ONLY; one trigger file to avoid recurring Actions-minute usage.
+name: Jennie V7 real G9 elbows knees + whole body MOVE + photo maps
+on:
+  push:
+    branches: [feature/jennie-g9-v7-fullbody-skin-looks-20261115]
+    paths: [.github/jennie-v7-skin-looks-build-once.txt]
+permissions:
+  contents: write
+jobs:
+  skin-looks-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify exact original 138 bone source with all native G9 limb joints
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,struct,hashlib,pathlib
+          p=pathlib.Path('Character-Vault/Jennie-Gen9/PhotoFace-V1/Jennie_Genesis9_PhotoFace_V1_138Bone_Morph.glb')
+          d=p.read_bytes()
+          assert len(d)==13173360
+          assert hashlib.sha256(d).hexdigest()=='478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c'
+          n,k=struct.unpack_from('<I4s',d,12)
+          glb=json.loads(d[20:20+n]); bones=[glb['nodes'][i].get('name') for i in glb['skins'][0]['joints']]
+          assert len(bones)==138
+          required='hip spine4 l_thigh r_thigh l_shin r_shin l_foot r_foot l_upperarm r_upperarm l_forearm r_forearm l_hand r_hand neck2 head'.split()
+          assert all('DAZ_G9_'+x in bones for x in required),(required,bones)
+          assert len(glb['meshes'][0]['primitives'])==7
+          assert all(len(p['targets'])==6 for p in glb['meshes'][0]['primitives'])
+          print('VERIFIED 138 native G9 bones, original 7 anatomical photo materials, 6 morphs')
+          PY
+      - name: Bundle private 3D pose viewer, original skin maps and whole-body touch controls
+        run: |
+          set -euo pipefail
+          npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
+          ./node_modules/.bin/esbuild tools/jennie_g9_v7_skin_looks_real_pose_viewer.js --bundle --platform=browser --format=iife --target=es2020 --minify --outfile=/tmp/jennie_gen9_viewer_bundle.js
+          node --check /tmp/jennie_gen9_viewer_bundle.js
+          python3 tools/pack_jennie_g9_v7_skin_looks_viewer.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib,json
+          p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
+          m=json.loads((p/'VIEWER_V7_NATIVE_ELBOW_KNEE_MANIFEST.json').read_text())
+          assert m['native_elbows_knees_pose_default'] and m['entire_model_drag_and_move_controls']
+          assert m['original_native_138_joints'] and m['source_glb_unchanged']
+          assert m['original_part_material_map_controls']==7
+          assert m['texture_variant_buttons']==6 and m['full_body_photographic_tone_looks']
+          assert m['native_morph_sliders']==5 and m['custom_jennie_face_morph_slider']
+          v=p/m['viewer_filename']
+          assert v.stat().st_size>18000000
+          assert hashlib.sha256(v.read_bytes()).hexdigest()==m['viewer_sha256']
+          print('PASS V7 standalone Android-sized true pose viewer and SHA')
+          PY
+      - name: Fail-closed real Chrome Android-size skeletal elbows/knees and whole-body movement visual QA
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet selenium pillow
+          python3 tools/qa_jennie_g9_v7_skin_looks_phone.py
+      - name: Preserve real figure screenshots and actual native bone movement proof in private branch
+        run: |
+          set -euo pipefail
+          git config user.name 'WVLRP Jennie authentic G9 joint pose QA'
+          git config user.email 'actions@users.noreply.github.com'
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V7/*.jpg.b64
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V7/JENNIE_V7_REAL_NATIVE_ELBOW_KNEE_QA.json
+          git commit -m 'Save real mobile Chrome native Jennie elbows knees and full body move screenshots' || true
+          git push origin HEAD:feature/jennie-g9-v7-fullbody-skin-looks-20261115
+      - name: Publish V7 distinct PRIVATE 3D viewer ONLY after true pose/drag verified
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          p=Character-Vault/Jennie-Gen9/PhotoFace-V1
+          tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
+          gh release upload "$tag" \
+            "$p/Jennie_Genesis9_V7_FullBody_6SkinLooks_ElbowsKnees_Move_6Morphs_Viewer.html" \
+            "$p/VIEWER_V7_NATIVE_ELBOW_KNEE_MANIFEST.json" \
+            "$p/QA_V7/JENNIE_V7_REAL_NATIVE_ELBOW_KNEE_QA.json" \
+            "$p/QA_V7/JENNIE_V7_ELBOWS_KNEES_DEFAULT_SIDE_REAL_BODY.png" \
+            "$p/QA_V7/JENNIE_V7_ELBOWS_KNEES_FRONT_REAL_BODY.png" \
+            "$p/QA_V7/JENNIE_V7_GENUINE_PHOTO_MATERIALS.png \
+            "$p/QA_V7/JENNIE_V7_DEEP_SKIN_LOOK_REAL_3D.png"" \
+            "$p/QA_V7/JENNIE_V7_REAL_FACE_ZOOM.png" \
+            "$p/QA_V7/JENNIE_V7_ORIGINAL_STANDING_RESET.png" --clobber
+          mkdir -p /tmp/jennie-v7-independent
+          gh release download "$tag" --pattern "Jennie_Genesis9_V7_FullBody_6SkinLooks_ElbowsKnees_Move_6Morphs_Viewer.html" --dir /tmp/jennie-v7-independent
+          cmp "$p/Jennie_Genesis9_V7_FullBody_6SkinLooks_ElbowsKnees_Move_6Morphs_Viewer.html" /tmp/jennie-v7-independent/Jennie_Genesis9_V7_FullBody_6SkinLooks_ElbowsKnees_Move_6Morphs_Viewer.html
+          echo 'JENNIE V7 ACTUAL PRIVATE THREEJS ELBOWS KNEES VIEWER PERSISTED AND READBACK VERIFIED'
