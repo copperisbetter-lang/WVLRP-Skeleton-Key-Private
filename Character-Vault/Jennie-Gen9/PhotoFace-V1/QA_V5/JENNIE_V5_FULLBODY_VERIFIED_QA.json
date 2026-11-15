@@ -1,0 +1,215 @@
+{
+  "result": "PASS",
+  "real_model": true,
+  "all_7_independent_body_mesh_part_materials_visible": true,
+  "number_of_alternate_complete_skin_sets": 1,
+  "actual_photo_material_components": [
+    "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV3 Mouth Cavity original",
+    "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+    "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed"
+  ],
+  "all_six_genesis9_morph_targets_controlled": true,
+  "native_morphs": {
+    "names": [
+      "Genesis9_SourceMorph_1",
+      "Genesis9_SourceMorph_2",
+      "Genesis9_SourceMorph_3",
+      "Genesis9_SourceMorph_4",
+      "Genesis9_SourceMorph_5"
+    ],
+    "values": [
+      0,
+      1,
+      0,
+      -0.86,
+      0
+    ]
+  },
+  "real_height_metres": 0.9144000000000001,
+  "rig_bones": 138,
+  "physical_phone_tested": false,
+  "chrome_android_sized_viewport_tested": true,
+  "ui_removed_for_pixel_test": true,
+  "touch_controls_verified": true,
+  "quick_face_focus_verified": true,
+  "pinch_focus_zoom_to_cursor_enabled": true,
+  "camera_controls": {
+    "full": {
+      "distance": 3.1675396098348667,
+      "fov": 34,
+      "panEnabled": true,
+      "position": [
+        0,
+        0.4571999962268236,
+        3.1687037062558394
+      ],
+      "target": [
+        0,
+        0.45719999622682345,
+        0.0011640964209728086
+      ],
+      "view": "full",
+      "zoomToCursor": true
+    },
+    "face": {
+      "distance": 0.5245575304937817,
+      "fov": 34,
+      "panEnabled": true,
+      "position": [
+        0,
+        0.8229599962268235,
+        0.5257216269147545
+      ],
+      "target": [
+        0,
+        0.8229599962268235,
+        0.0011640964209728086
+      ],
+      "view": "face",
+      "zoomToCursor": true
+    },
+    "closer": {
+      "distance": 0.3671902713456472,
+      "fov": 34,
+      "panEnabled": true,
+      "position": [
+        0,
+        0.8229599962268235,
+        0.36835436776662
+      ],
+      "target": [
+        0,
+        0.8229599962268235,
+        0.0011640964209728086
+      ],
+      "view": "face",
+      "zoomToCursor": true
+    },
+    "panned": {
+      "distance": 0.49570686631662375,
+      "fov": 34,
+      "panEnabled": true,
+      "position": [
+        0,
+        0.9509759962268235,
+        0.49687096273759657
+      ],
+      "target": [
+        0,
+        0.9509759962268235,
+        0.0011640964209728086
+      ],
+      "view": "face",
+      "zoomToCursor": true
+    },
+    "rotated": {
+      "distance": 0.49570686631662375,
+      "fov": 34,
+      "panEnabled": true,
+      "position": [
+        -0.201622146755248,
+        0.9509759962268235,
+        0.4540148524667724
+      ],
+      "target": [
+        0,
+        0.9509759962268235,
+        0.0011640964209728086
+      ],
+      "view": "face",
+      "zoomToCursor": true
+    }
+  },
+  "screenshots": [
+    {
+      "name": "JENNIE_V5_REAL_FULL_BODY_ALL_7_PHOTO_PARTS",
+      "pixels": 3940,
+      "min_x": 80,
+      "max_x": 332,
+      "min_y": 204,
+      "max_y": 568,
+      "background_rgb": [
+        66,
+        69,
+        64
+      ],
+      "sha256": "5ae98e325d39b390ef2a9f8da4ab5eeb379d4d32541f5bbc0acffcac9ef363c4"
+    },
+    {
+      "name": "JENNIE_V5_ACTUAL_PHONE_FACE_FOCUS",
+      "pixels": 28485,
+      "min_x": 32,
+      "max_x": 378,
+      "min_y": 166,
+      "max_y": 710,
+      "background_rgb": [
+        66,
+        69,
+        64
+      ],
+      "sha256": "495e18ec384a9942e41fce3588e0ec024b4c750bf4330408fdb419acc351e710"
+    },
+    {
+      "name": "JENNIE_V5_HEAD_PLAIN_BODY_PHOTO",
+      "pixels": 4041,
+      "min_x": 80,
+      "max_x": 332,
+      "min_y": 204,
+      "max_y": 568,
+      "background_rgb": [
+        66,
+        69,
+        64
+      ],
+      "sha256": "8d6869475841a6705aef09596caeae8f7fbc8df902fb721f85c8df14d5c31218"
+    },
+    {
+      "name": "JENNIE_V5_PHOTO_ALL_RESTORED",
+      "pixels": 3940,
+      "min_x": 80,
+      "max_x": 332,
+      "min_y": 204,
+      "max_y": 568,
+      "background_rgb": [
+        66,
+        69,
+        64
+      ],
+      "sha256": "5ae98e325d39b390ef2a9f8da4ab5eeb379d4d32541f5bbc0acffcac9ef363c4"
+    },
+    {
+      "name": "JENNIE_V5_COMPLETE_SOLID_DIAGNOSTIC",
+      "pixels": 5241,
+      "min_x": 80,
+      "max_x": 332,
+      "min_y": 204,
+      "max_y": 570,
+      "background_rgb": [
+        66,
+        69,
+        64
+      ],
+      "sha256": "4c49681ca3289cfb8b64f276daa1f5365a48100387be59660d66b3f1881ad348"
+    },
+    {
+      "name": "JENNIE_V5_FACE_ZOOM_GENUINE_3D",
+      "pixels": 28485,
+      "min_x": 32,
+      "max_x": 378,
+      "min_y": 166,
+      "max_y": 710,
+      "background_rgb": [
+        66,
+        69,
+        64
+      ],
+      "sha256": "495e18ec384a9942e41fce3588e0ec024b4c750bf4330408fdb419acc351e710"
+    }
+  ],
+  "viewer_sha256": "b41ef620f85e26fba664f7afb373abe6618aad9d87bb4302be7576ae8e5bd36e",
+  "source_glb_sha256": "478967c86c7644a13c5076ff56c97acad8ae5b2f60b9a73d8bc81a0c4a3a323c"
+}
