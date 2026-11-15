@@ -18,7 +18,7 @@ image2='data:image/jpeg;base64,'+base64.b64encode(jpg2.read_bytes()).decode('asc
 html=r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="Copyright 2026 WVLRP / The Wild in original contributions only; DAZ and other third-party rights retained.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jennie Genesis 9 — Full Body, 7 Skin Textures and 6 Morphs V3</title>
+<title>Jennie Genesis 9 — Complete Body, 7 Original Photo Maps, 6 Morphs V4</title>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;font:14px system-ui;background:#323732;color:#f8faf5}
@@ -27,7 +27,9 @@ html,body{width:100%;height:100%;margin:0;overflow:hidden;font:14px system-ui;ba
 #head{background:#153a32dd;padding:8px 10px;border-radius:8px;max-width:min(460px,65vw);line-height:1.35}
 #head b{display:block;font-size:13px}
 #head small{display:block;font-size:11px;color:#d6e6da}
-#controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:65vw;pointer-events:auto;background:#16342cc9;padding:6px;border-radius:8px}
+#controlDrawer{pointer-events:auto;margin-top:5px;border:1px solid #97c8b4;border-radius:9px;background:#16342cdd;width:max-content;max-width:calc(100vw - 12px)}
+#controlDrawer>summary{cursor:pointer;padding:11px 12px;min-height:42px;font:700 12px system-ui;color:#f7ffe9;touch-action:manipulation}
+#controls{display:flex;align-items:center;gap:5px;flex-wrap:wrap;width:min(370px,calc(100vw - 15px));max-height:63vh;overflow-y:auto;pointer-events:auto;background:#16342cc9;padding:8px;border-radius:8px}
 button{background:#265448e9;color:#fff;border:1px solid #a4cdbb;border-radius:7px;padding:8px 9px;font:600 11px system-ui;cursor:pointer;touch-action:manipulation}
 button.active{background:#e3eecb;color:#214a39}
 #mix{width:130px;accent-color:#a9dbce}
@@ -50,7 +52,8 @@ button.active{background:#e3eecb;color:#214a39}
 <div id="viewer" aria-label="Full-body skinned 3D model viewer, with original texture selection"></div>
 <div id="ui">
  <div id="head"><b>JENNIE · GENESIS 9</b>
- <small>Full-body 3D · 7 original skin materials · 5 native + Jennie face morph sliders</small></div>
+ <small>Full-body 3D · all 7 body parts &amp; true photo maps · six morph sliders</small></div>
+ <details id="controlDrawer"><summary>VIEW · SKIN TEXTURES · MORPHS</summary>
  <div id="controls">
    <button id="before">GENESIS 9 ORIGINAL</button>
    <button id="after" class="active">JENNIE MORPH</button>
@@ -59,13 +62,14 @@ button.active{background:#e3eecb;color:#214a39}
    <button id="front">FRONT</button>
    <button id="three">3/4</button>
    <button id="side">SIDE</button>
-   <button id="hair">HIDE HAIR</button>
+   <button id="hair">HAIR (IF PRESENT)</button>
  </div>
+</details>
 </div>
 <div id="photoPanel"><img id="reference" alt="Original owner-uploaded photograph of Jennie's face" src="__PHOTO_1__">
 <button id="photo">SWITCH ORIGINAL PHOTO</button></div>
 <div id="status" role="status">Loading real DAZ Genesis 9 skinned character…</div>
-<div id="note">Drag to rotate · Pinch to zoom · 7 real skin texture buttons · original DAZ materials</div>
+<div id="note">Drag to rotate · Pinch to zoom · All body regions visible · open VIEW / SKIN TEXTURES / MORPHS</div>
 <script>
 window.__JENNIE_G9_MODEL_DATA__=__MODEL64__;
 window.__JENNIE_G9_PHOTO_1__=__PHOTO1JSON__;
@@ -76,7 +80,7 @@ html=html.replace('__PHOTO_1__',image1).replace('__PHOTO1JSON__',json.dumps(imag
 html=html.replace('__BUNDLE__',bundle)
 assert 'JENNIE_PHOTO_FACE_V1' in html
 assert len(html)>len(model_b64)
-target=OUT/'Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html'
+target=OUT/'Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html'
 target.write_text(html)
 v={
  'kind':'Actual DAZ Genesis 9 rigged custom morph 3D; NOT AI-generated picture',
@@ -87,9 +91,9 @@ v={
  'original_photo1_sha256':report['owner_reference_photo_sha256'],
  'original_photo2_sha256':report['owner_second_reference_photo_sha256'],
  'head_only':False,'original_model_preserved':True,
- 'full_body_default':True,'texture_variant_buttons':7,'native_morph_sliders':5,'custom_jennie_face_morph_slider':True,'clipping_disabled':True,
+ 'full_body_default':True,'texture_variant_buttons':0,'original_part_material_map_controls':7,'all_body_parts_visible':True,'native_morph_sliders':5,'custom_jennie_face_morph_slider':True,'clipping_disabled':True,
  'adjustable_morph_slider':True,'original_gen9_vs_jennie_toggle':True,
  'ThreeJS_bundled':True,'visual_QA_passed':False
 }
-(OUT/'VIEWER_V3_FULLBODY_MANIFEST.json').write_text(json.dumps(v,indent=2))
+(OUT/'VIEWER_V4_FULLBODY_MANIFEST.json').write_text(json.dumps(v,indent=2))
 print('JENNIE_REAL_G9_VIEWER_PACKED',json.dumps(v))
