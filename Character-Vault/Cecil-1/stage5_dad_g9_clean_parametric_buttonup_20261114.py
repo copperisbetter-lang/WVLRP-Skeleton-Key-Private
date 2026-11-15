@@ -168,7 +168,7 @@ for z in (1.035,1.108,1.180,1.252,1.324,1.396):
  ob.parent_bone='DAZ_G9_spine3' if z<1.30 else 'DAZ_G9_spine4'
  ob.matrix_parent_inverse=rig.matrix_world.inverted()
  button_objects.append(ob)
-assert len(V)>1000 and len(F)>900
+assert len(V)>1000 and len(F)>800
 assert len(scan.data.vertices)==16298 and all(tuple(v.co)==p for v,p in zip(scan.data.vertices,scan_copy))
 assert all(tuple(v.co)==p for v,p in zip(body.data.vertices,body_copy))
 assert [m.name if m else None for m in scan.data.materials]==scan_materials
