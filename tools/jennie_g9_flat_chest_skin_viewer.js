@@ -713,9 +713,36 @@ function load(){
     for(const mesh of bodyVariantMeshes){
       for(let j=0;j<Math.min(5,mesh.morphTargetInfluences.length);j++)mesh.morphTargetInfluences[j]=0;
     }
-    // Previous attempted breast-geometry edits targeted incorrect vertices and are disabled.
-    // Keep the intact original body mesh until anatomical vertex mapping is verified.
-    window.__JENNIE_CHEST_EDIT__={applied:false,reason:'unsafe vertex selection disabled',ownerApproved:false};
+    // Reduce ONLY vertices weighted to Genesis 9 pectoral bones. No height guessing.
+    // Preserve thigh vertices, UVs, material maps, skeleton and morph channels.
+    let reduced=0;const matchedBones=[];
+    for(const mesh of bodyVariantMeshes){
+      const bones=mesh.skeleton?.bones||[];
+      const pectorals=new Set();
+      bones.forEach((bone,i)=>{if(/pectoral|breast/i.test(bone.name)){pectorals.add(i);matchedBones.push(bone.name);}});
+      if(!pectorals.size)continue;
+      const geometry=mesh.geometry.clone(),pos=geometry.getAttribute('position');
+      const si=geometry.getAttribute('skinIndex'),sw=geometry.getAttribute('skinWeight');
+      if(!si||!sw)continue;
+      // Bone-local pectoral influence isolates the breast tissue from legs and abdomen.
+      const chestBone=bones.find(b=>/chestupper|upperchest|chest/i.test(b.name));
+      if(!chestBone)continue;
+      mesh.updateMatrixWorld(true);chestBone.updateMatrixWorld(true);
+      const chestWorld=new T.Vector3();chestBone.getWorldPosition(chestWorld);
+      const chestLocal=mesh.worldToLocal(chestWorld.clone());
+      for(let i=0;i<pos.count;i++){
+        let weight=0;
+        for(let j=0;j<4;j++)if(pectorals.has(si.getComponent(i,j)))weight+=sw.getComponent(i,j);
+        if(weight<.08)continue;
+        const z=pos.getZ(i),dz=z-chestLocal.z;
+        // Only project the forward surface; never pull back or leg surfaces.
+        if(dz<=0)continue;
+        const reduction=.90*Math.min(1,weight*2);
+        pos.setZ(i,z-dz*reduction);reduced++;
+      }
+      if(reduced){pos.needsUpdate=true;geometry.computeVertexNormals();geometry.computeBoundingSphere();mesh.geometry=geometry;}
+    }
+    window.__JENNIE_CHEST_EDIT__={applied:reduced>0,vertices:reduced,pectoralBones:[...new Set(matchedBones)],ownerApproved:false};
     createAuthenticSkinMaterialFamilies();
     buildSkinLookMaterials();
     createTextureControls();
