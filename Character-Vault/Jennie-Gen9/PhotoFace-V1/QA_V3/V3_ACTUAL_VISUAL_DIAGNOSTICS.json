@@ -1,0 +1,700 @@
+{
+  "viewer": "Character-Vault/Jennie-Gen9/PhotoFace-V1/Jennie_Genesis9_V3_FullBody_7Skins_6Morphs_3D_Viewer.html",
+  "screenshots": [
+    {
+      "label": "V3_default",
+      "width": 412,
+      "height": 772,
+      "actual_corner_rgb": [
+        66,
+        69,
+        64
+      ],
+      "body_pixel_candidates": 2480,
+      "detection_bbox": [
+        13,
+        7,
+        403,
+        754
+      ],
+      "jpg_b64_file": "Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_default.jpg.b64",
+      "jpg_sha256": "1deb7a462773cb5865b5d24bc5a36be5b8623cc15b32e72bf4735a6fca291a9e"
+    },
+    {
+      "label": "V3_skin2",
+      "width": 412,
+      "height": 772,
+      "actual_corner_rgb": [
+        66,
+        69,
+        64
+      ],
+      "body_pixel_candidates": 2499,
+      "detection_bbox": [
+        13,
+        7,
+        403,
+        754
+      ],
+      "jpg_b64_file": "Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_skin2.jpg.b64",
+      "jpg_sha256": "47bd17f47ce828bbd884899b08a2316c41501349e0e47716eea3dd0302a83197"
+    },
+    {
+      "label": "V3_skin4",
+      "width": 412,
+      "height": 772,
+      "actual_corner_rgb": [
+        66,
+        69,
+        64
+      ],
+      "body_pixel_candidates": 2491,
+      "detection_bbox": [
+        13,
+        7,
+        403,
+        754
+      ],
+      "jpg_b64_file": "Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_skin4.jpg.b64",
+      "jpg_sha256": "1da2bbd434ec8b4c0e5f4724eae64e0a769142b44b9f03b076bc43f71a58f465"
+    },
+    {
+      "label": "V3_skin7",
+      "width": 412,
+      "height": 772,
+      "actual_corner_rgb": [
+        66,
+        69,
+        64
+      ],
+      "body_pixel_candidates": 2522,
+      "detection_bbox": [
+        13,
+        7,
+        403,
+        754
+      ],
+      "jpg_b64_file": "Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_skin7.jpg.b64",
+      "jpg_sha256": "672d5015448eb4189c508095cefcc51a4876a61a3298effc28f881e6a81ec322"
+    },
+    {
+      "label": "V3_solid_debug",
+      "width": 412,
+      "height": 772,
+      "actual_corner_rgb": [
+        66,
+        69,
+        64
+      ],
+      "body_pixel_candidates": 2562,
+      "detection_bbox": [
+        13,
+        7,
+        403,
+        754
+      ],
+      "jpg_b64_file": "Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_solid_debug.jpg.b64",
+      "jpg_sha256": "de6b32de0162e76754af84774c5a0dc1416da61cccc45cdcd3fd880b56da5fc3"
+    },
+    {
+      "label": "V3_face",
+      "width": 412,
+      "height": 772,
+      "actual_corner_rgb": [
+        66,
+        69,
+        64
+      ],
+      "body_pixel_candidates": 2480,
+      "detection_bbox": [
+        13,
+        7,
+        403,
+        754
+      ],
+      "jpg_b64_file": "Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V3/V3_face.jpg.b64",
+      "jpg_sha256": "1deb7a462773cb5865b5d24bc5a36be5b8623cc15b32e72bf4735a6fca291a9e"
+    }
+  ],
+  "console": [],
+  "qa_state": {
+    "clippingEnabled": false,
+    "customJennieMorphSlider": true,
+    "fullBodyVisible": true,
+    "headMorphMeshes": 7,
+    "loaded": true,
+    "meshCount": 13,
+    "morphName": "JENNIE_PHOTO_FACE_V1",
+    "morphWeight": 1,
+    "nativeMorphSliders": 5,
+    "photoSource": "owner uploaded original JPEG",
+    "realGenesis9": true,
+    "sourceBones": 138,
+    "textureButtons": 7,
+    "visualApproved": false
+  },
+  "debug": {
+    "camera": {
+      "fov": 34,
+      "position": [
+        0,
+        0.2319958684724589,
+        1.6577468988590844
+      ],
+      "target": [
+        0,
+        0.2319958684724588,
+        0.0005895301341590081
+      ]
+    },
+    "meshes": [
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 1864,
+        "material": "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": true
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 1320,
+        "material": "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_1",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": false
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 12772,
+        "material": "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_2",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": false
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 672,
+        "material": "YanV3 Mouth Cavity original",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_3",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": false
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 15416,
+        "material": "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": false
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 10932,
+        "material": "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": false
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.16022818412534942,
+            0.46353440126191225,
+            0.03759732914430462
+          ],
+          "min": [
+            -0.16022818412534942,
+            0.000457335683005362,
+            -0.036418268875986606
+          ]
+        },
+        "faces": 7336,
+        "material": "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "morphs": [
+          "Genesis9_SourceMorph_1",
+          "Genesis9_SourceMorph_2",
+          "Genesis9_SourceMorph_3",
+          "Genesis9_SourceMorph_4",
+          "Genesis9_SourceMorph_5",
+          "JENNIE_PHOTO_FACE_V1"
+        ],
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_6",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 25772,
+        "visible": false
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.01043672890902267,
+            0.43820905251727593,
+            0.023685227959373056
+          ],
+          "min": [
+            -0.01043672890902267,
+            0.43121953815079056,
+            0.01686334771534496
+          ]
+        },
+        "faces": 912,
+        "material": "NativeDAZ G9 EyeMoisture Left original clear moisture",
+        "morphs": [],
+        "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris",
+        "opacity": 0.32,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": true,
+        "verts": 2120,
+        "visible": true
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.01043672890902267,
+            0.43820905251727593,
+            0.023685227959373056
+          ],
+          "min": [
+            -0.01043672890902267,
+            0.43121953815079056,
+            0.01686334771534496
+          ]
+        },
+        "faces": 1200,
+        "material": "NativeDAZ G9 Eye Left gray iris",
+        "morphs": [],
+        "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_1",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 2120,
+        "visible": true
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.01043672890902267,
+            0.43820905251727593,
+            0.023685227959373056
+          ],
+          "min": [
+            -0.01043672890902267,
+            0.43121953815079056,
+            0.01686334771534496
+          ]
+        },
+        "faces": 1200,
+        "material": "NativeDAZ G9 Eye Right gray iris",
+        "morphs": [],
+        "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_2",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 2120,
+        "visible": true
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.01043672890902267,
+            0.43820905251727593,
+            0.023685227959373056
+          ],
+          "min": [
+            -0.01043672890902267,
+            0.43121953815079056,
+            0.01686334771534496
+          ]
+        },
+        "faces": 912,
+        "material": "NativeDAZ G9 EyeMoisture Right original clear moisture",
+        "morphs": [],
+        "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_3",
+        "opacity": 0.32,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": true,
+        "verts": 2120,
+        "visible": true
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.012329762192434132,
+            0.4417625106881381,
+            0.029448416807173965
+          ],
+          "min": [
+            -0.012329762192434132,
+            0.43864347039909146,
+            0.024173785296780735
+          ]
+        },
+        "faces": 796,
+        "material": "Eyebrow Eyebrows_Secondary Authentic DAZ source",
+        "morphs": [],
+        "name": "YanV4_RealDAZ_G9_BrowCards_Style09_1",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 5628,
+        "visible": true
+      },
+      {
+        "boneCount": 138,
+        "bounds": {
+          "max": [
+            0.012329762192434132,
+            0.4417625106881381,
+            0.029448416807173965
+          ],
+          "min": [
+            -0.012329762192434132,
+            0.43864347039909146,
+            0.024173785296780735
+          ]
+        },
+        "faces": 3608,
+        "material": "Eyebrow Eyebrows_Primary Authentic DAZ source",
+        "morphs": [],
+        "name": "YanV4_RealDAZ_G9_BrowCards_Style09_2",
+        "opacity": 1,
+        "pos": [
+          0,
+          0,
+          0
+        ],
+        "renderOrder": 0,
+        "scale": [
+          1,
+          1,
+          1
+        ],
+        "side": 2,
+        "skin": true,
+        "transparent": false,
+        "verts": 5628,
+        "visible": true
+      }
+    ],
+    "sceneBounding": {
+      "max": [
+        0.16022818412534942,
+        0.46353440126191225,
+        0.03759732914430462
+      ],
+      "min": [
+        -0.16022818412534942,
+        0.000457335683005362,
+        -0.036418268875986606
+      ],
+      "size": [
+        0.32045636825069884,
+        0.4630770655789069,
+        0.07401559802029123
+      ]
+    }
+  },
+  "after_face_camera": {
+    "fov": 34,
+    "position": [
+      0,
+      0.4195420800319162,
+      0.7616543957707915
+    ],
+    "target": [
+      0,
+      0.4195420800319161,
+      0.0005895301341590081
+    ]
+  }
+}
