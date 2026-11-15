@@ -38,6 +38,12 @@ try:
  pose=get("window.__JENNIE_G9_POSE_STATE__()")
  assert pose["pose"]=="elbows-and-knees",pose
  assert pose["elbowKneeDelta"]<.14,pose
+ # A kneeling figure must still FACE FORWARD: the head orientation cannot
+ # inherit the pitched torso's straight-down stare (owner needs face inspection).
+ assert "headWorldQuaternion" in pose and "standingHeadQuaternion" in pose
+ quat_align=abs(sum(a*b for a,b in zip(pose["headWorldQuaternion"],pose["standingHeadQuaternion"])))
+ assert quat_align>.985,("Jennie's face points into ground instead of forward",quat_align,pose)
+
 
  def vec_sub(a,b):return [x-y for x,y in zip(a,b)]
  def norm(v):return math.sqrt(sum(x*x for x in v))
@@ -164,7 +170,7 @@ try:
  'default_real_elbows_knees_pose':True,
  'actual_native_joint_names':get("window.__JENNIE_G9_POSE_BONES__"),
  'elbow_knee_pose':pose,'true_left_knee_angle_degrees':femur_angle,
- 'true_left_elbow_angle_degrees':elbow_angle,
+ 'true_left_elbow_angle_degrees':elbow_angle,'forward_head_orientation_alignment':quat_align,
  'real_whole_skinned_body_translation_buttons_tested':True,
  'actual_one_finger_drag_model_tested':True,
  'original_native_standing_reset_tested':True,
