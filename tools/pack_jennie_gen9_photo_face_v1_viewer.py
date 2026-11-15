@@ -18,11 +18,11 @@ image2='data:image/jpeg;base64,'+base64.b64encode(jpg2.read_bytes()).decode('asc
 html=r'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="copyright" content="Copyright 2026 WVLRP / The Wild in original contributions only; DAZ and other third-party rights retained.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jennie Genesis 9 — Complete Body, 7 Original Photo Maps, 6 Morphs V4</title>
+<title>Jennie Genesis 9 — V5 Android Face Zoom, Pan and Morph Controls</title>
 <style>
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;overflow:hidden;font:14px system-ui;background:#323732;color:#f8faf5}
-#viewer{position:fixed;inset:0;z-index:0}
+#viewer{position:fixed;inset:0;z-index:0;touch-action:none} #viewer canvas{touch-action:none!important;user-select:none;-webkit-user-select:none}
 #ui{position:fixed;z-index:10;top:env(safe-area-inset-top);left:6px;right:6px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100vw - 12px);pointer-events:none}
 #head{background:#153a32dd;padding:8px 10px;border-radius:8px;max-width:min(460px,65vw);line-height:1.35}
 #head b{display:block;font-size:13px}
@@ -52,7 +52,7 @@ button.active{background:#e3eecb;color:#214a39}
 <div id="viewer" aria-label="Full-body skinned 3D model viewer, with original texture selection"></div>
 <div id="ui">
  <div id="head"><b>JENNIE · GENESIS 9</b>
- <small>Full-body 3D · all 7 body parts &amp; true photo maps · six morph sliders</small></div>
+ <small>Touch-to-orbit · Face/Body camera · 6 live morphs · real photo textures</small></div>
  <details id="controlDrawer"><summary>VIEW · SKIN TEXTURES · MORPHS</summary>
  <div id="controls">
    <button id="before">GENESIS 9 ORIGINAL</button>
@@ -69,7 +69,7 @@ button.active{background:#e3eecb;color:#214a39}
 <div id="photoPanel"><img id="reference" alt="Original owner-uploaded photograph of Jennie's face" src="__PHOTO_1__">
 <button id="photo">SWITCH ORIGINAL PHOTO</button></div>
 <div id="status" role="status">Loading real DAZ Genesis 9 skinned character…</div>
-<div id="note">Drag to rotate · Pinch to zoom · All body regions visible · open VIEW / SKIN TEXTURES / MORPHS</div>
+<div id="note">FACE/ZOOM buttons below · Drag rotates · Two fingers pan · Pinch zooms at touch point</div>
 <script>
 window.__JENNIE_G9_MODEL_DATA__=__MODEL64__;
 window.__JENNIE_G9_PHOTO_1__=__PHOTO1JSON__;
@@ -80,7 +80,7 @@ html=html.replace('__PHOTO_1__',image1).replace('__PHOTO1JSON__',json.dumps(imag
 html=html.replace('__BUNDLE__',bundle)
 assert 'JENNIE_PHOTO_FACE_V1' in html
 assert len(html)>len(model_b64)
-target=OUT/'Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html'
+target=OUT/'Jennie_Genesis9_V5_Android_FaceZoom_Pan_6Morphs_3D_Viewer.html'
 target.write_text(html)
 v={
  'kind':'Actual DAZ Genesis 9 rigged custom morph 3D; NOT AI-generated picture',
@@ -92,8 +92,9 @@ v={
  'original_photo2_sha256':report['owner_second_reference_photo_sha256'],
  'head_only':False,'original_model_preserved':True,
  'full_body_default':True,'texture_variant_buttons':0,'original_part_material_map_controls':7,'all_body_parts_visible':True,'native_morph_sliders':5,'custom_jennie_face_morph_slider':True,'clipping_disabled':True,
+ 'android_touch_zoom_to_cursor':True,'two_finger_pan':True,'face_focus_button':True,'direct_quick_morph_panel':True,
  'adjustable_morph_slider':True,'original_gen9_vs_jennie_toggle':True,
  'ThreeJS_bundled':True,'visual_QA_passed':False
 }
-(OUT/'VIEWER_V4_FULLBODY_MANIFEST.json').write_text(json.dumps(v,indent=2))
+(OUT/'VIEWER_V5_MOBILE_CAMERA_MANIFEST.json').write_text(json.dumps(v,indent=2))
 print('JENNIE_REAL_G9_VIEWER_PACKED',json.dumps(v))
