@@ -1,0 +1,37 @@
+name: Dad Stage14 real G9 neck head-turn seam 14 degree QA
+on:
+  push:
+    branches: [feature/dad-stage14-neck-weights-20261114]
+    paths: [.github/workflows/dad-stage14-neck-yaw-real-qa.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage14-neck-weights-20261114
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve and verify exact Stage14 real viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad-stage14-headturn
+          gh release download dad-stage14-native-neck-motion-viewer-43670034558 --pattern Dad_Stage14_Native_Neck_Weight_3D_Viewer.html --dir /tmp/dad-stage14-headturn
+          echo '4a1aea0273ca8552df7a23d400028db5130233f228729d336f34e30e18b817ec  /tmp/dad-stage14-headturn/Dad_Stage14_Native_Neck_Weight_3D_Viewer.html' | sha256sum -c
+          python3 -m pip install -q selenium pillow
+      - name: Actually rotate native G9 neck bone in Chrome and record six screenshot views
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage14_actual_neck_14deg_yaw_qa.py
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage14-headturn-QA
+          git commit -m 'Save actual Dad stage14 138-bone 14 degree neck yaw 6 view QA'
+          git pull --rebase origin feature/dad-stage14-neck-weights-20261114
+          git push origin HEAD:feature/dad-stage14-neck-weights-20261114
