@@ -1,3 +1,5 @@
 Build requested by owner on 2026-11-15. Reset native body morphs; include four G9 textures and six tones; preview pending visual chest QA.
 
 Retry build after upper-chest geometry adjustment 90 percent, 2026-11-15.
+
+Rebuild after skeleton-landmark chest targeting correction, avoid thigh deformation.
