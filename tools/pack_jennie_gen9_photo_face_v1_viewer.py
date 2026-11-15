@@ -76,7 +76,7 @@ html=html.replace('__PHOTO_1__',image1).replace('__PHOTO1JSON__',json.dumps(imag
 html=html.replace('__BUNDLE__',bundle)
 assert 'JENNIE_PHOTO_FACE_V1' in html
 assert len(html)>len(model_b64)
-target=OUT/'Jennie_Genesis9_Actual3D_FaceMorph_V1_Viewer.html'
+target=OUT/'Jennie_Genesis9_V2_FullBody_7SkinButtons_3D_Viewer.html'
 target.write_text(html)
 v={
  'kind':'Actual DAZ Genesis 9 rigged custom morph 3D; NOT AI-generated picture',
@@ -86,9 +86,10 @@ v={
  'viewer_size':target.stat().st_size,
  'original_photo1_sha256':report['owner_reference_photo_sha256'],
  'original_photo2_sha256':report['owner_second_reference_photo_sha256'],
- 'head_only':True,'original_model_preserved':True,
+ 'head_only':False,'original_model_preserved':True,
+ 'full_body_default':True,'texture_variant_buttons':7,'clipping_disabled':True,
  'adjustable_morph_slider':True,'original_gen9_vs_jennie_toggle':True,
  'ThreeJS_bundled':True,'visual_QA_passed':False
 }
-(OUT/'VIEWER_MANIFEST.json').write_text(json.dumps(v,indent=2))
+(OUT/'VIEWER_V2_FULLBODY_MANIFEST.json').write_text(json.dumps(v,indent=2))
 print('JENNIE_REAL_G9_VIEWER_PACKED',json.dumps(v))
