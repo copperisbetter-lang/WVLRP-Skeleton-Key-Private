@@ -18,7 +18,7 @@ renderer.setSize(canvasHost.clientWidth,canvasHost.clientHeight);
 renderer.localClippingEnabled=false; // Whole body must remain visible; previous head-plane hid Jennie.
 canvasHost.appendChild(renderer.domElement);
 const scene=new T.Scene();
-scene.background=new T.Color(0x424540);
+scene.background=new T.Color(0x25292b);
 scene.add(new T.HemisphereLight(0xfdf5eb,0x687079,2.4));
 const key=new T.DirectionalLight(0xffe2cf,2.0);
 key.position.set(2,3,5);scene.add(key);
