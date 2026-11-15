@@ -1,5 +1,5 @@
 # Private owner-approved single use QA. Exact original DAZ model never copied to public.
-name: Jennie G9 V4 all 7 body regions true photo textures + six morphs Chrome
+name: Jennie G9 V5 Android face-focus zoom pan and six morphs Chrome
 on:
   workflow_dispatch:
   push:
@@ -10,7 +10,7 @@ permissions:
 jobs:
   jennie-real-body:
     runs-on: ubuntu-24.04
-    timeout-minutes: 9
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,7 +40,7 @@ jobs:
           assert all(len(x['targets'])==6 for x in gltf['meshes'][0]['primitives'])
           print('PASS: genuine original private G9 model, 7 SEPARATE BODY PARTS, 138 bones, 6 morphs',flush=True)
           PY
-      - name: Bundle V4 single offline HTML, all actual body parts and true photo materials
+      - name: Bundle V5 single offline HTML, all actual body parts and true photo materials
         run: |
           set -euo pipefail
           npm install --no-save --no-package-lock --no-audit --no-fund three@0.160.1 esbuild@0.25.10
@@ -51,9 +51,10 @@ jobs:
           import json,hashlib
           from pathlib import Path
           p=Path('Character-Vault/Jennie-Gen9/PhotoFace-V1')
-          q=json.loads((p/'VIEWER_V4_FULLBODY_MANIFEST.json').read_text())
+          q=json.loads((p/'VIEWER_V5_MOBILE_CAMERA_MANIFEST.json').read_text())
           assert not q['head_only'] and q['all_body_parts_visible']
           assert q['original_part_material_map_controls']==7
+          assert q['android_touch_zoom_to_cursor'] and q['two_finger_pan'] and q['face_focus_button'] and q['direct_quick_morph_panel']
           assert q['native_morph_sliders']==5 and q['custom_jennie_face_morph_slider']
           f=p/q['viewer_filename']
           assert f.stat().st_size>18000000
@@ -64,15 +65,15 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install --quiet selenium pillow
-          python3 tools/qa_jennie_g9_v4_real_all_body_parts.py
+          python3 tools/qa_jennie_g9_v5_android_face_controls.py
       - name: Save private visual evidence for review, no fake pass from banners
         run: |
           set -euo pipefail
           git config user.name 'WVLRP Jennie genuine 3D screenshot QA'
           git config user.email 'actions@users.noreply.github.com'
-          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V4/*.jpg.b64
-          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V4/JENNIE_V4_FULLBODY_VERIFIED_QA.json
-          git commit -m 'Save private actual full-body Chrome proof for Jennie G9 V4' || true
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V5/*.jpg.b64
+          git add -f Character-Vault/Jennie-Gen9/PhotoFace-V1/QA_V5/JENNIE_V5_FULLBODY_VERIFIED_QA.json
+          git commit -m 'Save private actual full-body Chrome proof for Jennie G9 V5' || true
           git push origin HEAD:feature/jennie-g9-fullbody-textures-20261114
       - name: Publish ONLY after UI-hidden BODY render passes, exact release readback
         env:
@@ -83,15 +84,15 @@ jobs:
           p=Character-Vault/Jennie-Gen9/PhotoFace-V1
           tag=new-g9-3ft-original-neutral-flat-torso-v1-20261110
           gh release upload "$tag" \
-            "$p/Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html" \
-            "$p/VIEWER_V4_FULLBODY_MANIFEST.json" \
-            "$p/QA_V4/JENNIE_V4_FULLBODY_VERIFIED_QA.json" \
-            "$p/QA_V4/JENNIE_V4_REAL_FULL_BODY_ALL_7_PHOTO_PARTS.png" \
-            "$p/QA_V4/JENNIE_V4_PHOTO_ALL_RESTORED.png" \
-            "$p/QA_V4/JENNIE_V4_COMPLETE_SOLID_DIAGNOSTIC.png" \
-            "$p/QA_V4/JENNIE_V4_FACE_ZOOM_GENUINE_3D.png" --clobber
+            "$p/Jennie_Genesis9_V5_Android_FaceZoom_Pan_6Morphs_3D_Viewer.html" \
+            "$p/VIEWER_V5_MOBILE_CAMERA_MANIFEST.json" \
+            "$p/QA_V5/JENNIE_V5_FULLBODY_VERIFIED_QA.json" \
+            "$p/QA_V5/JENNIE_V5_REAL_FULL_BODY_ALL_7_PHOTO_PARTS.png" \
+            "$p/QA_V5/JENNIE_V5_PHOTO_ALL_RESTORED.png" \
+            "$p/QA_V5/JENNIE_V5_COMPLETE_SOLID_DIAGNOSTIC.png" \
+            "$p/QA_V5/JENNIE_V5_FACE_ZOOM_GENUINE_3D.png" --clobber
           mkdir -p /tmp/readback-jennie-v4
-          gh release download "$tag" --pattern "Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html" --dir /tmp/readback-jennie-v4
-          cmp "$p/Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html" \
-            /tmp/readback-jennie-v4/Jennie_Genesis9_V4_Complete_Body_PhotoMaps_6Morphs_3D_Viewer.html
-          echo 'JENNIE REAL FULLBODY V4 PRIVATE HTML PUBLISHED AND SHA READBACK CONFIRMED'
+          gh release download "$tag" --pattern "Jennie_Genesis9_V5_Android_FaceZoom_Pan_6Morphs_3D_Viewer.html" --dir /tmp/readback-jennie-v4
+          cmp "$p/Jennie_Genesis9_V5_Android_FaceZoom_Pan_6Morphs_3D_Viewer.html" \
+            /tmp/readback-jennie-v4/Jennie_Genesis9_V5_Android_FaceZoom_Pan_6Morphs_3D_Viewer.html
+          echo 'JENNIE REAL FULLBODY V5 PRIVATE HTML PUBLISHED AND SHA READBACK CONFIRMED'
