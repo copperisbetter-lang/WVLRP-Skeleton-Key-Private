@@ -713,6 +713,25 @@ function load(){
     for(const mesh of bodyVariantMeshes){
       for(let j=0;j<Math.min(5,mesh.morphTargetInfluences.length);j++)mesh.morphTargetInfluences[j]=0;
     }
+    // Apply a gentle upper-torso shape correction to the source vertex positions.
+    const torsoTop=bodyBounds.min.y+(bodyBounds.max.y-bodyBounds.min.y)*.81;
+    const torsoHalf=(bodyBounds.max.y-bodyBounds.min.y)*.09;
+    const frontCut=bodyBounds.min.z+(bodyBounds.max.z-bodyBounds.min.z)*.56;
+    for(const mesh of bodyVariantMeshes){
+      const geometry=mesh.geometry.clone();
+      const pos=geometry.getAttribute('position');
+      for(let i=0;i<pos.count;i++){
+        const y=pos.getY(i),z=pos.getZ(i);
+        const t=Math.abs((y-torsoTop)/torsoHalf);
+        if(t>=1||z<=frontCut)continue;
+        const falloff=(1-t*t)*(1-t*t);
+        pos.setZ(i,z-(z-frontCut)*.90*falloff);
+      }
+      pos.needsUpdate=true;
+      geometry.computeVertexNormals();
+      geometry.computeBoundingSphere();
+      mesh.geometry=geometry;
+    }
     createAuthenticSkinMaterialFamilies();
     buildSkinLookMaterials();
     createTextureControls();
