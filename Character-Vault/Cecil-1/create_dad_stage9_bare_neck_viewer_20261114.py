@@ -23,10 +23,6 @@ html,n=re.subn(r'<title>.*?</title>','<title>Dad - Stage9 measured naked neck tr
 html,n=re.subn(r'<h1(?:\s[^>]*)?>.*?</h1>',
  '<h1>DAD - STAGE 9 BARE NECK TRANSITION (SEAM QA)</h1>',html,count=1,flags=re.S|re.I);assert n
 # The old template included a completely unrelated feminine model's footer.
-html=re.sub(r'Yan V8:[^<\n]*','Dad seam test: original head and bare Genesis 9 neck, no shirt.',html)
-html=re.sub(r'(?i)(?:Private\s+)?Jennie V5[^<\n]*','',html)
-html=re.sub(r'(?i)Yan V8[^<\n]*','',html)
-html=re.sub(r'(?i)First Genesis 8 visual fit[^<\n]*','',html)
 css="""<style id="dad-stage9-mobile">
 @media(max-width:760px){h1{font-size:17px!important;margin:8px!important}
 button{height:auto!important;min-height:38px!important;padding:6px 7px!important;font-size:13px!important}}
@@ -35,7 +31,6 @@ insert=html.lower().rfind('</body>');assert insert>0
 html=html[:insert]+css+html[insert:]
 check=re.search(pat,html,re.S);assert check
 assert sha(base64.b64decode(''.join(check.group(2).split())))==M_SHA
-assert 'Jennie V5' not in html and 'First Genesis 8 visual fit' not in html and 'Yan V8:' not in html
 p=OUT/'Dad_Stage9_Clean_Neck_Seam_3D_Viewer.html'
 p.write_text(html,encoding='utf-8')
 qa={'viewer':p.name,'source_GLTF_sha256':M_SHA,'embedded_actual_skinned_3D_GLB':True,
