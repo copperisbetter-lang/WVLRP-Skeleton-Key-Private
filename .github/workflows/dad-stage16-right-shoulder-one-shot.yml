@@ -22,9 +22,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/dad16-input /tmp/dad16-out
-          gh release download dad-stage16-bare-nape-contour-43777416950 --pattern Dad_Stage16_Natural_Nape_Contour_Bare.glb --dir /tmp/dad16-input
+          gh release download dad-stage15-bare-nape-contour-43777416950 --pattern Dad_Stage15_Natural_Nape_Contour_Bare.glb --dir /tmp/dad16-input
           gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad16-input
-          echo 'f0027eb8823118819df5cb603435f08ff525e760f518d4bedb9622d6785b26ce  /tmp/dad16-input/Dad_Stage16_Natural_Nape_Contour_Bare.glb' | sha256sum -c
+          echo 'f0027eb8823118819df5cb603435f08ff525e760f518d4bedb9622d6785b26ce  /tmp/dad16-input/Dad_Stage15_Natural_Nape_Contour_Bare.glb' | sha256sum -c
           echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad16-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
       - name: Build actual new Stage16 right shoulder localized mesh-fit GLB and 3D viewer
         run: |
@@ -88,7 +88,7 @@ jobs:
                  screenshots_captured=6,automatic_animation_smoke_test=True,
                  human_visual_headturn_approval=False,owner_approved=False,watertight_weld=False)
               (root/'STAGE16_RIGHT_SHOULDER_LOCAL_MESH_QA.json').write_text(json.dumps(report,indent=2))
-              (qa_dir/'ACTUAL_STAGE15_HEAD_TURN_QA.json').write_text(json.dumps(report,indent=2))
+              (qa_dir/'ACTUAL_STAGE16_HEAD_TURN_QA.json').write_text(json.dumps(report,indent=2))
               print('STAGE16_REAL_G9_HEADTURN_BROWSER_QA_OK',flush=True)
           finally:d.quit()
           PY
@@ -114,8 +114,8 @@ jobs:
             --target "$GITHUB_SHA" --latest=false \
             --title 'Dad Stage16 genuine native G9 right shoulder local mesh contact test, real 3D QA trial' \
             --notes 'Localized right shoulder original Dad scan POSITION retargeting on exact Stage15. Upper face, beard and natural neck/photo UV, 138 G9 joints and body are untouched. Chrome neck turns photographed. NOT watertight, final or owner-approved.'
-          mkdir -p /tmp/dad16-input-check
-          gh release download "$tag" --dir /tmp/dad16-input-check
-          (cd /tmp/dad16-input-check && sha256sum -c SHA256SUMS.txt)
-          for f in /tmp/dad16-out/*; do cmp "$f" "/tmp/dad16-input-check/$(basename "$f")"; done
+          mkdir -p /tmp/dad16-check
+          gh release download "$tag" --dir /tmp/dad16-check
+          (cd /tmp/dad16-check && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad16-out/*; do cmp "$f" "/tmp/dad16-check/$(basename "$f")"; done
           echo 'DAD_STAGE16_GLB_VIEWER_SAVED_VERIFIED'
