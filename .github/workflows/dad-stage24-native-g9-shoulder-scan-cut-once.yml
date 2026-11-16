@@ -2,7 +2,7 @@ name: Dad Stage24 NARROW actual G9 shoulder cut to original Dad scan
 on:
   push:
     branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
-    paths: [.github/workflows/dad-stage24-original-scan-native-g9-cut-once.yml]
+    paths: [.github/workflows/dad-stage24-native-g9-shoulder-scan-cut-once.yml]
   workflow_dispatch:
 permissions:
   contents: write
