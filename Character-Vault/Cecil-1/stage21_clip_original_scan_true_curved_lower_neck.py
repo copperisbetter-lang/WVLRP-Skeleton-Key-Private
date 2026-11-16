@@ -124,7 +124,7 @@ assert len(out_faces)>22000 and len(edge_cache)>25,(len(out_faces),len(edge_cach
 # interpolated boundary points appended; all 138 bones and source photo image
 # buffers retained exactly. Real mesh topology at lower edge is now smooth.
 def putattr(vals,name,component_type=5126):
- n=len(vals);v=np.asarray(vals,dtype='<f4' if component_type==5126 else '<u2')
+ n=len(vals);v=np.asarray(vals,dtype={5126:'<f4',5123:'<u2',5125:'<u4'}[component_type])
  typ='VEC'+str(v.shape[1]) if v.shape[1]>1 else 'SCALAR'
  while len(b)%4:b.append(0)
  off=len(b);b.extend(v.tobytes())
