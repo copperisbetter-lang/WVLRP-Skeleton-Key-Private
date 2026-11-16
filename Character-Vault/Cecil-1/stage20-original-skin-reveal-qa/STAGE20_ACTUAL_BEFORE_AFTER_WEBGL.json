@@ -1,0 +1,41 @@
+{
+  "source_stage16_sha256": "09d11b5ea6e640bb47d8686e35715119d732d802de685104f29a1f943f7f1303",
+  "original_dad_scan_unchanged": true,
+  "native_G9_138_bones_retained": true,
+  "no_fake_connector_geometry": true,
+  "scan_original_photo_surface_is_exposed_only_if_geometry_is_present": true,
+  "native_G9_neck_material_5_vertices_masked": 233,
+  "dad_own_right_back_vertices_masked": 50,
+  "minimum_native_G9_neck_alpha": 0.07194304692665598,
+  "native_body_torso_arms_legs_untouched": true,
+  "scan_geometry_texture_UV_bones_untouched": true,
+  "material_regions": [
+    {
+      "primitive_index": 4,
+      "material_before": 5,
+      "vertex_count": 577,
+      "vertices_scan_surface_covered": 233,
+      "new_translucent_material": true
+    }
+  ],
+  "new_model": "Dad_Stage20_Actual_Photoscan_Under_Neck_G9_Reveal.glb",
+  "model_sha256": "4a7a68c4dfb3ee0e8161b526e6761640daead434043176bbc58f5bcf478714fa",
+  "model_bytes": 15214504,
+  "viewer": "Dad_Stage20_Original_Skin_Reveal_3D_Viewer.html",
+  "viewer_sha256": "1cea31516ef40de69070864ba0fd46a9c2efc14c4cbd19864add746fde77c5bd",
+  "viewer_bytes": 23292620,
+  "watertight_anatomical_weld": false,
+  "human_visual_approval": false,
+  "owner_samsung_approval": false,
+  "shirt_added": false,
+  "browser_webgl_actual_before_after": true,
+  "browser_native_bones": 138,
+  "browser_old_meshes": 7,
+  "browser_new_meshes": 7,
+  "actual_canvas_changed_pixels": 57530,
+  "canvas_change_fraction": 0.058236407624485,
+  "left_right_neck_rotation_rendered": true,
+  "identical_viewport_camera": true,
+  "human_visual_seam_approval": false,
+  "owner_samsung_acceptance": false
+}
