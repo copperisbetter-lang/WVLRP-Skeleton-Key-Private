@@ -1,0 +1,63 @@
+{
+  "version": "Stage19 physical native G9 exposed surface and actual original Dad photo adaptation",
+  "input_stage16_sha256": "09d11b5ea6e640bb47d8686e35715119d732d802de685104f29a1f943f7f1303",
+  "genuine_native_G9_bone_count": 138,
+  "true_exposed_G9_photo_texture_tone_matched_to_robust_Dad_original_photo_neck_median": true,
+  "scan_face_chin_beard_original_vertex_coordinates_UVs_photo_materials_untouched": true,
+  "no_synthetic_patch_mesh": true,
+  "shirt_added": false,
+  "visible_G9_vertices_color_corrected": 734,
+  "visible_G9_right_rear_vertices_physically_moved": 29,
+  "max_native_G9_vertical_shift_mm": 1.487,
+  "body_primitive_audit": [
+    {
+      "body_primitive": 4,
+      "material": 5,
+      "original_vertices": 577,
+      "color_adapted": 560,
+      "actual_visible_g9_positions_adjusted": 29,
+      "near_scan_median_m": 0.0102,
+      "original_photo_neck_global_gain_linear_RGB": [
+        1.1409750425519212,
+        1.151644856904023,
+        0.8486304651728763
+      ]
+    },
+    {
+      "body_primitive": 5,
+      "material": 6,
+      "original_vertices": 3769,
+      "color_adapted": 174,
+      "actual_visible_g9_positions_adjusted": 0,
+      "near_scan_median_m": 0.0491,
+      "original_photo_neck_global_gain_linear_RGB": [
+        1.0958735001534925,
+        0.9346359329407613,
+        0.7700567694518278
+      ]
+    }
+  ],
+  "dad_original_neck_median_photo_rgb_linear": [
+    0.4178850708481375,
+    0.20863687014525575,
+    0.12477181756095049
+  ],
+  "neck_is_topologically_welded": false,
+  "human_visual_seam_approval": false,
+  "headturn_human_approval": false,
+  "owner_samsung_acceptance": false,
+  "new_model": "Dad_Stage19_Visible_G9_Neck_Surface_SkinBlend.glb",
+  "model_bytes": 15281916,
+  "model_sha256": "d4e2f655238e444a4d383f9aee833ea5b34c6791085211783eaa4395eb0a0169",
+  "viewer": "Dad_Stage19_Visible_G9_Neck_Repair_3D_Viewer.html",
+  "viewer_bytes": 23382506,
+  "viewer_sha256": "fca2a465cbabef04bebe66000f2c00bbd0d4f391c59946e1433958ea53676ab8",
+  "browser_webgl_actual_before_after": true,
+  "browser_native_bones": 138,
+  "browser_old_meshes": 7,
+  "browser_new_meshes": 7,
+  "actual_canvas_changed_pixels": 91558,
+  "canvas_change_fraction": 0.09268223551681902,
+  "left_right_neck_rotation_rendered": true,
+  "identical_viewport_camera": true
+}
