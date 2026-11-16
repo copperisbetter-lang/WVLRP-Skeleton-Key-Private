@@ -1,0 +1,44 @@
+name: Verify CDN full encrypted Dad Stage24 model checksum
+on:
+  push:
+    branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
+    paths: [.github/workflows/dad24-cdn-model-check-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage24-narrow-native-g9-socket-20261115
+          sparse-checkout: Character-Vault/Cecil-1/stage24-secure-pages
+      - name: Verify all hosted AES ciphertext segments decrypt to genuine Stage24 GLB
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q requests cryptography
+          python3 - <<'PY'
+          import requests,base64,hashlib,json
+          from pathlib import Path
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          base="https://rawcdn.githack.com/copperisbetter-lang/Wvlrp/f6eefe7ba6b5e00ebd67e147a7272b44db5284f7/dad-stage24-viewer"
+          s=requests.Session()
+          m=s.get(base+"/manifest.json",timeout=40)
+          m.raise_for_status()
+          j=m.json()
+          assert j["count"]==23
+          body=bytearray()
+          for i in range(j["count"]):
+            r=s.get(base+"/chunk-%03d.txt"%i,timeout=55)
+            r.raise_for_status()
+            body+=base64.b64decode(r.content,validate=True)
+          assert len(body)==j["ciphertext_bytes"]
+          assert hashlib.sha256(body).hexdigest()==j["ciphertext_sha256"]
+          key=bytes.fromhex(Path("Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt").read_text().strip())
+          raw=AESGCM(key).decrypt(body[:12],body[12:],None)
+          assert raw[:4]==b"glTF"
+          assert hashlib.sha256(raw).hexdigest()==j["original_model_sha256"]
+          print("DAD_24_PUBLIC_LINK_FULL_23_SEGMENTS_DECRYPT_TO_VERIFIED_ORIGINAL_3D_GLTF",len(raw),flush=True)
+          PY
