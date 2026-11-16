@@ -1,4 +1,4 @@
-name: Dad Stage17 correct material-separated G9 neck boundary and photo QA
+name: Dad Stage17 actual 122-edge nested G9 neck photographic join QA
 on:
   push:
     branches: [feature/dad-stage17-measured-real-seam-20261115]
