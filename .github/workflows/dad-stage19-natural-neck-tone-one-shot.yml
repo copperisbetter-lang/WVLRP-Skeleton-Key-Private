@@ -1,8 +1,8 @@
 name: Dad Stage19 reliable photo-tone real G9 nape no mottled projector QA
 on:
   push:
-    branches: [feature/dad-stage19-exposed-g9-neck-20261115]
-    paths: [.github/workflows/dad-stage19-visible-g9-real-neck-once.yml]
+    branches: [feature/dad-stage19-constant-photo-neck-tint-20261115]
+    paths: [.github/workflows/dad-stage19-natural-neck-tone-one-shot.yml]
   workflow_dispatch:
 permissions:
   contents: write
@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: feature/dad-stage19-exposed-g9-neck-20261115
+          ref: feature/dad-stage19-constant-photo-neck-tint-20261115
           sparse-checkout: Character-Vault/Cecil-1
       - name: Fetch exact original Stage16 model and proven HTML viewer; SHA protect originals
         env:
@@ -116,8 +116,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add Character-Vault/Cecil-1/stage19-real-visible-g9-neck-qa
           git commit -m 'Archive real Dad Stage17 before/after same-camera G9 joint, head-turn WebGL evidence'
-          git pull --rebase origin feature/dad-stage19-exposed-g9-neck-20261115
-          git push origin HEAD:feature/dad-stage19-exposed-g9-neck-20261115
+          git pull --rebase origin feature/dad-stage19-constant-photo-neck-tint-20261115
+          git push origin HEAD:feature/dad-stage19-constant-photo-neck-tint-20261115
       - name: Save REAL private rigged GLB and true HTML viewer after independent SHA256 readback
         env:
           GH_TOKEN: ${{ github.token }}
