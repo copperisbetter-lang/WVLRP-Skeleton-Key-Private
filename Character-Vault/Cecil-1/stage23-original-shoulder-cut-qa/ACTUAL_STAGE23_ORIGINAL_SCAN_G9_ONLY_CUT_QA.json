@@ -1,0 +1,75 @@
+{
+  "stage": "STAGE23 original scanned Dad unchanged, actual native G9 interfering neck and inner shoulder triangle CUT",
+  "original_verified_stage14_glb_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "dad_scanned_head_neck_shoulders_positions_uv_face_beard_material_weights_exactly_unchanged": true,
+  "g9_actual_triangles_removed_or_clipped": 1006,
+  "g9_front_throat_triangles_removed_or_clipped": 178,
+  "g9_dad_right_shoulder_triangles_removed_or_clipped": 395,
+  "g9_clip_intersection_vertices_reused_on_real_edges": 124,
+  "native_G9_bones": 138,
+  "native_skin_hierarchy_unchanged": true,
+  "original_Dad_scan_components_not_cut_or_patched": true,
+  "g9_primitive_report": [
+    {
+      "primitive": 0,
+      "material": 1,
+      "unchanged": true
+    },
+    {
+      "primitive": 1,
+      "material": 2,
+      "unchanged": true
+    },
+    {
+      "primitive": 2,
+      "material": 3,
+      "unchanged": true
+    },
+    {
+      "primitive": 3,
+      "material": 4,
+      "unchanged": true
+    },
+    {
+      "primitive": 4,
+      "material": 5,
+      "before_faces": 972,
+      "fully_removed": 740,
+      "partially_trimmed": 72,
+      "after_faces": 264,
+      "actual_new_shared_boundary_vertices": 74
+    },
+    {
+      "primitive": 5,
+      "material": 6,
+      "before_faces": 7336,
+      "fully_removed": 148,
+      "partially_trimmed": 46,
+      "after_faces": 7212,
+      "actual_new_shared_boundary_vertices": 50
+    }
+  ],
+  "no_extra_skin_mesh_added": true,
+  "socket_cut_center_y_m": 1.475,
+  "socket_radius_x_m": 0.175,
+  "socket_radius_z_m": 0.152,
+  "is_mathematically_welded": false,
+  "physically_owner_approved": false,
+  "is_final_game_ready": false,
+  "viewer_android_tested": false,
+  "actual_model": "Dad_Stage23_REAL_G9_NeckAndShoulder_SOCKET_CUT_PreservingOriginalScan.glb",
+  "actual_model_sha256": "72b6943d8e286f2d33740925fbfb17fbaa8328119715edce53c8375e6a40da45",
+  "actual_model_bytes": 15029708,
+  "viewer": "Dad_Stage23_Original_Dad_Shoulder_G9_CUT_3D_Viewer.html",
+  "viewer_sha256": "9d2d1e902f27610e4efe80e26a79648a5868b748dc8b29ca9948503774134c07",
+  "viewer_bytes": 23046361,
+  "real_webgl_front_right_underchin_pass": true,
+  "real_native_G9_neck_14deg_smoke_pass": true,
+  "rendered_changes_vs_template": {
+    "FRONT_THROAT": 125477,
+    "RIGHT_SHOULDER": 135604,
+    "OTHER_SIDE": 130258,
+    "UNDERCHIN": 138644
+  },
+  "actual_owner_neck_seam_approval": false
+}
