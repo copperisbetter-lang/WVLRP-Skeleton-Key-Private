@@ -1,0 +1,48 @@
+{
+  "version": "Stage18 physical native G9 exposed surface and actual original Dad photo adaptation",
+  "input_stage16_sha256": "09d11b5ea6e640bb47d8686e35715119d732d802de685104f29a1f943f7f1303",
+  "genuine_native_G9_bone_count": 138,
+  "true_exposed_G9_photo_texture_color_matched_to_real_Dad_original_UV": true,
+  "scan_face_chin_beard_original_vertex_coordinates_UVs_photo_materials_untouched": true,
+  "no_synthetic_patch_mesh": true,
+  "shirt_added": false,
+  "visible_G9_vertices_color_corrected": 746,
+  "visible_G9_right_rear_vertices_physically_moved": 29,
+  "max_native_G9_vertical_shift_mm": 1.487,
+  "body_primitive_audit": [
+    {
+      "body_primitive": 4,
+      "material": 5,
+      "original_vertices": 577,
+      "color_adapted": 570,
+      "actual_visible_g9_positions_adjusted": 29,
+      "near_scan_median_m": 0.0102
+    },
+    {
+      "body_primitive": 5,
+      "material": 6,
+      "original_vertices": 3769,
+      "color_adapted": 176,
+      "actual_visible_g9_positions_adjusted": 0,
+      "near_scan_median_m": 0.0491
+    }
+  ],
+  "neck_is_topologically_welded": false,
+  "human_visual_seam_approval": false,
+  "headturn_human_approval": false,
+  "owner_samsung_acceptance": false,
+  "new_model": "Dad_Stage18_Visible_G9_Neck_Surface_SkinBlend.glb",
+  "model_bytes": 15281916,
+  "model_sha256": "eab5250e091a6e9bea3d1245715d9736d1cd0ea48af63277a539c370be9ef5ec",
+  "viewer": "Dad_Stage18_Visible_G9_Neck_Repair_3D_Viewer.html",
+  "viewer_bytes": 23382506,
+  "viewer_sha256": "8347824cc7f4b65b5f1572bd5d226033b3f8c4f344546b6788b0b10561814a69",
+  "browser_webgl_actual_before_after": true,
+  "browser_native_bones": 138,
+  "browser_old_meshes": 7,
+  "browser_new_meshes": 7,
+  "actual_canvas_changed_pixels": 36218,
+  "canvas_change_fraction": 0.036662718778786685,
+  "left_right_neck_rotation_rendered": true,
+  "identical_viewport_camera": true
+}
