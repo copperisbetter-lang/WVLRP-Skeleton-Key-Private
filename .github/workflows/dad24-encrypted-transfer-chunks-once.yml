@@ -1,0 +1,61 @@
+name: Dad Stage24 publishable encrypted-only viewer transfer chunks
+on:
+  push:
+    branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
+    paths: [.github/workflows/dad24-encrypted-transfer-chunks-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  encrypt-chunks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage24-narrow-native-g9-socket-20261115
+          sparse-checkout: |
+            Character-Vault/Cecil-1/stage24-cut-model-and-viewer
+            Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt
+      - name: Encrypt original 14.75MB GLB with existing PRIVATE key and split ciphertext into text chunks
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q cryptography
+          python3 - <<'PY'
+          import os,hashlib,base64,json,secrets
+          from pathlib import Path
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root=Path("Character-Vault/Cecil-1")
+          f=root/"stage24-cut-model-and-viewer/Dad_Stage24_REAL_G9_NeckAndShoulder_SOCKET_CUT_PreservingOriginalScan.glb"
+          original=f.read_bytes()
+          expect="8c5adbed840c1ac9ebc83af945cf593716d562980c8a715a16d7bec0c1f97464"
+          assert hashlib.sha256(original).hexdigest()==expect
+          key=bytes.fromhex((root/"stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt").read_text().strip())
+          assert len(key)==32
+          iv=secrets.token_bytes(12)
+          encrypted=iv+AESGCM(key).encrypt(iv,original,None)
+          out=root/"stage24-secure-transfer";out.mkdir(parents=True,exist_ok=True)
+          for stale in out.glob("chunk-*.txt"):stale.unlink()
+          encoded=base64.b64encode(encrypted).decode("ascii")
+          size=880000  # less than GitHub contents 1 MB cap
+          parts=[encoded[i:i+size] for i in range(0,len(encoded),size)]
+          for i,part in enumerate(parts):
+            assert len(part)%4==0
+            (out/f"chunk-{i:03d}.txt").write_text(part)
+          manifest={"version":1,"count":len(parts),"ciphertext_sha256":hashlib.sha256(encrypted).hexdigest(),
+            "ciphertext_bytes":len(encrypted),"original_model_sha256":expect,"model_protected_with_AES_256_GCM":True,
+            "viewer":"Dad Stage24 rotated native G9 138 bones"}
+          (out/"manifest.json").write_text(json.dumps(manifest,separators=(",",":")))
+          assert AESGCM(key).decrypt(encrypted[:12],encrypted[12:],None)==original
+          print("STAGE24_ENCRYPTED_TRANSFER_SAVED_COUNT",len(parts),"bytes",len(encrypted),"manifest",manifest,flush=True)
+          PY
+      - name: Save encrypted-only transfer text on private branch for safe movement to public viewer branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Cecil-1/stage24-secure-transfer
+          git commit -m "Stage24 ciphertext transfer ONLY, 138-bone original Dad GLB remains protected"
+          git pull --rebase origin feature/dad-stage24-narrow-native-g9-socket-20261115
+          git push origin HEAD:feature/dad-stage24-narrow-native-g9-socket-20261115
+          echo "PRIVATE_ENCRYPTED_TRANSFER_CHUNKS_SAVED"
