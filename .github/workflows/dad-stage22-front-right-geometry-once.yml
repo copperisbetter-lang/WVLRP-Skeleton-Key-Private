@@ -1,0 +1,126 @@
+name: Dad Stage22 original Dad photo neck and G9 body seamless color transition
+on:
+  push:
+    branches: [feature/dad-stage22-neck-tone-continuity-20261115]
+    paths: [.github/workflows/dad-stage22-front-right-geometry-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  repair-and-qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage22-neck-tone-continuity-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Exact protected stage19 GLB and phone HTML source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad20-input /tmp/dad20-out
+          gh release download dad-stage19-exposed-g9-neck-repair-43785563698 --pattern Dad_Stage19_Visible_G9_Neck_Surface_SkinBlend.glb --pattern Dad_Stage19_Visible_G9_Neck_Repair_3D_Viewer.html --dir /tmp/dad20-input
+          echo 'd4e2f655238e444a4d383f9aee833ea5b34c6791085211783eaa4395eb0a0169  /tmp/dad20-input/Dad_Stage19_Visible_G9_Neck_Surface_SkinBlend.glb' | sha256sum -c
+          echo 'fca2a465cbabef04bebe66000f2c00bbd0d4f391c59946e1433958ea53676ab8  /tmp/dad20-input/Dad_Stage19_Visible_G9_Neck_Repair_3D_Viewer.html' | sha256sum -c
+      - name: Actually adjust visible G9 body mesh under original Dad throat and on Dad right shoulder
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy scipy pillow selenium
+          python3 Character-Vault/Cecil-1/stage22_original_dad_photo_neck_continuity.py
+      - name: Independent native Chrome WebGL same-camera original-vs-new targeted QA
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,base64,io,time
+          from pathlib import Path
+          import numpy as np
+          from PIL import Image,ImageStat
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          qa=Path('Character-Vault/Cecil-1/stage22-real-front-right-WebGL-QA')
+          qa.mkdir(parents=True,exist_ok=True)
+          old=Path('/tmp/dad20-input/Dad_Stage19_Visible_G9_Neck_Repair_3D_Viewer.html')
+          new=Path('/tmp/dad20-out/Dad_Stage22_Right_Shoulder_Front_Throat_True_3D_Viewer.html')
+          opt=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=1120,1300'):
+           opt.add_argument(flag)
+          driver=webdriver.Chrome(options=opt)
+          def load(f):
+           driver.get(f.as_uri())
+           n=0
+           for _ in range(45):
+            n=driver.execute_script("var s=window.__YAN_V6_SCENE,n=0;if(s)s.traverse(o=>{if(o.isBone)n++});return n")
+            if n==138:break
+            time.sleep(.35)
+           assert n==138,('Native Dad G9 bones missing',n)
+          def setup(which):
+           driver.find_element(By.XPATH,"//button[normalize-space()='Face']").click()
+           time.sleep(.5)
+           if which!='front':
+            c=driver.find_element(By.TAG_NAME,'canvas')
+            dx=-140 if which=='sideA' else 140
+            for _ in range(3):
+             ActionChains(driver).move_to_element(c).click_and_hold().move_by_offset(dx,0).release().perform()
+           time.sleep(.4)
+          def frame(label):
+           im=Image.open(io.BytesIO(driver.find_element(By.TAG_NAME,'canvas').screenshot_as_png)).convert('RGB')
+           assert np.mean(ImageStat.Stat(im).stddev)>3
+           dest=qa/(label+'.jpg');im.save(dest,quality=93,optimize=True)
+           (qa/(label+'.jpg.b64')).write_text(base64.b64encode(dest.read_bytes()).decode('ascii'))
+           return np.asarray(im,dtype=np.int16)
+          shots={}
+          try:
+           for version,f in [('old',old),('new',new)]:
+            for side in ('front','sideA','sideB'):
+             load(f);setup(side)
+             shots[(version,side)]=frame(version+'_'+side)
+            # Head-turn check independent of resting fit.
+            val=driver.execute_script("var s=window.__YAN_V6_SCENE,b=null;s.traverse(o=>{if(o.isBone&&o.name==='DAZ_G9_neck1')b=o});if(!b)return null;b.rotation.y=.25;b.updateMatrixWorld(true);s.updateMatrixWorld(true);return b.rotation.y")
+            assert val is not None and abs(val-.25)<1e-6
+            frame(version+'_neck_plus14')
+          finally:driver.quit()
+          changed={}
+          for side in ('front','sideA','sideB'):
+           a=shots[('old',side)];b=shots[('new',side)]
+           assert a.shape==b.shape
+           mask=np.max(np.abs(a-b),axis=2)>14
+           changed[side]=int(mask.sum())
+          print('STAGE22_TARGETED_ACTUAL_3D_CHANGED_PIXELS',changed,flush=True)
+          assert changed['front']>150,('Failed to visibly change FRONT throat',changed)
+          assert max(changed['sideA'],changed['sideB'])>150,('Failed to visibly change RIGHT shoulder',changed)
+          report=json.loads(Path('/tmp/dad20-out/STAGE22_TRUE_FRONT_THROAT_RIGHT_SHOULDER_MESH_QA.json').read_text())
+          report.update(actual_3d_webgl_same_camera_front_and_side_before_after=True,
+            canvas_changed_pixels=changed,actual_138_bone_neck_plus14_rendered=True,
+            owner_approval=False,model_watertight=False)
+          Path('/tmp/dad20-out/STAGE22_TRUE_FRONT_THROAT_RIGHT_SHOULDER_MESH_QA.json').write_text(json.dumps(report,indent=2))
+          (qa/'STAGE22_TARGETED_ACTUAL_WEBGL_QA.json').write_text(json.dumps(report,indent=2))
+          PY
+      - name: Save real front and both side model comparisons to private branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage22-real-front-right-WebGL-QA
+          git commit -m 'Record real Stage22 physical front throat right shoulder before after QA'
+          git pull --rebase origin feature/dad-stage22-neck-tone-continuity-20261115
+          git push origin HEAD:feature/dad-stage22-neck-tone-continuity-20261115
+      - name: Release genuine private GLB and rotating phone HTML viewer after full readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad20-out
+          sha256sum *.glb *.html *.json > SHA256SUMS.txt
+          tag="dad-stage22-front-right-geometry-$GITHUB_RUN_ID"
+          gh release create "$tag" ./*.glb ./*.html ./*.json ./SHA256SUMS.txt --target "$GITHUB_SHA" --latest=false --title 'Dad Stage22 actual front throat and own-right shoulder geometry fitting' --notes 'Protected real G9 model fitting two owner targets, original scanned Dad head and 138-bone rig retained. Not mathematically welded or visually owner-approved. No shirt, no deploy.'
+          mkdir -p /tmp/dad20-readback
+          gh release download "$tag" --dir /tmp/dad20-readback
+          (cd /tmp/dad20-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad20-out/*; do cmp "$f" "/tmp/dad20-readback/$(basename "$f")"; done
+          echo 'DAD_STAGE22_REAL_FRONT_RIGHT_SHOULDER_GEOMETRY_AND_VIEWER_VERIFIED'
