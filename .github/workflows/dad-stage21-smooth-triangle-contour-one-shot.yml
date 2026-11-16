@@ -1,4 +1,4 @@
-name: Dad Stage21 precise original scan triangle clipping without jagged lower seam QA
+name: Dad Stage21 restored original Dad scan smooth contour exact clipping 3D QA
 on:
   push:
     branches: [feature/dad-stage21-true-contour-triangle-clip-20261115]
