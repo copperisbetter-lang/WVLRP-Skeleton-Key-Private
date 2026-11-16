@@ -1,0 +1,72 @@
+{
+  "stage": "STAGE24 original scanned Dad unchanged, actual native G9 interfering neck and inner shoulder triangle CUT",
+  "original_verified_stage14_glb_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "dad_scanned_head_neck_shoulders_positions_uv_face_beard_material_weights_exactly_unchanged": true,
+  "g9_actual_triangles_removed_or_clipped": 558,
+  "g9_front_throat_triangles_removed_or_clipped": 130,
+  "g9_dad_right_shoulder_triangles_removed_or_clipped": 212,
+  "g9_clip_intersection_vertices_reused_on_real_edges": 130,
+  "native_G9_bones": 138,
+  "native_skin_hierarchy_unchanged": true,
+  "original_Dad_scan_components_not_cut_or_patched": true,
+  "g9_primitive_report": [
+    {
+      "primitive": 0,
+      "material": 1,
+      "unchanged": true
+    },
+    {
+      "primitive": 1,
+      "material": 2,
+      "unchanged": true
+    },
+    {
+      "primitive": 2,
+      "material": 3,
+      "unchanged": true
+    },
+    {
+      "primitive": 3,
+      "material": 4,
+      "unchanged": true
+    },
+    {
+      "primitive": 4,
+      "material": 5,
+      "before_faces": 972,
+      "fully_removed": 429,
+      "partially_trimmed": 129,
+      "after_faces": 609,
+      "actual_new_shared_boundary_vertices": 130
+    },
+    {
+      "primitive": 5,
+      "material": 6,
+      "unchanged": true,
+      "reason": "outside interfering area"
+    }
+  ],
+  "no_extra_skin_mesh_added": true,
+  "socket_cut_center_y_m": 1.485,
+  "socket_radius_x_m": 0.108,
+  "socket_radius_z_m": 0.105,
+  "is_mathematically_welded": false,
+  "physically_owner_approved": false,
+  "is_final_game_ready": false,
+  "viewer_android_tested": false,
+  "actual_model": "Dad_Stage24_REAL_G9_NeckAndShoulder_SOCKET_CUT_PreservingOriginalScan.glb",
+  "actual_model_sha256": "8c5adbed840c1ac9ebc83af945cf593716d562980c8a715a16d7bec0c1f97464",
+  "actual_model_bytes": 14750460,
+  "viewer": "Dad_Stage24_Original_Dad_Shoulder_G9_CUT_3D_Viewer.html",
+  "viewer_sha256": "4b3ff60649320b54ca5c226fcabd7509e285874ac8ec590e125973cdc67fe546",
+  "viewer_bytes": 22674029,
+  "real_webgl_front_right_underchin_pass": true,
+  "real_native_G9_neck_14deg_smoke_pass": true,
+  "rendered_changes_vs_template": {
+    "FRONT_THROAT": 5503,
+    "RIGHT_SHOULDER": 101656,
+    "OTHER_SIDE": 106067,
+    "UNDERCHIN": 24876
+  },
+  "actual_owner_neck_seam_approval": false
+}
