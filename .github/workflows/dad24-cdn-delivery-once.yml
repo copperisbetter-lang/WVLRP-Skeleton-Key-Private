@@ -1,0 +1,28 @@
+name: Check public CDN Stage24 viewer delivery
+on:
+  push:
+    branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
+    paths: [.github/workflows/dad24-cdn-delivery-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Check external HTTPS CDN viewer and encrypted manifest
+        run: |
+          set -euo pipefail
+          root="https://rawcdn.githack.com/copperisbetter-lang/Wvlrp/f6eefe7ba6b5e00ebd67e147a7272b44db5284f7/dad-stage24-viewer"
+          curl -fLsS --retry 5 --retry-delay 2 "$root/index.html" -o /tmp/dad-viewer-site.html
+          grep -q 'crypto.subtle.decrypt' /tmp/dad-viewer-site.html
+          curl -fLsS --retry 5 --retry-delay 2 "$root/manifest.json" -o /tmp/dad-viewer-manifest.json
+          python3 - <<'PY'
+          import json
+          x=json.load(open('/tmp/dad-viewer-manifest.json'))
+          assert x['count']==23
+          assert x['ciphertext_bytes']==14750488
+          assert x['model_protected_with_AES_256_GCM']
+          print('LIVE_DAD_STAGE24_VIEWER_HTML_AND_ENCRYPTED_MANIFEST_ACCESSIBLE')
+          PY
