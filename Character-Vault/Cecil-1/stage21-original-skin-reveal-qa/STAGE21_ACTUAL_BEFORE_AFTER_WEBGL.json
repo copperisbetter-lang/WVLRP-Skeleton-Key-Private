@@ -1,0 +1,51 @@
+{
+  "source_stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "original_stage3_scan_sha256": "9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981",
+  "original_Dad_upper_face_chin_beard_scan_coords_photo_UV_untouched": true,
+  "smooth_exact_geometry_clipped_scan_lower_edge": {
+    "source_stage3_full_scan_triangles": 28717,
+    "smooth_clipped_real_scan_triangles": 25730,
+    "new_exact_boundary_vertices": 303,
+    "original_face_scan_vertices_unchanged": 16300,
+    "source_photographic_UV_preserved": true,
+    "native_G9_skin_weight_interpolation": true,
+    "old_whole_triangle_staircase_replaced": true
+  },
+  "native_G9_138_bones_retained": true,
+  "no_fake_connector_geometry": true,
+  "scan_original_photo_surface_is_exposed_only_if_geometry_is_present": true,
+  "native_G9_neck_material_5_vertices_masked": 232,
+  "dad_own_right_back_vertices_masked": 44,
+  "minimum_native_G9_neck_alpha": 0.07194304692665598,
+  "native_body_torso_arms_legs_untouched": true,
+  "scan_geometry_texture_UV_bones_untouched": true,
+  "material_regions": [
+    {
+      "primitive_index": 4,
+      "material_before": 5,
+      "vertex_count": 577,
+      "vertices_scan_surface_covered": 232,
+      "new_translucent_material": true
+    }
+  ],
+  "new_model": "Dad_Stage21_Precise_Curved_Neck_Contour_Photoscan.glb",
+  "model_sha256": "2d71cab3dd27b2dc79296d4a1f7298f4b9335ca8fdeda799e62593ceb5bea493",
+  "model_bytes": 15954332,
+  "viewer": "Dad_Stage21_Smooth_True_Photo_Neck_3D_Viewer.html",
+  "viewer_sha256": "9f9b07eafd241e85a101abec9881923c5f8a1488804e5278c336aafd9a4a3359",
+  "viewer_bytes": 24279056,
+  "watertight_anatomical_weld": false,
+  "human_visual_approval": false,
+  "owner_samsung_approval": false,
+  "shirt_added": false,
+  "browser_webgl_actual_before_after": true,
+  "browser_native_bones": 138,
+  "browser_old_meshes": 7,
+  "browser_new_meshes": 7,
+  "actual_canvas_changed_pixels": 19501,
+  "canvas_change_fraction": 0.019740451678864627,
+  "left_right_neck_rotation_rendered": true,
+  "identical_viewport_camera": true,
+  "human_visual_seam_approval": false,
+  "owner_samsung_acceptance": false
+}
