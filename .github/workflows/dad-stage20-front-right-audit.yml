@@ -2,7 +2,7 @@ name: Dad Stage20 right shoulder and front throat real two-surface audit
 on:
   push:
     branches: [feature/dad-stage20-front-throat-right-shoulder-repair-20261115]
-    paths: [.github/workflows/dad-stage20-front-right-audit.yml]
+    paths: [.github/workflows/dad-stage20-front-right-audit.yml, Character-Vault/Cecil-1/stage20_diagnose_front_throat_right_shoulder.py]
   workflow_dispatch:
 permissions:
   contents: write
