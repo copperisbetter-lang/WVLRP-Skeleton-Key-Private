@@ -1,0 +1,35 @@
+{
+  "stage": "Stage16 right posterior shoulder localized physical mesh overlap trial",
+  "source_stage15_sha256": "f0027eb8823118819df5cb603435f08ff525e760f518d4bedb9622d6785b26ce",
+  "dad_right_g9_bones": [
+    [
+      "DAZ_G9_r_shoulder",
+      -0.03673075512051582
+    ]
+  ],
+  "dad_right_world_x_sign": -1,
+  "G9_right_shoulder_body_donor_vertices": 496,
+  "right_scan_vertex_matches": 822,
+  "scan_vertices_moved": 605,
+  "max_scan_vertical_shift_mm": 9.0,
+  "max_scan_rearward_shift_mm": 6.0,
+  "median_positive_scan_below_body_gap_mm": 5.567742347717285,
+  "original_upper_face_neck_untouched": true,
+  "scan_UV_original_texture_untouched": true,
+  "original_138_bone_G9_native_body_and_skin_weights_untouched": true,
+  "no_fake_mesh_no_shirt": true,
+  "watertight_weld": false,
+  "owner_approved": false,
+  "human_motion_visual_approval": false,
+  "new_model": "Dad_Stage16_Right_Shoulder_Local_Mesh_Fit.glb",
+  "model_bytes": 15204848,
+  "model_sha256": "09d11b5ea6e640bb47d8686e35715119d732d802de685104f29a1f943f7f1303",
+  "viewer": "Dad_Stage16_Right_Shoulder_Mesh_3D_Viewer.html",
+  "viewer_bytes": 23280015,
+  "viewer_sha256": "e3e287d4350ae64fa397954eccced8d8c1aa9f8eda22b25886937901bc22b544",
+  "actual_webgl_rig_test": true,
+  "headturn_plus_minus_14_degrees_actual_browser": true,
+  "screenshots_captured": 6,
+  "automatic_animation_smoke_test": true,
+  "human_visual_headturn_approval": false
+}
