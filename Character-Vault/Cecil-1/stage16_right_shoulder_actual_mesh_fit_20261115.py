@@ -45,7 +45,7 @@ def boneworldx(i):
 right_candidates=[]
 for i in bone_nodes:
     name=g['nodes'][i].get('name','')
-    if any(k in name.lower() for k in ('rcollar','rshldr','rshoulder','rightcollar','rightshoulder')):
+    if any(k in name.lower() for k in ('rcollar','rshldr','rshoulder','rightcollar','rightshoulder','r_shoulder','r_collar')):
         right_candidates.append((name,boneworldx(i)))
 assert right_candidates, 'Cannot determine DAZ character-right side from bones'
 right_vals=[x for _,x in right_candidates if abs(x)>0.005]
