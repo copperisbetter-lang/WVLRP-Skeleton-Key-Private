@@ -193,8 +193,15 @@ node.update(mesh=len(g['meshes'])-1,name='Dad_Stage17_GenuinePhotoNeckBridge')
 assert node.get('skin')==g['nodes'][139].get('skin')
 g['nodes'].append(node)
 scene=g['scenes'][g.get('scene',0)]
-assert 139 in scene['nodes'],('Body mesh root not in scene',scene['nodes'])
-scene['nodes'].append(len(g['nodes'])-1)
+# Exact exporter nests Dad & native Genesis9 skinned meshes under root node.
+# Attach alongside the original body mesh; never invent a second armature.
+parents=[i for i,n in enumerate(g['nodes'][:-1]) if 139 in n.get('children',[])]
+if parents:
+ assert len(parents)==1,('ambiguous actual native body parent',parents)
+ g['nodes'][parents[0]]['children'].append(len(g['nodes'])-1)
+else:
+ assert 139 in scene['nodes'],('native body not reachable in actual scene hierarchy',scene['nodes'])
+ scene['nodes'].append(len(g['nodes'])-1)
 binary.extend(b'\0'*((-len(binary))%4))
 g['buffers'][0]['byteLength']=len(binary)
 jbytes=json.dumps(g,separators=(',',':'),ensure_ascii=False).encode()
