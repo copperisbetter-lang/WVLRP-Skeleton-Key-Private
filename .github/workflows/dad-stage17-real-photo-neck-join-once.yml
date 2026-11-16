@@ -1,4 +1,4 @@
-name: Dad Stage17 one-shot true 3D neck join, before-after photo QA, private release
+name: Dad Stage17 correct material-separated G9 neck boundary and photo QA
 on:
   push:
     branches: [feature/dad-stage17-measured-real-seam-20261115]
