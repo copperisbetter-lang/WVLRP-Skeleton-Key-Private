@@ -1,0 +1,41 @@
+name: Dad Stage17 one-shot honest visible surfaces diagnostic (no model changes)
+on:
+  push:
+    branches: [feature/dad-stage17-measured-real-seam-20261115]
+    paths: [.github/workflows/dad-stage17-one-shot-true-seam-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage17-measured-real-seam-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch exact original Stage16 binary (do NOT modify)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad17-source
+          gh release download dad-stage16-right-shoulder-seam-43778521784 --pattern Dad_Stage16_Right_Shoulder_Local_Mesh_Fit.glb --dir /tmp/dad17-source
+          echo '09d11b5ea6e640bb47d8686e35715119d732d802de685104f29a1f943f7f1303  /tmp/dad17-source/Dad_Stage16_Right_Shoulder_Local_Mesh_Fit.glb' | sha256sum -c
+      - name: Run actual scan/G9 boundary, occlusion, right-rear depth diagnostic
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy pillow
+          python3 Character-Vault/Cecil-1/stage17_actual_surface_depth_diagnostic_20261115.py
+      - name: Save measured source-face geometry and diagnostic map to PRIVATE branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage17-true-seam-measurements
+          git commit -m 'Save true Stage17 scan and native G9 visible overlap depths (no model change)'
+          git pull --rebase origin feature/dad-stage17-measured-real-seam-20261115
+          git push origin HEAD:feature/dad-stage17-measured-real-seam-20261115
+          echo 'STAGE17_TRUE_GEOMETRY_EVIDENCE_SAVED'
