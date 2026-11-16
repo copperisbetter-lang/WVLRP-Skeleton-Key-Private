@@ -1,0 +1,116 @@
+name: Dad Stage24 encrypted one-tap private 3D web viewer
+on:
+  push:
+    branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
+    paths: [.github/workflows/dad-stage24-one-tap-secure-pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: dad24-one-tap-viewer
+  cancel-in-progress: false
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage24-narrow-native-g9-socket-20261115
+          sparse-checkout: |
+            Character-Vault/Cecil-1/stage24-cut-model-and-viewer
+            Character-Vault/Cecil-1/stage24-secure-pages
+      - name: Encrypt verified private GLB and protect original from public artifact
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q cryptography
+          python3 - <<'PY'
+          from pathlib import Path
+          import secrets,hashlib
+          from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+          root=Path('Character-Vault/Cecil-1')
+          original=(root/'stage24-cut-model-and-viewer/Dad_Stage24_REAL_G9_NeckAndShoulder_SOCKET_CUT_PreservingOriginalScan.glb').read_bytes()
+          assert hashlib.sha256(original).hexdigest()=='8c5adbed840c1ac9ebc83af945cf593716d562980c8a715a16d7bec0c1f97464'
+          dest=Path('/tmp/dad24-secure-website');dest.mkdir(exist_ok=True)
+          key=secrets.token_bytes(32);iv=secrets.token_bytes(12)
+          payload=iv+AESGCM(key).encrypt(iv,original,None)
+          (dest/'dad-stage24.glb.enc').write_bytes(payload)
+          html=(root/'stage24-secure-pages/index.html').read_bytes()
+          assert b'crypto.subtle.decrypt' in html and b'GLTFLoader' in html
+          (dest/'index.html').write_bytes(html)
+          (dest/'.nojekyll').write_text('')
+          assert not list(dest.glob('*.glb'))
+          (root/'stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt').write_text(key.hex())
+          (root/'stage24-secure-pages/STAGE24_VIEWER_ENCRYPTED_OUTPUT_SHA256.txt').write_text(hashlib.sha256(payload).hexdigest())
+          print('SAVED_ONLY_AES_GCM_CIPHERTEXT_PUBLIC_BYTES',len(payload),flush=True)
+          PY
+      - name: Test decrypted mobile WebGL 138-bone model and actual controls in Chrome
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium
+          python3 - <<'PY'
+          import threading,time
+          from pathlib import Path
+          from functools import partial
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          folder=Path('/tmp/dad24-secure-website')
+          server=ThreadingHTTPServer(('127.0.0.1',8765),partial(SimpleHTTPRequestHandler,directory=str(folder)))
+          threading.Thread(target=server.serve_forever,daemon=True).start()
+          k=Path('Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt').read_text().strip()
+          options=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--window-size=420,850'):
+            options.add_argument(flag)
+          d=webdriver.Chrome(options=options)
+          try:
+            d.get('http://127.0.0.1:8765/#'+k)
+            ready=False;error=''
+            for _ in range(90):
+              ready=d.execute_script('return window.__DAD_VIEWER_READY===true')
+              error=d.execute_script('return window.__DAD_VIEWER_ERROR||""')
+              if ready or error:break
+              time.sleep(.5)
+            print('DAD24_CHROME_RESULT',{'ready':ready,'error':error,'bones':d.execute_script('return window.__DAD_VIEWER_BONES')},flush=True)
+            assert ready,('Viewer did not render real GLB',error)
+            assert d.execute_script('return window.__DAD_VIEWER_BONES')==138
+            for id_ in ('right','front','shoulder','reset'):
+              d.find_element(By.ID,id_).click()
+            assert len(d.find_elements(By.CSS_SELECTOR,'#view canvas'))==1
+          finally:
+            d.quit();server.shutdown()
+          PY
+      - name: Save viewer secret only in PRIVATE repo; never publish key
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_ENCRYPTED_OUTPUT_SHA256.txt
+          git commit -m 'Keep Stage24 viewer link key in private Git only'
+          git pull --rebase origin feature/dad-stage24-narrow-native-g9-socket-20261115
+          git push origin HEAD:feature/dad-stage24-narrow-native-g9-socket-20261115
+      - name: Enable Pages for private source repo using AES-GCM published ciphertext
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Upload only encrypted model and 3D viewer shell
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: /tmp/dad24-secure-website
+      - name: Publish HTTPS one-tap web viewer
+        uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Confirm hosted HTML is served as website
+        env:
+          TARGET: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          curl -fLsS --retry 5 --retry-delay 4 --retry-all-errors "$TARGET" -o /tmp/hosted-dad24.html
+          grep -q 'crypto.subtle.decrypt' /tmp/hosted-dad24.html
+          echo "STAGE24_WEB_VIEWER_HOSTED_AT=$TARGET"
