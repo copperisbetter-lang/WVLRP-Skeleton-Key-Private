@@ -73,7 +73,7 @@ assert scan_tex
 # True body upper neck ring lives on body torso photo primitive.
 candidates=[]
 for pi,pr in enumerate(g['meshes'][1]['primitives']):
- if pr.get('material')!=6 or 'POSITION' not in pr['attributes']:continue
+ if 'POSITION' not in pr['attributes']:continue
  bp=aget(pr['attributes']['POSITION'])
  bf=aget(pr['indices']).reshape(-1,3)
  edgecounts=collections.Counter()
@@ -85,8 +85,8 @@ for pi,pr in enumerate(g['meshes'][1]['primitives']):
   q=(bp[a]+bp[b])/2
   if count==1 and 1.51<q[1]<1.56 and math.hypot(float(q[0]),float(q[2]))<.175:
    upper_edges.append((a,b))
- candidates.append({'primitive_index':pi,'p':bp,'pr':pr,'edges':upper_edges})
-report0={'native_body_candidates':[{'primitive':c['primitive_index'],'edges':len(c['edges'])} for c in candidates]}
+ candidates.append({'primitive_index':pi,'material':pr.get('material'),'p':bp,'pr':pr,'edges':upper_edges})
+report0={'native_body_candidates':[{'primitive':c['primitive_index'],'material':c['material'],'edges':len(c['edges'])} for c in candidates]}
 print('STAGE17_TRUE_BODY_RING_CANDIDATES',report0,flush=True)
 assert candidates,'No native G9 skin body material found'
 best=max(candidates,key=lambda c:len(c['edges']))
