@@ -177,7 +177,7 @@ def picture(plane,u_axis,v_axis,depth_axis,front_closest,urange,vrange,stem):
    if front_closest:np.maximum(view,vals,out=view,where=mask)
    else:np.minimum(view,vals,out=view,where=mask)
  raster(sp,sf,s)
- for pri in bp:raster(pr['p'],pri['tri'],b)
+ for pri in bp:raster(pri['p'],pri['tri'],b)
  present_s=np.isfinite(s);present_b=np.isfinite(b)
  both=present_s&present_b
  vis_scan=both & (s>b if front_closest else s<b)
