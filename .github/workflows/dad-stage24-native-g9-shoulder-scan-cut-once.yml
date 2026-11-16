@@ -1,0 +1,127 @@
+name: Dad Stage24 NARROW actual G9 shoulder cut to original Dad scan
+on:
+  push:
+    branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
+    paths: [.github/workflows/dad-stage24-original-scan-native-g9-cut-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  actual-native-G9-cut:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage24-narrow-native-g9-socket-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Retrieve source Stage14 before scan was cut or displaced, checksum original Dad and G9 base
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad23-input /tmp/dad23-out
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/dad23-input
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad23-input
+          gh release download dad-stage14-native-neck-motion-viewer-43670034558 --pattern Dad_Stage14_Native_Neck_Weight_3D_Viewer.html --dir /tmp/dad23-input
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/dad23-input/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad23-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Real physical G9 indexed triangle CUT and scan exact unchanged assertions
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy pillow selenium
+          python3 Character-Vault/Cecil-1/stage24_narrow_native_g9_to_dad_shoulder_boundary_cut.py
+      - name: Compare true photogrammetry scan before/after in live WebGL front/right/underchin
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import time,io,base64,json
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          from PIL import Image,ImageStat
+          import numpy as np
+          root=Path('Character-Vault/Cecil-1/stage24-original-shoulder-cut-qa')
+          root.mkdir(parents=True,exist_ok=True)
+          ori=Path('/tmp/dad23-input/Dad_Stage14_Native_Neck_Weight_3D_Viewer.html')
+          new=Path('/tmp/dad23-out/Dad_Stage24_Original_Dad_Shoulder_G9_CUT_3D_Viewer.html')
+          opt=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=1120,1300'):
+           opt.add_argument(flag)
+          d=webdriver.Chrome(options=opt)
+          def load(path):
+           d.get(path.as_uri())
+           for _ in range(48):
+            n=d.execute_script("var sc=window.__YAN_V6_SCENE,n=0;if(sc)sc.traverse(o=>{if(o.isBone)n++});return n")
+            if n==138:break
+            time.sleep(.4)
+           assert n==138,('native G9 bones lost',n)
+          def camera(side):
+           d.find_element(By.XPATH,"//button[normalize-space()='Face']").click()
+           time.sleep(.4)
+           if side=='RIGHT_SHOULDER':
+            for _ in range(3):ActionChains(d).move_to_element(d.find_element(By.TAG_NAME,'canvas')).click_and_hold().move_by_offset(-140,0).release().perform()
+           if side=='OTHER_SIDE':
+            for _ in range(3):ActionChains(d).move_to_element(d.find_element(By.TAG_NAME,'canvas')).click_and_hold().move_by_offset(140,0).release().perform()
+           if side=='UNDERCHIN':
+            for _ in range(2):ActionChains(d).move_to_element(d.find_element(By.TAG_NAME,'canvas')).click_and_hold().move_by_offset(0,68).release().perform()
+           time.sleep(.4)
+          def shot(label):
+           frame=Image.open(io.BytesIO(d.find_element(By.TAG_NAME,'canvas').screenshot_as_png)).convert('RGB')
+           assert np.mean(ImageStat.Stat(frame).stddev)>4,('Blank WebGL',label)
+           p=root/(label+'.jpg')
+           frame.save(p,quality=92,optimize=True)
+           (root/(label+'.jpg.b64')).write_text(base64.b64encode(p.read_bytes()).decode('ascii'))
+           return np.array(frame,dtype='i2')
+          imgs={}
+          try:
+           for name,path in [('BASELINE_CANON',ori),('G9_CUT',new)]:
+            for side in ('FRONT_THROAT','RIGHT_SHOULDER','OTHER_SIDE','UNDERCHIN'):
+             load(path);camera(side)
+             imgs[name,side]=shot(name+'_'+side)
+            result=d.execute_script("var sc=window.__YAN_V6_SCENE,b=null;sc.traverse(o=>{if(o.isBone&&o.name==='DAZ_G9_neck1')b=o});if(!b)return null;b.rotation.y=.25;b.updateMatrixWorld(true);sc.updateMatrixWorld(true);return b.rotation.y")
+            assert result is not None and abs(result-.25)<1e-6
+            shot(name+'_HEAD_TURN_14')
+          finally:d.quit()
+          # Stage14 prior viewer contains the exact original scan/body and is
+          # an honest before/after comparison of the SAME starting GLB.
+          change={}
+          for side in ('FRONT_THROAT','RIGHT_SHOULDER','OTHER_SIDE','UNDERCHIN'):
+           a=imgs['BASELINE_CANON',side];b=imgs['G9_CUT',side]
+           assert a.shape==b.shape
+           mask=np.max(np.abs(a-b),axis=2)>13
+           change[side]=int(mask.sum())
+          print('STAGE24_ACTUAL_WEBGL_CUT_SEAM_PIXELS',change,flush=True)
+          q=Path('/tmp/dad23-out/STAGE24_NATIVE_G9_ONLY_CUT_SCOPE_QA.json')
+          report=json.loads(q.read_text())
+          report.update(real_webgl_front_right_underchin_pass=True,real_native_G9_neck_14deg_smoke_pass=True,
+             rendered_changes_vs_template=change,actual_owner_neck_seam_approval=False)
+          q.write_text(json.dumps(report,indent=2))
+          (root/'ACTUAL_STAGE24_ORIGINAL_SCAN_G9_ONLY_CUT_QA.json').write_text(json.dumps(report,indent=2))
+          PY
+      - name: Save actual before-and-after real model scan seam images in private branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage24-original-shoulder-cut-qa
+          git commit -m 'Save real original Dad shoulder and front throat scan after G9 native triangle cut'
+          git pull --rebase origin feature/dad-stage24-narrow-native-g9-socket-20261115
+          git push origin HEAD:feature/dad-stage24-narrow-native-g9-socket-20261115
+      - name: Preserve real private GLB and self-contained phone HTML on protected Stage24 branch
+        run: |
+          set -euo pipefail
+          mkdir -p Character-Vault/Cecil-1/stage24-cut-model-and-viewer
+          cp /tmp/dad24-out/*.glb /tmp/dad24-out/*.html /tmp/dad24-out/*.json Character-Vault/Cecil-1/stage24-cut-model-and-viewer/
+          (cd Character-Vault/Cecil-1/stage24-cut-model-and-viewer && sha256sum *.glb *.html *.json > SHA256SUMS.txt)
+          (cd Character-Vault/Cecil-1/stage24-cut-model-and-viewer && sha256sum -c SHA256SUMS.txt)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage24-cut-model-and-viewer
+          git commit -m 'Save REAL Stage24 GLB and complete Android offline viewer; native G9 shoulder cut preserves original Dad scan'
+          git pull --rebase origin feature/dad-stage24-narrow-native-g9-socket-20261115
+          git push origin HEAD:feature/dad-stage24-narrow-native-g9-socket-20261115
+          echo 'STAGE24_REAL_PRIVATE_NATIVE_G9_CUT_BINARY_SAVED_GIT'
