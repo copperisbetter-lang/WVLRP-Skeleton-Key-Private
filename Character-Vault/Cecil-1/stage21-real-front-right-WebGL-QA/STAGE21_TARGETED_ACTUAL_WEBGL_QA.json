@@ -1,0 +1,79 @@
+{
+  "version": "Stage21 genuine Native G9 visible front-throat and Dad-own-right-shoulder physical surface adaptation",
+  "source_stage19_sha256": "d4e2f655238e444a4d383f9aee833ea5b34c6791085211783eaa4395eb0a0169",
+  "source_stage19_viewer_sha256": "fca2a465cbabef04bebe66000f2c00bbd0d4f391c59946e1433958ea53676ab8",
+  "original_scanned_Dad_face_chin_beard_photo_uv_untouched": true,
+  "native_G9_bones": 138,
+  "native_G9_original_skin_weights_unchanged": true,
+  "native_photographic_Dad_and_G9_texture_unchanged": true,
+  "no_apparel": true,
+  "original_stage19_binary_untouched": true,
+  "no_new_synthetic_patches": true,
+  "front_under_throat_indexed_real_body_vertices_moved": 224,
+  "dad_own_right_shoulder_indexed_real_body_vertices_moved": 158,
+  "max_front_throat_depth_fit_mm": 24.0,
+  "max_right_shoulder_lateral_fit_mm": 14.857,
+  "max_right_shoulder_down_fit_mm": 5.342,
+  "body_primitive_audit": [
+    {
+      "primitive": 0,
+      "material": 1,
+      "unchanged": true
+    },
+    {
+      "primitive": 1,
+      "material": 2,
+      "unchanged": true
+    },
+    {
+      "primitive": 2,
+      "material": 3,
+      "unchanged": true
+    },
+    {
+      "primitive": 3,
+      "material": 4,
+      "unchanged": true
+    },
+    {
+      "primitive": 4,
+      "material": 5,
+      "vertices": 577,
+      "active_indexed": 577,
+      "front_throat_vertices_repaired": 219,
+      "dad_right_shoulder_vertices_repaired": 141,
+      "max_front_throat_depth_mm": 24.0,
+      "max_right_shoulder_depth_mm": 14.857,
+      "max_shoulder_down_mm": 5.342
+    },
+    {
+      "primitive": 5,
+      "material": 6,
+      "vertices": 3769,
+      "active_indexed": 3769,
+      "front_throat_vertices_repaired": 5,
+      "dad_right_shoulder_vertices_repaired": 17,
+      "max_front_throat_depth_mm": 1.521,
+      "max_right_shoulder_depth_mm": 0.0,
+      "max_shoulder_down_mm": 3.532
+    }
+  ],
+  "mathematical_watertight_weld": false,
+  "owner_visually_approved": false,
+  "android_verified": false,
+  "model": "Dad_Stage21_Front_UnderThroat_Right_Shoulder_G9_Actual_Mesh_Fit.glb",
+  "model_bytes": 15387348,
+  "model_sha256": "d09138948813e9f90cc7de074fff863fa0d97ca16babaaa85eb6c461394e6c71",
+  "viewer": "Dad_Stage21_Right_Shoulder_Front_Throat_True_3D_Viewer.html",
+  "viewer_bytes": 23523650,
+  "viewer_sha256": "ed52eb141790ef1c57a5b0457d83a4e04f96fed2ca501d0dabbfc1153c9c5746",
+  "actual_3d_webgl_same_camera_front_and_side_before_after": true,
+  "canvas_changed_pixels": {
+    "front": 7848,
+    "sideA": 52949,
+    "sideB": 62866
+  },
+  "actual_138_bone_neck_plus14_rendered": true,
+  "owner_approval": false,
+  "model_watertight": false
+}
