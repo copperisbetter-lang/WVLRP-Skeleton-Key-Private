@@ -1,0 +1,138 @@
+name: Dad Stage18 physically exposed G9 neck and real Dad photo surface QA
+on:
+  push:
+    branches: [feature/dad-stage18-exposed-g9-neck-20261115]
+    paths: [.github/workflows/dad-stage18-visible-g9-real-neck-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  true-neck-repair:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage18-exposed-g9-neck-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Fetch exact original Stage16 model and proven HTML viewer; SHA protect originals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad18-input /tmp/dad18-out
+          gh release download dad-stage16-right-shoulder-seam-43778521784 \
+            --pattern Dad_Stage16_Right_Shoulder_Local_Mesh_Fit.glb \
+            --pattern Dad_Stage16_Right_Shoulder_Mesh_3D_Viewer.html --dir /tmp/dad18-input
+          gh release download cecil-1-genesis9-clean-masculine-20261113 \
+            --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad18-input
+          echo '09d11b5ea6e640bb47d8686e35715119d732d802de685104f29a1f943f7f1303  /tmp/dad18-input/Dad_Stage16_Right_Shoulder_Local_Mesh_Fit.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad18-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Physically correct actual visible G9 neck surface and match to Dad original photo UV
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy pillow selenium
+          python3 Character-Vault/Cecil-1/stage18_repair_actual_exposed_g9_neck_photo_surface.py
+      - name: Real Chrome BEFORE and AFTER same-camera 3D seam comparisons plus +/-14 degree head turns
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.chrome.service import Service
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          from PIL import Image,ImageChops,ImageStat
+          import numpy as np
+          import io,base64,time,json
+          output=Path('Character-Vault/Cecil-1/stage18-real-visible-g9-neck-qa')
+          output.mkdir(parents=True,exist_ok=True)
+          old=Path('/tmp/dad18-input/Dad_Stage16_Right_Shoulder_Mesh_3D_Viewer.html')
+          new=Path('/tmp/dad18-out/Dad_Stage18_Visible_G9_Neck_Repair_3D_Viewer.html')
+          opts=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=1120,1300'):
+            opts.add_argument(flag)
+          d=webdriver.Chrome(options=opts)
+          def shot(name):
+            im=Image.open(io.BytesIO(d.find_element(By.TAG_NAME,'canvas').screenshot_as_png)).convert('RGB')
+            assert sum(ImageStat.Stat(im).stddev)/3>3
+            p=output/(name+'.jpg'); im.save(p,quality=93,optimize=True)
+            (output/(name+'.jpg.b64')).write_text(base64.b64encode(p.read_bytes()).decode('ascii'))
+            return im
+          def load(path):
+            d.get(path.as_uri())
+            bones=[];meshes=[]
+            for _ in range(40):
+              bones=d.execute_script("""var s=window.__YAN_V6_SCENE;var a=[],m=[];if(s)s.traverse(o=>{if(o.isBone)a.push(o.name);if(o.isMesh)m.push(o.name)});return [a,m];""")
+              if len(bones[0])>=130:break
+              time.sleep(.5)
+            assert len(bones[0])==138,('native skeleton lost',len(bones[0]))
+            return bones[1]
+          def backcamera():
+            d.find_element(By.XPATH,"//button[normalize-space()='Face']").click()
+            time.sleep(.5)
+            canvas=d.find_element(By.TAG_NAME,'canvas')
+            for _ in range(4):
+              ActionChains(d).move_to_element(canvas).click_and_hold().move_by_offset(-140,0).release().perform()
+            time.sleep(.5)
+          def neck(value):
+            a=d.execute_script("""var s=window.__YAN_V6_SCENE;var bone=null;s.traverse(o=>{if(o.isBone&&o.name==='DAZ_G9_neck1')bone=o});if(!bone)return null;bone.rotation.y=arguments[0];bone.updateMatrixWorld(true);s.updateMatrixWorld(true);return bone.rotation.y;""",value)
+            assert a is not None and abs(a-value)<.000001
+            time.sleep(.4)
+          try:
+            meshes0=load(old);backcamera()
+            before=shot('STAGE16_BASELINE_REAR_NECK_IDENTICAL_CAMERA')
+            neck(.25);shot('STAGE16_BASELINE_REAR_PLUS14')
+            neck(-.25);shot('STAGE16_BASELINE_REAR_MINUS14')
+            meshes1=load(new);backcamera()
+            after=shot('STAGE18_AFTER_REAR_NECK_IDENTICAL_CAMERA')
+            neck(.25);shot('STAGE18_AFTER_REAR_PLUS14')
+            neck(-.25);shot('STAGE18_AFTER_REAR_MINUS14')
+            # Pixel change must show up on *canvas* not page text. This test
+            # explicitly rejects another identical-looking dummy model.
+            b=np.asarray(before).astype('i2');a=np.asarray(after).astype('i2')
+            assert a.shape==b.shape
+            delta=np.abs(a-b).max(axis=2)
+            changed=int((delta>13).sum());allpix=a.shape[0]*a.shape[1]
+            print('STAGE18_REAL_NATIVE_G9_BEFORE_AFTER_CANVAS_CHANGED_PIXELS',changed,'out of',allpix,flush=True)
+            assert changed>120,('No actual visible neck skin change DO NOT RELEASE',changed)
+            assert len(meshes1)==len(meshes0),'Unexpected synthetic extra neck mesh added'
+            report=json.loads(Path('/tmp/dad18-out/STAGE18_VISIBLE_G9_NECK_QA.json').read_text())
+            report.update(browser_webgl_actual_before_after=True,
+             browser_native_bones=138,browser_old_meshes=len(meshes0),browser_new_meshes=len(meshes1),
+             actual_canvas_changed_pixels=changed, canvas_change_fraction=changed/allpix,
+             left_right_neck_rotation_rendered=True,identical_viewport_camera=True,
+             human_visual_seam_approval=False,owner_samsung_acceptance=False)
+            Path('/tmp/dad18-out/STAGE18_VISIBLE_G9_NECK_QA.json').write_text(json.dumps(report,indent=2))
+            (output/'STAGE18_ACTUAL_BEFORE_AFTER_WEBGL.json').write_text(json.dumps(report,indent=2))
+          finally:d.quit()
+          PY
+      - name: Save photographed old/new *real* model QA on private feature branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage18-real-visible-g9-neck-qa
+          git commit -m 'Archive real Dad Stage17 before/after same-camera G9 joint, head-turn WebGL evidence'
+          git pull --rebase origin feature/dad-stage18-exposed-g9-neck-20261115
+          git push origin HEAD:feature/dad-stage18-exposed-g9-neck-20261115
+      - name: Save REAL private rigged GLB and true HTML viewer after independent SHA256 readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad18-out
+          sha256sum *.glb *.html *.json > SHA256SUMS.txt
+          tag="dad-stage18-exposed-g9-neck-repair-$GITHUB_RUN_ID"
+          gh release create "$tag" ./*.glb ./*.html ./*.json ./SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Dad Stage18 visible G9 native neck exposure and real scanned-photo skin repair' \
+            --notes 'Real G9 head/neck photo textured body surface is color-matched locally to original Dad scan source RGB UV photos and physically adjusted on own right rear lip. Original scanned face/beard/chin unchanged, no fake bridge mesh. Still not mathematically welded or owner-approved, no shirt or site deployment.'
+          mkdir -p /tmp/dad17-release-readback
+          gh release download "$tag" --dir /tmp/dad17-release-readback
+          (cd /tmp/dad17-release-readback && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad18-out/*; do cmp "$f" "/tmp/dad17-release-readback/$(basename "$f")"; done
+          echo 'DAD_STAGE18_REAL_VISIBLE_G9_PHOTO_NECK_AND_VIEWER_VERIFIED'
