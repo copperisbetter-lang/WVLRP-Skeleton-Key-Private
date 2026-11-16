@@ -1,0 +1,42 @@
+name: Dad Stage20 right shoulder and front throat real two-surface audit
+on:
+  push:
+    branches: [feature/dad-stage20-front-throat-right-shoulder-repair-20261115]
+    paths: [.github/workflows/dad-stage20-front-right-audit.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  front-right-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage20-front-throat-right-shoulder-repair-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Securely fetch exact Stage19 real rigged Dad model and protect checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad20-source
+          gh release download dad-stage19-exposed-g9-neck-repair-43785563698 \
+            --pattern Dad_Stage19_Visible_G9_Neck_Surface_SkinBlend.glb --dir /tmp/dad20-source
+          echo 'd4e2f655238e444a4d383f9aee833ea5b34c6791085211783eaa4395eb0a0169  /tmp/dad20-source/Dad_Stage19_Visible_G9_Neck_Surface_SkinBlend.glb' | sha256sum -c
+      - name: Audit real front lower-throat and Dads own right shoulder surfaces
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q numpy pillow
+          python3 Character-Vault/Cecil-1/stage20_diagnose_front_throat_right_shoulder.py
+      - name: Save diagnostic maps and real scan edge evidence to isolated private branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage20-front-right-diagnostic
+          git commit -m 'Save Stage20 real front throat and right shoulder scanned and G9 visible geometry proof'
+          git pull --rebase origin feature/dad-stage20-front-throat-right-shoulder-repair-20261115
+          git push origin HEAD:feature/dad-stage20-front-throat-right-shoulder-repair-20261115
+          echo 'STAGE20_FRONT_RIGHT_GEOMETRY_PROOF_SAVED'
