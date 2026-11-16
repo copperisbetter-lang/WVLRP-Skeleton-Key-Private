@@ -1,4 +1,4 @@
-name: Dad Stage16 measured right shoulder actual local mesh fit and turn QA
+name: Dad Stage16 character-right shoulder actual native G9 fit and head-turn QA
 on:
   push:
     branches: [feature/dad-stage16-neck-skin-feather-20261115]
