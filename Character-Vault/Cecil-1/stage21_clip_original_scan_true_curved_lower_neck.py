@@ -10,7 +10,7 @@ This is VISUAL layer separation; not yet watertight topology.
 from pathlib import Path
 import base64,copy,hashlib,json,math,re,struct
 import numpy as np
-ROOT=Path('/tmp/dad20-source');OUT=Path('/tmp/dad20-out');OUT.mkdir(parents=True,exist_ok=True)
+ROOT=Path('/tmp/dad21-source');OUT=Path('/tmp/dad21-out');OUT.mkdir(parents=True,exist_ok=True)
 SRC=ROOT/'Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb'
 STAGE3=ROOT/'Dad_G9_Stage3_Lowered_18mm_Working.glb'
 TPL=ROOT/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html'
