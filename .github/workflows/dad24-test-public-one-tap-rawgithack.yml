@@ -1,0 +1,73 @@
+name: Verify LIVE one-tap Dad Stage24 encrypted viewer in real Chrome
+on:
+  push:
+    branches: [feature/dad-stage24-narrow-native-g9-socket-20261115]
+    paths: [.github/workflows/dad24-test-public-one-tap-rawgithack.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-live-viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage24-narrow-native-g9-socket-20261115
+          sparse-checkout: Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt
+      - name: Verify external public viewer loads actual private 138-bone Dad on live HTTPS URL
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium requests
+          python3 - <<'PY'
+          import time, requests
+          from pathlib import Path
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          base='https://raw.githack.com/copperisbetter-lang/Wvlrp/dad24-viewer-20261115/dad-stage24-viewer/'
+          key=Path('Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt').read_text().strip()
+          assert len(key)==64
+          for path,expected in [('index.html','Dad — Stage 24'),('manifest.json','ciphertext_sha256'),('chunk-000.txt',None),('chunk-022.txt',None)]:
+            r=requests.get(base+path,timeout=35,headers={'User-Agent':'Dad-24-3D-verifier/1.0'})
+            print('REMOTE_ASSET',path,'HTTP',r.status_code,'CONTENT_TYPE',r.headers.get('content-type'),'BYTES',len(r.content),flush=True)
+            assert r.status_code==200,('Missing public viewer segment',path)
+            if expected:assert expected in r.text,('Invalid public content',path)
+          o=Options()
+          for a in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--window-size=420,850'):
+            o.add_argument(a)
+          d=webdriver.Chrome(options=o)
+          try:
+            d.get('https://raw.githack.com/')
+            try:
+              d.add_cookie({'name':'__Http-phish','value':'1','path':'/','secure':True,'httpOnly':True})
+            except Exception as e:
+              print('RAWGITHACK_CONFIRMATION_COOKIE_NOT_ACCEPTED',type(e).__name__)
+            d.get(base+'index.html#'+key)
+            end=time.time()+110
+            title=''
+            ready=False
+            error=''
+            while time.time()<end:
+              ready=bool(d.execute_script('return window.__DAD_VIEWER_READY===true'))
+              error=str(d.execute_script('return window.__DAD_VIEWER_ERROR||""'))
+              title=d.title
+              if ready or error:break
+              body=d.find_element(By.TAG_NAME,'body').text[:1000]
+              if 'phishing' in body.lower() or 'confirmation' in body.lower():
+                links=d.find_elements(By.TAG_NAME,'a')
+                for a in links:
+                  if 'Continue' in a.text or 'View' in a.text or 'Open' in a.text:
+                    a.click();break
+              time.sleep(.6)
+            bones=d.execute_script('return window.__DAD_VIEWER_BONES||null')
+            controls=d.find_elements(By.ID,'right')
+            canvas=d.find_elements(By.CSS_SELECTOR,'#view canvas')
+            print('LIVE_EXTERNAL_DAD_VIEWER_QA',{'page_title':title,'ready':ready,'error':error[:600],'bones':bones,'canvas_count':len(canvas),'controls_count':len(controls),'raw_code_displayed':title.startswith('Source')},flush=True)
+            assert ready and bones==138 and len(canvas)==1 and len(controls)==1
+            for button_id in ('front','right','shoulder','reset'):
+              d.find_element(By.ID,button_id).click()
+            print('DAD_STAGE24_PUBLIC_ONE_TAP_LINK_LIVE_AND_REAL_MODEL_VERIFIED',flush=True)
+          finally:
+            d.quit()
+          PY
