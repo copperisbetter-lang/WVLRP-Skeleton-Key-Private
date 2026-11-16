@@ -17,6 +17,7 @@ jobs:
           sparse-checkout: |
             Character-Vault/Cecil-1/stage24-cut-model-and-viewer
             Character-Vault/Cecil-1/stage24-secure-pages/STAGE24_VIEWER_KEY_PRIVATE.txt
+            Character-Vault/Cecil-1/stage24-secure-transfer
       - name: Encrypt original 14.75MB GLB with existing PRIVATE key and split ciphertext into text chunks
         run: |
           set -euo pipefail
