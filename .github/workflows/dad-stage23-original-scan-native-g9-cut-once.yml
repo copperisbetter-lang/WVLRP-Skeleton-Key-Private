@@ -24,6 +24,7 @@ jobs:
           mkdir -p /tmp/dad23-input /tmp/dad23-out
           gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/dad23-input
           gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad23-input
+          gh release download dad-stage14-native-neck-motion-viewer-43670034558 --pattern Dad_Stage14_Native_Neck_Weight_3D_Viewer.html --dir /tmp/dad23-input
           echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/dad23-input/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
           echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad23-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
       - name: Real physical G9 indexed triangle CUT and scan exact unchanged assertions
@@ -45,7 +46,7 @@ jobs:
           import numpy as np
           root=Path('Character-Vault/Cecil-1/stage23-original-shoulder-cut-qa')
           root.mkdir(parents=True,exist_ok=True)
-          ori=Path('/tmp/dad23-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html')
+          ori=Path('/tmp/dad23-input/Dad_Stage14_Native_Neck_Weight_3D_Viewer.html')
           new=Path('/tmp/dad23-out/Dad_Stage23_Original_Dad_Shoulder_G9_CUT_3D_Viewer.html')
           opt=Options()
           for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=1120,1300'):
@@ -85,9 +86,8 @@ jobs:
             assert result is not None and abs(result-.25)<1e-6
             shot(name+'_HEAD_TURN_14')
           finally:d.quit()
-          # Source canonical viewer itself may contain a different initial GLB;
-          # this QA establishes native G9 CUT renders but stage14 SOURCE is
-          # validated byte-for-byte within model assembly script.
+          # Stage14 prior viewer contains the exact original scan/body and is
+          # an honest before/after comparison of the SAME starting GLB.
           change={}
           for side in ('FRONT_THROAT','RIGHT_SHOULDER','OTHER_SIDE','UNDERCHIN'):
            a=imgs['BASELINE_CANON',side];b=imgs['G9_CUT',side]
