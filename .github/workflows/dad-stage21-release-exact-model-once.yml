@@ -1,0 +1,66 @@
+name: Dad Stage21 release-only exact verified true curved neck model
+on:
+  push:
+    branches: [feature/dad-stage21-true-contour-triangle-clip-20261115]
+    paths: [.github/workflows/dad-stage21-release-exact-model-once.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage21-true-contour-triangle-clip-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Recover immutable sources and reproducibly rebuild true clipped mesh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad21-source /tmp/dad21-out
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/dad21-source
+          gh release download dad-g9-lowered-18mm-43641845219 --pattern Dad_G9_Stage3_Lowered_18mm_Working.glb --dir /tmp/dad21-source
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad21-source
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/dad21-source/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '9915d7b11032fb6f733f0e8e43eaaa1eb2fe96f18f8b72615baf0b0ac8919981  /tmp/dad21-source/Dad_G9_Stage3_Lowered_18mm_Working.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad21-source/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+          python3 -m pip install -q numpy
+          python3 Character-Vault/Cecil-1/stage21_clip_original_scan_true_curved_lower_neck.py
+      - name: Verify exact binary/viewer and original real WebGL neck-turn screenshots
+        run: |
+          set -euo pipefail
+          echo '2d71cab3dd27b2dc79296d4a1f7298f4b9335ca8fdeda799e62593ceb5bea493  /tmp/dad21-out/Dad_Stage21_Precise_Curved_Neck_Contour_Photoscan.glb' | sha256sum -c
+          echo '9f9b07eafd241e85a101abec9881923c5f8a1488804e5278c336aafd9a4a3359  /tmp/dad21-out/Dad_Stage21_Smooth_True_Photo_Neck_3D_Viewer.html' | sha256sum -c
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+          p=Path('Character-Vault/Cecil-1/stage21-original-skin-reveal-qa/STAGE21_ACTUAL_BEFORE_AFTER_WEBGL.json')
+          q=json.loads(p.read_text())
+          assert q['model_sha256']=='2d71cab3dd27b2dc79296d4a1f7298f4b9335ca8fdeda799e62593ceb5bea493'
+          assert q['viewer_sha256']=='9f9b07eafd241e85a101abec9881923c5f8a1488804e5278c336aafd9a4a3359'
+          assert q['browser_native_bones']==138 and q['browser_webgl_actual_before_after']
+          assert q['left_right_neck_rotation_rendered'] and q['actual_canvas_changed_pixels']>1000
+          assert q['smooth_exact_geometry_clipped_scan_lower_edge']['new_exact_boundary_vertices']==303
+          assert q['human_visual_approval'] is False
+          Path('/tmp/dad21-out/STAGE21_TRUE_CLIPPED_NECK_SURFACE_QA.json').write_text(json.dumps(q,indent=2))
+          print('ACTUAL_PREVIOUS_CHROME_BEFORE_AFTER_AND_HEADTURN_QA_VERIFIED')
+          PY
+      - name: Private release creation and separate exact SHA readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad21-out
+          sha256sum *.glb *.html *.json > SHA256SUMS.txt
+          tag="dad-stage21-smooth-real-neck-contour-$GITHUB_RUN_ID"
+          gh release create "$tag" ./*.glb ./*.html ./*.json ./SHA256SUMS.txt --target "$GITHUB_SHA" --latest=false --title "Dad Stage21 actual smooth photo scan neck boundary with native Genesis 9 138 bone rig" --notes "Authentic Dad upper head and photographic UV kept unchanged. Restored all 28717 original triangle source faces and precisely clipped lower scan with 303 new skinned boundary vertices. No synthetic bridge or shirt. This is a verified mobile 3D trial, NOT a fully watertight welded mesh, and owner review is pending."
+          mkdir -p /tmp/dad21-verified
+          gh release download "$tag" --dir /tmp/dad21-verified
+          (cd /tmp/dad21-verified && sha256sum -c SHA256SUMS.txt)
+          for file in /tmp/dad21-out/*; do cmp "$file" "/tmp/dad21-verified/$(basename "$file")"; done
+          echo 'DAD_STAGE21_PRIVATE_REAL_BINARY_AND_3D_VIEWER_SHA256_PASS'
