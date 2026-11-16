@@ -1,0 +1,121 @@
+name: Dad Stage16 measured right shoulder actual local mesh fit and turn QA
+on:
+  push:
+    branches: [feature/dad-stage16-neck-skin-feather-20261115]
+    paths: [.github/workflows/dad-stage16-right-shoulder-one-shot.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-and-verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: feature/dad-stage16-neck-skin-feather-20261115
+          sparse-checkout: Character-Vault/Cecil-1
+      - name: Download exact Stage15 original real model and canonical G9 private viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad16-input /tmp/dad16-out
+          gh release download dad-stage16-bare-nape-contour-43777416950 --pattern Dad_Stage16_Natural_Nape_Contour_Bare.glb --dir /tmp/dad16-input
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dad16-input
+          echo 'f0027eb8823118819df5cb603435f08ff525e760f518d4bedb9622d6785b26ce  /tmp/dad16-input/Dad_Stage16_Natural_Nape_Contour_Bare.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dad16-input/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Build actual new Stage16 right shoulder localized mesh-fit GLB and 3D viewer
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/stage16_right_shoulder_actual_mesh_fit_20261115.py
+      - name: Real Chrome 138-bone G9 neck movement QA and six head closeups
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q selenium pillow
+          python3 - <<'PY'
+          from pathlib import Path
+          import io,json,time,base64
+          from selenium import webdriver
+          from selenium.webdriver.chrome.options import Options
+          from selenium.webdriver.common.by import By
+          from selenium.webdriver.common.action_chains import ActionChains
+          from PIL import Image,ImageChops,ImageStat
+          root=Path('/tmp/dad16-out')
+          viewer=root/'Dad_Stage16_Right_Shoulder_Mesh_3D_Viewer.html'
+          qa_dir=Path('Character-Vault/Cecil-1/stage16-right-shoulder-qa')
+          qa_dir.mkdir(parents=True,exist_ok=True)
+          opts=Options()
+          for flag in ('--headless=new','--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader','--allow-file-access-from-files','--window-size=1120,1300'):
+              opts.add_argument(flag)
+          d=webdriver.Chrome(options=opts)
+          try:
+              d.get(viewer.as_uri())
+              bones=[]
+              for _ in range(40):
+                  bones=d.execute_script("""var s=window.__YAN_V6_SCENE;var a=[];if(s)s.traverse(o=>{if(o.isBone)a.push(o.name)});return a;""")
+                  if len(bones)>=120:break
+                  time.sleep(.5)
+              assert len(bones)==138,('native G9 rig lost',len(bones))
+              d.find_element(By.XPATH,"//button[normalize-space()='Face']").click()
+              time.sleep(.6)
+              canvas=d.find_element(By.TAG_NAME,'canvas')
+              def grab(name):
+                  im=Image.open(io.BytesIO(canvas.screenshot_as_png)).convert('RGB')
+                  assert sum(ImageStat.Stat(im).stddev)/3>3,('blank WebGL frame',name)
+                  p=qa_dir/(name+'.jpg')
+                  im.save(p,quality=89,optimize=True)
+                  (qa_dir/(name+'.jpg.b64')).write_text(base64.b64encode(p.read_bytes()).decode('ascii'))
+                  print('STAGE16_REAL_3D_FRAME',name,len(p.read_bytes()),flush=True)
+                  return im
+              def neck(angle):
+                  ret=d.execute_script("""var s=window.__YAN_V6_SCENE;var b=null;s.traverse(o=>{if(o.isBone&&o.name==='DAZ_G9_neck1')b=o});if(!b)return null;b.rotation.y=arguments[0];b.updateMatrixWorld(true);s.updateMatrixWorld(true);return [b.name,b.rotation.y];""",angle)
+                  assert isinstance(ret,list) and ret[0]=='DAZ_G9_neck1',ret
+              neutral=grab('stage16_neutral_front')
+              neck(.25);time.sleep(.45);right=grab('stage16_neck_turn_right_14deg')
+              assert sum(ImageStat.Stat(ImageChops.difference(neutral,right)).mean)>0.1
+              neck(-.25);time.sleep(.45);grab('stage16_neck_turn_left_14deg')
+              neck(0.0)
+              for _ in range(4):
+                  ActionChains(d).move_to_element(canvas).click_and_hold().move_by_offset(-140,0).release().perform()
+              time.sleep(.5);grab('stage16_neutral_back')
+              neck(.25);time.sleep(.45);grab('stage16_neck_turn_right_back')
+              neck(-.25);time.sleep(.45);grab('stage16_neck_turn_left_back')
+              neck(0.0)
+              report=json.loads((root/'STAGE16_RIGHT_SHOULDER_LOCAL_MESH_QA.json').read_text())
+              report.update(actual_webgl_rig_test=True,headturn_plus_minus_14_degrees_actual_browser=True,
+                 screenshots_captured=6,automatic_animation_smoke_test=True,
+                 human_visual_headturn_approval=False,owner_approved=False,watertight_weld=False)
+              (root/'STAGE16_RIGHT_SHOULDER_LOCAL_MESH_QA.json').write_text(json.dumps(report,indent=2))
+              (qa_dir/'ACTUAL_STAGE15_HEAD_TURN_QA.json').write_text(json.dumps(report,indent=2))
+              print('STAGE16_REAL_G9_HEADTURN_BROWSER_QA_OK',flush=True)
+          finally:d.quit()
+          PY
+      - name: Save actual six screenshots and QA evidence to private working branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add Character-Vault/Cecil-1/stage16-right-shoulder-qa
+          git commit -m 'Save real Stage16 six-angle bare neck head turn QA'
+          git pull --rebase origin feature/dad-stage16-neck-skin-feather-20261115
+          git push origin HEAD:feature/dad-stage16-neck-skin-feather-20261115
+      - name: Save actual private GLB and HTML release and independently SHA256-verify
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          cd /tmp/dad16-out
+          sha256sum *.glb *.html *.json > SHA256SUMS.txt
+          tag="dad-stage16-right-shoulder-seam-$GITHUB_RUN_ID"
+          gh release create "$tag" ./*.glb ./*.html ./*.json ./SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --latest=false \
+            --title 'Dad Stage16 genuine native G9 right shoulder local mesh contact test, real 3D QA trial' \
+            --notes 'Localized right shoulder original Dad scan POSITION retargeting on exact Stage15. Upper face, beard and natural neck/photo UV, 138 G9 joints and body are untouched. Chrome neck turns photographed. NOT watertight, final or owner-approved.'
+          mkdir -p /tmp/dad16-input-check
+          gh release download "$tag" --dir /tmp/dad16-input-check
+          (cd /tmp/dad16-input-check && sha256sum -c SHA256SUMS.txt)
+          for f in /tmp/dad16-out/*; do cmp "$f" "/tmp/dad16-input-check/$(basename "$f")"; done
+          echo 'DAD_STAGE16_GLB_VIEWER_SAVED_VERIFIED'
