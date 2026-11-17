@@ -1,0 +1,24 @@
+{
+  "checkpoint": "Cecil1_source_recovery_001",
+  "timestamp": "2026-11-17T05:30:44.909Z",
+  "timezone": "America/New_York",
+  "status": "BLOCKED before edits",
+  "instructions": "Issue 29 Astral 6 order read; preserve original sources and viewer; no edits until both source GLBs parsed.",
+  "verified": {
+    "blender": "/usr/bin/blender",
+    "headBlob": "35462994f5ff35c6a03b19bdf547386722b1d358",
+    "headPath": "Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb",
+    "g9Release": 444841403,
+    "g9Asset": 745561208,
+    "g9RecordedBytes": 18766460
+  },
+  "attempts": [
+    "Local workspace has no source models",
+    "gh auth status: not logged in",
+    "Private Git remote: cannot read Username",
+    "GitHub fetch_file base64: empty content",
+    "GitHub git/blob fetch: rejects non-UTF8",
+    "Library exact titles and simplified Cecil/Genesis9/0fb9d652: no relevant matching sources"
+  ],
+  "next": "Check any available supported binary retrieval route; stop if inaccessible. No model or viewer modified."
+}
