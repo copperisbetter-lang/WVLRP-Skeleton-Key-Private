@@ -1,0 +1,30 @@
+{
+  "checkpoint": "Cecil1_source_recovery_002_final",
+  "timestamp": "2026-11-17T05:31:26.470Z",
+  "timezone": "America/New_York",
+  "status": "BLOCKED before edits",
+  "instructions": "Issue 29 Astral 6 order read; preserve original sources and viewer; no edits until both source GLBs parsed.",
+  "verified": {
+    "blender": "/usr/bin/blender",
+    "headBlob": "35462994f5ff35c6a03b19bdf547386722b1d358",
+    "headPath": "Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb",
+    "g9Release": 444841403,
+    "g9Asset": 745561208,
+    "g9RecordedBytes": 18766460
+  },
+  "attempts": [
+    "Local workspace has no source models",
+    "gh auth status: not logged in",
+    "Private Git remote: cannot read Username",
+    "GitHub fetch_file base64: empty content",
+    "GitHub git/blob fetch: rejects non-UTF8",
+    "Library exact titles and simplified Cecil/Genesis9/0fb9d652: no relevant matching sources",
+    "Additional Library title searches Dad/genesis: no results",
+    "Clean G9 source build run 43526991560: artifacts empty; release metadata exists but no supported release binary download tool",
+    "Repository-level artifact listing rejected by connector; supported per-run artifact lookup completed"
+  ],
+  "next": "STOP per access gate. Resume only once an authenticated private binary download/materialization route is available. Obtain actual head GLB and clean G9 GLB; verify recorded G9 SHA256 and parse both in Blender before edits.",
+  "timestamp_et": "11/17/2026, 12:31:26 AM EST",
+  "previousCheckpointCommit": "b1e09282160fc8bff4e39d0dfe335ea3966e4a36",
+  "result": "SOURCE OPENED: no. EDIT: none. GLB EXPORTED: no. QA: not run. OWNER ACCEPTED: no."
+}
