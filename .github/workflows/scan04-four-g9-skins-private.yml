@@ -1,0 +1,127 @@
+name: Build private Scan04 four genuine G9 source skin photo preview
+on:
+  push:
+    branches: [feature/scan04-four-real-g9-skins-20261118]
+    paths: ['.github/workflows/scan04-four-g9-skins-private.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve owner-authored real DAZ images and real Scan04 mesh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/scan04 /tmp/scan04/maps
+          gh release download Dazgen9 --pattern 'IM00086958-02_Genesis9StarterEssentials2Of3.zip' --dir /tmp/scan04
+          echo '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371  /tmp/scan04/IM00086958-02_Genesis9StarterEssentials2Of3.zip' | sha256sum -c
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/main/world-creator/base-camp/scan04-shrinkwrap-G9-TEXTURE-SLOTS-20261118.html' -o /tmp/scan04/original.html
+          curl --fail --location --retry 3 'https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/main/world-creator/base-camp/scan04-shrinkwrap/Scan04_Independent_Shrinkwrap_R01.glb' -o /tmp/scan04/mesh.glb
+          test "$(head -c 4 /tmp/scan04/mesh.glb)" = glTF
+          python3 - <<'PY'
+          from pathlib import Path
+          import zipfile,hashlib,json
+          d=Path('/tmp/scan04')
+          with zipfile.ZipFile(next(d.glob('IM00086958-02*.zip'))) as z:
+              names=z.namelist()
+              for i in range(1,5):
+                  skin=f'Feminine_{i:02d}'
+                  options=[n for n in names if f'/{skin}/' in n.replace('\\','/') and n.endswith(f'Body_D_1002.jpg')]
+                  assert len(options)==1,(skin,options)
+                  f=d/'maps'/f'{i:02d}.jpg'
+                  f.write_bytes(z.read(options[0]))
+                  print('ACTUAL_DAZ_G9_PHOTOGRAPHIC_IMAGE',skin,options[0],len(f.read_bytes()),hashlib.sha256(f.read_bytes()).hexdigest(),flush=True)
+          PY
+      - name: Build isolated private phone viewer with on-demand four distinct source images
+        run: |
+          set -euo pipefail
+          cat > /tmp/scan04/build.py <<'PY'
+          from pathlib import Path
+          import base64,re,hashlib,json
+          p=Path('/tmp/scan04')
+          html=(p/'original.html').read_text()
+          glb=(p/'mesh.glb').read_bytes()
+          assert glb[:4]==b'glTF' and len(glb)>100000
+          html=html.replace('Quad mesh R01 • Skin slots','Quad mesh R01 • REAL G9 photo-map previews')
+          html=html.replace('Load selected skin image from device','Four actual DAZ images installed privately')
+          html=html.replace('<button id="skinLoad">Four actual DAZ images installed privately</button>','')
+          html=html.replace('<input id="skinFile" type="file" accept="image/png,image/jpeg,image/webp" hidden>','')
+          html=html.replace('Four Genesis 9 skin slots listed. Genuine DAZ texture images have not been installed; showing neutral mesh material.','Four genuine DAZ G9 Feminine Skin photographic Body diffuse maps are embedded. Select Skin 01–04.')
+          html=html.replace('Images you choose remain in this browser session; nothing is uploaded. Independent Scan 04 has no Genesis 9 UV layout, so an image loaded here is a simple planar inspection preview, not a true DAZ Genesis 9 material transfer. Proper UV baking is still required.','Private offline review. Original genuine DAZ image maps are used; projected onto independent Scan04 with temporary planar UVs. This is NOT accurate Genesis 9 UDIM skin transfer or finished UV bake.')
+          html=html.replace('<div><a id="glbLink" href="./scan04-shrinkwrap/Scan04_Independent_Shrinkwrap_R01.glb">GLB model</a> · <a href="./scan04-shrinkwrap/Scan04_Independent_Shrinkwrap_R01_QuadMesh.obj">Editable quad OBJ</a> · <a href="./scan04-shrinkwrap/Scan04_Shrinkwrap_R01_QA.json">Fit report</a></div>','<div>Original mesh intact; offline embedded GLB. Proprietary skin maps kept in this private viewer.</div>')
+          html=html.replace('<script type="module">','<script id="scan04-real-glb" type="application/octet-stream">'+base64.b64encode(glb).decode()+'</script>\n'+''.join('<script id="skin-map-'+str(i).zfill(2)+'" type="application/octet-stream">'+base64.b64encode((p/'maps'/f'{i:02d}.jpg').read_bytes()).decode()+'</script>\n' for i in range(1,5))+'<script type="module">',1)
+          old='const skinMaps=new Map();'
+          new='''const skinMaps=new Map();
+          function loadActualSkin(slot){
+            if(skinMaps.has(slot)) return;
+            const base64=document.getElementById('skin-map-'+slot)?.textContent.trim();
+            if(!base64)return;
+            const t=new THREE.TextureLoader().load('data:image/jpeg;base64,'+base64,()=>{
+              if(chosenSkin===slot)update();
+            });
+            t.colorSpace=THREE.SRGBColorSpace;
+            t.wrapS=THREE.ClampToEdgeWrapping;t.wrapT=THREE.ClampToEdgeWrapping;
+            skinMaps.set(slot,t);
+          }'''
+          assert old in html;html=html.replace(old,new,1)
+          html=html.replace('const skinFile=document.getElementById(\'skinFile\');','')
+          start=html.index("document.getElementById('skinLoad').addEventListener")
+          end=html.index('function activeSkinMaterial(){',start)
+          html=html[:start]+html[end:]
+          html=html.replace(' chosenSkin=num;',' chosenSkin=num;\n if(wrap){preparePlanarUV();loadActualSkin(num);}',1)
+          html=html.replace(" ? 'Skin '+chosenSkin+' loaded from this device. PLANAR PREVIEW ONLY; it is not UV-baked to Scan 04.'"," ? 'Authentic G9 Feminine Skin '+chosenSkin+' photograph loaded. Planar preview only; final UV bake still required.'")
+          html=html.replace(" : 'Skin '+chosenSkin+' selected, but the genuine Genesis 9 texture map is not installed. Neutral mesh remains visible. Use “Load selected skin image” to inspect a locally owned image.';"," : 'Loading actual Skin '+chosenSkin+' photograph…';")
+          start=html.index('function load(){')
+          end=html.index('resize();load();',start)
+          html=html[:start]+'''function load(){
+            const raw=atob(document.getElementById('scan04-real-glb').textContent.trim());
+            const bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
+            new GLTFLoader().parse(bytes.buffer,'',g=>{
+              wrap=g.scene;scene.add(wrap);
+              visitMeshes(wrap,o=>{o.material=skinMat});
+              aim(basis.normal);preparePlanarUV();chooseSkin('01');update();message('');
+            },e=>message('Could not parse original shrinkwrap GLB: '+(e.message||e)));
+          }
+          '''+html[end:]
+          assert 'skinFile' not in html and "document.getElementById('skinLoad')" not in html
+          out=p/'Scan04_Real_DAZ_G9_Four_Skin_Photo_Previews_Offline_Private.html'
+          out.write_text(html)
+          report={'sourceGLB_sha256':hashlib.sha256(glb).hexdigest(),'sourceGLB_bytes':len(glb),'viewer_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),'viewer_bytes':out.stat().st_size,'textureMode':'four real owner DAZ G9 Feminine 01-04 photographic Body_D_1002 images with planar UV projection; NOT accurate true G9 UDIM transfer','maps':[]}
+          for i in range(1,5):
+            f=p/'maps'/f'{i:02d}.jpg'
+            report['maps'].append({'skin':f'{i:02d}','sourceImageBytes':f.stat().st_size,'sha256':hashlib.sha256(f.read_bytes()).hexdigest()})
+          (p/'Scan04_G9_4RealPhotoMaps_QA.json').write_text(json.dumps(report,indent=2))
+          print('PRIVATE_VIEWER_CREATED',out.stat().st_size,report['viewer_sha256'],flush=True)
+          PY
+          python3 /tmp/scan04/build.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p=Path('/tmp/scan04/Scan04_Real_DAZ_G9_Four_Skin_Photo_Previews_Offline_Private.html')
+          s=p.read_text()
+          for i in range(1,5):
+              assert re.search('id="skin-map-'+str(i).zfill(2)+'"',s)
+          assert 'preparePlanarUV();chooseSkin(\'01\')' in s
+          assert "GLTFLoader().parse(bytes.buffer" in s
+          print('FOUR_DIFFERENT_REAL_IMAGE_MAPS_PLUS_ORIGINAL_GLTF_PRESENT')
+          PY
+      - name: Save isolated private release and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag='scan04-shrinkwrap-four-real-g9-photo-maps-preview-20261118'
+          if gh release view "$tag" >/dev/null 2>&1;then echo 'Refusing to overwrite existing release';exit 1;fi
+          gh release create "$tag" /tmp/scan04/Scan04_Real_DAZ_G9_Four_Skin_Photo_Previews_Offline_Private.html /tmp/scan04/Scan04_G9_4RealPhotoMaps_QA.json --target "$GITHUB_SHA" --latest=false --title 'Private Scan04 shrinkwrap: four original photographic G9 female skin image previews' --notes 'Real user-authorized DAZ original Part2 Feminine01–04 body diffuse images; offline standalone viewer. Original mesh unchanged. PLANAR inspection mapping only, not accurate G9 UDIM transfer/finished texture bake. Keep original copyrighted DAZ maps PRIVATE.'
+          mkdir -p /tmp/scan04/readback
+          gh release download "$tag" --pattern 'Scan04_*' --dir /tmp/scan04/readback
+          cmp /tmp/scan04/Scan04_Real_DAZ_G9_Four_Skin_Photo_Previews_Offline_Private.html /tmp/scan04/readback/Scan04_Real_DAZ_G9_Four_Skin_Photo_Previews_Offline_Private.html
+          cmp /tmp/scan04/Scan04_G9_4RealPhotoMaps_QA.json /tmp/scan04/readback/Scan04_G9_4RealPhotoMaps_QA.json
+          echo 'PRIVATE_REAL_DAZ_FOUR_SKIN_VIEWER_READBACK_PASSED'
