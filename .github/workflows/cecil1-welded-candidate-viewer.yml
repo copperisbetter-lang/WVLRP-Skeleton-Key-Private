@@ -12,6 +12,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            .github/workflows/cecil1-welded-candidate-viewer.yml
+          sparse-checkout-cone-mode: false
       - name: Retrieve checksum-verified true welded candidate and preserved original viewer
         env:
           GH_TOKEN: ${{ github.token }}
