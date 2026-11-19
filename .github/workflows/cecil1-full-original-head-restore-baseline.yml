@@ -1,0 +1,63 @@
+name: Cecil1 immutable original head all faces restoration baseline
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-full-original-head-restore-baseline.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-full-original-head-restore-baseline.yml
+          sparse-checkout-cone-mode: false
+      - name: Authenticate immutable source from private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil/out
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy scipy trimesh
+      - name: Restore ENTIRE original scanned head no cut, UV and material intact, original G9 donor untouched
+        run: |
+          python3 Character-Vault/Cecil-1/repair-20261118/build_uncut_original_head_baseline.py \
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb \
+            /tmp/cecil/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb \
+            Character-Vault/Cecil-1/repair-20261118/checkpoint012_uncut_original_registration.json \
+            /tmp/cecil/out
+      - name: Persist and reverify complete restoration audit private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint015_original_head_full_restore_baseline.json
+          cp /tmp/cecil/out/Cecil1_UNCUT_Restore_Baseline_QA.json "$f"
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse "$f"
+          git commit -m 'Save verified complete 28717-face original Dad photographic scan restoration baseline'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d > /tmp/cecil/readback.json
+          cmp "$f" /tmp/cecil/readback.json
+      - name: Save independently downloadable PRIVATE immutable true original head restore base
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cecil1-original-uncut-all-faces-restore-baseline-20261118
+          gh release create "$tag" --target repair/cecil1-measured-junction-20261118 --title 'Dad Cecil1 actual full original scan + native G9 preserved base — not fitted' --notes 'Original authentic photogrammetry ALL 28,717 faces, 16,298 vertices, original photographed partial shoulders preserved uncut. Original actual texture UV and scanned vertex colors retained, G9 138-joint weights transferred using verified sub-micron physical surface correspondence. G9 body unaffected. INTERFACE NOT YET REPAIRED. No owner visual approval or motion QA. Preserve and use as private canonical restoration baseline for donor-side surgical fit only.' /tmp/cecil/out/Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb /tmp/cecil/out/Cecil1_UNCUT_Restore_Baseline_QA.json
+          mkdir -p /tmp/cecil/verify
+          gh release download "$tag" --pattern Cecil1_UNCUT_Restore_Baseline_QA.json --dir /tmp/cecil/verify
+          cmp /tmp/cecil/verify/Cecil1_UNCUT_Restore_Baseline_QA.json /tmp/cecil/out/Cecil1_UNCUT_Restore_Baseline_QA.json
