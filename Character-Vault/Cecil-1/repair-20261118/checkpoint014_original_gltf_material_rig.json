@@ -1,0 +1,607 @@
+{
+  "utc": "2026-11-19T02:41:06.884288+00:00",
+  "raw_head_original": {
+    "meshes": [
+      {
+        "name": null,
+        "primitives": [
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 0,
+                "type": "VEC3",
+                "count": 16298,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 1,
+                "type": "VEC3",
+                "count": 16298,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 2,
+                "type": "VEC2",
+                "count": 16298,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 3,
+                "type": "VEC4",
+                "count": 16298,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 4,
+                "type": "VEC4",
+                "count": 16298,
+                "componentType": 5126
+              },
+              "COLOR_0": {
+                "accessor": 5,
+                "type": "VEC3",
+                "count": 16298,
+                "componentType": 5126
+              }
+            },
+            "indices": 86151,
+            "material": 0,
+            "targets": 0
+          }
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+        "pbr_keys": [
+          "metallicFactor",
+          "roughnessFactor",
+          "metallicRoughnessTexture",
+          "baseColorTexture"
+        ],
+        "baseColorTexture": {
+          "index": 1,
+          "texCoord": 0
+        }
+      }
+    ],
+    "textures": [
+      {
+        "sampler": 0,
+        "source": 0,
+        "name": "ORM_fc6526ef-a748-47d2-82ca-008089518db9"
+      },
+      {
+        "sampler": 1,
+        "source": 1,
+        "name": "Color_fc6526ef-a748-47d2-82ca-008089518db9"
+      },
+      {
+        "sampler": 2,
+        "source": 2,
+        "name": "NormalGL_fc6526ef-a748-47d2-82ca-008089518db9"
+      }
+    ],
+    "images": [
+      {
+        "name": null,
+        "mimeType": "image/jpeg",
+        "bufferView": 8,
+        "uri": null
+      },
+      {
+        "name": null,
+        "mimeType": "image/jpeg",
+        "bufferView": 9,
+        "uri": null
+      },
+      {
+        "name": null,
+        "mimeType": "image/png",
+        "bufferView": 10,
+        "uri": null
+      }
+    ],
+    "skins": [
+      {
+        "name": null,
+        "jointCount": 23
+      }
+    ],
+    "nodes": [
+      {
+        "name": "tripo_node_fc6526ef-a748-47d2-82ca-008089518db9",
+        "mesh": 0,
+        "skin": 0,
+        "translation": null,
+        "rotation": null,
+        "scale": null,
+        "matrix": null
+      }
+    ],
+    "scenes": [
+      {
+        "name": "AuxScene",
+        "nodes": [
+          26
+        ]
+      }
+    ],
+    "scene": 0
+  },
+  "stage14_composite": {
+    "meshes": [
+      {
+        "name": "Mesh_0",
+        "primitives": [
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 0,
+                "type": "VEC3",
+                "count": 16300,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 1,
+                "type": "VEC3",
+                "count": 16300,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 2,
+                "type": "VEC2",
+                "count": 16300,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 44,
+                "type": "VEC4",
+                "count": 16300,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 45,
+                "type": "VEC4",
+                "count": 16300,
+                "componentType": 5126
+              }
+            },
+            "indices": 78117,
+            "material": 0,
+            "targets": 0
+          }
+        ]
+      },
+      {
+        "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+        "primitives": [
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 7,
+                "type": "VEC3",
+                "count": 1034,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 8,
+                "type": "VEC3",
+                "count": 1034,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 9,
+                "type": "VEC2",
+                "count": 1034,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 10,
+                "type": "VEC4",
+                "count": 1034,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 11,
+                "type": "VEC4",
+                "count": 1034,
+                "componentType": 5126
+              }
+            },
+            "indices": 5592,
+            "material": 1,
+            "targets": 0
+          },
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 13,
+                "type": "VEC3",
+                "count": 750,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 14,
+                "type": "VEC3",
+                "count": 750,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 15,
+                "type": "VEC2",
+                "count": 750,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 16,
+                "type": "VEC4",
+                "count": 750,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 17,
+                "type": "VEC4",
+                "count": 750,
+                "componentType": 5126
+              }
+            },
+            "indices": 3960,
+            "material": 2,
+            "targets": 0
+          },
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 19,
+                "type": "VEC3",
+                "count": 6492,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 20,
+                "type": "VEC3",
+                "count": 6492,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 21,
+                "type": "VEC2",
+                "count": 6492,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 22,
+                "type": "VEC4",
+                "count": 6492,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 23,
+                "type": "VEC4",
+                "count": 6492,
+                "componentType": 5126
+              }
+            },
+            "indices": 38316,
+            "material": 3,
+            "targets": 0
+          },
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 25,
+                "type": "VEC3",
+                "count": 7830,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 26,
+                "type": "VEC3",
+                "count": 7830,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 27,
+                "type": "VEC2",
+                "count": 7830,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 28,
+                "type": "VEC4",
+                "count": 7830,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 29,
+                "type": "VEC4",
+                "count": 7830,
+                "componentType": 5126
+              }
+            },
+            "indices": 46248,
+            "material": 4,
+            "targets": 0
+          },
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 31,
+                "type": "VEC3",
+                "count": 577,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 32,
+                "type": "VEC3",
+                "count": 577,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 33,
+                "type": "VEC2",
+                "count": 577,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 34,
+                "type": "VEC4",
+                "count": 577,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 35,
+                "type": "VEC4",
+                "count": 577,
+                "componentType": 5126
+              }
+            },
+            "indices": 2916,
+            "material": 5,
+            "targets": 0
+          },
+          {
+            "mode": 4,
+            "attributes": {
+              "POSITION": {
+                "accessor": 37,
+                "type": "VEC3",
+                "count": 3769,
+                "componentType": 5126
+              },
+              "NORMAL": {
+                "accessor": 38,
+                "type": "VEC3",
+                "count": 3769,
+                "componentType": 5126
+              },
+              "TEXCOORD_0": {
+                "accessor": 39,
+                "type": "VEC2",
+                "count": 3769,
+                "componentType": 5126
+              },
+              "JOINTS_0": {
+                "accessor": 40,
+                "type": "VEC4",
+                "count": 3769,
+                "componentType": 5121
+              },
+              "WEIGHTS_0": {
+                "accessor": 41,
+                "type": "VEC4",
+                "count": 3769,
+                "componentType": 5126
+              }
+            },
+            "indices": 22008,
+            "material": 6,
+            "targets": 0
+          }
+        ]
+      }
+    ],
+    "materials": [
+      {
+        "name": "tripo_material_fc6526ef-a748-47d2-82ca-008089518db9",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "metallicRoughnessTexture"
+        ],
+        "baseColorTexture": {
+          "index": 0
+        }
+      },
+      {
+        "name": "YanV6 Fingernails Genuine DAZ Feminine 04 Photographic Skin Sea",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "roughnessFactor"
+        ],
+        "baseColorTexture": {
+          "index": 2
+        }
+      },
+      {
+        "name": "YanV6 Toenails Genuine DAZ Feminine 04 Photographic Skin SeamFi",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "roughnessFactor"
+        ],
+        "baseColorTexture": {
+          "index": 3
+        }
+      },
+      {
+        "name": "YanV6 Legs Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "roughnessFactor"
+        ],
+        "baseColorTexture": {
+          "index": 4
+        }
+      },
+      {
+        "name": "YanV6 Arms Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "roughnessFactor"
+        ],
+        "baseColorTexture": {
+          "index": 5
+        }
+      },
+      {
+        "name": "YanV6 Head Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "roughnessFactor"
+        ],
+        "baseColorTexture": {
+          "index": 6
+        }
+      },
+      {
+        "name": "YanV6 Body Genuine DAZ Feminine 04 Photographic Skin SeamFixed",
+        "pbr_keys": [
+          "baseColorTexture",
+          "metallicFactor",
+          "roughnessFactor"
+        ],
+        "baseColorTexture": {
+          "index": 7
+        }
+      }
+    ],
+    "textures": [
+      {
+        "sampler": 0,
+        "source": 0
+      },
+      {
+        "sampler": 0,
+        "source": 1
+      },
+      {
+        "sampler": 0,
+        "source": 2
+      },
+      {
+        "sampler": 0,
+        "source": 2
+      },
+      {
+        "sampler": 0,
+        "source": 3
+      },
+      {
+        "sampler": 0,
+        "source": 4
+      },
+      {
+        "sampler": 0,
+        "source": 5
+      },
+      {
+        "sampler": 0,
+        "source": 6
+      }
+    ],
+    "images": [
+      {
+        "name": "Image_1",
+        "mimeType": "image/jpeg",
+        "bufferView": 6,
+        "uri": null
+      },
+      {
+        "name": "Image_0",
+        "mimeType": "image/png",
+        "bufferView": 7,
+        "uri": null
+      },
+      {
+        "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Nails_D_1005",
+        "mimeType": "image/jpeg",
+        "bufferView": 15,
+        "uri": null
+      },
+      {
+        "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Legs_D_1003",
+        "mimeType": "image/jpeg",
+        "bufferView": 28,
+        "uri": null
+      },
+      {
+        "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Arms_D_1004",
+        "mimeType": "image/jpeg",
+        "bufferView": 35,
+        "uri": null
+      },
+      {
+        "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Head_D_1001",
+        "mimeType": "image/jpeg",
+        "bufferView": 42,
+        "uri": null
+      },
+      {
+        "name": "Native DAZ Genesis9 Feminine 04 G9Feminine04_Body_D_1002",
+        "mimeType": "image/jpeg",
+        "bufferView": 49,
+        "uri": null
+      }
+    ],
+    "skins": [
+      {
+        "name": "DAZ_Genesis9_Original_138_Bones",
+        "jointCount": 138
+      }
+    ],
+    "nodes": [
+      {
+        "name": "Dad_Original_Head_Neck_AND_Shoulders_Uncut",
+        "mesh": 0,
+        "skin": 0,
+        "translation": null,
+        "rotation": null,
+        "scale": null,
+        "matrix": null
+      },
+      {
+        "name": "G9_Cecil1_BODY_below_measured_socket_WORKING_COPY",
+        "mesh": 1,
+        "skin": 0,
+        "translation": null,
+        "rotation": null,
+        "scale": null,
+        "matrix": null
+      }
+    ],
+    "scenes": [
+      {
+        "name": "Scene",
+        "nodes": [
+          140
+        ]
+      }
+    ],
+    "scene": 0
+  },
+  "geometry_modified": false
+}
