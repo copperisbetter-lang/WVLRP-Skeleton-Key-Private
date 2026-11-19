@@ -1,0 +1,56 @@
+name: Cecil1 immutable head and donor measured contact map
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-original-head-donor-contact-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+            .github/workflows/cecil1-original-head-donor-contact-audit.yml
+          sparse-checkout-cone-mode: false
+      - name: Verify unmodified HEAD AND donor source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil_measure
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil_measure
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp/cecil_measure
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil_measure/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/cecil_measure/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          test -s Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+          python3 -m pip install --quiet trimesh scipy rtree numpy
+      - name: Measure real source surfaces without changing vertices or faces
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/repair-20261118/non_destructive_donor_contact_map.py \
+            /tmp/cecil_measure/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb \
+            /tmp/cecil_measure/Cecil_1_Genesis9_Clean_Male.glb \
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb \
+            Character-Vault/Cecil-1/repair-20261118/checkpoint009_original_head_donor_precise_contact.json
+      - name: Save and independently read back private checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint009_original_head_donor_precise_contact.json
+          sha256sum "$f"
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f "$f"
+          git commit -m 'Preserve source-verified Dad scan and donor triangle contact measurements; no cuts'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil_measure/checkpoint_readback.json
+          cmp "$f" /tmp/cecil_measure/checkpoint_readback.json
