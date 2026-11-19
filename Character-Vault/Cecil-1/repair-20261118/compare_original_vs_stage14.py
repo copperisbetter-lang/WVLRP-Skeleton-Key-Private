@@ -33,5 +33,17 @@ for label,pts in [('stage14_y_slices',p),('original_y_slices',source_all)]:
  for lo,hi in [(1.45,1.48),(1.48,1.50),(1.50,1.52),(1.52,1.55),(1.55,1.62),(1.62,1.8)]:
   s=pts[(pts[:,1]>=lo)&(pts[:,1]<hi)]
   res[label][f'{lo:.2f}-{hi:.2f}']={'count':len(s),'x_bounds':np.round([s[:,0].min(),s[:,0].max()],6).tolist() if len(s) else None,'z_bounds':np.round([s[:,2].min(),s[:,2].max()],6).tolist() if len(s) else None}
+# Test whether raw original vertices correspond by original vertex ordering after a single affine transform.
+q=source_all[:min(len(source_all),len(p))]
+t=p[:len(q)]
+A=np.column_stack([q,np.ones(len(q))])
+M,_,_,_=np.linalg.lstsq(A,t,rcond=None)
+fit=A@M
+errors=np.linalg.norm(fit-t,axis=1)
+res['vertex_index_affine_fit']={'matrix_local_to_stage14':M.round(9).tolist(),
+  'median_residual_mm':float(np.median(errors)*1000),'p95_residual_mm':float(np.percentile(errors,95)*1000),
+  'max_residual_mm':float(errors.max()*1000),'same_vertex_order_supported':bool(np.percentile(errors,95)<.00002)}
+res['raw_first_vertices']=np.asarray(source_all[:6]).round(7).tolist()
+res['stage14_first_vertices']=np.asarray(p[:6]).round(7).tolist()
 out.write_text(json.dumps(res,indent=2))
 print('ORIGINAL_HEAD_STAGE14_FORENSIC',json.dumps({'sources':res['original_all_parts'],'stage14':res['combined_stage14_head'],'matched_stage14_vertices':res['stage14_vertices_exactly_in_original_1micron'],'nearest_mm':res['stage14_to_original_vertex_distances_mm']}))
