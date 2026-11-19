@@ -1,0 +1,610 @@
+{
+  "checkpoint": "Cecil1_20261118_SOURCE_OPENED_real_GLTF_geometry",
+  "timestamp_utc": "2026-11-19T00:05:03.531327+00:00",
+  "originals_preserved": true,
+  "geometry_edits": false,
+  "sources": {
+    "dad_head": {
+      "file": "Dad_Original_Head.glb",
+      "bytes": 5007800,
+      "sha256": "9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3",
+      "meshes": 1,
+      "primitives": 1,
+      "gltf_nodes": 27,
+      "skins": 1,
+      "skin_joint_counts": [
+        23
+      ],
+      "material_count": 1,
+      "images_count": 3,
+      "geometry": [
+        {
+          "name": "GLTF",
+          "vertices": 16298,
+          "faces": 28717,
+          "bounds": [
+            [
+              -0.4268638491630554,
+              -2.7452449202769458e-09,
+              -0.3526405990123749
+            ],
+            [
+              0.4268639087677002,
+              0.9999998807907104,
+              0.3526405990123749
+            ]
+          ],
+          "open_edges_est": null
+        }
+      ],
+      "meshes_json": [
+        {
+          "i": 0,
+          "name": null,
+          "primitives": [
+            {
+              "i": 0,
+              "material": 0,
+              "attributes": [
+                "COLOR_0",
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 86151,
+              "position_count": 16298
+            }
+          ]
+        }
+      ]
+    },
+    "clean_genesis9_body": {
+      "file": "Cecil_1_Genesis9_Clean_Male.glb",
+      "bytes": 18766460,
+      "sha256": "2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687",
+      "meshes": 5,
+      "primitives": 16,
+      "gltf_nodes": 143,
+      "skins": 1,
+      "skin_joint_counts": [
+        138
+      ],
+      "material_count": 16,
+      "images_count": 11,
+      "geometry": [
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+          "vertices": 25772,
+          "faces": 1864,
+          "bounds": [
+            [
+              -0.6903190016746521,
+              0.9176146388053894,
+              -0.006419118493795395
+            ],
+            [
+              0.6903190016746521,
+              0.9785580039024353,
+              0.12091533839702606
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_1",
+          "vertices": 25772,
+          "faces": 1320,
+          "bounds": [
+            [
+              -0.19186276197433472,
+              0.012774264439940453,
+              0.10510452836751938
+            ],
+            [
+              0.19186276197433472,
+              0.02885742112994194,
+              0.1593593806028366
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_2",
+          "vertices": 25772,
+          "faces": 12772,
+          "bounds": [
+            [
+              -0.1952313482761383,
+              -0.0011189032811671495,
+              -0.11395009607076645
+            ],
+            [
+              0.1952313482761383,
+              0.8281887173652649,
+              0.16192398965358734
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_3",
+          "vertices": 25772,
+          "faces": 672,
+          "bounds": [
+            [
+              -0.03285615146160126,
+              1.5939650535583496,
+              0.02283838391304016
+            ],
+            [
+              0.03285615146160126,
+              1.6407711505889893,
+              0.10114209353923798
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4",
+          "vertices": 25772,
+          "faces": 15416,
+          "bounds": [
+            [
+              -0.6895362138748169,
+              0.9132638573646545,
+              -0.1229591965675354
+            ],
+            [
+              0.6895362138748169,
+              1.5029723644256592,
+              0.12029488384723663
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5",
+          "vertices": 25772,
+          "faces": 10932,
+          "bounds": [
+            [
+              -0.12180308997631073,
+              1.4409778118133545,
+              -0.12367832660675049
+            ],
+            [
+              0.12180308997631073,
+              1.803293228149414,
+              0.12557260692119598
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_6",
+          "vertices": 25772,
+          "faces": 7336,
+          "bounds": [
+            [
+              -0.1983061581850052,
+              0.8033474087715149,
+              -0.1511913686990738
+            ],
+            [
+              0.1983061581850052,
+              1.5167292356491089,
+              0.11898814886808395
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris",
+          "vertices": 2120,
+          "faces": 912,
+          "bounds": [
+            [
+              0.01620480604469776,
+              1.6786878108978271,
+              0.06575211137533188
+            ],
+            [
+              0.040693994611501694,
+              1.7059407234191895,
+              0.09235139936208725
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_1",
+          "vertices": 2120,
+          "faces": 1200,
+          "bounds": [
+            [
+              0.01625259406864643,
+              1.6787409782409668,
+              0.06580157577991486
+            ],
+            [
+              0.040646202862262726,
+              1.7058874368667603,
+              0.08961153030395508
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_2",
+          "vertices": 2120,
+          "faces": 1200,
+          "bounds": [
+            [
+              -0.040646202862262726,
+              1.6787409782409668,
+              0.06580157577991486
+            ],
+            [
+              -0.01625259406864643,
+              1.7058874368667603,
+              0.08961153030395508
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_3",
+          "vertices": 2120,
+          "faces": 912,
+          "bounds": [
+            [
+              -0.040693994611501694,
+              1.6786878108978271,
+              0.06575211137533188
+            ],
+            [
+              -0.01620480604469776,
+              1.7059407234191895,
+              0.09235139936208725
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "YanV4_RealDAZ_G9_BrowCards_Style09",
+          "vertices": 5628,
+          "faces": 796,
+          "bounds": [
+            [
+              -0.04807514697313309,
+              1.7076345682144165,
+              0.09425634145736694
+            ],
+            [
+              0.04807514697313309,
+              1.7195299863815308,
+              0.11482273042201996
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "YanV4_RealDAZ_G9_BrowCards_Style09_1",
+          "vertices": 5628,
+          "faces": 3608,
+          "bounds": [
+            [
+              -0.0453268401324749,
+              1.7086559534072876,
+              0.09549474716186523
+            ],
+            [
+              0.0453268401324749,
+              1.719796061515808,
+              0.11280857026576996
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "YanV4_RealDAZ_G9_Eyelashes",
+          "vertices": 2028,
+          "faces": 780,
+          "bounds": [
+            [
+              -0.048151418566703796,
+              1.6822476387023926,
+              0.08335601538419724
+            ],
+            [
+              0.048151418566703796,
+              1.6920045614242554,
+              0.09769829362630844
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "YanV4_RealDAZ_G9_Eyelashes_1",
+          "vertices": 2028,
+          "faces": 936,
+          "bounds": [
+            [
+              -0.05138665810227394,
+              1.6908129453659058,
+              0.08336398750543594
+            ],
+            [
+              0.05138665810227394,
+              1.70158052444458,
+              0.10419732332229614
+            ]
+          ],
+          "open_edges_est": null
+        },
+        {
+          "name": "Authentic_Original_Cinemorph_Realistic_Brown_GameReady_Hair_3340v_YanG9V6_Refit",
+          "vertices": 3340,
+          "faces": 4134,
+          "bounds": [
+            [
+              -0.12000972777605057,
+              1.3578765392303467,
+              -0.11504949629306793
+            ],
+            [
+              0.12000972777605057,
+              1.8091262578964233,
+              0.1456708014011383
+            ]
+          ],
+          "open_edges_est": null
+        }
+      ],
+      "meshes_json": [
+        {
+          "i": 0,
+          "name": "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+          "primitives": [
+            {
+              "i": 0,
+              "material": 0,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 5592,
+              "position_count": 25772
+            },
+            {
+              "i": 1,
+              "material": 1,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 3960,
+              "position_count": 25772
+            },
+            {
+              "i": 2,
+              "material": 2,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 38316,
+              "position_count": 25772
+            },
+            {
+              "i": 3,
+              "material": 3,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 2016,
+              "position_count": 25772
+            },
+            {
+              "i": 4,
+              "material": 4,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 46248,
+              "position_count": 25772
+            },
+            {
+              "i": 5,
+              "material": 5,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 32796,
+              "position_count": 25772
+            },
+            {
+              "i": 6,
+              "material": 6,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 22008,
+              "position_count": 25772
+            }
+          ]
+        },
+        {
+          "i": 1,
+          "name": "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris",
+          "primitives": [
+            {
+              "i": 0,
+              "material": 7,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 2736,
+              "position_count": 2120
+            },
+            {
+              "i": 1,
+              "material": 8,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 3600,
+              "position_count": 2120
+            },
+            {
+              "i": 2,
+              "material": 9,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 3600,
+              "position_count": 2120
+            },
+            {
+              "i": 3,
+              "material": 10,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 2736,
+              "position_count": 2120
+            }
+          ]
+        },
+        {
+          "i": 2,
+          "name": "YanV4_RealDAZ_G9_BrowCards_Style09",
+          "primitives": [
+            {
+              "i": 0,
+              "material": 11,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 2388,
+              "position_count": 5628
+            },
+            {
+              "i": 1,
+              "material": 12,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 10824,
+              "position_count": 5628
+            }
+          ]
+        },
+        {
+          "i": 3,
+          "name": "YanV4_RealDAZ_G9_Eyelashes",
+          "primitives": [
+            {
+              "i": 0,
+              "material": 13,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 2340,
+              "position_count": 2028
+            },
+            {
+              "i": 1,
+              "material": 14,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 2808,
+              "position_count": 2028
+            }
+          ]
+        },
+        {
+          "i": 4,
+          "name": "Authentic_Original_Cinemorph_Realistic_Brown_GameReady_Hair_3340v_YanG9V6_Refit",
+          "primitives": [
+            {
+              "i": 0,
+              "material": 15,
+              "attributes": [
+                "JOINTS_0",
+                "NORMAL",
+                "POSITION",
+                "TEXCOORD_0",
+                "WEIGHTS_0"
+              ],
+              "indices_count": 12402,
+              "position_count": 3340
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "status": "SOURCE OPENED; sources preserved; no cut or join yet",
+  "next": "Measure scanned lower boundary and actual native 1-inch G9 neck/shoulder topology and source material/rig spaces before selecting surgical cut; preserve editable originals and the established Dad viewer; proceed only after real-contact QA."
+}
