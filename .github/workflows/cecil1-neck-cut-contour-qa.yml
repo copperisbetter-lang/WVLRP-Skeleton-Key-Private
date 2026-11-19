@@ -1,0 +1,48 @@
+name: Cecil1 verify real neck cut contour and donor open edges
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-neck-cut-contour-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-neck-cut-contour-qa.yml
+          sparse-checkout-cone-mode: false
+      - name: Recover exact original Stage14 model and mesh processing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/source
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil1/source
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil1/source/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy scipy trimesh
+      - name: Measure real photographed scan neck cross-section and unmodified G9 collar boundary
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/repair-20261118/measure_cut_contours.py
+      - name: Private immutable checkpoint readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint007_true_neck_crosssections.json
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f "$f"
+          git commit -m 'Save true photographed neck slices and native G9 donor border pre-cut geometry'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil1/readback.json
+          cmp "$f" /tmp/cecil1/readback.json
+          echo 'REAL_CECIL1_NECK_CONTOUR_CHECKPOINT_VERIFIED'
