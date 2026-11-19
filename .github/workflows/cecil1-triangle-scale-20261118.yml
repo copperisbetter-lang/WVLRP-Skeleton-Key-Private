@@ -1,0 +1,109 @@
+name: Cecil1 exact triangle-contact scale QA
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-triangle-scale-20261118.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-triangle-scale-20261118.yml
+          sparse-checkout-cone-mode: false
+      - name: Recover immutable exact original Stage14
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/input
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil1/input
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil1/input/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy trimesh vtk
+      - name: Exact closest triangle contacts for measured 136-vertex scanned rim
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import vtk,numpy as np,json,datetime,trimesh,hashlib
+          from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray
+          p=Path('/tmp/cecil1/input/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb')
+          sc=trimesh.load(p,force='scene',process=False)
+          scan=sc.geometry['Mesh_0'];v=np.asarray(scan.vertices);f=np.asarray(scan.faces)
+          unique,inv=np.unique(np.round(v,6),axis=0,return_inverse=True)
+          faces=inv[f];edges=np.sort(np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]]),axis=1)
+          es,c=np.unique(edges,axis=0,return_counts=True);border=es[c==1]
+          adj={}
+          for a,b in border:adj.setdefault(int(a),set()).add(int(b));adj.setdefault(int(b),set()).add(int(a))
+          seen=set();components=[]
+          for seed in adj:
+            if seed in seen:continue
+            stack=[seed];seen.add(seed);part=[]
+            while stack:
+              i=stack.pop();part.append(i)
+              for q in adj[i]:
+                if q not in seen:seen.add(q);stack.append(q)
+            pts=unique[part];bds=np.stack([pts.min(0),pts.max(0)])
+            if len(part)==136 and np.allclose(bds[:,1],[1.476077,1.522691],atol=.0001):
+              components.append(pts)
+          assert len(components)==1,('Original rim not uniquely found',len(components))
+          rim=components[0];center=rim.mean(0)
+          locators=[]
+          for name,m in sc.geometry.items():
+            if name=='Mesh_0':continue
+            # Stage14 original native neck and full torso. Only triangles near scan border heights.
+            faces=m.faces;vertices=np.asarray(m.vertices)
+            mask=np.any((vertices[faces,:,1]>1.40)&(vertices[faces,:,1]<1.57),axis=1)
+            close=faces[mask]
+            if len(close)==0:continue
+            points=vtk.vtkPoints();points.SetData(numpy_to_vtk(vertices.astype(np.float64),deep=True))
+            pd=vtk.vtkPolyData();pd.SetPoints(points)
+            packed=np.column_stack((np.full(len(close),3),close)).astype(np.int64).ravel()
+            cells=vtk.vtkCellArray();cells.SetCells(len(close),numpy_to_vtkIdTypeArray(packed,deep=True))
+            pd.SetPolys(cells);L=vtk.vtkStaticCellLocator();L.SetDataSet(pd);L.BuildLocator()
+            locators.append((name,L))
+          assert locators
+          results=[]
+          for fac in [0.90,0.94,0.97,1.0,1.03,1.05,1.06,1.07,1.08,1.10]:
+            pts=center+(rim-center)*fac
+            dist=[];contact={}
+            for vertex in pts:
+              options=[]
+              for name,loc in locators:
+                closest=[0,0,0];cell=vtk.mutable(0);sub=vtk.mutable(0);d2=vtk.mutable(0.0)
+                loc.FindClosestPoint(vertex.tolist(),closest,cell,sub,d2)
+                options.append((float(d2),name))
+              best=min(options)
+              dist.append(np.sqrt(best[0]));contact[best[1]]=contact.get(best[1],0)+1
+            dist=np.asarray(dist)*1000
+            results.append({'factor':fac,'exact_triangle_mm_p50_p90_p95_max':np.percentile(dist,[50,90,95,100]).round(3).tolist(),'actual_nearest_donor_meshes':contact})
+          baseline=next(x for x in results if x['factor']==1.0)
+          best=min(results,key=lambda x:(x['exact_triangle_mm_p95_max' if False else 'exact_triangle_mm_p50_p90_p95_max'][2],x['exact_triangle_mm_p50_p90_p95_max'][0]))
+          out={'checkpoint':'Cecil1_20261118_exact_triangle_rim_scale_validation','timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_hash':hashlib.sha256(p.read_bytes()).hexdigest(),'original_rim_136_vertices':True,'head_scale_candidate_results':results,'best_exact_contact_by_p95':best,'baseline':baseline,'source_preserved':True,'geometry_modified':False,'caveat':'Exact donor triangle nearest distances quantify positional surface contact only, not silhouette/UV/topological welded seam or pleasing elderly facial proportions. Fit scale is NOT authorization to globally resize photographed face. No GLB edited.'}
+          target=Path('Character-Vault/Cecil-1/repair-20261118/checkpoint004_triangle_exact_scale.json')
+          target.write_text(json.dumps(out,indent=2))
+          print('TRIANGLE_EXACT_SCALE_QA',json.dumps({'baseline':baseline,'best':best,'all':results}),flush=True)
+          PY
+      - name: Save independent verified private checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint004_triangle_exact_scale.json
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f "$f"
+          git commit -m 'Save authentic 136-vertex Dad scan exact donor triangle scale fit QA'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil1/readback.json
+          cmp "$f" /tmp/cecil1/readback.json
+          echo 'TRIANGLE_EXACT_PRIVATE_CHECKPOINT_SAVED_AND_READBACK'
