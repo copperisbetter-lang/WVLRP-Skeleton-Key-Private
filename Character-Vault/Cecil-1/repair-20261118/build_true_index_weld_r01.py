@@ -185,7 +185,7 @@ def find_loops(pos,face):
  return loops
 scan_loops=find_loops(np.asarray(array['POSITION']),cut_faces)
 main_cut_loops=[v for v in scan_loops if v['closed'] and 75<=len(v['ids'])<=700]
-other_openings=[v for v in scan_loops if v not in main_cut_loops]
+other_openings=[v for v in scan_loops if not (v['closed'] and 75<=len(v['ids'])<=700)]
 # Preserve the two original 3-point source blemishes; do not mislabel them as new cut holes.
 assert len(main_cut_loops)==1 and all((not v['closed']) and len(v['ids'])==3 for v in other_openings),('Scanned shoulder cut produced ambiguous opening',[(v['closed'],len(v['ids'])) for v in scan_loops])
 cut=main_cut_loops[0]
