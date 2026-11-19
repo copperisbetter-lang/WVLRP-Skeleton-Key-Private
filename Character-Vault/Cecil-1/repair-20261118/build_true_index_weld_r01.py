@@ -290,7 +290,11 @@ for flip in [False,True]:
  candidates.append((nonman_geo,len(open_geo),orient_geo,flip,b))
 candidates.sort(key=lambda x:(x[0],abs(x[1]-60),x[2]))
 nonman_geo,remaining_open,orient_geo,flip,bridge=candidates[0]
-if nonman_geo!=39 or remaining_open!=64 or orient_geo:
+baseline_geo=edge_counts_oriented(vertex_map[assembled])
+source_bad={k for k,v in baseline_geo.items() if len(v)>2}
+new_bad={k for k,v in geo.items() if len(v)>2}
+assert len(source_bad)==39,('Unexpected genuine source nonmanifold baseline',len(source_bad))
+if new_bad!=source_bad or remaining_open!=64 or orient_geo:
  baseline_geo=edge_counts_oriented(vertex_map[assembled])
  bad=[(k,len(v)) for k,v in geo.items() if len(v)>2]
  bad_base={k for k,v in baseline_geo.items() if len(v)>2}
