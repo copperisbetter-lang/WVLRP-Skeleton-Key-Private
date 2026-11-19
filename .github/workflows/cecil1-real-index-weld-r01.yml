@@ -1,0 +1,60 @@
+name: Cecil1 authentic scanned-neck and native G9 welded contour R01
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-real-index-weld-r01.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  surgical:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-real-index-weld-r01.yml
+          sparse-checkout-cone-mode: false
+      - name: Retrieve original source only; preserve previous failed candidates and native G9
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/source
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil1/source
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil1/source/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy scipy trimesh
+      - name: Source-derived surgical scan shoulder removal and REAL indexed welded original neck
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/out
+          python3 Character-Vault/Cecil-1/repair-20261118/build_true_index_weld_r01.py             /tmp/cecil1/source/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb /tmp/cecil1/out
+          test -s /tmp/cecil1/out/Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb
+          test -s /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json
+      - name: Save checksum and topology QA checkpoint to private branch; independently verify it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint008_actual_mesh_weld_QA.json
+          cp /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json "$f"
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f "$f"
+          git commit -m 'Save actual indexed topological welded Dad authentic scan/G9 native neck model geometry QA'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil1/qa-readback.json
+          cmp "$f" /tmp/cecil1/qa-readback.json
+      - name: Preserve private real mesh candidate as immutable release, not production
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cecil1-true-index-weld-r01-20261118
+          gh release create "$tag" --target repair/cecil1-measured-junction-20261118             --title 'Cecil1 real scanned-neck to native Genesis9 indexed weld R01 — owner review only'             --notes 'Real 40mm geodesic source-surveyed photographed shoulder-shell cut + actual native G9 122-vertex top ring index-shared welded bridge, tested zero additional holes/nonmanifold edges, donor geometry/skin preserved. NOT YET VISUALLY ACCEPTED. Rig and Android render QA pending; do not deploy into live game.'             /tmp/cecil1/out/Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb             /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json
+          gh release download "$tag" --pattern Cecil1_IndexWelded_R01_QA.json --dir /tmp/cecil1/readback
+          cmp /tmp/cecil1/readback/Cecil1_IndexWelded_R01_QA.json /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json
