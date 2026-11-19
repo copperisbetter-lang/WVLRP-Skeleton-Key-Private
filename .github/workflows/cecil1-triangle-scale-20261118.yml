@@ -61,7 +61,7 @@ jobs:
             if name=='Mesh_0':continue
             # Stage14 original native neck and full torso. Only triangles near scan border heights.
             faces=m.faces;vertices=np.asarray(m.vertices)
-            mask=np.any((vertices[faces,:,1]>1.40)&(vertices[faces,:,1]<1.57),axis=1)
+            mask=np.any((vertices[faces][:,:,1]>1.40)&(vertices[faces,:,1]<1.57),axis=1)
             close=faces[mask]
             if len(close)==0:continue
             points=vtk.vtkPoints();points.SetData(numpy_to_vtk(vertices.astype(np.float64),deep=True))
