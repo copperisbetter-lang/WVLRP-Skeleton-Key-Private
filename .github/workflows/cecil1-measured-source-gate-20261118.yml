@@ -1,0 +1,83 @@
+name: Cecil1 source-gated measured geometry repair checkpoint
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-measured-source-gate-20261118.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+            .github/workflows/cecil1-measured-source-gate-20261118.yml
+            Character-Vault/Cecil-1/repair-20261118/
+          sparse-checkout-cone-mode: false
+      - name: Recover two authentic source binaries from private preserved storage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/input
+          cp Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb /tmp/cecil1/input/Dad_Original_Head.glb
+          test "$(wc -c </tmp/cecil1/input/Dad_Original_Head.glb)" -eq 5007800
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp/cecil1/input
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/cecil1/input/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          python3 -m pip install -q numpy trimesh
+      - name: Real immutable mesh inspection, source gate and private restart checkpoint
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json,struct,hashlib,datetime,collections
+          from pathlib import Path
+          import numpy as np,trimesh
+          root=Path('/tmp/cecil1/input')
+          out=Path('Character-Vault/Cecil-1/repair-20261118')
+          out.mkdir(parents=True,exist_ok=True)
+          report={'checkpoint':'Cecil1_20261118_SOURCE_OPENED_real_GLTF_geometry','timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'originals_preserved':True,'geometry_edits':False,'sources':{}}
+          for key,file in [('dad_head','Dad_Original_Head.glb'),('clean_genesis9_body','Cecil_1_Genesis9_Clean_Male.glb')]:
+            p=root/file; raw=p.read_bytes()
+            assert raw[:4]==b'glTF' and struct.unpack_from('<I',raw,8)[0]==len(raw)
+            size=struct.unpack_from('<I',raw,12)[0]
+            assert raw[16:20]==b'JSON'
+            g=json.loads(raw[20:20+size])
+            assert g['asset']['version']=='2.0'
+            mesh=trimesh.load(p,force='scene',process=False)
+            geom=[]
+            for name,part in mesh.geometry.items():
+              b=part.bounds
+              geom.append({'name':name,'vertices':int(len(part.vertices)),'faces':int(len(part.faces)),'bounds':np.asarray(b).tolist(),'open_edges_est':int(len(part.edges_unique)-sum(part.edges_unique_inverse.shape)/2) if False else None})
+            report['sources'][key]={'file':file,'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest(),'meshes':len(g.get('meshes',[])),'primitives':sum(len(m['primitives']) for m in g.get('meshes',[])),'gltf_nodes':len(g.get('nodes',[])),'skins':len(g.get('skins',[])),'skin_joint_counts':[len(s['joints']) for s in g.get('skins',[])],'material_count':len(g.get('materials',[])),'images_count':len(g.get('images',[])),'geometry':geom,'meshes_json':[{ 'i':i, 'name':m.get('name'),'primitives':[{'i':j,'material':v.get('material'), 'attributes':sorted(v.get('attributes',{})), 'indices_count':g['accessors'][v['indices']]['count'] if 'indices' in v else 0,'position_count':g['accessors'][v['attributes']['POSITION']]['count'] if 'POSITION' in v.get('attributes',{}) else 0} for j,v in enumerate(m['primitives'])]} for i,m in enumerate(g.get('meshes',[]))]}
+            assert geom, 'not actual mesh'
+            print('SOURCE_PARSED',key,len(raw),len(geom),'geometry meshes',flush=True)
+          assert report['sources']['dad_head']['bytes']==5007800
+          assert report['sources']['clean_genesis9_body']['bytes']==18766460
+          assert report['sources']['clean_genesis9_body']['sha256']=='2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687'
+          assert 138 in report['sources']['clean_genesis9_body']['skin_joint_counts']
+          report['status']='SOURCE OPENED; sources preserved; no cut or join yet'
+          report['next']='Measure scanned lower boundary and actual native 1-inch G9 neck/shoulder topology and source material/rig spaces before selecting surgical cut; preserve editable originals and the established Dad viewer; proceed only after real-contact QA.'
+          dest=out/'checkpoint001_sources_mesh_inventory.json'
+          dest.write_text(json.dumps(report,indent=2))
+          print('SAVED_RECOVERABLE_SOURCE_CHECKPOINT',str(dest),flush=True)
+          PY
+      - name: Commit real source checkpoint to durable private branch; verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name 'cecil1-repair-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f Character-Vault/Cecil-1/repair-20261118/checkpoint001_sources_mesh_inventory.json
+          git commit -m 'Cecil 1 SOURCE OPENED real original head and 138-bone clean G9 source checkpoint'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/Character-Vault/Cecil-1/repair-20261118/checkpoint001_sources_mesh_inventory.json?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d > /tmp/cecil1/readback.json
+          cmp /tmp/cecil1/readback.json Character-Vault/Cecil-1/repair-20261118/checkpoint001_sources_mesh_inventory.json
+          echo 'REAL_DAD_AND_CLEAN_G9_SOURCES_PARSED_PRIVATE_CHECKPOINT_READBACK_PASSED'
