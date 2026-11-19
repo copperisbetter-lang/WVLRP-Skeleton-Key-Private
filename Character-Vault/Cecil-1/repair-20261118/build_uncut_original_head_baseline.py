@@ -15,7 +15,7 @@ assert sha(stage)=='937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c9
 def parse(path):
  b=path.read_bytes();assert b[:4]==b'glTF' and struct.unpack_from('<I',b,8)[0]==len(b)
  n=struct.unpack_from('<I',b,12)[0];g=json.loads(b[20:20+n]);o=20+n
- assert b[o+4:o+8]==b'BIN\\x00'
+ assert b[o+4:o+8]==b'BIN\x00'
  size=struct.unpack_from('<I',b,o)[0]
  return g,bytearray(b[o+8:o+8+size])
 sg,sdata=parse(original)
@@ -90,7 +90,7 @@ while len(data)%4:data.append(0)
 b=json.dumps(g,separators=(',',':'),ensure_ascii=False).encode()
 b+=b' '*((-len(b))%4)
 size=12+8+len(b)+8+len(data)
-glb=struct.pack('<4sII',b'glTF',2,size)+struct.pack('<I4s',len(b),b'JSON')+b+struct.pack('<I4s',len(data),b'BIN\\x00')+data
+glb=struct.pack('<4sII',b'glTF',2,size)+struct.pack('<I4s',len(b),b'JSON')+b+struct.pack('<I4s',len(data),b'BIN\x00')+data
 assert len(glb)==size
 path=out/'Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb'
 path.write_bytes(glb)
