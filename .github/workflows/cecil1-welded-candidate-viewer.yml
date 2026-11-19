@@ -1,0 +1,56 @@
+name: Cecil1 welded candidate familiar viewer private release
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-welded-candidate-viewer.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve checksum-verified true welded candidate and preserved original viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dadviewer/inputs /tmp/dadviewer/out
+          gh release download cecil1-true-index-weld-r01-20261118 --pattern Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb --dir /tmp/dadviewer/inputs
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/dadviewer/inputs
+          echo 'b2a63edd1b3495c384340cb311a98171ee2f4c33b58a9dc1bed436b0ca7765d6  /tmp/dadviewer/inputs/Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/dadviewer/inputs/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+      - name: Embed actual real model in unchanged original interactive viewer controls
+        run: |
+          python3 - <<'PY'
+          import base64,hashlib,json,re,pathlib
+          inp=pathlib.Path('/tmp/dadviewer/inputs')
+          out=pathlib.Path('/tmp/dadviewer/out')
+          model=(inp/'Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb').read_bytes()
+          original=(inp/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html').read_text()
+          pat=r'(<script id="glbData" type="application/octet-stream">\\s*)([A-Za-z0-9+/=\\r\\n]+?)(\\s*</script>)'
+          m=re.search(pat,original,re.S)
+          assert m,'Expected canonical viewer payload missing'
+          result=original[:m.start(2)]+base64.b64encode(model).decode()+original[m.end(2):]
+          result=re.sub(r'<title>.*?</title>','<title>Dad Cecil1 actual welded-neck candidate R01 — owner inspection</title>',result,count=1,flags=re.S|re.I)
+          m2=re.search(pat,result,re.S)
+          assert m2
+          assert hashlib.sha256(base64.b64decode(''.join(m2.group(2).split()))).hexdigest()==hashlib.sha256(model).hexdigest()
+          dest=out/'Dad_Cecil1_Real_Weld_R01_Original_Viewer.html'
+          dest.write_text(result)
+          qa={'name':dest.name,'bytes':dest.stat().st_size,'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'actual_glb_bytes':len(model),'actual_glb_sha256':hashlib.sha256(model).hexdigest(),'original_viewer_controls_retained':True,'visual_owner_approval':False,'rig_motion_qa':False,'disclaimer':'Existing pre-repair 39 non-manifold source edges, four micro open edges; this is an unapproved real weld candidate.'}
+          (out/'Dad_Cecil1_Weld_R01_Viewer_QA.json').write_text(json.dumps(qa,indent=2))
+          print(json.dumps(qa))
+          PY
+      - name: Save private immutable viewer for one tap owner test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cecil1-real-weld-r01-familiar-viewer-20261118
+          gh release create "$tag" --target repair/cecil1-measured-junction-20261118 --title 'Dad Cecil1 real welded candidate with familiar original viewer — owner QA needed' --notes 'Model is physically edited real scan/G9 source and validated as no newly introduced nonmanifold defects; original defects remain. Source unchanged. Viewer retains original controls with only embedded candidate GLB replaced. Owner visual and animated rig QA NOT DONE. No public deployment.' /tmp/dadviewer/out/Dad_Cecil1_Real_Weld_R01_Original_Viewer.html /tmp/dadviewer/out/Dad_Cecil1_Weld_R01_Viewer_QA.json
+          mkdir -p /tmp/dadviewer/reopen
+          gh release download "$tag" --pattern Dad_Cecil1_Weld_R01_Viewer_QA.json --dir /tmp/dadviewer/reopen
+          cmp /tmp/dadviewer/reopen/Dad_Cecil1_Weld_R01_Viewer_QA.json /tmp/dadviewer/out/Dad_Cecil1_Weld_R01_Viewer_QA.json
