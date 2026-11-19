@@ -1,0 +1,148 @@
+{
+  "checkpoint": "Cecil1_20261118_scale_proportions_real_mesh",
+  "timestamp_utc": "2026-11-19T00:12:34.703886+00:00",
+  "source_stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "source_body_sha256": "2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687",
+  "candidate_rims_count": 1,
+  "exact_scan_open_rim": {
+    "n": 136,
+    "closed": true,
+    "bounds": [
+      [
+        -0.108073,
+        1.476077,
+        -0.095278
+      ],
+      [
+        0.110052,
+        1.522691,
+        0.025365
+      ]
+    ],
+    "center": [
+      -0.0006805661764705969,
+      1.4961164117647061,
+      -0.034335713235294114
+    ]
+  },
+  "head_band_proportions": [
+    {
+      "region": "under_chin_low",
+      "n": 1796,
+      "x_width_m": 0.13650028482079507,
+      "z_depth_m": 0.20722099021077156
+    },
+    {
+      "region": "lower_face",
+      "n": 3013,
+      "x_width_m": 0.16605745494365692,
+      "z_depth_m": 0.21822715759277345
+    },
+    {
+      "region": "mid_face",
+      "n": 3405,
+      "x_width_m": 0.1821770414710045,
+      "z_depth_m": 0.22852066546678543
+    },
+    {
+      "region": "upper_face",
+      "n": 2281,
+      "x_width_m": 0.17445635050535202,
+      "z_depth_m": 0.2017453208565712
+    },
+    {
+      "region": "head_high",
+      "n": 1794,
+      "x_width_m": 0.12625174358487123,
+      "z_depth_m": 0.1454674407839775
+    }
+  ],
+  "scan_total_bounds_m": [
+    [
+      -0.108073,
+      1.475991,
+      -0.101281
+    ],
+    [
+      0.110054,
+      1.785293,
+      0.149406
+    ]
+  ],
+  "clean_g9_torso_shoulders": {
+    "body_world_bounding_box_proxy_m": [
+      [
+        -0.690319,
+        -0.001119,
+        -0.151191
+      ],
+      [
+        0.690319,
+        1.528664,
+        0.161924
+      ]
+    ],
+    "neck_nearby_vertices": 1130
+  },
+  "scale_trial": [
+    {
+      "uniform_scale_factor": 0.9,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        9.59,
+        15.57,
+        20.3
+      ]
+    },
+    {
+      "uniform_scale_factor": 0.94,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        7.48,
+        14.26,
+        18.68
+      ]
+    },
+    {
+      "uniform_scale_factor": 0.97,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        6.55,
+        13.22,
+        17.09
+      ]
+    },
+    {
+      "uniform_scale_factor": 1,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        6.08,
+        12.01,
+        15.86
+      ]
+    },
+    {
+      "uniform_scale_factor": 1.03,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        5.93,
+        11.24,
+        15.25
+      ]
+    },
+    {
+      "uniform_scale_factor": 1.06,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        5.64,
+        10.0,
+        13.99
+      ]
+    },
+    {
+      "uniform_scale_factor": 1.1,
+      "vertex_nearest_proxy_distance_mm_p50_p95_max": [
+        5.98,
+        10.55,
+        12.53
+      ]
+    }
+  ],
+  "scale_change_authorized": false,
+  "model_changed": false,
+  "note": "Vertex-nearest-only proximity is diagnostic, not triangle-accurate seam fit. Scale trials based on original same-space Stage14; no scale adjustment applied. If multiple rim candidates or geometry conflict, stop rather than guess."
+}
