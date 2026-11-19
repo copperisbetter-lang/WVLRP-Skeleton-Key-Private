@@ -1,0 +1,110 @@
+name: Cecil1 real scan head-to-G9 scale diagnostic
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-scale-diagnostic-20261118.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-scale-diagnostic-20261118.yml
+          sparse-checkout-cone-mode: false
+      - name: Recover original Stage14 and clean G9 in private workspace
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/input
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern 'Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' --dir /tmp/cecil1/input
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern 'Cecil_1_Genesis9_Clean_Male.glb' --dir /tmp/cecil1/input
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil1/input/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/cecil1/input/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy scipy trimesh
+      - name: Measure real Dad head proportions against actual G9 anatomy
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import trimesh,numpy as np,json,datetime,hashlib
+          from scipy.spatial import cKDTree
+          root=Path('/tmp/cecil1/input')
+          sc=trimesh.load(root/'Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb',force='scene',process=False)
+          original=sc.geometry['Mesh_0']
+          p=np.asarray(original.vertices)
+          donor=np.vstack([np.asarray(m.vertices) for name,m in sc.geometry.items() if name!='Mesh_0'])
+          uniq=np.unique(np.round(p,6),axis=0)
+          f=np.asarray(original.faces)
+          # Position-welded 3D topology, as required by owner (not UV-split edge groups).
+          _,inverse=np.unique(np.round(p,6),axis=0,return_inverse=True)
+          faces=inverse[f]
+          edges=np.sort(np.concatenate([faces[:,[0,1]],faces[:,[1,2]],faces[:,[2,0]]]),axis=1)
+          e,c=np.unique(edges,axis=0,return_counts=True)
+          boundary=e[c==1]
+          adj={}
+          for a,b in boundary:
+            adj.setdefault(int(a),set()).add(int(b));adj.setdefault(int(b),set()).add(int(a))
+          components=[];seen=set()
+          for seed in adj:
+            if seed in seen:continue
+            stack=[seed];seen.add(seed);component=[]
+            while stack:
+              u=stack.pop();component.append(u)
+              for v in adj[u]:
+                if v not in seen:seen.add(v);stack.append(v)
+            q=uniq[component]
+            components.append(dict(n=len(component),closed=all(len(adj[u])==2 for u in component),bounds=np.stack([q.min(0),q.max(0)]).tolist(),center=q.mean(0).tolist(),ids=component))
+          rimCandidates=[x for x in components if x['closed'] and 110<=x['n']<=165 and 1.44<=x['bounds'][0][1]<=1.53 and 1.46<=x['bounds'][1][1]<=1.56]
+          if len(rimCandidates)!=1:
+            print('RIM_CANDIDATES',[(x['n'],x['bounds']) for x in rimCandidates],flush=True)
+            # Inconclusive means STOP; never pick a made-up contour.
+            rim=None
+          else:rim=rimCandidates[0]
+          rows=[]
+          bands=[('under_chin_low',1.53,1.57),('lower_face',1.57,1.63),('mid_face',1.63,1.70),('upper_face',1.70,1.75),('head_high',1.75,1.79)]
+          for label,lo,hi in bands:
+            q=p[(p[:,1]>=lo)&(p[:,1]<hi)]
+            if len(q):
+              width=np.percentile(q[:,0],98)-np.percentile(q[:,0],2)
+              depth=np.percentile(q[:,2],98)-np.percentile(q[:,2],2)
+              rows.append({'region':label,'n':len(q),'x_width_m':float(width),'z_depth_m':float(depth)})
+          neck=donor[(donor[:,1]>=1.44)&(donor[:,1]<=1.56)]
+          if len(neck)<100:raise RuntimeError('Insufficient verified donor neck vertices')
+          results=[]
+          if rim:
+            pts=uniq[rim['ids']]
+            center=np.asarray(rim['center'])
+            tree=cKDTree(neck)
+            for factor in [0.90,0.94,0.97,1,1.03,1.06,1.10]:
+              scaled=center+(pts-center)*factor
+              dist=tree.query(scaled)[0]
+              results.append({'uniform_scale_factor':factor,'vertex_nearest_proxy_distance_mm_p50_p95_max':(np.percentile(dist,[50,95,100])*1000).round(2).tolist()})
+          checkpoint={'checkpoint':'Cecil1_20261118_scale_proportions_real_mesh','timestamp_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'source_stage14_sha256':hashlib.sha256((root/'Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb').read_bytes()).hexdigest(),'source_body_sha256':hashlib.sha256((root/'Cecil_1_Genesis9_Clean_Male.glb').read_bytes()).hexdigest(),'candidate_rims_count':len(rimCandidates),'exact_scan_open_rim':None if rim is None else {k:v for k,v in rim.items() if k!='ids'},'head_band_proportions':rows,'scan_total_bounds_m':np.round(original.bounds,6).tolist(),'clean_g9_torso_shoulders':{'body_world_bounding_box_proxy_m':np.round([donor.min(0),donor.max(0)],6).tolist(),'neck_nearby_vertices':len(neck)},'scale_trial':results,'scale_change_authorized':False,'model_changed':False,'note':'Vertex-nearest-only proximity is diagnostic, not triangle-accurate seam fit. Scale trials based on original same-space Stage14; no scale adjustment applied. If multiple rim candidates or geometry conflict, stop rather than guess.'}
+          target=Path('Character-Vault/Cecil-1/repair-20261118/checkpoint003_scale_proportions_actual_scan.json')
+          target.write_text(json.dumps(checkpoint,indent=2))
+          print('SCALE_GEOMETRY_DIAGNOSTIC',json.dumps({'rims':len(rimCandidates),'bandWidth':rows,'scale':results}),flush=True)
+          PY
+      - name: Commit and independently verify durable private checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=Character-Vault/Cecil-1/repair-20261118/checkpoint003_scale_proportions_actual_scan.json
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f "$file"
+          git commit -m 'Record measured original Dad head/body scale ranges without geometry edits'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$file?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil1/checkpoint-readback.json
+          cmp "$file" /tmp/cecil1/checkpoint-readback.json
+          echo 'DAD_REAL_SCALE_DIAGNOSTIC_PRIVATE_CHECKPOINT_SAVED_VERIFIED'
