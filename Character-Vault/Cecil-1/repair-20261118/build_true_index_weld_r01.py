@@ -290,7 +290,19 @@ for flip in [False,True]:
  candidates.append((nonman_geo,len(open_geo),orient_geo,flip,b))
 candidates.sort(key=lambda x:(x[0],abs(x[1]-60),x[2]))
 nonman_geo,remaining_open,orient_geo,flip,bridge=candidates[0]
-assert nonman_geo==0 and remaining_open==60 and orient_geo==0,('FAILED welded geometry check',[(x[0],x[1],x[2],x[3]) for x in candidates])
+if nonman_geo or remaining_open!=60 or orient_geo:
+ baseline_geo=edge_counts_oriented(vertex_map[assembled])
+ bad=[(k,len(v)) for k,v in geo.items() if len(v)>2]
+ bad_base={k for k,v in baseline_geo.items() if len(v)>2}
+ open_base={k for k,v in baseline_geo.items() if len(v)==1}
+ print('WELD_REJECTION_DIAGNOSTIC',json.dumps({
+  'candidate_counts':[(x[0],x[1],x[2],x[3]) for x in candidates],
+  'baseline_nonmanifold':len(bad_base),'baseline_open_edges':len(open_base),
+  'new_nonmanifold':sum(k not in bad_base for k,n in bad),
+  'edge_incidence_histogram':dict(collections.Counter(len(v) for v in geo.values())),
+  'bad_edges_sample':[{'indices':list(k),'incidence':n,'points':np.round(np.unique(np.round(allpos,5),axis=0)[list(k)],5).tolist()} for k,n in bad[:12]]
+ },sort_keys=True),flush=True)
+ raise AssertionError('FAILED welded geometry check: no artifact released')
 # Record connector edge length including actual two rings before material export.
 conn_edges=np.linalg.norm(allpos[bridge[:,0]]-allpos[bridge[:,2]],axis=1)
 assert np.percentile(conn_edges,95)<.075,('Anatomical bridge would be too large',np.percentile(conn_edges,95))
