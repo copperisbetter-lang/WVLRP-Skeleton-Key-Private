@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          f=Character-Vault/Cecil-1/repair-20261118/checkpoint010_original_vs_stage14_geometry.json
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint011_original_vs_stage14_affine_geometry.json
           cp /tmp/cecil/original-vs-stage14.json "$f"
           git config user.name 'cecil1-checkpoint[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
