@@ -184,8 +184,11 @@ def find_loops(pos,face):
   loops.append({'closed':True,'ids':chain,'pos':points,'inv':inv})
  return loops
 scan_loops=find_loops(np.asarray(array['POSITION']),cut_faces)
-assert len(scan_loops)==1 and scan_loops[0]['closed'],('Scanned shoulder cut produced ambiguous opening',[(v['closed'],len(v['ids'])) for v in scan_loops])
-cut=scan_loops[0]
+main_cut_loops=[v for v in scan_loops if v['closed'] and 75<=len(v['ids'])<=700]
+other_openings=[v for v in scan_loops if v not in main_cut_loops]
+# Preserve the two original 3-point source blemishes; do not mislabel them as new cut holes.
+assert len(main_cut_loops)==1 and all((not v['closed']) and len(v['ids'])==3 for v in other_openings),('Scanned shoulder cut produced ambiguous opening',[(v['closed'],len(v['ids'])) for v in scan_loops])
+cut=main_cut_loops[0]
 assert 75<=len(cut['ids'])<=700
 # Map position-welded cut loop points to existing exact scanned vertex index.
 head_representative={}
