@@ -1,0 +1,59 @@
+name: Cecil1 original photographed shoulders protected native-rim join R02
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-uncut-original-rim-join-r02.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-uncut-original-rim-join-r02.yml
+          sparse-checkout-cone-mode: false
+      - name: Retrieve verified untouched original all-faces source and keep immutable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil/source /tmp/cecil/out
+          gh release download cecil1-original-uncut-all-faces-restore-baseline-20261118 --pattern Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb --dir /tmp/cecil/source
+          echo '54aba523446e3ce97496a02d3ca05c079abf0181a46bfc673cc9a52fe9b512ad  /tmp/cecil/source/Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy scipy trimesh
+      - name: Attempt measured direct original source rim to native G9 neck indexed join; zero scan cut
+        run: |
+          python3 Character-Vault/Cecil-1/repair-20261118/build_original_uncut_rim_donor_join_r02.py \
+            /tmp/cecil/source/Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb \
+            /tmp/cecil/out
+      - name: Save private checkpoint016 with source-unchanged geometry reimport proof
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint016_original_uncut_donor_rim_join_QA.json
+          cp /tmp/cecil/out/Cecil1_UncutOriginalShoulders_R02_QA.json "$f"
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse "$f"
+          git commit -m 'Checkpoint016 measured original uncut Dad shoulder rim actual native G9 seam proof'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil/readback.json
+          cmp "$f" /tmp/cecil/readback.json
+      - name: Preserve candid unreleased-to-game model in PRIVATE candidate release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cecil1-uncut-original-shoulders-donor-rim-r02-20261118
+          gh release create "$tag" --target repair/cecil1-measured-junction-20261118 --title 'Dad original photographed shoulders 100% preserved + native G9 neck interface R02 — QA candidate' --notes 'Original all 28,717 photographic scan faces retained. No cut at all. Only genuine native donor neck connected to authentic intact original scan boundary with physical indexed triangles. Strict source topology comparison, GLB independent reimport. PRIVATE review candidate ONLY: require front/back/left/right/underside renders, material seam and moving rig tests, owner approval before deployment.' /tmp/cecil/out/Cecil1_UNCUT_OriginalShoulders_G9_MeasuredRim_Candidate_R02.glb /tmp/cecil/out/Cecil1_UncutOriginalShoulders_R02_QA.json
+          mkdir -p /tmp/cecil/verify
+          gh release download "$tag" --pattern Cecil1_UncutOriginalShoulders_R02_QA.json --dir /tmp/cecil/verify
+          cmp /tmp/cecil/verify/Cecil1_UncutOriginalShoulders_R02_QA.json /tmp/cecil/out/Cecil1_UncutOriginalShoulders_R02_QA.json
