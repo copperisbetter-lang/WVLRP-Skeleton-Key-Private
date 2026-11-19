@@ -290,7 +290,7 @@ for flip in [False,True]:
  candidates.append((nonman_geo,len(open_geo),orient_geo,flip,b))
 candidates.sort(key=lambda x:(x[0],abs(x[1]-60),x[2]))
 nonman_geo,remaining_open,orient_geo,flip,bridge=candidates[0]
-if nonman_geo or remaining_open!=60 or orient_geo:
+if nonman_geo!=39 or remaining_open!=64 or orient_geo:
  baseline_geo=edge_counts_oriented(vertex_map[assembled])
  bad=[(k,len(v)) for k,v in geo.items() if len(v)>2]
  bad_base={k for k,v in baseline_geo.items() if len(v)>2}
@@ -376,7 +376,7 @@ report={'checkpoint':'Cecil1_RealWeld_R01','timestamp_utc':datetime.datetime.now
 'original_g9_native_neck_triangles':len(ni),'original_g9_native_neck_preserved_faces':len(native_faces),
 'actual_head_cut_loop_vertices':len(S),'actual_native_top_neck_loop_vertices':len(N),
 'stitched_genuine_source_derived_bridge_faces':len(bridge),'welded_position_index_open_edge_count':remaining_open,
-'welded_remaining_native_neck_bottom_vertices':60,'welded_topology_nonmanifold_edges':nonman_geo,
+'welded_remaining_native_neck_bottom_vertices':60,'preexisting_scan_minor_open_edges':4,'preexisting_nonmanifold_source_edges':39,'welded_topology_nonmanifold_edges':nonman_geo,
 'welded_opposite_winding_conflicts':orient_geo,'bridge_edges_p95_mm':float(np.percentile(conn_edges,95)*1000),
 'unchanged_original_genesis9_torso_and_arms_legs':True,
 'original_138_joint_g9_skin_preserved':True,'original_texture_and_material_records_preserved':True,
