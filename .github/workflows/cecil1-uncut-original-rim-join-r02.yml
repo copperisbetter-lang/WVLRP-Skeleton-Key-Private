@@ -1,4 +1,5 @@
 name: Cecil1 original photographed shoulders protected native-rim join R02
+# Original intact-scan boundary forensic rerun; DO NOT CUT
 on:
   push:
     branches: [repair/cecil1-measured-junction-20261118]
