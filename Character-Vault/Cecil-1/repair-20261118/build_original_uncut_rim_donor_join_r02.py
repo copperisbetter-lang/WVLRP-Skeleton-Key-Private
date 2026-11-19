@@ -60,7 +60,7 @@ boundary=edges[cnt==1]
 adj={}
 for i,k in boundary:
  i=int(i);k=int(k);adj.setdefault(i,set()).add(k);adj.setdefault(k,set()).add(i)
-seen=set();comps=[]
+seen=set();comps=[];original_components=[]
 for seed in adj:
  if seed in seen:continue
  stack=[seed];seen.add(seed);verts=[]
@@ -72,7 +72,9 @@ for seed in adj:
  if len(verts)==136 and np.allclose([q[:,1].min(),q[:,1].max()],[1.476077,1.522691],atol=.0001):
   assert all(len(adj[i])==2 for i in verts)
   comps.append(np.asarray(verts,dtype=np.int64))
-assert len(comps)==1, 'Authentic 136-position scanned open rim cannot be uniquely located'
+if len(comps)!=1:
+ print('AUTHENTIC_UNCUT_BOUNDARIES',json.dumps({'boundary_edges':int(len(boundary)),'components':original_components}),flush=True)
+ raise AssertionError('Original uncut head lacks the former Stage14 cut rim. Donor-only approach requires original surface analysis.')
 rim=comps[0]
 center=orig_unique[rim].mean(axis=0)
 assert np.allclose(center,[-.000681,1.496116,-.034336],atol=.00002)
