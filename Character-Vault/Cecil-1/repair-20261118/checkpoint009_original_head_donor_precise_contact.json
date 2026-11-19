@@ -1,0 +1,244 @@
+{
+  "status": "SOURCE VERIFIED / HEAD & DONOR UNEDITED / CUT NOT AUTHORIZED",
+  "utc": "2026-11-19T02:31:50.496207+00:00",
+  "source": {
+    "stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+    "clean_g9_sha256": "2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687",
+    "photogrammetry_source_sha256": "9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3",
+    "photogrammetry_bytes": 5007800,
+    "native_clean_g9_bytes": 18766460,
+    "stage14_bytes": 14705228
+  },
+  "scene": {
+    "combined_meshes": [
+      "Mesh_0",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_1",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_2",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_3",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5"
+    ],
+    "clean_g9_meshes": [
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_1",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_2",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_3",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5",
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_6",
+      "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris",
+      "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_1",
+      "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_2",
+      "Yan_Real_DAZ_Genesis9Eyes_2120v_Grey_Iris_3",
+      "YanV4_RealDAZ_G9_BrowCards_Style09",
+      "YanV4_RealDAZ_G9_BrowCards_Style09_1",
+      "YanV4_RealDAZ_G9_Eyelashes",
+      "YanV4_RealDAZ_G9_Eyelashes_1",
+      "Authentic_Original_Cinemorph_Realistic_Brown_GameReady_Hair_3340v_YanG9V6_Refit"
+    ],
+    "scanned_source_original_face_count": 28717,
+    "aligned_stage14_head_face_count": 26039,
+    "aligned_stage14_head_position_count": 16300
+  },
+  "authentic_rim": {
+    "point_count": 136,
+    "bounds_m": [
+      [
+        -0.108073,
+        1.476077,
+        -0.095278
+      ],
+      [
+        0.110052,
+        1.522691,
+        0.025365
+      ]
+    ],
+    "center_m": [
+      -0.0006805661764705969,
+      1.4961164117647061,
+      -0.034335713235294114
+    ],
+    "exact_g9_triangle_distance": {
+      "count": 136,
+      "min_mm": 0.3103553280350616,
+      "median_mm": 4.031185836276803,
+      "p95_mm": 11.042916683495779,
+      "max_mm": 15.601523798117992
+    },
+    "coordinate_region_distance": {
+      "X_negative": {
+        "count": 69,
+        "min_mm": 0.6081826742490646,
+        "median_mm": 5.048568212350488,
+        "p95_mm": 9.878281490458484,
+        "max_mm": 15.601523798117992
+      },
+      "X_positive": {
+        "count": 67,
+        "min_mm": 0.3103553280350616,
+        "median_mm": 3.2501845922703447,
+        "p95_mm": 11.148753729620314,
+        "max_mm": 15.110945603918271
+      },
+      "Z_negative": {
+        "count": 69,
+        "min_mm": 0.3103553280350616,
+        "median_mm": 2.754012464868374,
+        "p95_mm": 11.46922283997676,
+        "max_mm": 15.601523798117992
+      },
+      "Z_positive": {
+        "count": 67,
+        "min_mm": 0.7553154843611611,
+        "median_mm": 4.456321405256813,
+        "p95_mm": 8.660397390564565,
+        "max_mm": 15.110945603918271
+      }
+    },
+    "closest_surface_counts": {
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_3": 0,
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136,
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 0
+    },
+    "closest_surface_xyz_sample": [
+      [
+        -0.110556,
+        1.512347,
+        -0.035501
+      ],
+      [
+        -0.109488,
+        1.504159,
+        -0.024655
+      ],
+      [
+        -0.108239,
+        1.496472,
+        -0.015324
+      ],
+      [
+        -0.091818,
+        1.490921,
+        -0.005102
+      ],
+      [
+        -0.080572,
+        1.482949,
+        0.010596
+      ],
+      [
+        -0.062647,
+        1.479916,
+        0.01937
+      ],
+      [
+        -0.015099,
+        1.480265,
+        0.03145
+      ],
+      [
+        0.012002,
+        1.479254,
+        0.030695
+      ],
+      [
+        0.044243,
+        1.480439,
+        0.024253
+      ],
+      [
+        0.065372,
+        1.479014,
+        0.020933
+      ],
+      [
+        0.088936,
+        1.478814,
+        0.018385
+      ],
+      [
+        0.098616,
+        1.484481,
+        0.006181
+      ],
+      [
+        0.110007,
+        1.490693,
+        -0.006091
+      ],
+      [
+        0.111676,
+        1.512852,
+        -0.036574
+      ],
+      [
+        0.110293,
+        1.515629,
+        -0.076384
+      ],
+      [
+        0.095728,
+        1.514255,
+        -0.086535
+      ],
+      [
+        0.051874,
+        1.515811,
+        -0.095117
+      ],
+      [
+        0.027546,
+        1.518153,
+        -0.092796
+      ],
+      [
+        -0.00345,
+        1.518758,
+        -0.092395
+      ],
+      [
+        -0.023891,
+        1.515079,
+        -0.094169
+      ],
+      [
+        -0.062709,
+        1.516593,
+        -0.093648
+      ],
+      [
+        -0.097304,
+        1.511972,
+        -0.088225
+      ],
+      [
+        -0.108912,
+        1.514493,
+        -0.079164
+      ]
+    ]
+  },
+  "unmodified_lower_photographed_shell": {
+    "sampled_points": 3467,
+    "source_y_min_max": [
+      1.4760773181915283,
+      1.5210734605789185
+    ],
+    "distance_to_original_donor": {
+      "count": 3467,
+      "min_mm": 0.004890472016969093,
+      "median_mm": 6.40028495608159,
+      "p95_mm": 45.76523250651956,
+      "max_mm": 64.9062829364239
+    },
+    "within_1mm": 267,
+    "within_3mm": 816,
+    "within_10mm": 2296
+  },
+  "geometry_modified": false,
+  "viewer_modified": false,
+  "source_scan_cut_faces": 0,
+  "repair_gate": "DO NOT CUT: surface proximity does not prove a manifold donor-side intersection, body shoulder silhouette, or rig deformation. Next inspect measured contact mesh visually and construct donor-local contour on copy ONLY."
+}
