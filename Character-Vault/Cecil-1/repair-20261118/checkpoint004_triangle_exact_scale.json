@@ -1,0 +1,161 @@
+{
+  "checkpoint": "Cecil1_20261118_exact_triangle_rim_scale_validation",
+  "timestamp_utc": "2026-11-19T00:15:47.644270+00:00",
+  "source_hash": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "original_rim_136_vertices": true,
+  "head_scale_candidate_results": [
+    {
+      "factor": 0.9,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        8.495,
+        14.262,
+        14.879,
+        19.927
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136
+      }
+    },
+    {
+      "factor": 0.94,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        6.091,
+        11.906,
+        13.294,
+        17.998
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136
+      }
+    },
+    {
+      "factor": 0.97,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        4.691,
+        10.282,
+        12.38,
+        16.555
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136
+      }
+    },
+    {
+      "factor": 1.0,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        4.031,
+        9.174,
+        11.043,
+        15.602
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136
+      }
+    },
+    {
+      "factor": 1.03,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        3.751,
+        8.223,
+        9.903,
+        14.326
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136
+      }
+    },
+    {
+      "factor": 1.05,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        3.49,
+        7.635,
+        9.138,
+        13.457
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 130,
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 6
+      }
+    },
+    {
+      "factor": 1.06,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        3.539,
+        7.354,
+        8.753,
+        12.996
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 125,
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 11
+      }
+    },
+    {
+      "factor": 1.07,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        3.763,
+        7.256,
+        8.275,
+        12.535
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 121,
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 15
+      }
+    },
+    {
+      "factor": 1.08,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        3.767,
+        7.521,
+        7.933,
+        12.069
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 117,
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 19
+      }
+    },
+    {
+      "factor": 1.1,
+      "exact_triangle_mm_p50_p90_p95_max": [
+        3.954,
+        7.136,
+        9.395,
+        11.131
+      ],
+      "actual_nearest_donor_meshes": {
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 107,
+        "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 29
+      }
+    }
+  ],
+  "best_exact_contact_by_p95": {
+    "factor": 1.08,
+    "exact_triangle_mm_p50_p90_p95_max": [
+      3.767,
+      7.521,
+      7.933,
+      12.069
+    ],
+    "actual_nearest_donor_meshes": {
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 117,
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_5": 19
+    }
+  },
+  "baseline": {
+    "factor": 1.0,
+    "exact_triangle_mm_p50_p90_p95_max": [
+      4.031,
+      9.174,
+      11.043,
+      15.602
+    ],
+    "actual_nearest_donor_meshes": {
+      "Yan_Genuine_DAZ_Genesis9_BaseFeminine_25182v_V1_4": 136
+    }
+  },
+  "source_preserved": true,
+  "geometry_modified": false,
+  "caveat": "Exact donor triangle nearest distances quantify positional surface contact only, not silhouette/UV/topological welded seam or pleasing elderly facial proportions. Fit scale is NOT authorization to globally resize photographed face. No GLB edited."
+}
