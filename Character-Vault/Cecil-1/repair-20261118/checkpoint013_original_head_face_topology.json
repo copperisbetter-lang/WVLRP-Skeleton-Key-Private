@@ -1,0 +1,39 @@
+{
+  "utc": "2026-11-19T02:39:48.197544+00:00",
+  "raw_source_sha256": "9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3",
+  "stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "source_original_vertices": 16298,
+  "original_faces": 28717,
+  "stage14_head_vertices": 16300,
+  "stage14_head_faces": 26039,
+  "matched_original_vertices": 16298,
+  "raw_to_stage14_mapping_unique_ids": 14353,
+  "raw_to_stage14_duplicate_mapped_ids": 1945,
+  "mapped_source_degenerate_faces": 0,
+  "source_faces_matching_stage14": 21683,
+  "source_faces_not_in_stage14": 7019,
+  "stage14_faces_not_in_source": 4356,
+  "matched_face_winding_same": 21683,
+  "matched_face_winding_reverse": 15,
+  "missing_original_face_bounds_in_stage14_m": [
+    [
+      -0.10809122771024704,
+      1.4760477542877197,
+      -0.11465383321046829
+    ],
+    [
+      0.11005393415689468,
+      1.7846099138259888,
+      0.14940643310546875
+    ]
+  ],
+  "missing_original_faces_center_y_stats": [
+    1.476067026456197,
+    1.4811040163040161,
+    1.538749098777771,
+    1.6473161975542705,
+    1.7842974265416462
+  ],
+  "source_original_protection_gate": "NO edits; even if face-correspondence supports restoring missing original faces, do not trim original partial shoulders. Measure G9 torso intersections and confirm original scan texture/material orientation first.",
+  "geometry_modified": false
+}
