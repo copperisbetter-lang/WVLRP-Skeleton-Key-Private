@@ -1,0 +1,50 @@
+{
+  "status": "REAL EDIT CANDIDATE \u2014 original scanned head geometry uniformly scaled 8%; donor original; seam remains UNWELDED",
+  "original_stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "original_viewer_sha256": "4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8",
+  "head_original_position_count": 16300,
+  "actual_unique_rim_count": 136,
+  "authentic_rim_center_m": [
+    -0.0006805661764705969,
+    1.4961164117647061,
+    -0.034335713235294114
+  ],
+  "scan_uniform_scale_applied": 1.08,
+  "head_bounds_original_m": [
+    [
+      -0.10807326436042786,
+      1.475990653038025,
+      -0.10128121078014374
+    ],
+    [
+      0.11005408316850662,
+      1.7852932214736938,
+      0.14940643310546875
+    ]
+  ],
+  "head_bounds_candidate_m": [
+    [
+      -0.11666467785835266,
+      1.474380612373352,
+      -0.10663685202598572
+    ],
+    [
+      0.11891285330057144,
+      1.808427333831787,
+      0.16410580277442932
+    ]
+  ],
+  "native_genesis9_donor_unchanged_by_exact_vertex_and_index_comparison": true,
+  "original_g9_joint_count": 138,
+  "original_skin_materials_images_unchanged": true,
+  "all_source_original_bytes_preserved": true,
+  "glb_reopened_and_validated": true,
+  "candidate_glb": "Dad_Cecil1_Stage14_Scan108_Percent_Measured_Scale_CANDIDATE.glb",
+  "candidate_glb_bytes": 14901116,
+  "candidate_glb_sha256": "47082b05fb11bb1a1332f80821bd44ebbea7ab21af7241d831431a6bfc2a6907",
+  "original_layout_viewer_glb_embedded_verified": true,
+  "candidate_viewer_html": "Dad_Cecil1_Stage14_108pct_MeasuredCandidate_OriginalViewer.html",
+  "viewer_sha256": "ff811428ae8dfb32a090498677b57af2a1164fbf07458ee40cbf5059dc4914ed",
+  "limitations": "NOT a corrected joined neck seam. Scale reduced numerical rim contact mismatch but may alter elderly head/body proportions. No skin deformation animation or front/back 3D render QA, no owner approval. Explicit weld/texture/rig acceptance still needed.",
+  "timestamp_utc": "2026-11-19T01:27:20.134311+00:00"
+}
