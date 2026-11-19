@@ -1,0 +1,259 @@
+{
+  "timestamp_utc": "2026-11-19T02:35:54.898161+00:00",
+  "original_sha256": "9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3",
+  "stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "original_all_parts": [
+    {
+      "name": "GLTF",
+      "vertices": 16298,
+      "faces": 28717,
+      "bounds_m": [
+        [
+          -0.426864,
+          -0.0,
+          -0.352641
+        ],
+        [
+          0.426864,
+          1.0,
+          0.352641
+        ]
+      ],
+      "center_m": [
+        -0.027852,
+        0.460938,
+        0.002245
+      ],
+      "unique_positions_6dp": 14352
+    }
+  ],
+  "combined_stage14_head": {
+    "name": "Mesh_0",
+    "vertices": 16300,
+    "faces": 26039,
+    "bounds_m": [
+      [
+        -0.108073,
+        1.475991,
+        -0.101281
+      ],
+      [
+        0.110054,
+        1.785293,
+        0.149406
+      ]
+    ],
+    "center_m": [
+      0.000287,
+      1.618571,
+      0.008773
+    ],
+    "unique_positions_6dp": 14348
+  },
+  "stage14_to_original_vertex_distances_mm": {
+    "median": 623.901209233738,
+    "p95": 771.8514515544265,
+    "max": 788.3452899152342
+  },
+  "original_to_stage14_vertex_distances_mm": {
+    "median": 1038.2835010767583,
+    "p95": 1482.0526443083902,
+    "max": 1548.2851989219278
+  },
+  "stage14_vertices_exactly_in_original_1micron": 0,
+  "original_vertices_exactly_in_stage14_1micron": 0,
+  "stage14_y_slices": {
+    "1.45-1.48": {
+      "count": 1188,
+      "x_bounds": [
+        -0.108039,
+        0.110042
+      ],
+      "z_bounds": [
+        -0.114654,
+        0.04013
+      ]
+    },
+    "1.48-1.50": {
+      "count": 1178,
+      "x_bounds": [
+        -0.108086,
+        0.110054
+      ],
+      "z_bounds": [
+        -0.113196,
+        0.057027
+      ]
+    },
+    "1.50-1.52": {
+      "count": 1085,
+      "x_bounds": [
+        -0.108091,
+        0.110054
+      ],
+      "z_bounds": [
+        -0.103595,
+        0.096792
+      ]
+    },
+    "1.52-1.55": {
+      "count": 1531,
+      "x_bounds": [
+        -0.096706,
+        0.110046
+      ],
+      "z_bounds": [
+        -0.090356,
+        0.134119
+      ]
+    },
+    "1.55-1.62": {
+      "count": 3275,
+      "x_bounds": [
+        -0.088697,
+        0.086459
+      ],
+      "z_bounds": [
+        -0.089177,
+        0.136279
+      ]
+    },
+    "1.62-1.80": {
+      "count": 8043,
+      "x_bounds": [
+        -0.094728,
+        0.093958
+      ],
+      "z_bounds": [
+        -0.101281,
+        0.149406
+      ]
+    }
+  },
+  "original_y_slices": {
+    "1.45-1.48": {
+      "count": 0,
+      "x_bounds": null,
+      "z_bounds": null
+    },
+    "1.48-1.50": {
+      "count": 0,
+      "x_bounds": null,
+      "z_bounds": null
+    },
+    "1.50-1.52": {
+      "count": 0,
+      "x_bounds": null,
+      "z_bounds": null
+    },
+    "1.52-1.55": {
+      "count": 0,
+      "x_bounds": null,
+      "z_bounds": null
+    },
+    "1.55-1.62": {
+      "count": 0,
+      "x_bounds": null,
+      "z_bounds": null
+    },
+    "1.62-1.80": {
+      "count": 0,
+      "x_bounds": null,
+      "z_bounds": null
+    }
+  },
+  "geometry_modified": false,
+  "conclusion": "Not derived from counts alone; establish actual common-coordinate preservation of authentic shoulder cap before editing.",
+  "vertex_index_affine_fit": {
+    "matrix_local_to_stage14": [
+      [
+        0.004861667,
+        0.01606087,
+        0.30921625
+      ],
+      [
+        -0.007217576,
+        0.148197254,
+        -4.8906e-05
+      ],
+      [
+        -0.093730459,
+        0.011947136,
+        0.000110941
+      ],
+      [
+        0.003965864,
+        1.550699625,
+        0.017423145
+      ]
+    ],
+    "median_residual_mm": 75.11181669653905,
+    "p95_residual_mm": 185.88070962997173,
+    "max_residual_mm": 245.35822042848173,
+    "same_vertex_order_supported": false
+  },
+  "raw_first_vertices": [
+    [
+      4.6e-05,
+      0.0618769,
+      -0.1686187
+    ],
+    [
+      0.0001155,
+      0.0026146,
+      0.217042
+    ],
+    [
+      0.0001408,
+      0.7763106,
+      0.2783639
+    ],
+    [
+      0.0001703,
+      0.7671655,
+      -0.2710157
+    ],
+    [
+      0.0001825,
+      0.0062062,
+      0.2167588
+    ],
+    [
+      0.0001886,
+      0.0005015,
+      -0.2735965
+    ]
+  ],
+  "stage14_first_vertices": [
+    [
+      0.0531356,
+      1.4951293,
+      0.0173904
+    ],
+    [
+      -0.0661502,
+      1.4767994,
+      0.0174119
+    ],
+    [
+      -0.0851174,
+      1.7161055,
+      0.0174198
+    ],
+    [
+      0.0848073,
+      1.713277,
+      0.0174289
+    ],
+    [
+      -0.0660627,
+      1.4779102,
+      0.0174326
+    ],
+    [
+      0.0856055,
+      1.4761457,
+      0.0174346
+    ]
+  ]
+}
