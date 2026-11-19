@@ -1,5 +1,5 @@
 name: Cecil1 authentic scanned-neck and native G9 welded contour R01
-# Run strict weld failure diagnostics to isolate original versus newly created bad edges; 2026-11-18 ET.
+# Revalidate original nonmanifold baseline and export only if welded join introduces no new invalid edges.
 on:
   push:
     branches: [repair/cecil1-measured-junction-20261118]
@@ -56,6 +56,6 @@ jobs:
         run: |
           set -euo pipefail
           tag=cecil1-true-index-weld-r01-20261118
-          gh release create "$tag" --target repair/cecil1-measured-junction-20261118             --title 'Cecil1 real scanned-neck to native Genesis9 indexed weld R01 — owner review only'             --notes 'Real 40mm geodesic source-surveyed photographed shoulder-shell cut + actual native G9 122-vertex top ring index-shared welded bridge, tested zero additional holes/nonmanifold edges, donor geometry/skin preserved. NOT YET VISUALLY ACCEPTED. Rig and Android render QA pending; do not deploy into live game.'             /tmp/cecil1/out/Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb             /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json
+          gh release create "$tag" --target repair/cecil1-measured-junction-20261118             --title 'Cecil1 real scanned-neck to native Genesis9 indexed weld R01 — owner review only'             --notes 'Real 40mm geodesic source-surveyed photographed shoulder-shell cut + actual native G9 122-vertex top ring index-shared welded bridge, tested no additional scan-source holes/nonmanifold edges; original scan defects recorded, donor geometry/skin preserved. NOT YET VISUALLY ACCEPTED. Rig and Android render QA pending; do not deploy into live game.'             /tmp/cecil1/out/Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb             /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json
           gh release download "$tag" --pattern Cecil1_IndexWelded_R01_QA.json --dir /tmp/cecil1/readback
           cmp /tmp/cecil1/readback/Cecil1_IndexWelded_R01_QA.json /tmp/cecil1/out/Cecil1_IndexWelded_R01_QA.json
