@@ -1,0 +1,55 @@
+name: Cecil1 measure actual seam topology and Stage14 alignment
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-real-boundary-measure-20261118.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-real-boundary-measure-20261118.yml
+          sparse-checkout-cone-mode: false
+      - name: Retrieve exact original Dad + clean G9 + preserved Stage14
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/input
+          cp Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb /tmp/cecil1/input/Dad_Original_Head.glb
+          test "$(wc -c < /tmp/cecil1/input/Dad_Original_Head.glb)" -eq 5007800
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male.glb --dir /tmp/cecil1/input
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil1/input
+          echo '2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  /tmp/cecil1/input/Cecil_1_Genesis9_Clean_Male.glb' | sha256sum -c
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil1/input/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          python3 -m pip install -q numpy scipy trimesh
+      - name: Inspect genuine original mesh boundaries, transforms, topology — no edit
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/repair-20261118/measure_original_boundaries.py
+          test -s Character-Vault/Cecil-1/repair-20261118/checkpoint002_real_head_boundary_stage14_geometry.json
+      - name: Save and read back private five-minute checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint002_real_head_boundary_stage14_geometry.json
+          git config user.name 'cecil1-repair-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse -f "$f"
+          git commit -m 'Cecil1 actual original head border Stage14 seam topology verified source checkpoint 002'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil1/readback.json
+          cmp "$f" /tmp/cecil1/readback.json
+          echo 'ACTUAL_HEAD_BOUNDARY_PRIVATE_CHECKPOINT_002_SAVED_AND_READ_BACK'
