@@ -1,5 +1,5 @@
 name: Cecil1 authentic scanned-neck and native G9 welded contour R01
-# Rerun after preserving the original pair of tiny scan defects while validating genuine cut; 2026-11-18 ET.
+# Run strict weld failure diagnostics to isolate original versus newly created bad edges; 2026-11-18 ET.
 on:
   push:
     branches: [repair/cecil1-measured-junction-20261118]
