@@ -1,0 +1,70 @@
+name: Cecil1 export genuine measured scale GLB candidate and preserve private originals
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-export-measured-scale-candidate.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/repair-20261118/
+            .github/workflows/cecil1-export-measured-scale-candidate.yml
+          sparse-checkout-cone-mode: false
+      - name: Retrieve and verify immutable Stage14 original and unmodified familiar one-tap viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil1/source
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil1/source
+          gh release download cecil-1-genesis9-clean-masculine-20261113 --pattern Cecil_1_Genesis9_Clean_Male_ChromeViewer.html --dir /tmp/cecil1/source
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil1/source/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '4b980601e9d75a75edec023b6b4468f393e065c982091d8aeaabd806f5b586d8  /tmp/cecil1/source/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html' | sha256sum -c
+          python3 -m pip install --quiet numpy trimesh
+      - name: Physically export updated genuine rigged GLB and familiar HTML viewer; independently reopen
+        run: |
+          set -euo pipefail
+          python3 Character-Vault/Cecil-1/repair-20261118/export_measured_scale_candidate.py             /tmp/cecil1/source/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb             /tmp/cecil1/source/Cecil_1_Genesis9_Clean_Male_ChromeViewer.html             /tmp/cecil1/output
+          test -s /tmp/cecil1/output/Dad_Cecil1_Stage14_Scan108_Percent_Measured_Scale_CANDIDATE.glb
+          test -s /tmp/cecil1/output/Dad_Cecil1_Stage14_108pct_MeasuredCandidate_OriginalViewer.html
+          test -s /tmp/cecil1/output/Cecil1_Stage14_108_Percent_ActualGLB_QA.json
+      - name: Record durable private checkpoint and real binary hashes before release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p Character-Vault/Cecil-1/repair-20261118
+          cp /tmp/cecil1/output/Cecil1_Stage14_108_Percent_ActualGLB_QA.json Character-Vault/Cecil-1/repair-20261118/checkpoint005_actual_scale108_GLB_export.json
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint005_actual_scale108_GLB_export.json
+          git add --sparse -f "$f"
+          git commit -m 'Save real exported Cecil1 108-percent head scale candidate GLB checksum and QA'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/cecil1/checkpoint-readback.json
+          cmp "$f" /tmp/cecil1/checkpoint-readback.json
+      - name: Save actual candidate GLB and exact existing viewer to PRIVATE immutable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=cecil1-stage14-actual-scale108-candidate-20261118
+          gh release create "$tag"             --target repair/cecil1-measured-junction-20261118             --title 'Dad Cecil1 genuine original scan 108 percent scale — candidate, seam not welded'             --notes 'Actual separately reimported GLB; scanned head physically +8 percent about authentic 136-point rim center. Original native G9 138-bone donor faces/vertices/skin and source bytes preserved. Seam NOT WELDED. Visual and rig-animation QA/owner acceptance pending. NO live-game deployment.'             /tmp/cecil1/output/Dad_Cecil1_Stage14_Scan108_Percent_Measured_Scale_CANDIDATE.glb             /tmp/cecil1/output/Dad_Cecil1_Stage14_108pct_MeasuredCandidate_OriginalViewer.html             /tmp/cecil1/output/Cecil1_Stage14_108_Percent_ActualGLB_QA.json
+          gh release view "$tag" --json assets --jq '.assets[]|[.name,.size]|@tsv'
+          gh release download "$tag" --pattern 'Cecil1_Stage14_108_Percent_ActualGLB_QA.json' --dir /tmp/cecil1/verify
+          cmp /tmp/cecil1/verify/Cecil1_Stage14_108_Percent_ActualGLB_QA.json /tmp/cecil1/output/Cecil1_Stage14_108_Percent_ActualGLB_QA.json
+      - name: Report honest candidate checkpoint to coordination record
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue comment 29 --repo copperisbetter-lang/Wvlrp --body "🔔 DAD CECIL1 SOURCE-EDIT CANDIDATE SAVED 2026-11-18 ET. Private GitHub Actions run https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID exported an ACTUAL versioned Stage14 GLB with genuine scanned Dad head POSITION vertices rescaled uniformly x1.08 around the real measured 136-vertex border centroid, original native G9 full donor primitive vertices/faces unmodified and 138-joint skin/material preserved. GLB independently reopened and identical G9 donor checked; exact original familiar viewer HTML reused with only embedded GLB replaced; private tag cecil1-stage14-actual-scale108-candidate-20261118 contains GLB, HTML, QA. Private checkpoint005 checksum JSON committed and independently read back. This is **REAL SCALE EDIT but SEAM UNWELDED**; not a finished physical neck repair or owner accepted result. Preserve original head, G9, Stage14, old viewers untouched. Do not deploy to game. Continue ONLY from measured, data-supported cut/weld approach and actual QA, not another shader/curtain."
