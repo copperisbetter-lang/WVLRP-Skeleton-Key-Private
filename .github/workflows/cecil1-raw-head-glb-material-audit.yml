@@ -1,0 +1,65 @@
+name: Cecil1 genuine original head GLB materials and rig preflight
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-raw-head-glb-material-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+            .github/workflows/cecil1-raw-head-glb-material-audit.yml
+          sparse-checkout-cone-mode: false
+      - name: Obtain immutable Stage14 with hash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/dad
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/dad
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/dad/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb' | sha256sum -c
+      - name: Compare original source glTF accessor materials and rig before any edits
+        run: |
+          python3 - <<'PY'
+          import pathlib,json,struct,datetime
+          def glb(p):
+           b=p.read_bytes();assert b[:4]==b'glTF'
+           n=struct.unpack_from('<I',b,12)[0];return json.loads(b[20:20+n])
+          original=glb(pathlib.Path('Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb'))
+          stage=glb(pathlib.Path('/tmp/dad/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb'))
+          def summ(g):
+           return {
+            'meshes':[{'name':m.get('name'),'primitives':[{'mode':p.get('mode',4),'attributes':{k:{'accessor':v,'type':g['accessors'][v]['type'],'count':g['accessors'][v]['count'],'componentType':g['accessors'][v]['componentType']} for k,v in p.get('attributes',{}).items()},'indices':g['accessors'][p['indices']]['count'] if p.get('indices') is not None else None,'material':p.get('material'),'targets':len(p.get('targets',[]))} for p in m.get('primitives',[])]} for m in g.get('meshes',[])],
+            'materials':[{'name':m.get('name'),'pbr_keys':list(m.get('pbrMetallicRoughness',{})),'baseColorTexture':m.get('pbrMetallicRoughness',{}).get('baseColorTexture')} for m in g.get('materials',[])],
+            'textures':g.get('textures'), 'images':[{'name':q.get('name'),'mimeType':q.get('mimeType'),'bufferView':q.get('bufferView'),'uri':q.get('uri')} for q in g.get('images',[])],
+            'skins':[{'name':s.get('name'),'jointCount':len(s.get('joints',[]))} for s in g.get('skins',[])],
+            'nodes':[{'name':n.get('name'),'mesh':n.get('mesh'),'skin':n.get('skin'),'translation':n.get('translation'),'rotation':n.get('rotation'),'scale':n.get('scale'),'matrix':n.get('matrix')} for n in g.get('nodes',[]) if 'mesh' in n],
+            'scenes':g.get('scenes'), 'scene':g.get('scene')}
+          result={'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'raw_head_original':summ(original),'stage14_composite':summ(stage),'geometry_modified':False}
+          f=pathlib.Path('/tmp/dad/glbmaterials.json');f.write_text(json.dumps(result,indent=2))
+          print('ORIGINAL_GLTF_MATERIAL_PREFLIGHT',json.dumps({'original_meshes':result['raw_head_original']['meshes'],'original_materials':result['raw_head_original']['materials'],'original_images':result['raw_head_original']['images'],'original_skins':result['raw_head_original']['skins'],'stage14_head_mesh':result['stage14_composite']['meshes'][0],'stage14_head_node':[x for x in result['stage14_composite']['nodes'] if x.get('mesh')==0]}))
+          PY
+      - name: Save private checkpoint014 and verify readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint014_original_gltf_material_rig.json
+          mkdir -p Character-Vault/Cecil-1/repair-20261118
+          cp /tmp/dad/glbmaterials.json "$f"
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse "$f"
+          git commit -m 'Checkpoint014 exact untouched Dad scan source texture and skin mapping'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d >/tmp/dad/readback.json
+          cmp "$f" /tmp/dad/readback.json
