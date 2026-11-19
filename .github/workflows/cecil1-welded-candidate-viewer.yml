@@ -30,7 +30,7 @@ jobs:
           out=pathlib.Path('/tmp/dadviewer/out')
           model=(inp/'Cecil1_True_IndexWelded_Neck_OriginalScan_G9_Candidate_R01.glb').read_bytes()
           original=(inp/'Cecil_1_Genesis9_Clean_Male_ChromeViewer.html').read_text()
-          pat=r'(<script id="glbData" type="application/octet-stream">\\s*)([A-Za-z0-9+/=\\r\\n]+?)(\\s*</script>)'
+          pat=r'(<script id="glbData" type="application/octet-stream">\s*)([A-Za-z0-9+/=\r\n]+?)(\s*</script>)'
           m=re.search(pat,original,re.S)
           assert m,'Expected canonical viewer payload missing'
           result=original[:m.start(2)]+base64.b64encode(model).decode()+original[m.end(2):]
