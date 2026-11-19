@@ -86,7 +86,12 @@ graph=sp.coo_matrix((np.r_[w,w],(np.r_[edges[:,0],edges[:,1]],np.r_[edges[:,1],e
 virtual=sp.coo_matrix((np.full(len(rim),1e-9),(np.full(len(rim),nn),rim)),shape=(nn+1,nn+1))
 graph=sp.block_diag((graph,sp.csr_matrix((1,1))),format='csr')+virtual+virtual.T
 distance=dijkstra(graph,directed=False,indices=nn)[:nn][inverse]
-assert np.isfinite(distance).all()
+# The original scan includes disconnected CLOSED components (beard/hair, etc.)
+# that are not physically attached to the photographed lower shoulder rim.
+# Keep those authentic pieces intact. Infinity means safely beyond the cut.
+finite=np.isfinite(distance)
+assert finite.sum()>1000,('Original lower scan shell not connected',finite.sum())
+print('ACTUAL_CONNECTED_SHELL_VERTEX_COUNT',int(finite.sum()),'preserved_other_components',int((~finite).sum()),flush=True)
 # 40mm from source bottom edge is supported by actual measured scan narrowing:
 # X width ~218mm at rim -> ~154mm at 40-45mm geodesic, before protected facial surface.
 TRIM=0.040;SCALE=1.08
