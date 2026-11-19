@@ -1,0 +1,50 @@
+name: Cecil1 forensic original scan vs Stage14 geometry check
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-original-vs-stage14-audit.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb
+            Character-Vault/Cecil-1/repair-20261118/compare_original_vs_stage14.py
+            .github/workflows/cecil1-original-vs-stage14-audit.yml
+          sparse-checkout-cone-mode: false
+      - name: Recover original immutable source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cecil
+          gh release download dad-stage14-real-neck-weight-fit-43669940358 --pattern Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb --dir /tmp/cecil
+          echo '937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc  /tmp/cecil/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb' | sha256sum -c
+          python3 -m pip install --quiet numpy scipy trimesh
+      - name: Determine exactly whether original source scan geometry was excluded
+        run: |
+          python3 Character-Vault/Cecil-1/repair-20261118/compare_original_vs_stage14.py \
+            Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb \
+            /tmp/cecil/Dad_Stage14_NativeG9_Lower_Neck_Weight_Fit.glb \
+            /tmp/cecil/original-vs-stage14.json
+      - name: Save verified private forensic checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          f=Character-Vault/Cecil-1/repair-20261118/checkpoint010_original_vs_stage14_geometry.json
+          cp /tmp/cecil/original-vs-stage14.json "$f"
+          git config user.name 'cecil1-checkpoint[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add --sparse "$f"
+          git commit -m 'Save original photographed scan versus Stage14 geometry forensic verification'
+          git pull --rebase origin repair/cecil1-measured-junction-20261118
+          git push origin HEAD:repair/cecil1-measured-junction-20261118
+          gh api "repos/$GITHUB_REPOSITORY/contents/$f?ref=repair/cecil1-measured-junction-20261118" --jq .content | base64 -d > /tmp/cecil/readback.json
+          cmp "$f" /tmp/cecil/readback.json
