@@ -1,0 +1,19 @@
+{
+  "source_original_photogrammetry_sha256": "9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3",
+  "reference_stage14_sha256": "937b7507d0e75fad2d3b2a49d56b71cf7c994f8397d8a76f06ddb07444c95abc",
+  "original_photographed_head_all_vertices_preserved": 16298,
+  "original_photographed_head_all_triangles_preserved": 28717,
+  "original_photo_uv_and_vertex_colors_preserved": true,
+  "actual_stage14_rig_weight_transfer_error_max_mm": 0.0001749126941764518,
+  "original_genesis9_body_glTF_unchanged": true,
+  "original_138_joint_skin_unchanged": true,
+  "original_material_and_image_references_unchanged": true,
+  "geometry_cut_or_deleted": false,
+  "head_scale_from_verified_registration": 0.3093026976874456,
+  "reimported_real_glb": true,
+  "candidate_glb": "Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb",
+  "candidate_glb_bytes": 16094152,
+  "candidate_glb_sha256": "54aba523446e3ce97496a02d3ca05c079abf0181a46bfc673cc9a52fe9b512ad",
+  "date_utc": "2026-11-19T02:44:13.901345+00:00",
+  "status": "UNCUT ORIGINAL HEAD RESTORATION BASELINE ONLY. G9 donor contact/overlap not repaired. Not a visual-approved anatomical head-to-body fit. Rig animation and actual renders unverified. PRIVATE."
+}
