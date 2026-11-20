@@ -1,0 +1,37 @@
+name: Cecil contact evidence review sheet
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-contact-proof-20261119.yml']
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read back contact evidence and retain a compact private review sheet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in $(seq 1 45); do
+            gh release view cecil1-uncut-contact-44653922304 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && break
+            sleep 5
+          done
+          gh release download cecil1-uncut-contact-44653922304 -R "$GITHUB_REPOSITORY"
+          sha256sum -c evidence.sha256
+          python -m pip -q install Pillow
+          python - <<'PY'
+          from PIL import Image,ImageDraw
+          import json,os,base64,subprocess
+          sheet=Image.new('RGB',(1080,770),'#303030')
+          draw=ImageDraw.Draw(sheet)
+          for i,name in enumerate(['front','rear','left','right','underchin']):
+              im=Image.open(name+'.png').convert('RGB').resize((360,360))
+              x,y=360*(i%3),385*(i//3)
+              sheet.paste(im,(x,y));draw.text((x+10,y+360),name,fill='white')
+          sheet.save('contact-sheet.jpg',quality=88)
+          p='Character-Vault/Cecil-1/repair-20261118/'
+          for f in ('contact-sheet.jpg','contact.json'):
+              data={'message':'Preserve read-back full-cap contact evidence '+f,'branch':'repair/cecil1-measured-junction-20261118','content':base64.b64encode(open(f,'rb').read()).decode()}
+              subprocess.run(['gh','api','--method','PUT','repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+p+'inspection-44653922304-'+f,'--input','-','--silent'],input=json.dumps(data).encode(),check=True)
+          PY
