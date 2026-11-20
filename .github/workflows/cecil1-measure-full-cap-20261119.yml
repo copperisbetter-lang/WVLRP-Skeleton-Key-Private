@@ -33,7 +33,8 @@ jobs:
           objs=[o for o in scene.objects if o.type=='MESH']
           print('OBJECTS',[(o.name,len(o.data.polygons)) for o in objs],flush=True)
           head,=[o for o in objs if len(o.data.polygons)==28717]
-          donor=[o for o in objs if o!=head]
+          donor=[o for o in objs if o.name.startswith('G9_Cecil1_BODY')]
+          assert len(donor)==1
           def triangles(objects):
               pts=[]; faces=[]
               for o in objects:
@@ -46,26 +47,41 @@ jobs:
           h,hf,ht=triangles([head])
           d,df,dt=triangles(donor)
           pairs=ht.overlap(dt)
-          def hits(tri,other):
-              a,b,c=other
-              n=(b-a).cross(c-a)
-              for i,v in enumerate(tri):
-                  w=tri[(i+1)%3]
-                  if (v-a).dot(n)*(w-a).dot(n)>0: continue
-                  p=intersect_line_plane(v,w,a,n,False)
-                  if p is not None and intersect_point_tri(p,a,b,c) is not None:
-                      yield tuple(round(x,5) for x in p)
+          import numpy as np
+          import math
           graph=collections.defaultdict(set)
           ambiguous=0
+          points=[]
+          def clip(tri,n,origin):
+              signed=(tri-origin)@n
+              out=[v for v,s in zip(tri,signed) if abs(s)<1e-11]
+              for k in range(3):
+                  t=(k+1)%3
+                  if signed[k]*signed[t]<0:
+                      out.append(tri[k]+(tri[t]-tri[k])*(signed[k]/(signed[k]-signed[t])))
+              return out
+          def key(p):
+              for i,q in enumerate(points):
+                  if np.linalg.norm(p-q)<0.000002: return i
+              points.append(p);return len(points)-1
           for i,j in pairs:
-              A=[h[k] for k in hf[i]]
-              B=[d[k] for k in df[j]]
-              pts=set(hits(A,B))|set(hits(B,A))
-              if len(pts)!=2:
-                  ambiguous+=1
-                  continue
-              a,b=pts
-              graph[a].add(b); graph[b].add(a)
+              A=np.array([tuple(h[k]) for k in hf[i]])
+              B=np.array([tuple(d[k]) for k in df[j]])
+              n=np.cross(A[1]-A[0],A[2]-A[0]); m=np.cross(B[1]-B[0],B[2]-B[0])
+              if np.linalg.norm(n)*np.linalg.norm(m)==0: ambiguous+=1;continue
+              n/=np.linalg.norm(n);m/=np.linalg.norm(m)
+              line=np.cross(n,m)
+              if np.linalg.norm(line)<1e-9: ambiguous+=1;continue
+              line/=np.linalg.norm(line)
+              aa=clip(A,m,B[0]);bb=clip(B,n,A[0])
+              if not aa or not bb: ambiguous+=1;continue
+              origin=aa[0]
+              u=[(p-origin)@line for p in aa];v=[(p-origin)@line for p in bb]
+              lo=max(min(u),min(v));hi=min(max(u),max(v))
+              if hi-lo<1e-8: ambiguous+=1;continue
+              x=key(origin+lo*line);y=key(origin+hi*line)
+              if x!=y: graph[x].add(y);graph[y].add(x)
+          graph={tuple(points[i]):{tuple(points[j]) for j in adj} for i,adj in graph.items()}
           unseen=set(graph); parts=[]
           while unseen:
               seed=unseen.pop(); stack=[seed]; nodes=[seed]
@@ -75,7 +91,7 @@ jobs:
                       if nb in unseen: unseen.remove(nb); stack.append(nb); nodes.append(nb)
               parts.append(dict(vertices=len(nodes),closed=all(len(graph[v])==2 for v in nodes),bounds=[[op(v[k] for v in nodes) for k in range(3)] for op in (min,max)]))
           parts.sort(key=lambda p:-p['vertices'])
-          report=dict(pairs=len(pairs),ambiguous_pairs=ambiguous,quantization_m=0.00001,components=parts,head=head.name,donors=[o.name for o in donor])
+          report=dict(pairs=len(pairs),ambiguous_pairs=ambiguous,endpoint_tolerance_m=0.000002,components=parts,head=head.name,donors=[o.name for o in donor])
           print('CONTACT',json.dumps(report)[:2500],flush=True)
           with open('evidence/contact.json','w') as f: json.dump(report,f,indent=2)
           with open('evidence/intersection_segments.json','w') as f: json.dump([(a,b) for a in graph for b in graph[a] if a<b],f)
