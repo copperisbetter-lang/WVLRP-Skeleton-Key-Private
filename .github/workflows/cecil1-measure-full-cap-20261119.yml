@@ -113,8 +113,8 @@ jobs:
         run: |
           cd evidence
           sha256sum *.json *.png > evidence.sha256
-          tag=cecil1-uncut-contact-$GITHUB_RUN_ID
-          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Cecil 1 unedited contact measurements and views' --notes 'Measured data before donor edits. No candidate approval.' *
+          tag=cecil1-uncut-contact-44654270135
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_REF_NAME" --title 'Cecil 1 unedited contact measurements and views' --notes 'Measured data before donor edits. No candidate approval.' *
           mkdir readback
           gh release download "$tag" -R "$GITHUB_REPOSITORY" -D readback
           cd readback
