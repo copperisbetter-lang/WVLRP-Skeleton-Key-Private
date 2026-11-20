@@ -1,0 +1,41 @@
+name: Recover private Genesis 9 UV reference
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil-body-native-uv-reference.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recover native polygon and UV reference
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download Dazgen9 -R "$GITHUB_REPOSITORY" -p 'IM00086958-01*' -O source.zip
+          mkdir data
+          python - <<'PY'
+          import zipfile,re,pathlib,gzip,json
+          z=zipfile.ZipFile('source.zip')
+          files=[s for s in z.namelist() if re.search(r'/Genesis 9/Base/(Genesis9\.dsf|UV Sets/[^/]+/[^/]+/[^/]+\.dsf)$',s,re.I)]
+          print(files)
+          for i,s in enumerate(files):
+              b=z.read(s);b=gzip.decompress(b) if b[:2]==b'\x1f\x8b' else b
+              root=json.loads(b.decode('utf-8-sig'))
+              if 'geometry_library' in root:
+                  gg=root['geometry_library'][0]
+                  obj={k:gg[k] for k in ('vertices','polylist','polygon_material_groups')}
+                  pathlib.Path('geometry.gz').write_bytes(gzip.compress(json.dumps(obj,separators=(',',':')).encode()))
+              if 'uv_set_library' in root and s.lower().endswith('/default.dsf'):
+                  pathlib.Path('uv.gz').write_bytes(gzip.compress(json.dumps(root['uv_set_library'][0],separators=(',',':')).encode()))
+          PY
+          split -b 400000 -d geometry.gz data/geo-
+          split -b 400000 -d uv.gz data/uv-
+          cd data
+          git init -q -b cecil-native-uv-$GITHUB_RUN_ID
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add . && git commit -qm 'Preserve native UV and polygon reference for owner-approved G9 body'
+          gh auth setup-git
+          git push "https://github.com/$GITHUB_REPOSITORY.git" HEAD
