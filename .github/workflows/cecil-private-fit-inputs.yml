@@ -1,0 +1,38 @@
+name: Recover original fit inputs for private editing
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil-private-fit-inputs.yml']
+permissions:
+  contents: write
+jobs:
+  recover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify exact input and preserve the existing viewer shell
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir inputs
+          gh release download cecil1-original-uncut-all-faces-restore-baseline-20261118 -R "$GITHUB_REPOSITORY" -p '*.glb' -O model
+          echo '54aba523446e3ce97496a02d3ca05c079abf0181a46bfc673cc9a52fe9b512ad  model' | sha256sum -c
+          gh release download dad-stage14-native-neck-motion-viewer-43670034558 -R "$GITHUB_REPOSITORY" -p '*.html' -O viewer
+          python - <<'PY'
+          import re,pathlib
+          s=pathlib.Path('viewer').read_bytes()
+          matches=list(re.finditer(b'Z2xURg[A-Za-z0-9+/=]{1000000,}',s))
+          assert len(matches)==1,len(matches)
+          m=matches[0];pathlib.Path('shell').write_bytes(s[:m.start()]+b'__VERIFIED_GLB__'+s[m.end():])
+          PY
+          gzip -c shell > shell.gz
+          split -b 480000 -d model inputs/model-
+          split -b 480000 -d shell.gz inputs/shell-
+          sha256sum model shell > inputs/checksums
+          cd inputs
+          git init -q -b cecil-fit-private-inputs-$GITHUB_RUN_ID
+          git config user.name github-actions
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .
+          git commit -qm 'Private verified model and existing viewer template for fitting'
+          gh auth setup-git
+          git push "https://github.com/$GITHUB_REPOSITORY.git" HEAD
