@@ -1,0 +1,109 @@
+name: Cecil 1 approved head and native body skin review
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-approved-head-body-skin.yml']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1/repair-20261118
+      - name: Recover exact approved input and native mapping
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          root=Character-Vault/Cecil-1/repair-20261118
+          cp "$root"/body-seams/*.py .
+          cp "$root"/checkpoint020_fit_verified_cap.py .
+          tag=cecil1-fitted-shoulder-cap-44656777821
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p Cecil1-Cap-Fit.glb -O approved.glb
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -p Cecil1-Viewer.html -O approved.html
+          gh release download cecil1-original-uncut-all-faces-restore-baseline-20261118 -R "$GITHUB_REPOSITORY" -p '*.glb' -O model
+          echo '6059b6fa60750a432b7d81311ff913a427d3c251f670636b7565c7aa5e6e2060  approved.glb
+          28049a257aeebc6a4abfc5b44503b03b3ca055bdbb2893b799eff319befbeaaa  approved.html
+          54aba523446e3ce97496a02d3ca05c079abf0181a46bfc673cc9a52fe9b512ad  model' | sha256sum -c
+          git fetch --depth 1 origin cecil-native-uv-44658692240
+          for stem in geo uv; do
+            for part in $(git ls-tree --name-only FETCH_HEAD | grep "^$stem-"); do git show "FETCH_HEAD:$part"; done | gzip -dc > "$stem.json"
+          done
+          python -m pip -q install numpy scipy Pillow playwright
+          sudo apt-get -qq update && sudo apt-get -qq install blender python3-numpy xvfb xauth >/dev/null
+      - name: Apply only donor surface corrections and verify approved geometry
+        env:
+          OPENBLAS_NUM_THREADS: 1
+        run: |
+          python native-corners.py
+          python trace.py checkpoint020_fit_verified_cap.py
+          python mapped.py
+          python transplant.py approved.glb Cecil1-Cap-Fit.glb
+          python harmonize.py Cecil1-Body-Skin.glb corrected.glb
+          mv corrected.glb Cecil1-Body-Skin.glb
+          python - <<'PY'
+          import json,base64,hashlib,re
+          from pathlib import Path
+          import numpy as np
+          exec(Path('transplant.py').read_text().split('g,buf=read(sys.argv[1])')[0])
+          before,b=read('approved.glb');after,c=read('Cecil1-Body-Skin.glb')
+          assert before['meshes'][0]==after['meshes'][0] and before['skins']==after['skins'] and before['nodes']==after['nodes'] and before['materials']==after['materials']
+          assert b==c[:len(b)]
+          for p,q in zip(before['meshes'][1]['primitives'],after['meshes'][1]['primitives'],strict=True):
+              f=get(before,b,p['indices']).ravel();t=get(after,c,q['indices']).ravel()
+              for key in ['POSITION','WEIGHTS_0','JOINTS_0']:
+                  assert np.array_equal(get(before,b,p['attributes'][key])[f],get(after,c,q['attributes'][key])[t]),key
+          qa=json.loads(Path('Body-Skin-QA.json').read_text());qa['export_sha256']=hashlib.sha256(Path('Cecil1-Body-Skin.glb').read_bytes()).hexdigest();qa['body_geometry']='Every expanded triangle position, joint index and skin weight bit-identical. Local body shading normals and albedo balanced at material boundaries.';Path('Body-Skin-QA.json').write_text(json.dumps(qa,indent=2))
+          s=Path('approved.html').read_bytes()
+          s,n=re.subn(b'Z2xURg[A-Za-z0-9+/=]{1000000,}',base64.b64encode(Path('Cecil1-Body-Skin.glb').read_bytes()),s);assert n==1
+          s=s.replace(b'Dad / Cecil 1 - fitted shoulder cap',b'Dad / Cecil 1 - corrected body skin').replace(b'Cecil 1 fitted shoulder cap. Pending owner approval.',b'Head fit approved. Body skin ready for review.').replace(b'Cecil 1 - fitted shoulder cap - pending owner review',b'Cecil 1 - corrected body skin')
+          Path('Cecil1-Body-Viewer.html').write_bytes(s)
+          PY
+      - name: Fresh import and packed editable project
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages xvfb-run -a blender -b -t 2 --python-exit-code 1 --python-expr "import bpy,os; bpy.ops.wm.read_factory_settings(use_empty=True); bpy.ops.import_scene.gltf(filepath=os.path.abspath('Cecil1-Body-Skin.glb')); assert any(o.type=='ARMATURE' and len(o.data.bones)==138 for o in bpy.context.scene.objects); bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('Cecil1-Body-Skin.blend'))"
+      - name: Compare real mobile WebGL views at identical camera positions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image,ImageDraw
+          from playwright.sync_api import sync_playwright
+          import shutil
+          with sync_playwright() as w:
+              browser=w.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--enable-webgl','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox'])
+              for label,file in [('before','approved.html'),('after','Cecil1-Body-Viewer.html')]:
+                  p=browser.new_page(viewport={'width':520,'height':820})
+                  # QA-only handles expose the existing camera without changing the delivered viewer.
+                  src=Path(file).read_bytes();needle=b'window.__YAN_V6_SCENE=o';assert src.count(needle)==1
+                  test=Path('qa-'+label+'.html');test.write_bytes(src.replace(needle,b'window.qaCam=r,window.qaOrbit=a,'+needle))
+                  p.goto(test.resolve().as_uri(),wait_until='domcontentloaded',timeout=120000);p.wait_for_function("window.__YAN_V6_SCENE && !document.querySelector('#back').disabled",timeout=90000)
+                  for name,t,pos in [('back',[.045,1.36,-.045],[-.045,1.395,-.64]),('front',[0,1.33,.015],[0,1.38,.85]),('full',[0,.9,0],[0,.95,-3.0])]:
+                      p.evaluate("([t,pos])=>{qaOrbit.target.set(...t);qaCam.position.set(...pos);qaCam.updateProjectionMatrix();qaOrbit.update()}",[t,pos]);p.wait_for_timeout(700);p.locator('#stage').screenshot(path=label+'-'+name+'.png')
+                  p.close()
+              p=browser.new_page(viewport={'width':520,'height':820});p.goto(Path('Cecil1-Body-Viewer.html').resolve().as_uri(),wait_until='domcontentloaded');p.wait_for_function("window.__YAN_V6_SCENE && !document.querySelector('#back').disabled",timeout=90000)
+              for key in ['back','side','front','face','spin','spin','reset']:p.locator('#'+key).click()
+              browser.close()
+          images=[Image.open(n+'-back.png').convert('RGB') for n in ['before','after']];w,h=images[0].size
+          sheet=Image.new('RGB',(w*2,h+34),'#172431');dr=ImageDraw.Draw(sheet)
+          for i,(img,label) in enumerate(zip(images,['Before','Corrected body skin'])):sheet.paste(img,(i*w,34));dr.text((i*w+12,10),label,fill='white')
+          sheet.save('Body-Seams-Before-After.jpg',quality=93)
+          PY
+      - name: Preserve private release and verify remote readback
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=cecil1-native-body-skin-$GITHUB_RUN_ID
+          sha256sum Cecil1-Body-* Body-Skin-QA.json Body-Seams-Before-After.jpg before-*.png after-*.png > SHA256SUMS.txt
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_REF_NAME" --title 'Cecil 1 — approved head with corrected body skin' --notes 'Native Genesis 9 UV corners restored. Approved head and rig preserved. Body skin ready for owner review.' Cecil1-Body-* Body-Skin-QA.json Body-Seams-Before-After.jpg before-*.png after-*.png SHA256SUMS.txt
+          mkdir readback
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -D readback
+          cd readback
+          sha256sum -c ../SHA256SUMS.txt
+          python - <<'PY'
+          import json,base64,os,subprocess
+          dest='Character-Vault/Cecil-1/repair-20261118/body-seams/'
+          for fn in ['Body-Seams-Before-After.jpg','Body-Skin-QA.json']:
+              data={'message':'Verify body skin delivery '+fn,'branch':os.environ['GITHUB_REF_NAME'],'content':base64.b64encode(open(fn,'rb').read()).decode()}
+              subprocess.run(['gh','api','--method','PUT','repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+dest+os.environ['GITHUB_RUN_ID']+'-'+fn,'--input','-','--silent'],input=json.dumps(data).encode(),check=True)
+          PY
