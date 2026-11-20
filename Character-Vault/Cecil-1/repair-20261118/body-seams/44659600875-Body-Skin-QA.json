@@ -1,0 +1,43 @@
+{
+  "source_sha256": "6059b6fa60750a432b7d81311ff913a427d3c251f670636b7565c7aa5e6e2060",
+  "export_sha256": "c88aaa099bc2bccdbb2b579ab86d903768fc0bd1759e19e68faf38357a76c326",
+  "body_materials": [
+    {
+      "material": 1,
+      "changed_corners": 694,
+      "triangles": 1864
+    },
+    {
+      "material": 2,
+      "changed_corners": 570,
+      "triangles": 1320
+    },
+    {
+      "material": 3,
+      "changed_corners": 1236,
+      "triangles": 12772
+    },
+    {
+      "material": 4,
+      "changed_corners": 1556,
+      "triangles": 15416
+    },
+    {
+      "material": 5,
+      "changed_corners": 0,
+      "triangles": 44
+    },
+    {
+      "material": 6,
+      "changed_corners": 7354,
+      "triangles": 11780
+    },
+    {
+      "material": 7,
+      "changed_corners": 0,
+      "triangles": 7756
+    }
+  ],
+  "head_and_rig": "Original approved data preserved",
+  "body_geometry": "Every expanded triangle position, joint index and skin weight bit-identical. Local body shading normals and albedo balanced at material boundaries."
+}
