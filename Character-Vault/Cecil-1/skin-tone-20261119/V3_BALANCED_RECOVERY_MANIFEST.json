@@ -1,0 +1,34 @@
+{
+  "status": "CANDIDATE_OWNER_REVIEW_PENDING",
+  "date": "2026-11-19 ET",
+  "approved_release": "cecil1-native-body-skin-44659600875",
+  "approved_glb_sha256": "c88aaa099bc2bccdbb2b579ab86d903768fc0bd1759e19e68faf38357a76c326",
+  "v1_glb_sha256": "b563f4ba35950ff3e7fa9dd56738dc77da048c98d239f8b87dcd82ee8cc7c70d",
+  "v2_glb_sha256": "134a4b3049b7e83bc3996f25073095ed467b9c920ee904dad36169adec5c4b9f",
+  "v3_glb_sha256": "c2fe4f723baedfa5c122f73c1c8263bd14ed7ffc787ebc006fbfeb3e4f98f625",
+  "v3_glb_bytes": 33192956,
+  "v3_viewer_sha256": "96ffc8792830c6df00c7af3cc86a8ac5545c3396a371c84b7617955c2e3c36b6",
+  "v3_viewer_bytes": 47264284,
+  "v3_files": [
+    "CECIL1_DAD_SKIN_V3_BALANCED.glb",
+    "CECIL1_DAD_SKIN_V3_BALANCED_VIEWER.html",
+    "CECIL1_DAD_SKIN_V3_QA.json",
+    "build_cecil_skin_tone_v3.py",
+    "CECIL1_DAD_SKIN_V3_TEXTURE_COMPARISON.jpg"
+  ],
+  "candidate_recipe": [
+    "Read full approved GLB2 source and independently parsed V1 and V2 GLB2 models; verify input checksums.",
+    "Copy approved JSON and binary buffer unchanged initially.",
+    "For texture images indexed 3, 4, 5, 6, 7: decode matching V1/V2 photographic textures, use PIL.Image.blend(V1,V2,0.40) (60 percent V1, 40 percent V2) preserving the photographic detail.",
+    "Adjust index 7 collar atlas channels by RGB[-5,-5,-2], clamped to 0..255; leave scanned face index 0 and nail images 1,2 byte-identical.",
+    "Encode JPEG image 3-6 quality 95, subsampling 0, optimize true; image 7 PNG optimize true; append 4-byte aligned images to original BIN and change only their image bufferView byteOffset,byteLength and buffer byteLength.",
+    "Encode glTF JSON with json.dumps(separators=(',',':'),ensure_ascii=False), padded to 4; GLB2 header and two chunks. Validate original 22383704-byte BIN prefix exact, 138 joints and no changes to nodes, meshes, skins, accessors or materials.",
+    "Copy original Cecil1-Body-Viewer.html and replace only the one base64 embedded GLB script id=glbData; update document title/status. Verify embedded GLB SHA256 matches V3 exported GLB."
+  ],
+  "face_photo_sha256": "a038183f6af9ff728414b16dfd51ad0e883cae44c228c6d72538aa532cd2b785",
+  "original_bin_prefix_preserved_bytes": 22383704,
+  "joints": 138,
+  "visual_qa": "not completed on Android until owner opens candidate",
+  "storage_note": "New full binary currently in conversation attachments; ChatGPT Library reported full in prior V2 session. This manifest is independently persistent in private GitHub. Never claim the GLB or viewer itself was uploaded to GitHub.",
+  "baseline_policy": "Preserve owner-approved original, geometry, scan, face, and rig; no production/live game deployment."
+}
