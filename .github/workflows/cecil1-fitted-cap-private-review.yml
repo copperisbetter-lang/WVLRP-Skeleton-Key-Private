@@ -1,0 +1,80 @@
+name: Cecil 1 fitted cap private review
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-fitted-cap-private-review.yml']
+permissions:
+  contents: write
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: Character-Vault/Cecil-1/repair-20261118
+      - name: Recover private source and exact familiar viewer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download cecil1-original-uncut-all-faces-restore-baseline-20261118 -R "$GITHUB_REPOSITORY" -p '*.glb' -O model
+          echo '54aba523446e3ce97496a02d3ca05c079abf0181a46bfc673cc9a52fe9b512ad  model' | sha256sum -c
+          gh release download dad-stage14-native-neck-motion-viewer-43670034558 -R "$GITHUB_REPOSITORY" -p '*.html' -O template
+          sudo apt-get -qq update
+          sudo apt-get -qq install blender python3-numpy xvfb xauth >/dev/null
+          python -m pip -q install numpy scipy Pillow playwright
+      - name: Build the source-preserving donor fit
+        run: |
+          OPENBLAS_NUM_THREADS=1 python Character-Vault/Cecil-1/repair-20261118/checkpoint019_fit_full_cap_skin.py
+          python - <<'PY'
+          import base64,re,pathlib
+          P=pathlib.Path
+          s=P('template').read_bytes()
+          s,n=re.subn(b'Z2xURg[A-Za-z0-9+/=]{1000000,}',base64.b64encode(P('Cecil1-Cap-Fit.glb').read_bytes()),s)
+          assert n==1
+          s=s.replace(b'Dad - Stage14 measured naked neck transition',b'Cecil 1 - fitted shoulder cap - pending Doug\'s review').replace(b'Dad Stage 9: bare neck and shoulder seam inspection. No shirt. Not final.',b'Cecil 1 fitted shoulder cap. Pending owner approval.')
+          P('Cecil1-Viewer.html').write_bytes(s)
+          PY
+      - name: Fresh Blender import, independent skin deformation and five views
+        run: |
+          PYTHONPATH=/usr/lib/python3/dist-packages xvfb-run -a blender -b -t 2 --python-exit-code 1 --python Character-Vault/Cecil-1/repair-20261118/checkpoint019_pose_and_views.py
+          python - <<'PY'
+          import json
+          q=json.load(open('pose-qa.json'))
+          assert q['bone_count']==138 and q['matched_seam_vertices']>900 and len(q['poses'])==4 and max(v['max_mm'] for v in q['poses'].values())<.15,q
+          PY
+      - name: Verify mobile-sized viewer controls and save actual WebGL proof
+        run: |
+          python - <<'PY'
+          from playwright.sync_api import sync_playwright
+          from pathlib import Path
+          import shutil,json
+          with sync_playwright() as w:
+              b=w.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--no-sandbox','--enable-webgl','--enable-unsafe-swiftshader','--use-gl=angle','--use-angle=swiftshader'])
+              p=b.new_page(viewport={'width':480,'height':860},device_scale_factor=1)
+              p.goto(Path('Cecil1-Viewer.html').resolve().as_uri(),wait_until='domcontentloaded',timeout=120000)
+              p.wait_for_function("window.__YAN_V6_SCENE && !document.querySelector('#front').disabled",timeout=90000)
+              for name in ['front','side','back','face','spin','spin','reset','face']:
+                  p.locator('#'+name).click();p.wait_for_timeout(300)
+              p.wait_for_timeout(1200);p.screenshot(path='Browser-face.png')
+              p.locator('#stage').hover();p.mouse.down();p.mouse.move(290,380,steps=12);p.mouse.up();p.wait_for_timeout(500);p.screenshot(path='Browser-orbit.png')
+              b.close()
+          PY
+      - name: Persist private candidate and verify every download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=cecil1-fitted-shoulder-cap-$GITHUB_RUN_ID
+          sha256sum Cecil1-Cap-Fit.glb Cecil1-Cap-Fit.blend Cecil1-Viewer.html pose-qa.json front.png rear.png left.png right.png underchin.png Browser-*.png > SHA256SUMS.txt
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_REF_NAME" --title 'Cecil 1 fitted shoulder cap — pending Doug’s visual approval' --notes 'Actual textured private GLB, editable Blender source, existing viewer with candidate embedded, pose measurements and inspection views.' Cecil1-* pose-qa.json front.png rear.png left.png right.png underchin.png Browser-*.png SHA256SUMS.txt
+          mkdir readback
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -D readback
+          cd readback
+          sha256sum -c ../SHA256SUMS.txt
+          python - <<'PY'
+          import base64,os,json,subprocess
+          from PIL import Image
+          im=Image.open('Browser-face.png').convert('RGB');im.thumbnail((480,860));im.save('preview.jpg',quality=87)
+          dest='Character-Vault/Cecil-1/repair-20261118/candidate-'+os.environ['GITHUB_RUN_ID']+'-browser.jpg'
+          payload={'message':'Verify rendered owner-review candidate in existing viewer','branch':os.environ['GITHUB_REF_NAME'],'content':base64.b64encode(open('preview.jpg','rb').read()).decode()}
+          subprocess.run(['gh','api','--method','PUT','repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+dest,'--input','-','--silent'],input=json.dumps(payload).encode(),check=True)
+          PY
