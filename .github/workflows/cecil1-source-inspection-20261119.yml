@@ -27,7 +27,7 @@ jobs:
       - name: Independently reopen originals and save the editable baseline
         run: |
           sudo apt-get -qq update
-          sudo apt-get -qq install blender >/dev/null
+          sudo apt-get -qq install python3-numpy blender >/dev/null
           cd /tmp/cecil
           cat > inspect.py <<'PY'
           import bpy, json, os
@@ -41,7 +41,7 @@ jobs:
           with open('inspection.json','w') as f:
               json.dump(dict(blender=bpy.app.version_string,commit=os.environ['GITHUB_SHA'],objects=report),f,indent=2)
           PY
-          blender -b --python-exit-code 1 --python inspect.py
+          PYTHONPATH=/usr/lib/python3/dist-packages blender -b --python-exit-code 1 --python inspect.py
       - name: Verify private checkpoint by independent download
         env:
           GH_TOKEN: ${{ github.token }}
