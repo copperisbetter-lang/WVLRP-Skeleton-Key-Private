@@ -14,10 +14,13 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           for attempt in $(seq 1 45); do
-            gh release view cecil1-uncut-contact-44653922304 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && break
+            gh release view cecil1-uncut-contact-44654270135 -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 && break
             sleep 5
           done
-          gh release download cecil1-uncut-contact-44653922304 -R "$GITHUB_REPOSITORY"
+          for attempt in $(seq 1 12); do
+            gh release download cecil1-uncut-contact-44654270135 -R "$GITHUB_REPOSITORY" --clobber && sha256sum -c evidence.sha256 && break
+            sleep 4
+          done
           sha256sum -c evidence.sha256
           python -m pip -q install Pillow
           python - <<'PY'
@@ -33,5 +36,5 @@ jobs:
           p='Character-Vault/Cecil-1/repair-20261118/'
           for f in ('contact-sheet.jpg','contact.json'):
               data={'message':'Preserve read-back full-cap contact evidence '+f,'branch':'repair/cecil1-measured-junction-20261118','content':base64.b64encode(open(f,'rb').read()).decode()}
-              subprocess.run(['gh','api','--method','PUT','repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+p+'inspection-44653922304-'+f,'--input','-','--silent'],input=json.dumps(data).encode(),check=True)
+              subprocess.run(['gh','api','--method','PUT','repos/'+os.environ['GITHUB_REPOSITORY']+'/contents/'+p+'inspection-44654270135-'+f,'--input','-','--silent'],input=json.dumps(data).encode(),check=True)
           PY
