@@ -1,0 +1,56 @@
+name: Cecil 1 uncut source and contact inspection
+on:
+  push:
+    branches: [repair/cecil1-measured-junction-20261118]
+    paths: ['.github/workflows/cecil1-source-inspection-20261119.yml']
+permissions:
+  contents: write
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Recover and hash the three immutable sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/cecil
+          cd /tmp/cecil
+          cp "$GITHUB_WORKSPACE/Character-Vault/Cecil-1/0fb9d652-fffc-49c9-9bd1-fec04ad856f8.glb" scan.glb
+          gh release download cecil-1-genesis9-clean-masculine-20261113 -R "$GITHUB_REPOSITORY" -p Cecil_1_Genesis9_Clean_Male.glb -O donor.glb
+          gh release download cecil1-original-uncut-all-faces-restore-baseline-20261118 -R "$GITHUB_REPOSITORY" -p Dad_Cecil1_UNCUT_OriginalHead_RealG9_Donor_BASELINE.glb -O baseline.glb
+          sha256sum *.glb | tee sources.sha256
+          echo '9b65dc8954a4b9ea62f1fa4f81959749c4382ac65a80fae805511b088ece5bb3  scan.glb
+          2a395e5679a0ec1614c3be9f1f3772457b61a64949921b128994203893ab8687  donor.glb
+          54aba523446e3ce97496a02d3ca05c079abf0181a46bfc673cc9a52fe9b512ad  baseline.glb' | sha256sum -c
+          stat -c '%n %s' *.glb | tee sizes.txt
+      - name: Independently reopen originals and save the editable baseline
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get -qq install blender >/dev/null
+          cd /tmp/cecil
+          cat > inspect.py <<'PY'
+          import bpy, json, os
+          report = {}
+          for name in ('scan','donor','baseline'):
+              bpy.ops.wm.read_factory_settings(use_empty=True)
+              bpy.ops.import_scene.gltf(filepath=os.path.abspath(name+'.glb'))
+              report[name] = [dict(name=o.name, type=o.type, world=[list(row) for row in o.matrix_world], vertices=len(o.data.vertices) if o.type=='MESH' else None, bones=len(o.data.bones) if o.type=='ARMATURE' else None) for o in bpy.context.scene.objects]
+          bpy.ops.file.pack_all()
+          bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath('uncut-inspection.blend'))
+          with open('inspection.json','w') as f:
+              json.dump(dict(blender=bpy.app.version_string,commit=os.environ['GITHUB_SHA'],objects=report),f,indent=2)
+          PY
+          blender -b --python-exit-code 1 --python inspect.py
+      - name: Verify private checkpoint by independent download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd /tmp/cecil
+          tag=cecil1-uncut-inspection-$GITHUB_RUN_ID
+          sha256sum uncut-inspection.blend inspection.json sources.sha256 sizes.txt > checkpoint.sha256
+          gh release create "$tag" -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Cecil 1 source inspection and editable baseline' --notes 'Save point A. Original overlap remains unresolved.' uncut-inspection.blend inspection.json sources.sha256 sizes.txt checkpoint.sha256
+          mkdir readback
+          gh release download "$tag" -R "$GITHUB_REPOSITORY" -D readback
+          cd readback
+          sha256sum -c ../checkpoint.sha256
