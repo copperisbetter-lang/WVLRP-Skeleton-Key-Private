@@ -27,7 +27,7 @@ jobs:
                   gg=root['geometry_library'][0]
                   obj={k:gg[k] for k in ('vertices','polylist','polygon_material_groups')}
                   pathlib.Path('geometry.gz').write_bytes(gzip.compress(json.dumps(obj,separators=(',',':')).encode()))
-              if 'uv_set_library' in root and s.lower().endswith('/default.dsf'):
+              if 'uv_set_library' in root and s.lower().endswith('/base multi udim.dsf'):
                   pathlib.Path('uv.gz').write_bytes(gzip.compress(json.dumps(root['uv_set_library'][0],separators=(',',':')).encode()))
           PY
           split -b 400000 -d geometry.gz data/geo-
