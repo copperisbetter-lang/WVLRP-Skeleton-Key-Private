@@ -1,0 +1,1691 @@
+{
+  "checkpoint": "experiments/gina5-round01-seam/qa/Gina5_Round01_Curved_Fit_Rigged_CANDIDATE.blend",
+  "created": "2026-11-21T21:19:31.952228+00:00",
+  "models": {
+    "body": "Gina_5_Ara_V1_AsianBrunette.001",
+    "body_verts": 67121,
+    "patch": "Gina5_Round01_R4_Fitted_RIGGED_WORKING",
+    "seam": "Gina5_Round01_SeamTransition_UNWELDED",
+    "armature": "Armature",
+    "bones": [
+      "Hips",
+      "Spine",
+      "Spine1",
+      "Spine2",
+      "Neck",
+      "Head",
+      "HeadTop_End",
+      "Jaw",
+      "LeftEye",
+      "RightEye",
+      "LeftShoulder",
+      "LeftArm",
+      "LeftForeArm",
+      "LeftHand",
+      "LeftHandThumb1",
+      "LeftHandThumb2",
+      "LeftHandThumb3",
+      "LeftHandThumb4",
+      "LeftHandIndex1",
+      "LeftHandIndex2",
+      "LeftHandIndex3",
+      "LeftHandIndex4",
+      "LeftHandMiddle1",
+      "LeftHandMiddle2",
+      "LeftHandMiddle3",
+      "LeftHandMiddle4",
+      "LeftHandRing1",
+      "LeftHandRing2",
+      "LeftHandRing3",
+      "LeftHandRing4",
+      "LeftHandPinky1",
+      "LeftHandPinky2",
+      "LeftHandPinky3",
+      "LeftHandPinky4",
+      "RightShoulder",
+      "RightArm",
+      "RightForeArm",
+      "RightHand",
+      "RightHandThumb1",
+      "RightHandThumb2",
+      "RightHandThumb3",
+      "RightHandThumb4",
+      "RightHandIndex1",
+      "RightHandIndex2",
+      "RightHandIndex3",
+      "RightHandIndex4",
+      "RightHandMiddle1",
+      "RightHandMiddle2",
+      "RightHandMiddle3",
+      "RightHandMiddle4",
+      "RightHandRing1",
+      "RightHandRing2",
+      "RightHandRing3",
+      "RightHandRing4",
+      "RightHandPinky1",
+      "RightHandPinky2",
+      "RightHandPinky3",
+      "RightHandPinky4",
+      "WeaponR",
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase",
+      "LeftToe_End",
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase",
+      "RightToe_End"
+    ]
+  },
+  "shape_keys": [
+    {
+      "name": "Basis",
+      "value": 1.0
+    },
+    {
+      "name": "Width_Narrow",
+      "value": 1.0
+    },
+    {
+      "name": "Width_Wide",
+      "value": 1.0
+    },
+    {
+      "name": "Length_Short",
+      "value": 1.0
+    },
+    {
+      "name": "Length_Long",
+      "value": 1.0
+    },
+    {
+      "name": "Depth_Shallow",
+      "value": 1.0
+    },
+    {
+      "name": "Depth_Deep",
+      "value": 1.0
+    },
+    {
+      "name": "Fullness_Less",
+      "value": 1.0
+    },
+    {
+      "name": "Fullness_More",
+      "value": 1.0
+    },
+    {
+      "name": "Center_Narrow",
+      "value": 1.0
+    },
+    {
+      "name": "Center_Wide",
+      "value": 1.0
+    },
+    {
+      "name": "Left_Edge_In",
+      "value": 1.0
+    },
+    {
+      "name": "Right_Edge_In",
+      "value": 1.0
+    },
+    {
+      "name": "Upper_Extend",
+      "value": 1.0
+    },
+    {
+      "name": "Lower_Extend",
+      "value": 1.0
+    }
+  ],
+  "imported_actions": [
+    {
+      "name": "Carry idle",
+      "frame_start": 0.0,
+      "frame_end": 86.39999389648438
+    },
+    {
+      "name": "Carry walk",
+      "frame_start": 0.0,
+      "frame_end": 30.399999618530273
+    },
+    {
+      "name": "Cheer",
+      "frame_start": 0.0,
+      "frame_end": 28.80000114440918
+    },
+    {
+      "name": "Crouch aim idle",
+      "frame_start": 0.0,
+      "frame_end": 60.0
+    },
+    {
+      "name": "Crouch idle",
+      "frame_start": 0.0,
+      "frame_end": 72.0
+    },
+    {
+      "name": "Crouch walk (aiming)",
+      "frame_start": 0.0,
+      "frame_end": 28.80000114440918
+    },
+    {
+      "name": "Cry",
+      "frame_start": 0.0,
+      "frame_end": 71.19999694824219
+    },
+    {
+      "name": "Death (fall backward)",
+      "frame_start": 0.0,
+      "frame_end": 43.19999694824219
+    },
+    {
+      "name": "Death (fall forward)",
+      "frame_start": 0.0,
+      "frame_end": 40.80000305175781
+    },
+    {
+      "name": "Drive boat (helm)",
+      "frame_start": 0.0,
+      "frame_end": 120.0
+    },
+    {
+      "name": "Drive car",
+      "frame_start": 0.0,
+      "frame_end": 96.0
+    },
+    {
+      "name": "Fall",
+      "frame_start": 0.0,
+      "frame_end": 45.599998474121094
+    },
+    {
+      "name": "Full turn 360\u00b0",
+      "frame_start": 0.0,
+      "frame_end": 54.0
+    },
+    {
+      "name": "Get up (from back)",
+      "frame_start": 0.0,
+      "frame_end": 52.80000305175781
+    },
+    {
+      "name": "Get up (from front)",
+      "frame_start": 0.0,
+      "frame_end": 52.80000305175781
+    },
+    {
+      "name": "Hit from back",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Hit from front",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Hit from left",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Hit from right",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Hit reaction",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Idle",
+      "frame_start": 0.0,
+      "frame_end": 76.80000305175781
+    },
+    {
+      "name": "Jump",
+      "frame_start": 0.0,
+      "frame_end": 50.39999771118164
+    },
+    {
+      "name": "Jump (in air)",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Jump land",
+      "frame_start": 0.0,
+      "frame_end": 14.40000057220459
+    },
+    {
+      "name": "Jump start",
+      "frame_start": 0.0,
+      "frame_end": 10.799999237060547
+    },
+    {
+      "name": "Knockdown",
+      "frame_start": 0.0,
+      "frame_end": 33.599998474121094
+    },
+    {
+      "name": "Laugh",
+      "frame_start": 0.0,
+      "frame_end": 57.60000228881836
+    },
+    {
+      "name": "Lie down",
+      "frame_start": 0.0,
+      "frame_end": 62.39999771118164
+    },
+    {
+      "name": "Low punch",
+      "frame_start": 0.0,
+      "frame_end": 37.19999694824219
+    },
+    {
+      "name": "Model walk (catwalk)",
+      "frame_start": 0.0,
+      "frame_end": 25.60000228881836
+    },
+    {
+      "name": "Open door",
+      "frame_start": 0.0,
+      "frame_end": 67.19999694824219
+    },
+    {
+      "name": "Paddle canoe",
+      "frame_start": 0.0,
+      "frame_end": 43.19999694824219
+    },
+    {
+      "name": "Paddle kayak",
+      "frame_start": 0.0,
+      "frame_end": 38.400001525878906
+    },
+    {
+      "name": "Pick up (ground)",
+      "frame_start": 0.0,
+      "frame_end": 81.60000610351562
+    },
+    {
+      "name": "Pistol aim",
+      "frame_start": 0.0,
+      "frame_end": 60.0
+    },
+    {
+      "name": "Pistol fire",
+      "frame_start": 0.0,
+      "frame_end": 12.0
+    },
+    {
+      "name": "Pistol idle (low ready)",
+      "frame_start": 0.0,
+      "frame_end": 72.0
+    },
+    {
+      "name": "Punch",
+      "frame_start": 0.0,
+      "frame_end": 21.599998474121094
+    },
+    {
+      "name": "Push",
+      "frame_start": 0.0,
+      "frame_end": 62.39999771118164
+    },
+    {
+      "name": "Ride bicycle",
+      "frame_start": 0.0,
+      "frame_end": 24.0
+    },
+    {
+      "name": "Ride horse (trot)",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Ride motorcycle",
+      "frame_start": 0.0,
+      "frame_end": 72.0
+    },
+    {
+      "name": "Rifle aim idle",
+      "frame_start": 0.0,
+      "frame_end": 60.0
+    },
+    {
+      "name": "Rifle fire (full auto)",
+      "frame_start": 0.0,
+      "frame_end": 9.600000381469727
+    },
+    {
+      "name": "Rifle fire (single)",
+      "frame_start": 0.0,
+      "frame_end": 10.799999237060547
+    },
+    {
+      "name": "Rifle idle (low ready)",
+      "frame_start": 0.0,
+      "frame_end": 72.0
+    },
+    {
+      "name": "Rifle reload",
+      "frame_start": 0.0,
+      "frame_end": 52.80000305175781
+    },
+    {
+      "name": "Rifle run",
+      "frame_start": 0.0,
+      "frame_end": 17.280000686645508
+    },
+    {
+      "name": "Rifle sprint",
+      "frame_start": 0.0,
+      "frame_end": 14.880000114440918
+    },
+    {
+      "name": "Rifle strafe left (aiming)",
+      "frame_start": 0.0,
+      "frame_end": 21.599998474121094
+    },
+    {
+      "name": "Rifle strafe right (aiming)",
+      "frame_start": 0.0,
+      "frame_end": 21.599998474121094
+    },
+    {
+      "name": "Rifle walk (aiming)",
+      "frame_start": 0.0,
+      "frame_end": 26.400001525878906
+    },
+    {
+      "name": "Rifle walk back (aiming)",
+      "frame_start": 0.0,
+      "frame_end": 30.0
+    },
+    {
+      "name": "Row boat",
+      "frame_start": 0.0,
+      "frame_end": 57.60000228881836
+    },
+    {
+      "name": "Run",
+      "frame_start": 0.0,
+      "frame_end": 17.599199295043945
+    },
+    {
+      "name": "Running jump",
+      "frame_start": 0.0,
+      "frame_end": 21.599998474121094
+    },
+    {
+      "name": "Sit (passenger)",
+      "frame_start": 0.0,
+      "frame_end": 144.0
+    },
+    {
+      "name": "Sit down (chair)",
+      "frame_start": 0.0,
+      "frame_end": 48.0
+    },
+    {
+      "name": "Sit idle (chair)",
+      "frame_start": 0.0,
+      "frame_end": 39.0
+    },
+    {
+      "name": "Sleep",
+      "frame_start": 0.0,
+      "frame_end": 115.20000457763672
+    },
+    {
+      "name": "Slouch walk",
+      "frame_start": 0.0,
+      "frame_end": 26.800800323486328
+    },
+    {
+      "name": "Stand up (chair)",
+      "frame_start": 0.0,
+      "frame_end": 48.0
+    },
+    {
+      "name": "Strafe left",
+      "frame_start": 0.0,
+      "frame_end": 23.800800323486328
+    },
+    {
+      "name": "Strafe right",
+      "frame_start": 0.0,
+      "frame_end": 23.800800323486328
+    },
+    {
+      "name": "Sword block",
+      "frame_start": 0.0,
+      "frame_end": 19.200000762939453
+    },
+    {
+      "name": "Sword idle (guard)",
+      "frame_start": 0.0,
+      "frame_end": 72.0
+    },
+    {
+      "name": "Sword slash",
+      "frame_start": 0.0,
+      "frame_end": 24.0
+    },
+    {
+      "name": "Talk",
+      "frame_start": 0.0,
+      "frame_end": 153.60000610351562
+    },
+    {
+      "name": "Throw grenade",
+      "frame_start": 0.0,
+      "frame_end": 36.0
+    },
+    {
+      "name": "Turn left 45\u00b0",
+      "frame_start": 0.0,
+      "frame_end": 18.299999237060547
+    },
+    {
+      "name": "Turn left 90\u00b0",
+      "frame_start": 0.0,
+      "frame_end": 23.19999885559082
+    },
+    {
+      "name": "Turn right 45\u00b0",
+      "frame_start": 0.0,
+      "frame_end": 18.299999237060547
+    },
+    {
+      "name": "Turn right 90\u00b0",
+      "frame_start": 0.0,
+      "frame_end": 23.19999885559082
+    },
+    {
+      "name": "Use / press",
+      "frame_start": 0.0,
+      "frame_end": 39.599998474121094
+    },
+    {
+      "name": "Walk",
+      "frame_start": 0.0,
+      "frame_end": 25.60000228881836
+    },
+    {
+      "name": "Walk backwards",
+      "frame_start": 0.0,
+      "frame_end": 30.0
+    },
+    {
+      "name": "Wave",
+      "frame_start": 0.0,
+      "frame_end": 38.400001525878906
+    }
+  ],
+  "material_names": {
+    "body": [
+      "Skin",
+      "Skin details",
+      "Eyes",
+      "Eyebrows",
+      "Eyelashes",
+      "Teeth",
+      "Tongue",
+      "Hair"
+    ],
+    "patch": [
+      "Approved original skin maps / private licensed asset"
+    ],
+    "seam": [
+      "Skin"
+    ]
+  },
+  "world_transform_difference_body_vs_attachment": 0.0,
+  "patch_rest_fit_bbox_yup": {
+    "0": [
+      -0.04645,
+      0.046516
+    ],
+    "1": [
+      0.565017,
+      0.765
+    ],
+    "2": [
+      -0.0802,
+      0.131048
+    ]
+  },
+  "patch_rim_to_seam_inner_max_gap_m": 0.0,
+  "poses": [
+    {
+      "pose": "existing-rest",
+      "body_surface_gap_max_m": 0.08897670086883308,
+      "body_surface_gap_mean_m": 0.025522527556853334,
+      "top_gap_locations": [
+        {
+          "vertex": 549,
+          "rim_yup": [
+            -2e-06,
+            0.623959,
+            -0.099532
+          ],
+          "nearest_body_yup": [
+            -0.02855,
+            0.693223,
+            -0.051528
+          ],
+          "gap_m": 0.08897670086883308
+        },
+        {
+          "vertex": 221,
+          "rim_yup": [
+            0.000681,
+            0.6738,
+            -0.142583
+          ],
+          "nearest_body_yup": [
+            0.028298,
+            0.711953,
+            -0.069115
+          ],
+          "gap_m": 0.08726918410165613
+        },
+        {
+          "vertex": 239,
+          "rim_yup": [
+            0.000853,
+            0.621386,
+            -0.091113
+          ],
+          "nearest_body_yup": [
+            0.029111,
+            0.692282,
+            -0.049861
+          ],
+          "gap_m": 0.08675551754644036
+        },
+        {
+          "vertex": 547,
+          "rim_yup": [
+            -0.001235,
+            0.606406,
+            -0.082003
+          ],
+          "nearest_body_yup": [
+            -0.047654,
+            0.625559,
+            -0.015421
+          ],
+          "gap_m": 0.08339508940360375
+        },
+        {
+          "vertex": 241,
+          "rim_yup": [
+            0.002314,
+            0.605359,
+            -0.077026
+          ],
+          "nearest_body_yup": [
+            0.048491,
+            0.623813,
+            -0.01502
+          ],
+          "gap_m": 0.07948356005031468
+        },
+        {
+          "vertex": 219,
+          "rim_yup": [
+            0.001229,
+            0.673472,
+            -0.128929
+          ],
+          "nearest_body_yup": [
+            0.025744,
+            0.711058,
+            -0.067673
+          ],
+          "gap_m": 0.07593472906993588
+        },
+        {
+          "vertex": 237,
+          "rim_yup": [
+            7.8e-05,
+            0.643624,
+            -0.091926
+          ],
+          "nearest_body_yup": [
+            -0.024449,
+            0.695119,
+            -0.051455
+          ],
+          "gap_m": 0.06993698595835944
+        },
+        {
+          "vertex": 206,
+          "rim_yup": [
+            -0.000419,
+            0.674941,
+            -0.121599
+          ],
+          "nearest_body_yup": [
+            -0.022831,
+            0.711468,
+            -0.066959
+          ],
+          "gap_m": 0.0694411890956528
+        },
+        {
+          "vertex": 544,
+          "rim_yup": [
+            -0.005398,
+            0.594549,
+            -0.062956
+          ],
+          "nearest_body_yup": [
+            -0.048024,
+            0.608213,
+            -0.010864
+          ],
+          "gap_m": 0.06868242116021099
+        },
+        {
+          "vertex": 243,
+          "rim_yup": [
+            0.006298,
+            0.594178,
+            -0.058896
+          ],
+          "nearest_body_yup": [
+            0.047537,
+            0.606029,
+            -0.009322
+          ],
+          "gap_m": 0.06556416628072786
+        },
+        {
+          "vertex": 217,
+          "rim_yup": [
+            0.001661,
+            0.673065,
+            -0.114778
+          ],
+          "nearest_body_yup": [
+            0.022603,
+            0.710989,
+            -0.066263
+          ],
+          "gap_m": 0.06504239927215194
+        },
+        {
+          "vertex": 214,
+          "rim_yup": [
+            0.000494,
+            0.650746,
+            -0.092476
+          ],
+          "nearest_body_yup": [
+            0.022825,
+            0.698942,
+            -0.055013
+          ],
+          "gap_m": 0.065000071057008
+        },
+        {
+          "vertex": 203,
+          "rim_yup": [
+            -0.00037,
+            0.67579,
+            -0.110622
+          ],
+          "nearest_body_yup": [
+            -0.020685,
+            0.711383,
+            -0.065968
+          ],
+          "gap_m": 0.06061024555689347
+        },
+        {
+          "vertex": 234,
+          "rim_yup": [
+            7.7e-05,
+            0.666551,
+            -0.102572
+          ],
+          "nearest_body_yup": [
+            -0.020737,
+            0.702747,
+            -0.059006
+          ],
+          "gap_m": 0.06034368502954406
+        },
+        {
+          "vertex": 213,
+          "rim_yup": [
+            0.000586,
+            0.67266,
+            -0.099288
+          ],
+          "nearest_body_yup": [
+            0.021203,
+            0.704374,
+            -0.060286
+          ],
+          "gap_m": 0.054331823463379954
+        },
+        {
+          "vertex": 545,
+          "rim_yup": [
+            -0.008034,
+            0.585903,
+            -0.042529
+          ],
+          "nearest_body_yup": [
+            -0.045019,
+            0.596303,
+            -0.005326
+          ],
+          "gap_m": 0.05348015392747912
+        },
+        {
+          "vertex": 245,
+          "rim_yup": [
+            0.008871,
+            0.585829,
+            -0.039515
+          ],
+          "nearest_body_yup": [
+            0.045886,
+            0.595834,
+            -0.005304
+          ],
+          "gap_m": 0.051386472687912355
+        },
+        {
+          "vertex": 543,
+          "rim_yup": [
+            -0.007945,
+            0.590911,
+            -0.037877
+          ],
+          "nearest_body_yup": [
+            -0.0445,
+            0.600438,
+            -0.005965
+          ],
+          "gap_m": 0.0494510840600079
+        }
+      ],
+      "attachment_to_transition_max_gap_m": 0.1370986920426304,
+      "attachment_rim_mean_movement_from_rest_m": 0.039544416762467414
+    },
+    {
+      "pose": "left-or-first-thigh-20deg",
+      "body_surface_gap_max_m": 0.08689159031804489,
+      "body_surface_gap_mean_m": 0.02514287101145636,
+      "top_gap_locations": [
+        {
+          "vertex": 549,
+          "rim_yup": [
+            -2e-06,
+            0.623959,
+            -0.099532
+          ],
+          "nearest_body_yup": [
+            0.030775,
+            0.690377,
+            -0.052719
+          ],
+          "gap_m": 0.08689159031804489
+        },
+        {
+          "vertex": 221,
+          "rim_yup": [
+            0.004533,
+            0.65265,
+            -0.128936
+          ],
+          "nearest_body_yup": [
+            0.0302,
+            0.699808,
+            -0.061834
+          ],
+          "gap_m": 0.08593797446520915
+        },
+        {
+          "vertex": 547,
+          "rim_yup": [
+            -0.001235,
+            0.606406,
+            -0.082003
+          ],
+          "nearest_body_yup": [
+            -0.047654,
+            0.625559,
+            -0.015421
+          ],
+          "gap_m": 0.08339508940360375
+        },
+        {
+          "vertex": 219,
+          "rim_yup": [
+            0.002991,
+            0.664132,
+            -0.122495
+          ],
+          "nearest_body_yup": [
+            0.025417,
+            0.704263,
+            -0.063037
+          ],
+          "gap_m": 0.07515784474252697
+        },
+        {
+          "vertex": 206,
+          "rim_yup": [
+            0.006724,
+            0.637636,
+            -0.095163
+          ],
+          "nearest_body_yup": [
+            0.030775,
+            0.690377,
+            -0.052719
+          ],
+          "gap_m": 0.07184458764923844
+        },
+        {
+          "vertex": 544,
+          "rim_yup": [
+            -0.005398,
+            0.594549,
+            -0.062956
+          ],
+          "nearest_body_yup": [
+            -0.048024,
+            0.608213,
+            -0.010864
+          ],
+          "gap_m": 0.06868242116021099
+        },
+        {
+          "vertex": 239,
+          "rim_yup": [
+            0.010047,
+            0.591178,
+            -0.046607
+          ],
+          "nearest_body_yup": [
+            -0.038456,
+            0.606963,
+            -0.001456
+          ],
+          "gap_m": 0.06811989512785716
+        },
+        {
+          "vertex": 203,
+          "rim_yup": [
+            0.008085,
+            0.632939,
+            -0.078564
+          ],
+          "nearest_body_yup": [
+            0.031046,
+            0.68681,
+            -0.046854
+          ],
+          "gap_m": 0.06659417829872012
+        },
+        {
+          "vertex": 237,
+          "rim_yup": [
+            0.008681,
+            0.610948,
+            -0.052876
+          ],
+          "nearest_body_yup": [
+            -0.035157,
+            0.631114,
+            -0.007448
+          ],
+          "gap_m": 0.06627335798151023
+        },
+        {
+          "vertex": 234,
+          "rim_yup": [
+            0.008442,
+            0.6278,
+            -0.06871
+          ],
+          "nearest_body_yup": [
+            0.031245,
+            0.684189,
+            -0.042546
+          ],
+          "gap_m": 0.06621388972784314
+        },
+        {
+          "vertex": 217,
+          "rim_yup": [
+            0.001661,
+            0.673065,
+            -0.114778
+          ],
+          "nearest_body_yup": [
+            0.022392,
+            0.707961,
+            -0.064493
+          ],
+          "gap_m": 0.06462223857912323
+        },
+        {
+          "vertex": 214,
+          "rim_yup": [
+            0.000494,
+            0.650746,
+            -0.092476
+          ],
+          "nearest_body_yup": [
+            0.023106,
+            0.693564,
+            -0.052124
+          ],
+          "gap_m": 0.06303141516135827
+        },
+        {
+          "vertex": 241,
+          "rim_yup": [
+            0.010902,
+            0.582305,
+            -0.032418
+          ],
+          "nearest_body_yup": [
+            -0.039049,
+            0.595118,
+            0.001803
+          ],
+          "gap_m": 0.06188963338938273
+        },
+        {
+          "vertex": 243,
+          "rim_yup": [
+            0.011552,
+            0.583219,
+            -0.029758
+          ],
+          "nearest_body_yup": [
+            -0.037483,
+            0.595797,
+            0.003835
+          ],
+          "gap_m": 0.06075441956591421
+        },
+        {
+          "vertex": 245,
+          "rim_yup": [
+            0.012703,
+            0.580276,
+            -0.016821
+          ],
+          "nearest_body_yup": [
+            -0.034366,
+            0.592367,
+            0.009955
+          ],
+          "gap_m": 0.0554857444743481
+        },
+        {
+          "vertex": 545,
+          "rim_yup": [
+            -0.008034,
+            0.585903,
+            -0.042529
+          ],
+          "nearest_body_yup": [
+            -0.045019,
+            0.596303,
+            -0.005326
+          ],
+          "gap_m": 0.05348015392747912
+        },
+        {
+          "vertex": 213,
+          "rim_yup": [
+            0.000586,
+            0.67266,
+            -0.099288
+          ],
+          "nearest_body_yup": [
+            0.022461,
+            0.702455,
+            -0.060701
+          ],
+          "gap_m": 0.05343389859824734
+        },
+        {
+          "vertex": 543,
+          "rim_yup": [
+            -0.007945,
+            0.590911,
+            -0.037877
+          ],
+          "nearest_body_yup": [
+            -0.0445,
+            0.600438,
+            -0.005965
+          ],
+          "gap_m": 0.0494510840600079
+        }
+      ],
+      "attachment_to_transition_max_gap_m": 0.13515862304789222,
+      "attachment_rim_mean_movement_from_rest_m": 0.03852957857797499
+    },
+    {
+      "pose": "right-or-second-thigh-20deg",
+      "body_surface_gap_max_m": 0.08700238184706047,
+      "body_surface_gap_mean_m": 0.025255691128139763,
+      "top_gap_locations": [
+        {
+          "vertex": 221,
+          "rim_yup": [
+            -0.005019,
+            0.642075,
+            -0.122085
+          ],
+          "nearest_body_yup": [
+            -0.029651,
+            0.699759,
+            -0.061793
+          ],
+          "gap_m": 0.08700238184706047
+        },
+        {
+          "vertex": 239,
+          "rim_yup": [
+            0.000853,
+            0.621386,
+            -0.091113
+          ],
+          "nearest_body_yup": [
+            -0.029966,
+            0.689471,
+            -0.051044
+          ],
+          "gap_m": 0.08479915382356006
+        },
+        {
+          "vertex": 241,
+          "rim_yup": [
+            0.002314,
+            0.605359,
+            -0.077026
+          ],
+          "nearest_body_yup": [
+            0.048491,
+            0.623813,
+            -0.01502
+          ],
+          "gap_m": 0.07948356005031468
+        },
+        {
+          "vertex": 219,
+          "rim_yup": [
+            -0.006063,
+            0.634379,
+            -0.101836
+          ],
+          "nearest_body_yup": [
+            -0.030198,
+            0.690327,
+            -0.052677
+          ],
+          "gap_m": 0.07829007017617043
+        },
+        {
+          "vertex": 549,
+          "rim_yup": [
+            -0.009268,
+            0.591045,
+            -0.055335
+          ],
+          "nearest_body_yup": [
+            0.042952,
+            0.607368,
+            -0.005624
+          ],
+          "gap_m": 0.07392208493735238
+        },
+        {
+          "vertex": 217,
+          "rim_yup": [
+            -0.006826,
+            0.629574,
+            -0.082072
+          ],
+          "nearest_body_yup": [
+            -0.030407,
+            0.687428,
+            -0.047911
+          ],
+          "gap_m": 0.07120424157867178
+        },
+        {
+          "vertex": 206,
+          "rim_yup": [
+            -0.002108,
+            0.665958,
+            -0.11528
+          ],
+          "nearest_body_yup": [
+            -0.021905,
+            0.703335,
+            -0.061302
+          ],
+          "gap_m": 0.0685757134396081
+        },
+        {
+          "vertex": 237,
+          "rim_yup": [
+            7.8e-05,
+            0.643624,
+            -0.091926
+          ],
+          "nearest_body_yup": [
+            -0.023596,
+            0.693082,
+            -0.052173
+          ],
+          "gap_m": 0.06772642446036996
+        },
+        {
+          "vertex": 214,
+          "rim_yup": [
+            -0.007866,
+            0.616955,
+            -0.05498
+          ],
+          "nearest_body_yup": [
+            0.035769,
+            0.636882,
+            -0.009917
+          ],
+          "gap_m": 0.06581646645541112
+        },
+        {
+          "vertex": 243,
+          "rim_yup": [
+            0.006298,
+            0.594178,
+            -0.058896
+          ],
+          "nearest_body_yup": [
+            0.047537,
+            0.606029,
+            -0.009322
+          ],
+          "gap_m": 0.06556416628072786
+        },
+        {
+          "vertex": 547,
+          "rim_yup": [
+            -0.010128,
+            0.581091,
+            -0.035919
+          ],
+          "nearest_body_yup": [
+            0.040011,
+            0.594568,
+            0.001757
+          ],
+          "gap_m": 0.06414894110949923
+        },
+        {
+          "vertex": 544,
+          "rim_yup": [
+            -0.010667,
+            0.58285,
+            -0.033732
+          ],
+          "nearest_body_yup": [
+            0.039797,
+            0.595994,
+            0.001532
+          ],
+          "gap_m": 0.06295113348338342
+        },
+        {
+          "vertex": 213,
+          "rim_yup": [
+            -0.007355,
+            0.634296,
+            -0.067324
+          ],
+          "nearest_body_yup": [
+            -0.030266,
+            0.684322,
+            -0.042525
+          ],
+          "gap_m": 0.06035238366895475
+        },
+        {
+          "vertex": 203,
+          "rim_yup": [
+            -0.00037,
+            0.67579,
+            -0.110622
+          ],
+          "nearest_body_yup": [
+            -0.02186,
+            0.707839,
+            -0.064404
+          ],
+          "gap_m": 0.060208692513709874
+        },
+        {
+          "vertex": 234,
+          "rim_yup": [
+            7.7e-05,
+            0.666551,
+            -0.102572
+          ],
+          "nearest_body_yup": [
+            -0.021914,
+            0.702419,
+            -0.060671
+          ],
+          "gap_m": 0.05937865740677996
+        },
+        {
+          "vertex": 545,
+          "rim_yup": [
+            -0.011868,
+            0.579943,
+            -0.019774
+          ],
+          "nearest_body_yup": [
+            0.035163,
+            0.592587,
+            0.009881
+          ],
+          "gap_m": 0.05701953911815557
+        },
+        {
+          "vertex": 543,
+          "rim_yup": [
+            -0.012554,
+            0.584111,
+            -0.010305
+          ],
+          "nearest_body_yup": [
+            0.034231,
+            0.595266,
+            0.010539
+          ],
+          "gap_m": 0.052419596371058835
+        },
+        {
+          "vertex": 245,
+          "rim_yup": [
+            0.008871,
+            0.585829,
+            -0.039515
+          ],
+          "nearest_body_yup": [
+            0.045886,
+            0.595834,
+            -0.005304
+          ],
+          "gap_m": 0.051386472687912355
+        }
+      ],
+      "attachment_to_transition_max_gap_m": 0.13509703230156264,
+      "attachment_rim_mean_movement_from_rest_m": 0.038257708803811755
+    },
+    {
+      "pose": "both-thighs-40deg",
+      "body_surface_gap_max_m": 0.10148234453943351,
+      "body_surface_gap_mean_m": 0.02470114352699073,
+      "top_gap_locations": [
+        {
+          "vertex": 221,
+          "rim_yup": [
+            -0.001946,
+            0.586591,
+            -0.059832
+          ],
+          "nearest_body_yup": [
+            -0.034751,
+            0.677705,
+            -0.029487
+          ],
+          "gap_m": 0.10148234453943351
+        },
+        {
+          "vertex": 219,
+          "rim_yup": [
+            -0.006531,
+            0.59464,
+            -0.048894
+          ],
+          "nearest_body_yup": [
+            -0.037835,
+            0.675575,
+            -0.026152
+          ],
+          "gap_m": 0.08970814654732324
+        },
+        {
+          "vertex": 549,
+          "rim_yup": [
+            -0.010773,
+            0.578371,
+            -0.003959
+          ],
+          "nearest_body_yup": [
+            -0.045122,
+            0.652806,
+            0.028737
+          ],
+          "gap_m": 0.08825758251755539
+        },
+        {
+          "vertex": 544,
+          "rim_yup": [
+            -0.010559,
+            0.583568,
+            -0.003071
+          ],
+          "nearest_body_yup": [
+            -0.044919,
+            0.65351,
+            0.027348
+          ],
+          "gap_m": 0.08365285634058131
+        },
+        {
+          "vertex": 206,
+          "rim_yup": [
+            0.007237,
+            0.600009,
+            -0.043796
+          ],
+          "nearest_body_yup": [
+            0.03646,
+            0.675334,
+            -0.02237
+          ],
+          "gap_m": 0.08358848281670365
+        },
+        {
+          "vertex": 547,
+          "rim_yup": [
+            -0.010716,
+            0.575974,
+            0.014706
+          ],
+          "nearest_body_yup": [
+            -0.048724,
+            0.641635,
+            0.04873
+          ],
+          "gap_m": 0.08314798034873659
+        },
+        {
+          "vertex": 239,
+          "rim_yup": [
+            0.01132,
+            0.581128,
+            0.004149
+          ],
+          "nearest_body_yup": [
+            0.046648,
+            0.650229,
+            0.033911
+          ],
+          "gap_m": 0.08311859164809751
+        },
+        {
+          "vertex": 243,
+          "rim_yup": [
+            0.011404,
+            0.584588,
+            0.000579
+          ],
+          "nearest_body_yup": [
+            0.046033,
+            0.652332,
+            0.029758
+          ],
+          "gap_m": 0.08148479849532962
+        },
+        {
+          "vertex": 545,
+          "rim_yup": [
+            -0.011434,
+            0.583389,
+            0.003045
+          ],
+          "nearest_body_yup": [
+            -0.045642,
+            0.650998,
+            0.032305
+          ],
+          "gap_m": 0.0812239420150871
+        },
+        {
+          "vertex": 241,
+          "rim_yup": [
+            0.01138,
+            0.578695,
+            0.016107
+          ],
+          "nearest_body_yup": [
+            0.049451,
+            0.641901,
+            0.048383
+          ],
+          "gap_m": 0.08053651891117021
+        },
+        {
+          "vertex": 245,
+          "rim_yup": [
+            0.01225,
+            0.584076,
+            0.005808
+          ],
+          "nearest_body_yup": [
+            0.046211,
+            0.650282,
+            0.034307
+          ],
+          "gap_m": 0.07967919434653266
+        },
+        {
+          "vertex": 217,
+          "rim_yup": [
+            -0.009972,
+            0.603448,
+            -0.038002
+          ],
+          "nearest_body_yup": [
+            -0.037251,
+            0.673492,
+            -0.018028
+          ],
+          "gap_m": 0.07777684633108542
+        },
+        {
+          "vertex": 237,
+          "rim_yup": [
+            0.010446,
+            0.596879,
+            -0.006457
+          ],
+          "nearest_body_yup": [
+            0.043906,
+            0.657703,
+            0.02005
+          ],
+          "gap_m": 0.07430826650410688
+        },
+        {
+          "vertex": 203,
+          "rim_yup": [
+            0.011285,
+            0.607207,
+            -0.035319
+          ],
+          "nearest_body_yup": [
+            0.036986,
+            0.673453,
+            -0.016474
+          ],
+          "gap_m": 0.07351295390423704
+        },
+        {
+          "vertex": 214,
+          "rim_yup": [
+            -0.009729,
+            0.601375,
+            -0.009674
+          ],
+          "nearest_body_yup": [
+            -0.038561,
+            0.663167,
+            0.012445
+          ],
+          "gap_m": 0.07168515238796137
+        },
+        {
+          "vertex": 234,
+          "rim_yup": [
+            0.011106,
+            0.606421,
+            -0.025136
+          ],
+          "nearest_body_yup": [
+            0.03546,
+            0.670943,
+            -0.006013
+          ],
+          "gap_m": 0.07156707637865968
+        },
+        {
+          "vertex": 543,
+          "rim_yup": [
+            -0.011976,
+            0.588718,
+            0.017183
+          ],
+          "nearest_body_yup": [
+            -0.042515,
+            0.648079,
+            0.042799
+          ],
+          "gap_m": 0.0715021319821755
+        },
+        {
+          "vertex": 213,
+          "rim_yup": [
+            -0.009954,
+            0.61268,
+            -0.025693
+          ],
+          "nearest_body_yup": [
+            -0.03342,
+            0.672083,
+            -0.008254
+          ],
+          "gap_m": 0.06620782991518162
+        }
+      ],
+      "attachment_to_transition_max_gap_m": 0.1356001832317464,
+      "attachment_rim_mean_movement_from_rest_m": 0.052081644896729194
+    }
+  ],
+  "leg_bone_candidates": [
+    "LeftUpLeg",
+    "RightUpLeg"
+  ],
+  "morph_movement": [
+    {
+      "name": "Width_Narrow",
+      "max_delta_m": 0.025834870364303993,
+      "affected_vertices": 3953
+    },
+    {
+      "name": "Width_Wide",
+      "max_delta_m": 0.02212864438599165,
+      "affected_vertices": 3953
+    },
+    {
+      "name": "Length_Short",
+      "max_delta_m": 0.07044927387378165,
+      "affected_vertices": 3954
+    },
+    {
+      "name": "Length_Long",
+      "max_delta_m": 0.06722356977179544,
+      "affected_vertices": 3954
+    },
+    {
+      "name": "Depth_Shallow",
+      "max_delta_m": 0.008366480365442122,
+      "affected_vertices": 3938
+    },
+    {
+      "name": "Depth_Deep",
+      "max_delta_m": 0.008366480365442122,
+      "affected_vertices": 3932
+    },
+    {
+      "name": "Fullness_Less",
+      "max_delta_m": 0.009561637430463154,
+      "affected_vertices": 3954
+    },
+    {
+      "name": "Fullness_More",
+      "max_delta_m": 0.009561637430463154,
+      "affected_vertices": 3932
+    },
+    {
+      "name": "Center_Narrow",
+      "max_delta_m": 0.038732175586023807,
+      "affected_vertices": 3953
+    },
+    {
+      "name": "Center_Wide",
+      "max_delta_m": 0.025678437929321552,
+      "affected_vertices": 3953
+    },
+    {
+      "name": "Left_Edge_In",
+      "max_delta_m": 0.03748590679820857,
+      "affected_vertices": 3593
+    },
+    {
+      "name": "Right_Edge_In",
+      "max_delta_m": 0.0374884480434982,
+      "affected_vertices": 3592
+    },
+    {
+      "name": "Upper_Extend",
+      "max_delta_m": 0.03783586863258553,
+      "affected_vertices": 2262
+    },
+    {
+      "name": "Lower_Extend",
+      "max_delta_m": 0.08341475339438874,
+      "affected_vertices": 1692
+    }
+  ],
+  "issues": [
+    "Unacceptable rim-host separation, requires seam re-registration / surface repair"
+  ],
+  "ready_for_production": false
+}
