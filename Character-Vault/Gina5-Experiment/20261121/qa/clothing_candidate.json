@@ -1,0 +1,31 @@
+{
+  "status": "PROVISIONAL candidate built on private branch; not animation/visual/phone approved",
+  "source_sha256": "1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4",
+  "gold_donor_sha256": "7c3738d2ccd7cab26a610e53a02a3e0b727039214ecc21ffc80ad4ca5fe53505",
+  "output_bytes": 24764508,
+  "output_sha256": "40e2d2cdf1f3bfc9eef653142e23929597f0bc9017d62c29ce08be422143a0ff",
+  "geometry_primitive_count": 14,
+  "new_genuine_garment_primitives": 6,
+  "retained_body_primitives": 8,
+  "garment_vertices_compacted": 6532,
+  "original_animations_retained": 77,
+  "original_skin_joints_retained": 69,
+  "body_node_count": 71,
+  "material_variants": [
+    "Original gold",
+    "American flag",
+    "Solid white",
+    "Solid red",
+    "Solid blue",
+    "Solid pink"
+  ],
+  "material_variant_extension": "KHR_materials_variants",
+  "gold_materials_copied_from_source": true,
+  "original_gina5_body_mesh_primitive_sections_not_removed": true,
+  "limitations": [
+    "Clothing donor is Gina6, not an original Gina5 approved gold garment",
+    "Uniform scale reduces source-donor surface error, but clipping and normals not yet verified visually",
+    "No pelvic reference assets were included, edited, uploaded or exposed",
+    "Source skeleton/animation data unchanged in glTF JSON; Blender posing/export validation pending"
+  ]
+}
