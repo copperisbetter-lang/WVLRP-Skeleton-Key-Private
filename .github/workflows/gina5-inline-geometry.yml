@@ -1,0 +1,57 @@
+name: Gina5 actual model inline viewer geometry export
+on:
+  push:
+    branches:
+      - experiment/gina5-native-anatomy-rebuild-20261121
+    paths:
+      - .github/workflows/gina5-inline-geometry.yml
+      - experiments/gina5-native-rebuild/export_inline_geometry.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-native-anatomy-rebuild-20261121
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            experiments/gina5-native-rebuild
+          sparse-checkout-cone-mode: true
+      - name: Install Blender
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 update
+          timeout 900s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 install -y blender python3-numpy libegl1 libgl1 libgles2 libopengl0 libx11-6 libxext6 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+      - name: Convert true saved Gina model to inline geometry
+        run: |
+          set -euo pipefail
+          blender -b -t 2 --python-exit-code 1 --python \
+            experiments/gina5-native-rebuild/export_inline_geometry.py -- \
+            experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.blend \
+            experiments/gina5-native-rebuild/qa
+          python3 - <<'PY'
+          import json,pathlib,base64,gzip,struct
+          p=pathlib.Path('experiments/gina5-native-rebuild/qa')
+          m=json.loads((p/'gina_native_inline_manifest.json').read_text())
+          raw=gzip.decompress(base64.b64decode((p/'gina_native_inline_payload.txt').read_text()))
+          nv,nf=struct.unpack_from('<II',raw)
+          assert nv==m['preview_vertices'] and nf==m['preview_triangles']
+          assert len(raw)==32+6*nv+7*nf
+          assert 1000<nf<12000
+          print('PASS inline true geometry',nv,nf,len(raw),len((p/'gina_native_inline_payload.txt').read_text()))
+          PY
+      - name: Save preview only to private experimental branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/gina5-native-rebuild/qa/gina_native_inline_manifest.json
+          git add experiments/gina5-native-rebuild/qa/gina_native_inline_payload.txt
+          git commit -m "Save tiny actual native Gina5 mesh for embedded viewer [skip ci]" || exit 0
+          git push origin HEAD:experiment/gina5-native-anatomy-rebuild-20261121
