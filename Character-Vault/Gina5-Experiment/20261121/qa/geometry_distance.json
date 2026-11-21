@@ -1,0 +1,115 @@
+{
+  "source": "Genuine Gina5 and Gina6 GLB bytes verified by sha256 in private runner",
+  "host_body_vertices_used": 57903,
+  "donor_body_vertices_used": 57488,
+  "donor_clothing_vertices_used": 6532,
+  "host_body_bounds_m": [
+    [
+      -0.4292777478694916,
+      0.0,
+      -0.08557504415512085
+    ],
+    [
+      0.4292777478694916,
+      1.43184494972229,
+      0.2665479779243469
+    ]
+  ],
+  "donor_body_bounds_m": [
+    [
+      -0.483633816242218,
+      0.0,
+      -0.09616758674383163
+    ],
+    [
+      0.483633816242218,
+      1.6132748126983643,
+      0.29665735363960266
+    ]
+  ],
+  "garment_bounds_m": [
+    [
+      -0.14323051273822784,
+      0.7567173838615417,
+      -0.10000602155923843
+    ],
+    [
+      0.14323051273822784,
+      1.377205729484558,
+      0.19007638096809387
+    ]
+  ],
+  "donor_body_to_gina5_body_closest_vertex_distances": {
+    "count": 4000,
+    "mean_m": 0.06140894741013201,
+    "median_m": 0.06428381736372946,
+    "p95_m": 0.11387820898863953,
+    "max_m": 0.1808516927314135
+  },
+  "gina5_body_to_donor_body_closest_vertex_distances": {
+    "count": 4000,
+    "mean_m": 0.04628368950499873,
+    "median_m": 0.033055729351133475,
+    "p95_m": 0.11070931849682954,
+    "max_m": 0.12424926461450465
+  },
+  "garment_to_gina5_body_closest_vertex_distances": {
+    "count": 4000,
+    "mean_m": 0.043187056250559665,
+    "median_m": 0.03317523230730155,
+    "p95_m": 0.09634296415659485,
+    "max_m": 0.1079279732918787
+  },
+  "host_body_primitives": [
+    {
+      "primitive": 0,
+      "material": "Skin"
+    },
+    {
+      "primitive": 1,
+      "material": "Skin details"
+    }
+  ],
+  "donor_body_primitives": [
+    {
+      "primitive": 0,
+      "material": "Skin"
+    },
+    {
+      "primitive": 1,
+      "material": "Skin details"
+    }
+  ],
+  "garment_primitives": [
+    {
+      "primitive": 7,
+      "material": "Bikini bottom"
+    },
+    {
+      "primitive": 8,
+      "material": "Bikini strings"
+    },
+    {
+      "primitive": 9,
+      "material": "Bikini strings"
+    },
+    {
+      "primitive": 10,
+      "material": "Bikini top"
+    },
+    {
+      "primitive": 11,
+      "material": "Bikini strings"
+    },
+    {
+      "primitive": 12,
+      "material": "Bikini strings"
+    }
+  ],
+  "limitations": [
+    "Nearest-vertex distances cannot prove surface normal clearance or clothing fit",
+    "These are undeformed bind pose positions, not standing/sitting/motion collision results",
+    "No mesh was modified; source gold donor belongs to Gina6, not Gina5",
+    "If body-to-body distances are large, rigid transplant or na\u00efve shared-index reattachment is unsafe"
+  ]
+}
