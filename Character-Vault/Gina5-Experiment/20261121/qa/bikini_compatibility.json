@@ -30,11 +30,11 @@
   "gina5_morph_target_count": 34,
   "donor_morph_target_count": 34,
   "same_vertex_count_for_base_geometry": false,
-  "same_sample_indices_for_positions": false,
+  "same_sample_indices_for_positions": true,
   "sampled_body_vertex_distance_m": {
-    "count": 0,
-    "mean": null,
-    "max": null
+    "count": 512,
+    "mean": 0.20843904068636013,
+    "max": 1.4855352990072928
   },
   "genuine_gold_donor_clothing_primitives": [
     {
