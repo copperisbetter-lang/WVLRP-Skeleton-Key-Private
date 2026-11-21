@@ -22,7 +22,7 @@ jobs:
             Character-Vault/Gina5-Experiment/20261121
           persist-credentials: true
       - name: Install mesh proximity libraries
-        run: python3 -m pip install --quiet --break-system-packages numpy scipy trimesh rtree
+        run: python3 -m pip install --quiet --break-system-packages numpy scipy trimesh rtree pillow
       - name: Produce separate source-preserving candidate and independently reopen
         run: |
           python3 Character-Vault/Gina5-Experiment/20261121/repair_garment_proximity.py \
