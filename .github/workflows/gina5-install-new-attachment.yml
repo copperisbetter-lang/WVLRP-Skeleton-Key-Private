@@ -1,0 +1,67 @@
+name: Gina5 real new attachment Blender installation
+on:
+  push:
+    branches:
+      - experiment/gina5-new-attachment-20261121
+    paths:
+      - .github/workflows/gina5-install-new-attachment.yml
+      - experiments/gina5-fresh-attachment/install_fresh_attachment.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-new-attachment-20261121
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            experiments/gina5-native-rebuild/qa
+            experiments/gina5-fresh-attachment
+          sparse-checkout-cone-mode: true
+      - name: Install Blender on temporary runner
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 update
+          timeout 900s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 install -y blender python3-numpy libegl1 libgl1 libgles2 libopengl0 libx11-6 libxext6 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+          blender --version
+      - name: Install new attachment into verified saved Gina5 body
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/gina5-fresh-attachment/qa
+          blender -b -t 2 --python-exit-code 1 --python experiments/gina5-fresh-attachment/install_fresh_attachment.py -- \
+            experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.blend \
+            experiments/gina5-fresh-attachment/qa
+          python3 - <<'PY'
+          import json,pathlib
+          qa=pathlib.Path('experiments/gina5-fresh-attachment/qa')
+          r=json.loads((qa/'fresh_attachment_report.json').read_text())
+          assert r['attachment_vertices']==2695
+          assert r['attachment_triangles']==5184
+          assert r['original_bones']==69
+          assert r['original_body_shape_keys']==38
+          assert r['original_actions']>=70
+          assert not r['true_weld'] and not r['approved'] and not r['production_ready']
+          assert r['bone_weights_complete'] and all(x['finite'] for x in r['pose_tests'])
+          for f in ['Gina5_Fresh_Attachment_Rigged_Inspection.blend','Gina5_Fresh_Attachment_Rigged_Inspection.glb']:
+            assert (qa/f).is_file() and (qa/f).stat().st_size>1000000
+          print('PASS genuine imported Gina5, newly generated attached mesh + 69 joint rig and pose motion')
+          PY
+      - name: Preserve both results with report in private experimental branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/gina5-fresh-attachment/qa/fresh_attachment_report.json
+          for f in experiments/gina5-fresh-attachment/qa/Gina5_Fresh_Attachment_Rigged_Inspection.*; do
+            [ -e "$f" ] || continue
+            bytes="$(stat -c%s "$f")"
+            if [ "$bytes" -lt 90000000 ]; then git add "$f"; else echo "::warning::Skipping output over 90MB $f"; fi
+          done
+          git commit -m "Save real Gina5 new attachment Blender and GLB working candidate [skip ci]" || exit 0
+          git push origin HEAD:experiment/gina5-new-attachment-20261121
