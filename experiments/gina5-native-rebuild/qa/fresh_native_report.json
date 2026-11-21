@@ -1,0 +1,142 @@
+{
+  "original_source_sha256": "1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4",
+  "source_model": "Gina_5_NATURAL_BLONDE_V3.glb",
+  "original_verts": 67121,
+  "original_faces": 124176,
+  "original_armature": "Armature",
+  "original_bones": 69,
+  "original_shape_key_names": [
+    "Basis",
+    "eyeBlinkLeft",
+    "eyeBlinkRight",
+    "eyeWideLeft",
+    "eyeWideRight",
+    "eyeSquintLeft",
+    "eyeSquintRight",
+    "browDownLeft",
+    "browDownRight",
+    "browInnerUp",
+    "browOuterUpLeft",
+    "browOuterUpRight",
+    "jawOpen",
+    "mouthSmile",
+    "mouthFrown",
+    "mouthPucker",
+    "mouthPress",
+    "mouthStretch",
+    "noseSneerLeft",
+    "noseSneerRight",
+    "mouthUpperUp",
+    "viseme_PP",
+    "viseme_FF",
+    "viseme_TH",
+    "viseme_DD",
+    "viseme_kk",
+    "viseme_CH",
+    "viseme_SS",
+    "viseme_nn",
+    "viseme_RR",
+    "viseme_aa",
+    "viseme_E",
+    "viseme_I",
+    "viseme_O",
+    "viseme_U"
+  ],
+  "original_actions": 77,
+  "selected_front_pelvis_faces": 532,
+  "original_materials": [
+    "Skin",
+    "Skin details",
+    "Eyes",
+    "Eyebrows",
+    "Eyelashes",
+    "Teeth",
+    "Tongue",
+    "Hair"
+  ],
+  "method": "new native integrated body sculpt; never imported old Round01",
+  "subdivision_added_verts": 2246,
+  "post_subdivision_faces": 128452,
+  "post_subdivision_verts": 69367,
+  "new_shape_keys": [
+    "Fresh_Native_Rest_20261121",
+    "Fresh_Native_Gentle_Parting",
+    "Fresh_Native_Soft_Fullness"
+  ],
+  "new_shape_key_count": 38,
+  "sculpted_vertices": 1936,
+  "max_rest_displacement_m": 0.0017452956924602265,
+  "max_part_offset_m": 0.00044693075233433546,
+  "max_soft_fullness_m": 0.0007350026248848607,
+  "affected_bbox_y_up": {
+    "x": [
+      -0.05666092410683632,
+      0.05696289241313934
+    ],
+    "y": [
+      0.535586416721344,
+      0.7148842811584473
+    ],
+    "z": [
+      0.034223780035972595,
+      0.10392342507839203
+    ]
+  },
+  "body_vertex_groups_preserved": true,
+  "attached_to_original_armature": true,
+  "external_patch_rim_edges": 0,
+  "external_patch_objects": 0,
+  "body_mesh_manifold_strategy": "native original body mesh with subdivision; no donor splice",
+  "shape_key_activation": {
+    "Fresh_Native_Rest_20261121": 1.0,
+    "Fresh_Native_Gentle_Parting": 0.0,
+    "Fresh_Native_Soft_Fullness": 0.0
+  },
+  "pose_tests": [
+    {
+      "name": "rest",
+      "left_deg": 0,
+      "right_deg": 0,
+      "max_sculpt_vertex_motion_m": 0.011531,
+      "all_evaluated_positions_finite": true
+    },
+    {
+      "name": "left_thigh_20deg",
+      "left_deg": 20,
+      "right_deg": 0,
+      "max_sculpt_vertex_motion_m": 0.07517,
+      "all_evaluated_positions_finite": true
+    },
+    {
+      "name": "right_thigh_20deg",
+      "left_deg": 0,
+      "right_deg": 20,
+      "max_sculpt_vertex_motion_m": 0.076268,
+      "all_evaluated_positions_finite": true
+    },
+    {
+      "name": "both_thighs_40deg",
+      "left_deg": 40,
+      "right_deg": 40,
+      "max_sculpt_vertex_motion_m": 0.149556,
+      "all_evaluated_positions_finite": true
+    }
+  ],
+  "nonmanifold_native_edges_in_anatomy_core": 88,
+  "original_nonmanifold_native_edges_in_core": 88,
+  "core_nonmanifold_boundary_length_m_before": 0.6328231177425692,
+  "core_nonmanifold_boundary_length_m_after": 0.6328231177425692,
+  "core_nonmanifold_boundary_length_delta_m": 0.0,
+  "core_topology_non_degrading_by_length": true,
+  "topology_note": "Existing imported Gina original has open geometry edges; do not equate them with new splice. Visual/mesh review still required.",
+  "blender_file": "experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.blend",
+  "blender_version": "5.0.1",
+  "created_utc": "2026-11-21T22:30:50.881556+00:00",
+  "originals_modified": false,
+  "owner_approved": false,
+  "final_visual_qa_approved": false,
+  "production_ready": false,
+  "needs_next": "Front/side/underside owner review; animation and GLB re-import QA",
+  "glb_preview_file": "experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.glb",
+  "glb_preview_bytes": 24610492
+}
