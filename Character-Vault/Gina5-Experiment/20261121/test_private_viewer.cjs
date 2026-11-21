@@ -34,6 +34,9 @@ const {chromium}=require('playwright');
   await page.locator('[data-side="front"]').click();
   await page.locator('#pause').click();
   await page.locator('#pause').click();
+  // Reset to unanimated bind pose for clear clothing review frames.
+  await page.locator('#animation').selectOption({value:'-1'});
+  await page.waitForTimeout(500);
   const dir='Character-Vault/Gina5-Experiment/20261121/reviews';
   fs.mkdirSync(dir,{recursive:true});
   const shots=[
