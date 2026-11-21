@@ -1,0 +1,47 @@
+name: Gina 5 — PRIVATE genuine clothing donor audit
+on:
+  push:
+    branches:
+      - experiment/gina5-clothing-private-20261121
+    paths:
+      - .github/workflows/gina5-private-clothing-audit.yml
+      - Character-Vault/Gina5-Experiment/20261121/inspect_bikini_compatibility.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  real-source-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out private experiment only
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-clothing-private-20261121
+          persist-credentials: true
+          sparse-checkout: |
+            Character-Vault/Gina5-Experiment/20261121
+      - name: Download public, checksum-pinned original and gold donor into ephemeral runner only
+        run: |
+          mkdir -p /tmp/gina5-private-source-check
+          curl -fL --retry 2 -sS \
+            'https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/feature/gina5-natural-blonde-v3-20261102/prototypes/gina5-20261102/Gina_5_NATURAL_BLONDE_V3.glb' \
+            -o /tmp/gina5-private-source-check/Gina5-source.glb
+          curl -fL --retry 2 -sS \
+            'https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/feature/gina6-removable-bikini-layer-20261102/prototypes/gina6-20261102/Gina_6_FITTED_GOLD_BIKINI.glb' \
+            -o /tmp/gina5-private-source-check/Gina6-gold-donor.glb
+      - name: Verify original bytes and inspect skeleton/garment compatibility
+        run: |
+          python3 Character-Vault/Gina5-Experiment/20261121/inspect_bikini_compatibility.py \
+            /tmp/gina5-private-source-check/Gina5-source.glb \
+            /tmp/gina5-private-source-check/Gina6-gold-donor.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/bikini_compatibility.json
+      - name: Commit private QA report ONLY, never models or images
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Gina5-Experiment/20261121/qa/bikini_compatibility.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Store real Gina5-gold donor fit preflight in private branch [skip ci]"
+            git push origin HEAD:experiment/gina5-clothing-private-20261121
+          fi
