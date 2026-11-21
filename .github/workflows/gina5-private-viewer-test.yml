@@ -1,0 +1,48 @@
+name: Gina 5 — PRIVATE six-option viewer browser QA
+on:
+  push:
+    branches:
+      - experiment/gina5-clothing-private-20261121
+    paths:
+      - .github/workflows/gina5-private-viewer-test.yml
+      - Character-Vault/Gina5-Experiment/20261121/viewer_private_candidate.html
+      - Character-Vault/Gina5-Experiment/20261121/test_private_viewer.cjs
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  inspect-private-viewer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout only genuine private working-copy model and viewer
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-clothing-private-20261121
+          persist-credentials: true
+          sparse-checkout: |
+            Character-Vault/Gina5-Experiment/20261121
+      - name: Set up Chromium for local mobile-sized viewer test
+        run: |
+          npm install --no-package-lock --no-save playwright
+          npx playwright install chromium
+      - name: Run viewer privately on localhost and validate six real model material variants
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 \
+            --directory Character-Vault/Gina5-Experiment/20261121 >/tmp/gina5-local-viewer.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" || true' EXIT
+          NODE_OPTIONS=--max-old-space-size=4096 node \
+            Character-Vault/Gina5-Experiment/20261121/test_private_viewer.cjs \
+            Character-Vault/Gina5-Experiment/20261121/qa/viewer_mobile_qa.json
+          test -s Character-Vault/Gina5-Experiment/20261121/qa/viewer_mobile_qa.json
+      - name: Commit metadata-only viewer results privately
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Gina5-Experiment/20261121/qa/viewer_mobile_qa.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save private real candidate six-bikini headless mobile viewer QA [skip ci]"
+            git pull --rebase origin experiment/gina5-clothing-private-20261121
+            git push origin HEAD:experiment/gina5-clothing-private-20261121
+          fi
