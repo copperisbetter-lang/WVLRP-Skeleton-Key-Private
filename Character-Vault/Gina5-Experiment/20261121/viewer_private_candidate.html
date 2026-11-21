@@ -109,7 +109,7 @@ new GLTFLoader().load(source,async loaded=>{
    const bbox=new THREE.Box3().setFromObject(model);
    center=bbox.getCenter(new THREE.Vector3());
    const dimensions=bbox.getSize(new THREE.Vector3());
-   radius=Math.max(1.5,dimensions.y*1.6);
+   radius=Math.max(1.9,dimensions.y*2.2);
    orbit.minDistance=.24;orbit.maxDistance=7;look('front');
    garments=[];
    model.traverse(obj=>{
