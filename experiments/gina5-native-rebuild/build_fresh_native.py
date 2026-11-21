@@ -224,8 +224,10 @@ for o in bpy.data.objects:
     if o.type in ('MESH','ARMATURE','EMPTY'):o.select_set(True)
 bpy.context.view_layer.objects.active=body
 preview=out/'Gina5_Fresh_Native_Anatomy_CANDIDATE.glb'
-bpy.ops.export_scene.gltf(filepath=str(preview.resolve()),export_format='GLB',use_selection=True,export_skins=True,export_morph=True,export_animations=True)
+bpy.ops.export_scene.gltf(filepath=str(preview.resolve()),export_format='GLB',use_selection=True,export_skins=True,export_morph=True,export_animations=False)
 assert preview.is_file() and preview.stat().st_size>2000000
+report['preview_glb_includes_actions']=False
+report['blender_file_includes_actions']=True
 report['glb_preview_file']=str(preview)
 report['glb_preview_bytes']=preview.stat().st_size
 (out/'fresh_native_report.json').write_text(json.dumps(report,indent=2))
