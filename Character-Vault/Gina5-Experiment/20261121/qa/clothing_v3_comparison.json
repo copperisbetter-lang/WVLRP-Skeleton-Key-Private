@@ -1,0 +1,125 @@
+{
+  "candidate_version": "V3",
+  "metric": "Signed normal nearest-body-surface sample in Blender",
+  "sample_count": 16,
+  "improved_in_all_samples": true,
+  "rows": [
+    {
+      "pose": "Idle",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Idle",
+      "frame": 39,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.002668993482075166
+    },
+    {
+      "pose": "Walk",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Walk",
+      "frame": 16,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.002660556954651838
+    },
+    {
+      "pose": "Run",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Run",
+      "frame": 11,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026776969243655913
+    },
+    {
+      "pose": "Crouch idle",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Crouch idle",
+      "frame": 37,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026707094511948526
+    },
+    {
+      "pose": "Sit down (chair)",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Sit down (chair)",
+      "frame": 25,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026788049217429943
+    },
+    {
+      "pose": "Sit idle (chair)",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Sit idle (chair)",
+      "frame": 20,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026799389233929105
+    },
+    {
+      "pose": "Lie down",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Lie down",
+      "frame": 32,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026747786614578217
+    },
+    {
+      "pose": "Full turn 360\u00b0",
+      "frame": 1,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026703610965341795
+    },
+    {
+      "pose": "Full turn 360\u00b0",
+      "frame": 28,
+      "baseline_negative_sample_count": 35,
+      "corrected_negative_sample_count": 0,
+      "new_min_m": 0.0026773847712320276
+    }
+  ],
+  "status": "ACCEPTED for experimental viewer ONLY if passed; still no visual or physical Android approval",
+  "limits": [
+    "Nearest signed surface clearance is a proxy, not a definitive triangle-triangle intersection test",
+    "No review of silhouette aesthetics, straps, or seam with anatomy attachment"
+  ]
+}

@@ -1,0 +1,1084 @@
+{
+  "blender_version": "4.3.2",
+  "candidate_sha256": "93483c868d2bb551c26f1bdeecb38eb8d95d6eb271e9c4b8d2ac4cd25cb511e8",
+  "model_bytes": 24765540,
+  "mesh_objects": 2,
+  "armatures": 1,
+  "rig_bone_counts": [
+    69
+  ],
+  "imported_action_count": 154,
+  "imported_action_names": [
+    "Carry idle_Armature",
+    "Carry idle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Carry walk_Armature",
+    "Carry walk_Gina_5_Ara_V1_AsianBrunette.001",
+    "Cheer_Armature",
+    "Cheer_Gina_5_Ara_V1_AsianBrunette.001",
+    "Crouch aim idle_Armature",
+    "Crouch aim idle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Crouch idle_Armature",
+    "Crouch idle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Crouch walk (aiming)_Armature",
+    "Crouch walk (aiming)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Cry_Armature",
+    "Cry_Gina_5_Ara_V1_AsianBrunette.001",
+    "Death (fall backward)_Armature",
+    "Death (fall backward)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Death (fall forward)_Armature",
+    "Death (fall forward)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Drive boat (helm)_Armature",
+    "Drive boat (helm)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Drive car_Armature",
+    "Drive car_Gina_5_Ara_V1_AsianBrunette.001",
+    "Fall_Armature",
+    "Fall_Gina_5_Ara_V1_AsianBrunette.001",
+    "Full turn 360\u00b0_Armature",
+    "Full turn 360\u00b0_Gina_5_Ara_V1_AsianBrunette.001",
+    "Get up (from back)_Armature",
+    "Get up (from back)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Get up (from front)_Armature",
+    "Get up (from front)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Hit from back_Armature",
+    "Hit from back_Gina_5_Ara_V1_AsianBrunette.001",
+    "Hit from front_Armature",
+    "Hit from front_Gina_5_Ara_V1_AsianBrunette.001",
+    "Hit from left_Armature",
+    "Hit from left_Gina_5_Ara_V1_AsianBrunette.001",
+    "Hit from right_Armature",
+    "Hit from right_Gina_5_Ara_V1_AsianBrunette.001",
+    "Hit reaction_Armature",
+    "Hit reaction_Gina_5_Ara_V1_AsianBrunette.001",
+    "Idle_Armature",
+    "Idle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Jump (in air)_Armature",
+    "Jump (in air)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Jump land_Armature",
+    "Jump land_Gina_5_Ara_V1_AsianBrunette.001",
+    "Jump start_Armature",
+    "Jump start_Gina_5_Ara_V1_AsianBrunette.001",
+    "Jump_Armature",
+    "Jump_Gina_5_Ara_V1_AsianBrunette.001",
+    "Knockdown_Armature",
+    "Knockdown_Gina_5_Ara_V1_AsianBrunette.001",
+    "Laugh_Armature",
+    "Laugh_Gina_5_Ara_V1_AsianBrunette.001",
+    "Lie down_Armature",
+    "Lie down_Gina_5_Ara_V1_AsianBrunette.001",
+    "Low punch_Armature",
+    "Low punch_Gina_5_Ara_V1_AsianBrunette.001",
+    "Model walk (catwalk)_Armature",
+    "Model walk (catwalk)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Open door_Armature",
+    "Open door_Gina_5_Ara_V1_AsianBrunette.001",
+    "Paddle canoe_Armature",
+    "Paddle canoe_Gina_5_Ara_V1_AsianBrunette.001",
+    "Paddle kayak_Armature",
+    "Paddle kayak_Gina_5_Ara_V1_AsianBrunette.001",
+    "Pick up (ground)_Armature",
+    "Pick up (ground)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Pistol aim_Armature",
+    "Pistol aim_Gina_5_Ara_V1_AsianBrunette.001",
+    "Pistol fire_Armature",
+    "Pistol fire_Gina_5_Ara_V1_AsianBrunette.001",
+    "Pistol idle (low ready)_Armature",
+    "Pistol idle (low ready)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Punch_Armature",
+    "Punch_Gina_5_Ara_V1_AsianBrunette.001",
+    "Push_Armature",
+    "Push_Gina_5_Ara_V1_AsianBrunette.001",
+    "Ride bicycle_Armature",
+    "Ride bicycle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Ride horse (trot)_Armature",
+    "Ride horse (trot)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Ride motorcycle_Armature",
+    "Ride motorcycle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle aim idle_Armature",
+    "Rifle aim idle_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle fire (full auto)_Armature",
+    "Rifle fire (full auto)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle fire (single)_Armature",
+    "Rifle fire (single)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle idle (low ready)_Armature",
+    "Rifle idle (low ready)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle reload_Armature",
+    "Rifle reload_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle run_Armature",
+    "Rifle run_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle sprint_Armature",
+    "Rifle sprint_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle strafe left (aiming)_Armature",
+    "Rifle strafe left (aiming)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle strafe right (aiming)_Armature",
+    "Rifle strafe right (aiming)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle walk (aiming)_Armature",
+    "Rifle walk (aiming)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Rifle walk back (aiming)_Armature",
+    "Rifle walk back (aiming)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Row boat_Armature",
+    "Row boat_Gina_5_Ara_V1_AsianBrunette.001",
+    "Run_Armature",
+    "Run_Gina_5_Ara_V1_AsianBrunette.001",
+    "Running jump_Armature",
+    "Running jump_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sit (passenger)_Armature",
+    "Sit (passenger)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sit down (chair)_Armature",
+    "Sit down (chair)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sit idle (chair)_Armature",
+    "Sit idle (chair)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sleep_Armature",
+    "Sleep_Gina_5_Ara_V1_AsianBrunette.001",
+    "Slouch walk_Armature",
+    "Slouch walk_Gina_5_Ara_V1_AsianBrunette.001",
+    "Stand up (chair)_Armature",
+    "Stand up (chair)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Strafe left_Armature",
+    "Strafe left_Gina_5_Ara_V1_AsianBrunette.001",
+    "Strafe right_Armature",
+    "Strafe right_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sword block_Armature",
+    "Sword block_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sword idle (guard)_Armature",
+    "Sword idle (guard)_Gina_5_Ara_V1_AsianBrunette.001",
+    "Sword slash_Armature",
+    "Sword slash_Gina_5_Ara_V1_AsianBrunette.001",
+    "Talk_Armature",
+    "Talk_Gina_5_Ara_V1_AsianBrunette.001",
+    "Throw grenade_Armature",
+    "Throw grenade_Gina_5_Ara_V1_AsianBrunette.001",
+    "Turn left 45\u00b0_Armature",
+    "Turn left 45\u00b0_Gina_5_Ara_V1_AsianBrunette.001",
+    "Turn left 90\u00b0_Armature",
+    "Turn left 90\u00b0_Gina_5_Ara_V1_AsianBrunette.001",
+    "Turn right 45\u00b0_Armature",
+    "Turn right 45\u00b0_Gina_5_Ara_V1_AsianBrunette.001",
+    "Turn right 90\u00b0_Armature",
+    "Turn right 90\u00b0_Gina_5_Ara_V1_AsianBrunette.001",
+    "Use / press_Armature",
+    "Use / press_Gina_5_Ara_V1_AsianBrunette.001",
+    "Walk backwards_Armature",
+    "Walk backwards_Gina_5_Ara_V1_AsianBrunette.001",
+    "Walk_Armature",
+    "Walk_Gina_5_Ara_V1_AsianBrunette.001",
+    "Wave_Armature",
+    "Wave_Gina_5_Ara_V1_AsianBrunette.001"
+  ],
+  "mesh_inspections": [
+    {
+      "name": "Gina_5_Ara_V1_AsianBrunette.001",
+      "vertex_count": 73653,
+      "polygon_count": 135120,
+      "material_names": [
+        "Skin",
+        "Skin details",
+        "Eyes",
+        "Eyebrows",
+        "Eyelashes",
+        "Teeth",
+        "Tongue",
+        "Hair",
+        "Gina5-EXPERIMENT-Original gold-Bikini bottom-7",
+        "Gina5-EXPERIMENT-Original gold-Bikini strings-8",
+        "Gina5-EXPERIMENT-Original gold-Bikini strings-9",
+        "Gina5-EXPERIMENT-Original gold-Bikini top-10",
+        "Gina5-EXPERIMENT-Original gold-Bikini strings-11",
+        "Gina5-EXPERIMENT-Original gold-Bikini strings-12"
+      ],
+      "gold_garment_material_count": 6,
+      "gold_garment_polygons": 10944,
+      "shape_key_count": 34,
+      "armature_modifier_count": 1,
+      "skinning_weights_sampled": 500,
+      "weight_normalization_bad_samples": 0
+    },
+    {
+      "name": "Icosphere",
+      "vertex_count": 42,
+      "polygon_count": 80,
+      "material_names": [],
+      "gold_garment_material_count": 0,
+      "gold_garment_polygons": 0,
+      "shape_key_count": 0,
+      "armature_modifier_count": 0,
+      "skinning_weights_sampled": 0,
+      "weight_normalization_bad_samples": 0
+    }
+  ],
+  "pose_numeric_samples": [
+    {
+      "pose": "initial-import",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Idle",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Idle",
+      "frame": 39,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.22063863277435303,
+          -0.18752196431159973,
+          -0.0020878652576357126
+        ],
+        [
+          0.24185268580913544,
+          0.08513838797807693,
+          1.4436761140823364
+        ]
+      ],
+      "sample_centroid": [
+        0.008694024805903271,
+        -0.07887600973244789,
+        0.8846701187519145
+      ]
+    },
+    {
+      "pose": "Walk",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Walk",
+      "frame": 13,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23315131664276123,
+          -0.204363614320755,
+          -0.001889129402115941
+        ],
+        [
+          0.24209080636501312,
+          0.08490069210529327,
+          1.4415754079818726
+        ]
+      ],
+      "sample_centroid": [
+        0.004454439615924985,
+        -0.09307011136876528,
+        0.8804459228660086
+      ]
+    },
+    {
+      "pose": "Run",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Run",
+      "frame": 9,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23417294025421143,
+          -0.20241668820381165,
+          -0.0018281110096722841
+        ],
+        [
+          0.23949791491031647,
+          0.0851220190525055,
+          1.441583275794983
+        ]
+      ],
+      "sample_centroid": [
+        0.003117378682247536,
+        -0.09158179142149636,
+        0.8801586081295083
+      ]
+    },
+    {
+      "pose": "Sit down (chair)",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Sit down (chair)",
+      "frame": 25,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.22791028022766113,
+          -0.20121249556541443,
+          -0.002029938856139779
+        ],
+        [
+          0.24571508169174194,
+          0.08464404195547104,
+          1.4425979852676392
+        ]
+      ],
+      "sample_centroid": [
+        0.007578594453672752,
+        -0.09064053319859788,
+        0.8823597301095374
+      ]
+    },
+    {
+      "pose": "Sit idle (chair)",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Sit idle (chair)",
+      "frame": 20,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23042619228363037,
+          -0.20411911606788635,
+          -0.0019802891183644533
+        ],
+        [
+          0.245032399892807,
+          0.08466558158397675,
+          1.4420300722122192
+        ]
+      ],
+      "sample_centroid": [
+        0.006480168566090213,
+        -0.09290026502920974,
+        0.881415247684114
+      ]
+    },
+    {
+      "pose": "Lie down",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Lie down",
+      "frame": 32,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.22406131029129028,
+          -0.195972740650177,
+          -0.002074627438560128
+        ],
+        [
+          0.24470998346805573,
+          0.08480982482433319,
+          1.4433273077011108
+        ]
+      ],
+      "sample_centroid": [
+        0.008515065126314877,
+        -0.08526125333632589,
+        0.8836939393171654
+      ]
+    },
+    {
+      "pose": "Crouch idle",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Crouch idle",
+      "frame": 37,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.221513032913208,
+          -0.19017118215560913,
+          -0.0020873716566711664
+        ],
+        [
+          0.24280916154384613,
+          0.08503400534391403,
+          1.4436179399490356
+        ]
+      ],
+      "sample_centroid": [
+        0.008719637231481085,
+        -0.08068214181791696,
+        0.8844511997154513
+      ]
+    },
+    {
+      "pose": "Full turn 360\u00b0",
+      "frame": 1,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.23497933149337769,
+          -0.19480806589126587,
+          -0.001963097369298339
+        ],
+        [
+          0.23297300934791565,
+          0.08565298467874527,
+          1.4419587850570679
+        ]
+      ],
+      "sample_centroid": [
+        0.0002931048448908453,
+        -0.08590037933951364,
+        0.8801352055094919
+      ]
+    },
+    {
+      "pose": "Full turn 360\u00b0",
+      "frame": 28,
+      "evaluated_mesh_vertices": 73653,
+      "finite_position_sample_count": 1009,
+      "sample_bbox": [
+        [
+          -0.2262716293334961,
+          -0.19928351044654846,
+          -0.0020527320448309183
+        ],
+        [
+          0.24555610120296478,
+          0.08468923717737198,
+          1.4429429769515991
+        ]
+      ],
+      "sample_centroid": [
+        0.008071535093553144,
+        -0.0885870492471635,
+        0.8829175748648187
+      ]
+    }
+  ],
+  "status": "No visual approval. Imported real private candidate in Blender 4.3.2 for structural and pose plausibility tests.",
+  "limitations": [],
+  "armature_nla_tracks": [
+    {
+      "name": "Drive boat (helm)",
+      "strips": [
+        "Drive boat (helm)_Armature"
+      ]
+    },
+    {
+      "name": "Row boat",
+      "strips": [
+        "Row boat_Armature"
+      ]
+    },
+    {
+      "name": "Paddle kayak",
+      "strips": [
+        "Paddle kayak_Armature"
+      ]
+    },
+    {
+      "name": "Paddle canoe",
+      "strips": [
+        "Paddle canoe_Armature"
+      ]
+    },
+    {
+      "name": "Ride horse (trot)",
+      "strips": [
+        "Ride horse (trot)_Armature"
+      ]
+    },
+    {
+      "name": "Ride motorcycle",
+      "strips": [
+        "Ride motorcycle_Armature"
+      ]
+    },
+    {
+      "name": "Ride bicycle",
+      "strips": [
+        "Ride bicycle_Armature"
+      ]
+    },
+    {
+      "name": "Sit (passenger)",
+      "strips": [
+        "Sit (passenger)_Armature"
+      ]
+    },
+    {
+      "name": "Drive car",
+      "strips": [
+        "Drive car_Armature"
+      ]
+    },
+    {
+      "name": "Throw grenade",
+      "strips": [
+        "Throw grenade_Armature"
+      ]
+    },
+    {
+      "name": "Crouch walk (aiming)",
+      "strips": [
+        "Crouch walk (aiming)_Armature"
+      ]
+    },
+    {
+      "name": "Crouch aim idle",
+      "strips": [
+        "Crouch aim idle_Armature"
+      ]
+    },
+    {
+      "name": "Rifle sprint",
+      "strips": [
+        "Rifle sprint_Armature"
+      ]
+    },
+    {
+      "name": "Rifle run",
+      "strips": [
+        "Rifle run_Armature"
+      ]
+    },
+    {
+      "name": "Rifle strafe right (aiming)",
+      "strips": [
+        "Rifle strafe right (aiming)_Armature"
+      ]
+    },
+    {
+      "name": "Rifle strafe left (aiming)",
+      "strips": [
+        "Rifle strafe left (aiming)_Armature"
+      ]
+    },
+    {
+      "name": "Rifle walk back (aiming)",
+      "strips": [
+        "Rifle walk back (aiming)_Armature"
+      ]
+    },
+    {
+      "name": "Rifle walk (aiming)",
+      "strips": [
+        "Rifle walk (aiming)_Armature"
+      ]
+    },
+    {
+      "name": "Rifle reload",
+      "strips": [
+        "Rifle reload_Armature"
+      ]
+    },
+    {
+      "name": "Rifle fire (full auto)",
+      "strips": [
+        "Rifle fire (full auto)_Armature"
+      ]
+    },
+    {
+      "name": "Rifle fire (single)",
+      "strips": [
+        "Rifle fire (single)_Armature"
+      ]
+    },
+    {
+      "name": "Rifle aim idle",
+      "strips": [
+        "Rifle aim idle_Armature"
+      ]
+    },
+    {
+      "name": "Rifle idle (low ready)",
+      "strips": [
+        "Rifle idle (low ready)_Armature"
+      ]
+    },
+    {
+      "name": "Sword block",
+      "strips": [
+        "Sword block_Armature"
+      ]
+    },
+    {
+      "name": "Sword slash",
+      "strips": [
+        "Sword slash_Armature"
+      ]
+    },
+    {
+      "name": "Sword idle (guard)",
+      "strips": [
+        "Sword idle (guard)_Armature"
+      ]
+    },
+    {
+      "name": "Pistol fire",
+      "strips": [
+        "Pistol fire_Armature"
+      ]
+    },
+    {
+      "name": "Pistol aim",
+      "strips": [
+        "Pistol aim_Armature"
+      ]
+    },
+    {
+      "name": "Pistol idle (low ready)",
+      "strips": [
+        "Pistol idle (low ready)_Armature"
+      ]
+    },
+    {
+      "name": "Full turn 360\u00b0",
+      "strips": [
+        "Full turn 360\u00b0_Armature"
+      ]
+    },
+    {
+      "name": "Turn right 90\u00b0",
+      "strips": [
+        "Turn right 90\u00b0_Armature"
+      ]
+    },
+    {
+      "name": "Turn right 45\u00b0",
+      "strips": [
+        "Turn right 45\u00b0_Armature"
+      ]
+    },
+    {
+      "name": "Turn left 90\u00b0",
+      "strips": [
+        "Turn left 90\u00b0_Armature"
+      ]
+    },
+    {
+      "name": "Turn left 45\u00b0",
+      "strips": [
+        "Turn left 45\u00b0_Armature"
+      ]
+    },
+    {
+      "name": "Sleep",
+      "strips": [
+        "Sleep_Armature"
+      ]
+    },
+    {
+      "name": "Lie down",
+      "strips": [
+        "Lie down_Armature"
+      ]
+    },
+    {
+      "name": "Stand up (chair)",
+      "strips": [
+        "Stand up (chair)_Armature"
+      ]
+    },
+    {
+      "name": "Sit idle (chair)",
+      "strips": [
+        "Sit idle (chair)_Armature"
+      ]
+    },
+    {
+      "name": "Sit down (chair)",
+      "strips": [
+        "Sit down (chair)_Armature"
+      ]
+    },
+    {
+      "name": "Cry",
+      "strips": [
+        "Cry_Armature"
+      ]
+    },
+    {
+      "name": "Talk",
+      "strips": [
+        "Talk_Armature"
+      ]
+    },
+    {
+      "name": "Laugh",
+      "strips": [
+        "Laugh_Armature"
+      ]
+    },
+    {
+      "name": "Cheer",
+      "strips": [
+        "Cheer_Armature"
+      ]
+    },
+    {
+      "name": "Wave",
+      "strips": [
+        "Wave_Armature"
+      ]
+    },
+    {
+      "name": "Carry walk",
+      "strips": [
+        "Carry walk_Armature"
+      ]
+    },
+    {
+      "name": "Carry idle",
+      "strips": [
+        "Carry idle_Armature"
+      ]
+    },
+    {
+      "name": "Push",
+      "strips": [
+        "Push_Armature"
+      ]
+    },
+    {
+      "name": "Open door",
+      "strips": [
+        "Open door_Armature"
+      ]
+    },
+    {
+      "name": "Use / press",
+      "strips": [
+        "Use / press_Armature"
+      ]
+    },
+    {
+      "name": "Pick up (ground)",
+      "strips": [
+        "Pick up (ground)_Armature"
+      ]
+    },
+    {
+      "name": "Get up (from front)",
+      "strips": [
+        "Get up (from front)_Armature"
+      ]
+    },
+    {
+      "name": "Get up (from back)",
+      "strips": [
+        "Get up (from back)_Armature"
+      ]
+    },
+    {
+      "name": "Death (fall backward)",
+      "strips": [
+        "Death (fall backward)_Armature"
+      ]
+    },
+    {
+      "name": "Death (fall forward)",
+      "strips": [
+        "Death (fall forward)_Armature"
+      ]
+    },
+    {
+      "name": "Knockdown",
+      "strips": [
+        "Knockdown_Armature"
+      ]
+    },
+    {
+      "name": "Hit from right",
+      "strips": [
+        "Hit from right_Armature"
+      ]
+    },
+    {
+      "name": "Hit from left",
+      "strips": [
+        "Hit from left_Armature"
+      ]
+    },
+    {
+      "name": "Hit from back",
+      "strips": [
+        "Hit from back_Armature"
+      ]
+    },
+    {
+      "name": "Hit from front",
+      "strips": [
+        "Hit from front_Armature"
+      ]
+    },
+    {
+      "name": "Hit reaction",
+      "strips": [
+        "Hit reaction_Armature"
+      ]
+    },
+    {
+      "name": "Low punch",
+      "strips": [
+        "Low punch_Armature"
+      ]
+    },
+    {
+      "name": "Punch",
+      "strips": [
+        "Punch_Armature"
+      ]
+    },
+    {
+      "name": "Fall",
+      "strips": [
+        "Fall_Armature"
+      ]
+    },
+    {
+      "name": "Running jump",
+      "strips": [
+        "Running jump_Armature"
+      ]
+    },
+    {
+      "name": "Jump land",
+      "strips": [
+        "Jump land_Armature"
+      ]
+    },
+    {
+      "name": "Jump (in air)",
+      "strips": [
+        "Jump (in air)_Armature"
+      ]
+    },
+    {
+      "name": "Jump start",
+      "strips": [
+        "Jump start_Armature"
+      ]
+    },
+    {
+      "name": "Jump",
+      "strips": [
+        "Jump_Armature"
+      ]
+    },
+    {
+      "name": "Strafe right",
+      "strips": [
+        "Strafe right_Armature"
+      ]
+    },
+    {
+      "name": "Strafe left",
+      "strips": [
+        "Strafe left_Armature"
+      ]
+    },
+    {
+      "name": "Walk backwards",
+      "strips": [
+        "Walk backwards_Armature"
+      ]
+    },
+    {
+      "name": "Run",
+      "strips": [
+        "Run_Armature"
+      ]
+    },
+    {
+      "name": "Model walk (catwalk)",
+      "strips": [
+        "Model walk (catwalk)_Armature"
+      ]
+    },
+    {
+      "name": "Slouch walk",
+      "strips": [
+        "Slouch walk_Armature"
+      ]
+    },
+    {
+      "name": "Walk",
+      "strips": [
+        "Walk_Armature"
+      ]
+    },
+    {
+      "name": "Crouch idle",
+      "strips": [
+        "Crouch idle_Armature"
+      ]
+    },
+    {
+      "name": "Idle",
+      "strips": [
+        "Idle_Armature"
+      ]
+    }
+  ],
+  "nla_poses_exercised": [
+    "Crouch idle",
+    "Full turn 360\u00b0",
+    "Idle",
+    "Lie down",
+    "Run",
+    "Sit down (chair)",
+    "Sit idle (chair)",
+    "Walk"
+  ],
+  "pose_targets_not_exercised": [],
+  "limits": [
+    "Finite pose samples and imported bones alone cannot establish no clipping",
+    "No manual visual review or real Android phone verification performed",
+    "Material variants are preserved in GLB KHR_materials_variants JSON; Blender may not expose all unused variants as material slots",
+    "Candidate uses genuine Gina6 gold garment donor scaled to Gina5, not a claimed approved Gina5 gold outfit"
+  ]
+}

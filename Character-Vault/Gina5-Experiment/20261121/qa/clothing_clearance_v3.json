@@ -1,0 +1,288 @@
+{
+  "blender_version": "4.3.2",
+  "candidate_sha256": "93483c868d2bb551c26f1bdeecb38eb8d95d6eb271e9c4b8d2ac4cd25cb511e8",
+  "probe_type": "Numerical closest-body-surface normal-signed distances (not definitive mesh collision)",
+  "method": "Evaluated real skinned mesh; closest Blender BVH body triangles to sample of clothing vertices, per selected actual NLA pose",
+  "samples": [
+    {
+      "pose": "Idle",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Idle",
+      "frame": 39,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.002668993482075166,
+        "median_m": 0.004254322906490415,
+        "p05_m": 0.0034354318388523097,
+        "p95_m": 0.01004964441563061,
+        "max_m": 0.0255996905543725,
+        "mean_m": 0.005584732370162579,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Walk",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Walk",
+      "frame": 16,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.002660556954651838,
+        "median_m": 0.0042555894897304825,
+        "p05_m": 0.003392303886357695,
+        "p95_m": 0.010043484158813953,
+        "max_m": 0.025566508869815152,
+        "mean_m": 0.005568377390661024,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Run",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Run",
+      "frame": 11,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026776969243655913,
+        "median_m": 0.004253942046489101,
+        "p05_m": 0.003386818920262158,
+        "p95_m": 0.010042837326182052,
+        "max_m": 0.02556168554292526,
+        "mean_m": 0.005566697716168369,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Crouch idle",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Crouch idle",
+      "frame": 37,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026707094511948526,
+        "median_m": 0.004256382962921634,
+        "p05_m": 0.0034339632575211,
+        "p95_m": 0.010048309794001398,
+        "max_m": 0.025597934421966784,
+        "mean_m": 0.005582453772546094,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Sit down (chair)",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Sit down (chair)",
+      "frame": 25,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026788049217429943,
+        "median_m": 0.0042739782329590525,
+        "p05_m": 0.003398228123842273,
+        "p95_m": 0.01004168406871031,
+        "max_m": 0.025580490058928262,
+        "mean_m": 0.0055740223143050304,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Sit idle (chair)",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Sit idle (chair)",
+      "frame": 20,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026799389233929105,
+        "median_m": 0.004261640189724858,
+        "p05_m": 0.003398168380954303,
+        "p95_m": 0.010041304776677862,
+        "max_m": 0.025572208127414342,
+        "mean_m": 0.00557058871365731,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Lie down",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Lie down",
+      "frame": 32,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026747786614578217,
+        "median_m": 0.0042794899782165885,
+        "p05_m": 0.0034319559345021844,
+        "p95_m": 0.010045061921118759,
+        "max_m": 0.025591729274310637,
+        "mean_m": 0.00557948043665614,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Full turn 360\u00b0",
+      "frame": 1,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026703610965341795,
+        "median_m": 0.004253163693647366,
+        "p05_m": 0.0033961134467972443,
+        "p95_m": 0.010048552703665337,
+        "max_m": 0.025561555437889183,
+        "mean_m": 0.0055692963441677165,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    },
+    {
+      "pose": "Full turn 360\u00b0",
+      "frame": 28,
+      "body_triangle_count": 110880,
+      "cloth_vertex_count": 6532,
+      "signed_distance_m": {
+        "count": 467,
+        "min_m": 0.0026773847712320276,
+        "median_m": 0.004283073020815209,
+        "p05_m": 0.003427933421335183,
+        "p95_m": 0.010042925456218654,
+        "max_m": 0.02558555173163768,
+        "mean_m": 0.0055757680169035775,
+        "below_minus_1mm": 0,
+        "below_minus_3mm": 0
+      }
+    }
+  ],
+  "not_exercised": [],
+  "limitations": [
+    "Signed nearest-surface distance is NOT a collision-proof or visual seam inspection",
+    "Normal orientation and clothing attachment topology may affect signed distances",
+    "Does not test private anatomical attachment, which was not in this clothing candidate",
+    "Legs apart and elbows-and-knees poses were not generated or approved",
+    "No source file or working GLB modification performed by this diagnostic"
+  ]
+}
