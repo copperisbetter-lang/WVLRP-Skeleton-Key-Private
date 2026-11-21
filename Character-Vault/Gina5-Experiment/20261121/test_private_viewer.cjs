@@ -34,6 +34,24 @@ const {chromium}=require('playwright');
   await page.locator('[data-side="front"]').click();
   await page.locator('#pause').click();
   await page.locator('#pause').click();
+  const dir='Character-Vault/Gina5-Experiment/20261121/reviews';
+  fs.mkdirSync(dir,{recursive:true});
+  const shots=[
+    {name:'Original gold',view:'front',file:'Gina5_V3_gold_front.png'},
+    {name:'American flag',view:'back',file:'Gina5_V3_flag_back.png'},
+    {name:'Solid pink',view:'left',file:'Gina5_V3_pink_side.png'}
+  ];
+  qa.reviewScreenshots=[];
+  for(const shot of shots){
+    await page.locator('#variant').selectOption({label:shot.name});
+    await page.waitForFunction(v=>window.Gina5ViewerQA.variant===v && !window.Gina5ViewerQA.error,shot.name,{timeout:15000});
+    await page.locator('[data-side="'+shot.view+'"]').click();
+    await page.waitForTimeout(250);
+    const path=require('node:path').join(dir,shot.file);
+    await page.screenshot({path,fullPage:false});
+    qa.reviewScreenshots.push(path);
+  }
+
   qa.status='PASS: real source opened in headless mobile-size Chromium, six variants switch and animation selection responds';
   qa.limitations=['No physical Android device was tested','No private public web hosting or one-tap owner link created',
     'Browser render interaction does not establish body/garment collision-free deformation'];
