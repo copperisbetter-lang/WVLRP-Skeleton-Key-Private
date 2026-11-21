@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="color-scheme" content="dark">
+<title>Gina 5 — PRIVATE experimental real garment viewer</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#111b27;color:#f5f7fb;font-family:system-ui,Arial,sans-serif}
+#view{position:absolute;inset:0;touch-action:none}
+#status{position:absolute;z-index:2;top:8px;left:8px;right:8px;font-size:13px;background:rgba(13,19,30,.9);padding:9px 12px;border:1px solid #45566a;border-radius:10px}
+#controls{position:absolute;z-index:3;bottom:8px;left:8px;right:8px;background:rgba(14,22,33,.95);border:1px solid #536176;border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button,select{padding:9px 10px;background:#263b52;color:white;border:1px solid #60748a;border-radius:7px;font-size:13px;min-width:70px}
+label{font-size:12px}
+#candidate{color:#ffd89a}
+@media(max-width:500px){#controls{gap:5px}button,select{padding:8px 7px;font-size:12px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="status" role="status">
+<strong id="candidate">Gina 5 / Private provisional clothing fit — NOT approved.</strong>
+<span id="load">Loading real saved candidate GLB…</span>
+</div>
+<div id="controls" aria-label="3D model review controls">
+<label for="variant">Bikini</label>
+<select id="variant">
+<option>Original gold</option>
+<option>American flag</option>
+<option>Solid white</option>
+<option>Solid red</option>
+<option>Solid blue</option>
+<option>Solid pink</option>
+</select>
+<label for="animation">Motion</label>
+<select id="animation"><option value="-1">Stand still</option></select>
+<button id="pause">Pause</button>
+<button data-side="front">Front</button>
+<button data-side="back">Back</button>
+<button data-side="left">Left</button>
+<button data-side="right">Right</button>
+<button data-side="reset">Reset</button>
+</div>
+<script type="module">
+import * as THREE from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const stage=document.getElementById('view');
+const status=document.getElementById('load');
+const variantSelect=document.getElementById('variant');
+const clipSelect=document.getElementById('animation');
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x182534);
+const camera=new THREE.PerspectiveCamera(40,1,.025,100);
+const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.35));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+stage.appendChild(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0xffffff,0x52606c,2.15));
+const key=new THREE.DirectionalLight(0xfffaf0,2.3);key.position.set(3,6,5);scene.add(key);
+const fill=new THREE.DirectionalLight(0xa9c5e8,.85);fill.position.set(-2,3,-4);scene.add(fill);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.dampingFactor=.1;
+const clock=new THREE.Clock();let model=null,mixer=null,gltf=null,actions=[],playing=true,center=new THREE.Vector3(0,.7,0),radius=2.2,garments=[];
+window.Gina5ViewerQA={loaded:false,source:"Gina5_GoldDonor_Fit_CANDIDATE.glb",garmentParts:0,clips:0,variant:null,error:null};
+function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(stage);
+function look(side){
+ let dir=side==="back"?[0,0,-1]:side==="left"?[-1,0,0]:side==="right"?[1,0,0]:[0,0,1];
+ camera.position.copy(center).add(new THREE.Vector3(...dir).multiplyScalar(radius));
+ orbit.target.copy(center);orbit.update();
+}
+document.querySelectorAll('[data-side]').forEach(b=>b.onclick=()=>look(b.dataset.side));
+const NAME_PREFIX="Gina5-EXPERIMENT-";
+const GOLD_PREFIX=NAME_PREFIX+"Original gold-";
+async function selectVariant(name){
+ if(!gltf)return;
+ const pool=gltf.parser.json.materials||[];
+ let switched=0;
+ for(const entry of garments){
+   const materialName=NAME_PREFIX+name+"-"+entry.suffix;
+   const i=pool.findIndex(x=>x.name===materialName);
+   if(i<0)throw Error("Missing verified source material variant: "+materialName);
+   const next=await gltf.parser.getDependency('material',i);
+   entry.mesh.material=next;
+   entry.mesh.material.needsUpdate=true;
+   switched++;
+ }
+ if(switched!==6)throw Error("Expected 6 real garment sections, found "+switched);
+ window.Gina5ViewerQA.variant=name;
+ status.textContent="Real candidate loaded · "+gltf.animations.length+" original animation clips · "+name+" selected · private provisional fit";
+}
+variantSelect.onchange=()=>selectVariant(variantSelect.value).catch(e=>{status.textContent="Material switch failed: "+e.message;window.Gina5ViewerQA.error=e.message});
+clipSelect.onchange=()=>{
+ if(!mixer)return;
+ mixer.stopAllAction();
+ const i=Number(clipSelect.value);
+ if(i>=0 && gltf.animations[i])mixer.clipAction(gltf.animations[i]).reset().play();
+ playing=true;document.getElementById('pause').textContent='Pause';
+};
+document.getElementById('pause').onclick=e=>{
+ playing=!playing;e.target.textContent=playing?'Pause':'Resume';
+};
+const source='./working/Gina5_GoldDonor_Fit_CANDIDATE.glb';
+new GLTFLoader().load(source,async loaded=>{
+ try{
+   gltf=loaded;model=loaded.scene;scene.add(model);
+   const bbox=new THREE.Box3().setFromObject(model);
+   center=bbox.getCenter(new THREE.Vector3());
+   const dimensions=bbox.getSize(new THREE.Vector3());
+   radius=Math.max(1.5,dimensions.y*1.6);
+   orbit.minDistance=.24;orbit.maxDistance=7;look('front');
+   garments=[];
+   model.traverse(obj=>{
+     if(!obj.isMesh)return;
+     const mats=Array.isArray(obj.material)?obj.material:[obj.material];
+     if(mats.length!==1)return;
+     if(mats[0] && mats[0].name.startsWith(GOLD_PREFIX))
+       garments.push({mesh:obj,suffix:mats[0].name.slice(GOLD_PREFIX.length)});
+   });
+   if(garments.length!==6)throw Error('Expected six real gold bikini mesh sections; got '+garments.length);
+   mixer=new THREE.AnimationMixer(model);
+   actions=loaded.animations;
+   actions.forEach((clip,i)=>{let opt=document.createElement('option');opt.value=String(i);opt.textContent=clip.name;clipSelect.append(opt)});
+   await selectVariant('Original gold');
+   window.Gina5ViewerQA.garmentParts=garments.length;
+   window.Gina5ViewerQA.clips=actions.length;
+   window.Gina5ViewerQA.loaded=true;
+ }catch(err){window.Gina5ViewerQA.error=String(err);status.textContent="Candidate load/verification failed: "+err.message;console.error(err)}
+},xhr=>{if(xhr.total)status.textContent="Loading original working GLB "+Math.round(100*xhr.loaded/xhr.total)+"%"},e=>{
+ window.Gina5ViewerQA.error=String(e);
+ status.textContent="Source failed to load; check private hosting and relative model path.";
+ console.error(e);
+});
+function animate(){requestAnimationFrame(animate);const dt=Math.min(.06,clock.getDelta());if(playing&&mixer)mixer.update(dt);orbit.update();renderer.render(scene,camera)}resize();animate();
+</script>
+</body>
+</html>
