@@ -50,6 +50,14 @@ def compare(src,donor):
     donor_to_host=tree_host.query(bounded_sample(donor_body),k=1)[0]
     host_to_donor=tree_donor.query(bounded_sample(host),k=1)[0]
     garment_to_host=tree_host.query(bounded_sample(cloth),k=1)[0]
+    scale=float((host.max(axis=0)[1]-host.min(axis=0)[1])/(donor_body.max(axis=0)[1]-donor_body.min(axis=0)[1]))
+    scaled_donor=donor_body*scale
+    scaled_cloth=cloth*scale
+    host_tree=cKDTree(host)
+    donor_scaled_tree=cKDTree(scaled_donor)
+    donor_to_host_scaled=host_tree.query(bounded_sample(scaled_donor),k=1)[0]
+    host_to_donor_scaled=donor_scaled_tree.query(bounded_sample(host),k=1)[0]
+    garment_to_host_scaled=host_tree.query(bounded_sample(scaled_cloth),k=1)[0]
     return {"source":"Genuine Gina5 and Gina6 GLB bytes verified by sha256 in private runner",
       "host_body_vertices_used":len(host),"donor_body_vertices_used":len(donor_body),"donor_clothing_vertices_used":len(cloth),
       "host_body_bounds_m":[host.min(axis=0).tolist(),host.max(axis=0).tolist()],
@@ -58,6 +66,10 @@ def compare(src,donor):
       "donor_body_to_gina5_body_closest_vertex_distances":quantile_report(donor_to_host),
       "gina5_body_to_donor_body_closest_vertex_distances":quantile_report(host_to_donor),
       "garment_to_gina5_body_closest_vertex_distances":quantile_report(garment_to_host),
+      "donor_to_gina5_uniform_scale_by_height":scale,
+      "scaled_donor_body_to_gina5_body_closest_distances":quantile_report(donor_to_host_scaled),
+      "scaled_gina5_body_to_donor_body_closest_distances":quantile_report(host_to_donor_scaled),
+      "scaled_garment_to_gina5_body_closest_distances":quantile_report(garment_to_host_scaled),
       "host_body_primitives":host_parts,"donor_body_primitives":donor_parts,"garment_primitives":cloth_parts,
       "limitations":["Nearest-vertex distances cannot prove surface normal clearance or clothing fit",
         "These are undeformed bind pose positions, not standing/sitting/motion collision results",
