@@ -35,6 +35,8 @@
 - Private source \`viewer_private_candidate.html\` is coded for actual **V3** saved GLB \`working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb\`. Provides free orbit touch control, zoom, front/back/left/right, 77 animation selector, play/pause and six bikini material choices.
 - Earlier private headless mobile-size Chromium QA passed on V2, run \`44945766771\`: actual modified GLB loaded, six garment sections, 77 clips, all six material variants changed, camera/buttons responded, no page errors. \`qa/viewer_mobile_qa.json\`. **New V3 viewer regression is independently run via \`.github/workflows/gina5-private-viewer-test.yml\`.**
 - **No phone-tested authenticated, one-tap HTTP viewer has been published**. GitHub private blob HTML is a source file, not a hosted active viewer. Do not mislabel it as tested on a Samsung/Android phone.
+- **Latest V3 private viewer run 44946772299 SUCCESS** on mobile-sized headless Chromium: loaded actual V3 GLB, 6/6 bikini variants, 77 clips, interactions, and successfully saved full-body standing private screenshots. Viewer default camera revised to show whole body above touch controls. These results do NOT substitute for a real Android device test.
+- Review images (all PRIVATE): `reviews/Gina5_V3_gold_front.png`, `reviews/Gina5_V3_flag_back.png`, `reviews/Gina5_V3_pink_side.png` (actual real V3 viewer captures).
 
 ## 5. Unfinished requirements and reasons
 
