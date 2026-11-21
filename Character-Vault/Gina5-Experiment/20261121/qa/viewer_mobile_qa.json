@@ -32,6 +32,11 @@
   "animationMenuTest": true,
   "canvasPresent": true,
   "errors": [],
+  "reviewScreenshots": [
+    "Character-Vault/Gina5-Experiment/20261121/reviews/Gina5_V3_gold_front.png",
+    "Character-Vault/Gina5-Experiment/20261121/reviews/Gina5_V3_flag_back.png",
+    "Character-Vault/Gina5-Experiment/20261121/reviews/Gina5_V3_pink_side.png"
+  ],
   "status": "PASS: real source opened in headless mobile-size Chromium, six variants switch and animation selection responds",
   "limitations": [
     "No physical Android device was tested",
