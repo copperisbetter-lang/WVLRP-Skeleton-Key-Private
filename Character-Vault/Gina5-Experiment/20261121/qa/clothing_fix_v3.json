@@ -1,0 +1,55 @@
+{
+  "status": "v3 garment working candidate; MUST be Blender-pose-verified before selection",
+  "input_sha256": "1bb5ec323bd4dcc336da51f3a8a64976d771824a8812b27eab6f7f49acfa96c1",
+  "output_sha256": "93483c868d2bb551c26f1bdeecb38eb8d95d6eb271e9c4b8d2ac4cd25cb511e8",
+  "output_bytes": 24765540,
+  "source_gina5_bytes_untouched": true,
+  "original_animations": 77,
+  "original_skin_joint_count": 69,
+  "material_variants": [
+    {
+      "name": "Original gold"
+    },
+    {
+      "name": "American flag"
+    },
+    {
+      "name": "Solid white"
+    },
+    {
+      "name": "Solid red"
+    },
+    {
+      "name": "Solid blue"
+    },
+    {
+      "name": "Solid pink"
+    }
+  ],
+  "corrected_vertices": 3941,
+  "maximum_correction_m": 0.022235683882802604,
+  "before_nearest_surface_signed_clearance": {
+    "count": 6532,
+    "median_m": 0.003826664391856583,
+    "min_m": -0.018727893300703177,
+    "p05_m": -0.0036862033689850737,
+    "mean_m": 0.0038585293352737774,
+    "below_minus_1mm": 630,
+    "below_minus_3mm": 395
+  },
+  "after_nearest_surface_signed_clearance": {
+    "count": 6532,
+    "median_m": 0.004018718350565496,
+    "min_m": 0.0017874004096164703,
+    "p05_m": 0.0034999999999999706,
+    "mean_m": 0.005525053901392759,
+    "below_minus_1mm": 0,
+    "below_minus_3mm": 0
+  },
+  "limitations": [
+    "This repairs nearest-triangle rest pose proximity only",
+    "Motion deformation, silhouette, strap fit and visual aesthetics unverified",
+    "No private anatomical source was incorporated or modified",
+    "If Blender QA worsens, reject v3 and retain verified v2 baseline"
+  ]
+}
