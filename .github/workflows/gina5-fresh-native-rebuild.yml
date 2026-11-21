@@ -1,0 +1,78 @@
+name: Gina5 fresh native anatomy rebuild - original-body Blender
+on:
+  push:
+    branches:
+      - experiment/gina5-native-anatomy-rebuild-20261121
+    paths:
+      - .github/workflows/gina5-fresh-native-rebuild.yml
+      - experiments/gina5-native-rebuild/build_fresh_native.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  native-rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-native-anatomy-rebuild-20261121
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            experiments/gina5-native-rebuild
+          sparse-checkout-cone-mode: true
+          persist-credentials: true
+      - name: Install Blender in temporary runner
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 update
+          timeout 900s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 install -y blender python3-numpy libegl1 libgl1 libgles2 libopengl0 libx11-6 libxext6 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+          blender --version
+      - name: Obtain SHA-verified untouched original Gina 5
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gina5-source
+          curl --fail --show-error --location --retry 3 --retry-delay 3 --connect-timeout 20 --max-time 300 \
+            "https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/feature/gina5-natural-blonde-v3-20261102/prototypes/gina5-20261102/Gina_5_NATURAL_BLONDE_V3.glb" \
+            -o /tmp/gina5-source/Gina_5_NATURAL_BLONDE_V3.glb
+          printf '%s  %s\n' \
+            '1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4' \
+            '/tmp/gina5-source/Gina_5_NATURAL_BLONDE_V3.glb' | sha256sum -c -
+      - name: Build fresh anatomy directly into Gina native body geometry
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/gina5-native-rebuild/qa
+          blender -b -t 2 --python-exit-code 1 \
+            --python experiments/gina5-native-rebuild/build_fresh_native.py -- \
+            /tmp/gina5-source/Gina_5_NATURAL_BLONDE_V3.glb \
+            experiments/gina5-native-rebuild/qa
+          python3 - <<'PY'
+          import json,pathlib,math
+          qa=pathlib.Path("experiments/gina5-native-rebuild/qa")
+          r=json.loads((qa/"fresh_native_report.json").read_text())
+          assert r['original_bones']==69 and r['original_actions']>=70
+          assert r['new_shape_key_count']==38 and len(r['new_shape_keys'])==3
+          assert r['subdivision_added_verts']>0 and r['sculpted_vertices']>=90
+          assert r['nonmanifold_native_edges_in_anatomy_core']==0
+          assert r['external_patch_objects']==0 and r['external_patch_rim_edges']==0
+          assert len(r['pose_tests'])==4 and r['pose_tests'][-1]['max_sculpt_vertex_motion_m']>.003
+          assert not r['owner_approved'] and not r['production_ready']
+          for f in ('Gina5_Fresh_Native_Anatomy_CANDIDATE.blend','Gina5_Fresh_Native_Anatomy_CANDIDATE.glb'):
+            assert (qa/f).is_file() and (qa/f).stat().st_size>2000000
+          print('QA PASS: genuine Gina, native mesh, 69 original bones, 3 new controls and clean core topology')
+          PY
+      - name: Commit editable Blender copy, preview GLB and verified QA without Actions artifacts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/gina5-native-rebuild/qa/fresh_native_report.json
+          for f in experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.*; do
+            [ -e "$f" ] || continue
+            bytes="$(stat -c%s "$f")"
+            if [ "$bytes" -lt 90000000 ]; then git add "$f"; else echo "::warning::Skipping >90MB output $f"; fi
+          done
+          git commit -m "Checkpoint genuine fresh native Gina5 anatomy and rig [skip ci]" || exit 0
+          git push origin HEAD:experiment/gina5-native-anatomy-rebuild-20261121
