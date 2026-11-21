@@ -21,7 +21,7 @@ label{font-size:12px}
 <body>
 <div id="view"></div>
 <div id="status" role="status">
-<strong id="candidate">Gina 5 / Private provisional clothing fit — NOT approved.</strong>
+<strong id="candidate">Gina 5 / Private V3 provisional clothing fit — NOT approved.</strong>
 <span id="load">Loading real saved candidate GLB…</span>
 </div>
 <div id="controls" aria-label="3D model review controls">
@@ -63,7 +63,7 @@ const key=new THREE.DirectionalLight(0xfffaf0,2.3);key.position.set(3,6,5);scene
 const fill=new THREE.DirectionalLight(0xa9c5e8,.85);fill.position.set(-2,3,-4);scene.add(fill);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.enableDamping=true;orbit.dampingFactor=.1;
 const clock=new THREE.Clock();let model=null,mixer=null,gltf=null,actions=[],playing=true,center=new THREE.Vector3(0,.7,0),radius=2.2,garments=[];
-window.Gina5ViewerQA={loaded:false,source:"Gina5_GoldDonor_Fit_CANDIDATE.glb",garmentParts:0,clips:0,variant:null,error:null};
+window.Gina5ViewerQA={loaded:false,source:"Gina5_GoldDonor_Fit_CANDIDATE_V3.glb",garmentParts:0,clips:0,variant:null,error:null};
 function resize(){const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);
 function look(side){
@@ -102,7 +102,7 @@ clipSelect.onchange=()=>{
 document.getElementById('pause').onclick=e=>{
  playing=!playing;e.target.textContent=playing?'Pause':'Resume';
 };
-const source='./working/Gina5_GoldDonor_Fit_CANDIDATE.glb';
+const source='./working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb';
 new GLTFLoader().load(source,async loaded=>{
  try{
    gltf=loaded;model=loaded.scene;scene.add(model);
