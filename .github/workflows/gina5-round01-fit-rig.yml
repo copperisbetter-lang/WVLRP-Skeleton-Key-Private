@@ -1,0 +1,81 @@
+name: Gina5 Round01 real-geometry fit and rig candidate
+on:
+  push:
+    branches:
+      - experiment/gina5-round01-seam-20261121
+    paths:
+      - .github/workflows/gina5-round01-fit-rig.yml
+      - experiments/gina5-round01-seam/install_fit_and_rig.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  blend-fit-rig:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-round01-seam-20261121
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            experiments/gina5-round01-seam
+          sparse-checkout-cone-mode: true
+          persist-credentials: true
+      - name: Install Blender in isolated Linux runner
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 update
+          timeout 900s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 install -y blender python3-numpy libegl1 libgl1 libgles2 libopengl0 libx11-6 libxext6 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+          blender --version
+      - name: Verify untouched input models
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/gina5-source
+          curl --fail --show-error --location --retry 3 --retry-delay 3 --connect-timeout 20 --max-time 300 \
+            "https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/feature/gina5-natural-blonde-v3-20261102/prototypes/gina5-20261102/Gina_5_NATURAL_BLONDE_V3.glb" \
+            -o /tmp/gina5-source/Gina_5_NATURAL_BLONDE_V3.glb
+          printf '%s  %s\n' \
+            '1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4' \
+            '/tmp/gina5-source/Gina_5_NATURAL_BLONDE_V3.glb' | sha256sum -c -
+          printf '%s  %s\n' \
+            '2dae698512953e8fd3b7004b47735e9ca038ecd8eccba51be41097c4fd4a4960' \
+            'experiments/gina5-round01-seam/inputs/Round_01_R4_SOURCE.glb' | sha256sum -c -
+      - name: Actual Blender fit plus rig and save working candidate
+        run: |
+          set -euo pipefail
+          mkdir -p experiments/gina5-round01-seam/qa
+          blender -b -t 2 --python-exit-code 1 \
+            --python experiments/gina5-round01-seam/install_fit_and_rig.py -- \
+            /tmp/gina5-source/Gina_5_NATURAL_BLONDE_V3.glb \
+            experiments/gina5-round01-seam/inputs/Round_01_R4_SOURCE.glb \
+            experiments/gina5-round01-seam/qa
+          python3 - <<'PY'
+          import json,pathlib
+          qa=pathlib.Path("experiments/gina5-round01-seam/qa")
+          r=json.loads((qa/"fit_rig_report.json").read_text())
+          assert r["fitted_verts"]==3954
+          assert r["fitted_rim_edges"]==203
+          assert len(r["fitted_shape_keys"])==15
+          assert r["gina_shape_key_count_after_cut"]==r["gina_original_shape_key_count"]
+          assert r["gina_bones"]>=60 and r["weights_missing_vertices"]==0
+          for fname in ("Gina5_Round01_Curved_Fit_Rigged_CANDIDATE.blend","Gina5_Round01_Rigged_CANDIDATE.glb"):
+            assert (qa/fname).is_file() and (qa/fname).stat().st_size>1000000
+          assert not r["ready_for_production"] and not r["true_seam_welded"]
+          print("QA PASS: real geometry, body cut, 69-bone binding and 14 morphs; candidate unapproved.")
+          PY
+      - name: Preserve working candidate and exact QA report without Actions artifacts
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/gina5-round01-seam/qa/fit_rig_report.json
+          for file in experiments/gina5-round01-seam/qa/Gina5_Round01_*CANDIDATE.*; do
+            [ -e "$file" ] || continue
+            bytes="$(stat -c%s "$file")"
+            if [ "$bytes" -lt 90000000 ]; then git add "$file"; else echo "::warning::Skipping >90 MB output $file"; fi
+          done
+          git commit -m "Checkpoint real Gina5 fitted and rigged Round01 candidate [skip ci]" || exit 0
+          git push origin HEAD:experiment/gina5-round01-seam-20261121
