@@ -1,0 +1,86 @@
+name: Gina 5 — PRIVATE Blender verify improved V3 candidate
+on:
+  push:
+    branches:
+      - experiment/gina5-clothing-private-20261121
+    paths:
+      - .github/workflows/gina5-v3-blender-verify.yml
+      - Character-Vault/Gina5-Experiment/20261121/inspect_clothing_clearance.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify-v3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Fetch exact private Gina 5 V3 working copy and QA scripts
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-clothing-private-20261121
+          sparse-checkout: |
+            Character-Vault/Gina5-Experiment/20261121
+          persist-credentials: true
+      - name: Verify official Blender 4.3.2 installation
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' \
+            -o /tmp/blender-4.3.2.tar.xz
+          tar -xf /tmp/blender-4.3.2.tar.xz -C /tmp/
+          /tmp/blender-4.3.2-linux-x64/blender --background --factory-startup --python-expr "import bpy; assert bpy.app.version[:3] == (4,3,2); print('VERSION VERIFIED', bpy.app.version_string)"
+      - name: Reopen corrected V3 real GLB and inspect skeleton morphs animations
+        run: |
+          /tmp/blender-4.3.2-linux-x64/blender --background --factory-startup --python \
+            Character-Vault/Gina5-Experiment/20261121/inspect_candidate_blender.py -- \
+            Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/blender_v3.json \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_fix_v3.json
+          test -s Character-Vault/Gina5-Experiment/20261121/qa/blender_v3.json
+      - name: Retest corrected V3 skinned clothing in eight real Blender poses
+        run: |
+          /tmp/blender-4.3.2-linux-x64/blender --background --factory-startup --python \
+            Character-Vault/Gina5-Experiment/20261121/inspect_clothing_clearance.py -- \
+            Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_clearance_v3.json \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_fix_v3.json
+          test -s Character-Vault/Gina5-Experiment/20261121/qa/clothing_clearance_v3.json
+      - name: Strictly compare V3 against original candidate signed clearance reports
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root=Path('Character-Vault/Gina5-Experiment/20261121/qa')
+          old=json.loads((root/'clothing_clearance.json').read_text())
+          new=json.loads((root/'clothing_clearance_v3.json').read_text())
+          if len(old['samples'])!=16 or len(new['samples'])!=16:
+              raise SystemExit("Incomplete eight-pose check")
+          rows=[]
+          for a,b in zip(old['samples'],new['samples']):
+              if (a['pose'],a['frame'])!=(b['pose'],b['frame']):
+                  raise SystemExit("Pose or frame mismatch")
+              baseline=a['signed_distance_m']['below_minus_1mm']
+              improved=b['signed_distance_m']['below_minus_1mm']
+              rows.append({'pose':b['pose'],'frame':b['frame'],
+                           'baseline_negative_sample_count':baseline,
+                           'corrected_negative_sample_count':improved,
+                           'new_min_m':b['signed_distance_m']['min_m']})
+          passed=all(r['corrected_negative_sample_count']<r['baseline_negative_sample_count'] for r in rows)
+          report={'candidate_version':'V3','metric':'Signed normal nearest-body-surface sample in Blender',
+                  'sample_count':16,'improved_in_all_samples':passed,'rows':rows,
+                  'status':'ACCEPTED for experimental viewer ONLY if passed; still no visual or physical Android approval',
+                  'limits':['Nearest signed surface clearance is a proxy, not a definitive triangle-triangle intersection test',
+                            'No review of silhouette aesthetics, straps, or seam with anatomy attachment']}
+          (root/'clothing_v3_comparison.json').write_text(json.dumps(report,indent=2)+'\n')
+          print(json.dumps(report,indent=2))
+          if not passed:raise SystemExit("V3 did not improve every tested pose; DO NOT promote candidate")
+          PY
+      - name: Commit private V3 Blender and pose QA only
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Gina5-Experiment/20261121/qa/blender_v3.json Character-Vault/Gina5-Experiment/20261121/qa/clothing_clearance_v3.json Character-Vault/Gina5-Experiment/20261121/qa/clothing_v3_comparison.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record improved Gina5 V3 verified Blender pose clearance [skip ci]"
+            git pull --rebase origin experiment/gina5-clothing-private-20261121
+            git push origin HEAD:experiment/gina5-clothing-private-20261121
+          fi
