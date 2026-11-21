@@ -25,14 +25,14 @@ def skeleton_names(a):
     d=a["doc"]; sk=d["skins"][0]
     return [d["nodes"][index].get("name","") for index in sk["joints"]]
 
-def accessor_values(g, aidx, limit=512):
+def accessor_values(g, aidx, limit=512, truncate_to=None):
     d,b=g["doc"],g["binary"];a=d["accessors"][aidx]
     if a.get("componentType")!=5126 or a.get("type")!="VEC3":
         return []
     view=d["bufferViews"][a["bufferView"]]
     off=view.get("byteOffset",0)+a.get("byteOffset",0)
     stride=view.get("byteStride",12)
-    count=a["count"]
+    count=min(a["count"],truncate_to) if truncate_to is not None else a["count"]
     picks=sorted(set(round(i*(count-1)/max(1,limit-1)) for i in range(min(limit,count))))
     result=[]
     for index in picks:
@@ -46,8 +46,11 @@ def inspect(base,donor):
     nameA=skeleton_names(base);nameB=skeleton_names(donor)
     source_prim=b["meshes"][0]["primitives"][0]
     donor_prim=d["meshes"][0]["primitives"][0]
-    srcp=accessor_values(base,source_prim["attributes"]["POSITION"])
-    donp=accessor_values(donor,donor_prim["attributes"]["POSITION"])
+    source_count=b["accessors"][source_prim["attributes"]["POSITION"]]["count"]
+    donor_count=d["accessors"][donor_prim["attributes"]["POSITION"]]["count"]
+    common=min(source_count,donor_count)
+    srcp=accessor_values(base,source_prim["attributes"]["POSITION"],truncate_to=common)
+    donp=accessor_values(donor,donor_prim["attributes"]["POSITION"],truncate_to=common)
     match_positions = len(srcp)==len(donp) and all(a[0]==c[0] for a,c in zip(srcp,donp))
     errors=[math.dist(a[1],c[1]) for a,c in zip(srcp,donp)] if match_positions else []
     garments=[]
