@@ -60,6 +60,28 @@
     "p95_m": 0.09634296415659485,
     "max_m": 0.1079279732918787
   },
+  "donor_to_gina5_uniform_scale_by_height": 0.8875393940647877,
+  "scaled_donor_body_to_gina5_body_closest_distances": {
+    "count": 4000,
+    "mean_m": 0.002866847484547657,
+    "median_m": 0.0025741533259183405,
+    "p95_m": 0.006107745511941887,
+    "max_m": 0.014803285827630193
+  },
+  "scaled_gina5_body_to_donor_body_closest_distances": {
+    "count": 4000,
+    "mean_m": 0.0031589534674074642,
+    "median_m": 0.00276449377728917,
+    "p95_m": 0.006959057924955162,
+    "max_m": 0.03398146432102491
+  },
+  "scaled_garment_to_gina5_body_closest_distances": {
+    "count": 4000,
+    "mean_m": 0.006412166829481347,
+    "median_m": 0.005927136615961799,
+    "p95_m": 0.011071597619780415,
+    "max_m": 0.025282655725751356
+  },
   "host_body_primitives": [
     {
       "primitive": 0,
