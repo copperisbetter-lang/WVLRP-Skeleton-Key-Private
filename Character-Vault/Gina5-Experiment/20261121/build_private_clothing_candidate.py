@@ -216,6 +216,17 @@ def merge(base,donor,scale):
     exts=b.setdefault("extensionsUsed",[])
     if "KHR_materials_variants" not in exts:exts.append("KHR_materials_variants")
 
+    # The Blender 4.3 glTF importer inspects every mesh primitive once
+    # KHR_materials_variants is enabled. Give unchanged body primitives
+    # identity mappings for all variants (identical original materials).
+    # This edits only the EXPERIMENTAL JSON clone, never original geometry.
+    for bodyprim in mesh["primitives"][:original_primitive_count]:
+        if "material" not in bodyprim:continue
+        bodyprim.setdefault("extensions",{})["KHR_materials_variants"]={
+            "mappings":[{"material":bodyprim["material"],
+                         "variants":list(range(len(COLOR_VARIANTS)))}]
+        }
+
     for (_,p),ids in zip(selected,all_indices):
         pp=copy.deepcopy(p)
         pp["attributes"]=garment_attributes
