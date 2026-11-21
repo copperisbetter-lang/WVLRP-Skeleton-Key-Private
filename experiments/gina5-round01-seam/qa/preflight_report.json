@@ -1,0 +1,108 @@
+{
+  "status": "VALIDATED IMPORT ONLY; not welded",
+  "completed_weld": false,
+  "blender_version": "5.0.1",
+  "created_utc": "2026-11-21T21:05:49.116484+00:00",
+  "gina": {
+    "source_sha256": "1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4",
+    "source_bytes": 21314700,
+    "scene": [
+      {
+        "name": "Armature",
+        "type": "ARMATURE",
+        "bone_count": 69
+      },
+      {
+        "name": "Gina_5_Ara_V1_AsianBrunette",
+        "type": "EMPTY"
+      },
+      {
+        "name": "Gina_5_Ara_V1_AsianBrunette.001",
+        "type": "MESH",
+        "vertices": 67121,
+        "faces": 124176,
+        "boundary_edges": 10318,
+        "nonmanifold_edges": 10318,
+        "material_names": [
+          "Skin",
+          "Skin details",
+          "Eyes",
+          "Eyebrows",
+          "Eyelashes",
+          "Teeth",
+          "Tongue",
+          "Hair"
+        ],
+        "uv_maps": [
+          "UVMap"
+        ],
+        "shape_key_count": 35,
+        "armature_modifier_count": 1
+      },
+      {
+        "name": "Icosphere",
+        "type": "MESH",
+        "vertices": 42,
+        "faces": 80,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "material_names": [],
+        "uv_maps": [
+          "UVMap"
+        ],
+        "shape_key_count": 0,
+        "armature_modifier_count": 0
+      }
+    ]
+  },
+  "round01": {
+    "source_sha256": "2dae698512953e8fd3b7004b47735e9ca038ecd8eccba51be41097c4fd4a4960",
+    "source_bytes": 1380964,
+    "scene": [
+      {
+        "name": "Flat_01_EDITABLE",
+        "type": "MESH",
+        "vertices": 3954,
+        "faces": 7703,
+        "boundary_edges": 203,
+        "nonmanifold_edges": 203,
+        "material_names": [
+          "Approved original skin maps / private licensed asset"
+        ],
+        "uv_maps": [
+          "UVMap"
+        ],
+        "shape_key_count": 15,
+        "armature_modifier_count": 1
+      },
+      {
+        "name": "Flat_Adjust_Rig",
+        "type": "ARMATURE",
+        "bone_count": 6
+      },
+      {
+        "name": "Icosphere.001",
+        "type": "MESH",
+        "vertices": 42,
+        "faces": 80,
+        "boundary_edges": 0,
+        "nonmanifold_edges": 0,
+        "material_names": [],
+        "uv_maps": [
+          "UVMap"
+        ],
+        "shape_key_count": 0,
+        "armature_modifier_count": 0
+      }
+    ]
+  },
+  "checkpoint_blend": "experiments/gina5-round01-seam/qa/gina5_round01_pre_weld.blend",
+  "note": "Real fitted V4 viewer applies additional geometry transforms and partial host face deletion at runtime. Do not bridge untouched imported source rims blindly.",
+  "next_steps": [
+    "Measure the fully fitted V4 attachment in Gina coordinates",
+    "Create precise pelvic host cut and matched boundary loop",
+    "Weld and interpolate skin weights and normals",
+    "Pose-test and export candidate GLB",
+    "Reimport candidate for final QA"
+  ]
+}
