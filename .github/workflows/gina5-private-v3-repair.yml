@@ -1,0 +1,44 @@
+name: Gina 5 — PRIVATE guarded garment correction V3
+on:
+  push:
+    branches:
+      - experiment/gina5-clothing-private-20261121
+    paths:
+      - .github/workflows/gina5-private-v3-repair.yml
+      - Character-Vault/Gina5-Experiment/20261121/repair_garment_proximity.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  experimental-repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - name: Checkout only private Gina 5 experimental working files
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-clothing-private-20261121
+          sparse-checkout: |
+            Character-Vault/Gina5-Experiment/20261121
+          persist-credentials: true
+      - name: Install mesh proximity libraries
+        run: python3 -m pip install --quiet --break-system-packages numpy scipy trimesh rtree
+      - name: Produce separate source-preserving candidate and independently reopen
+        run: |
+          python3 Character-Vault/Gina5-Experiment/20261121/repair_garment_proximity.py \
+            Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_candidate.json \
+            Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_fix_v3.json
+          test -s Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb
+          test -s Character-Vault/Gina5-Experiment/20261121/qa/clothing_fix_v3.json
+      - name: Save only experimental V3 candidate and numeric report
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE_V3.glb Character-Vault/Gina5-Experiment/20261121/qa/clothing_fix_v3.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save candidate V3 non-destructive bikini clearance repair for review [skip ci]"
+            git pull --rebase origin experiment/gina5-clothing-private-20261121
+            git push origin HEAD:experiment/gina5-clothing-private-20261121
+          fi
