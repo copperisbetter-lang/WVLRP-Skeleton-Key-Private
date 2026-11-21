@@ -1,0 +1,56 @@
+name: Gina5 Round01 saved-Blender pose and seam audit
+on:
+  push:
+    branches:
+      - experiment/gina5-round01-seam-20261121
+    paths:
+      - .github/workflows/gina5-round01-pose-seam.yml
+      - experiments/gina5-round01-seam/diagnose_pose_and_seam.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-round01-seam-20261121
+          fetch-depth: 1
+          filter: blob:none
+          sparse-checkout: |
+            experiments/gina5-round01-seam
+          sparse-checkout-cone-mode: true
+          persist-credentials: true
+      - name: Install verified Blender
+        run: |
+          set -euo pipefail
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources /etc/apt/apt-mirrors.txt 2>/dev/null || true
+          sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 update
+          timeout 900s sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=45 install -y blender python3-numpy libegl1 libgl1 libgles2 libopengl0 libx11-6 libxext6 libxrender1 libxi6 libxkbcommon0 libsm6 libice6
+          blender --version
+      - name: Inspect actual saved fitted model and real bone pose changes
+        run: |
+          set -euo pipefail
+          blender -b -t 2 --python-exit-code 1 \
+            --python experiments/gina5-round01-seam/diagnose_pose_and_seam.py -- \
+            experiments/gina5-round01-seam/qa/Gina5_Round01_Curved_Fit_Rigged_CANDIDATE.blend \
+            experiments/gina5-round01-seam/qa
+          python3 - <<'PY'
+          import json,pathlib
+          r=json.loads(pathlib.Path('experiments/gina5-round01-seam/qa/pose_seam_diagnostic.json').read_text())
+          assert len(r['models']['bones'])>=60
+          assert len(r['morph_movement'])==14
+          assert len(r['poses'])>=1
+          assert not r['ready_for_production']
+          print('Independent pose/seam diagnostic recorded',[(x['pose'],x['body_surface_gap_max_m']) for x in r['poses']])
+          PY
+      - name: Save structured QA directly to private experimental branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/gina5-round01-seam/qa/pose_seam_diagnostic.json
+          git commit -m "Checkpoint independently measured Round01 body seam and rig poses [skip ci]" || exit 0
+          git push origin HEAD:experiment/gina5-round01-seam-20261121
