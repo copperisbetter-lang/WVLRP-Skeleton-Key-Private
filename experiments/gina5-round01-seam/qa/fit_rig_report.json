@@ -1,0 +1,73 @@
+{
+  "status": "ACTUAL CURVED FIT + GINA-SKELETON WEIGHTS + VISUAL TRANSITION; NOT EDGE-WELDED / NOT OWNER APPROVED",
+  "timestamp_utc": "2026-11-21T21:15:00.713779+00:00",
+  "blender": "5.0.1",
+  "source_sha256": {
+    "gina": "1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4",
+    "round": "2dae698512953e8fd3b7004b47735e9ca038ecd8eccba51be41097c4fd4a4960"
+  },
+  "source_round_bones": 6,
+  "source_round_bone_names": [
+    "ROOT",
+    "CENTER",
+    "LEFT_SIDE",
+    "LOWER",
+    "RIGHT_SIDE",
+    "UPPER"
+  ],
+  "gina_bones": 69,
+  "gina_armature": "Armature",
+  "gina_original_shape_key_count": 35,
+  "gina_shape_key_count_after_cut": 35,
+  "round_original_shape_keys": 15,
+  "fitted_shape_keys": [
+    "Basis",
+    "Width_Narrow",
+    "Width_Wide",
+    "Length_Short",
+    "Length_Long",
+    "Depth_Shallow",
+    "Depth_Deep",
+    "Fullness_Less",
+    "Fullness_More",
+    "Center_Narrow",
+    "Center_Wide",
+    "Left_Edge_In",
+    "Right_Edge_In",
+    "Upper_Extend",
+    "Lower_Extend"
+  ],
+  "fitted_verts": 3954,
+  "fitted_triangles": 7703,
+  "fitted_rim_edges": 203,
+  "round_bone_reassignment": "replaced auxiliary 6-joint skinning with real 69-joint Gina armature; source auxiliary rig preserved in reference collection",
+  "weights_missing_vertices": 0,
+  "weight_sum_min": 1.0,
+  "weight_sum_max": 1.0,
+  "removed_front_skin_faces": 437,
+  "body_face_count_before": 124176,
+  "body_face_count_after": 123731,
+  "transition_ring_faces": 203,
+  "rim_to_body_gap_m_max": 0.06642448169760005,
+  "rim_to_body_gap_m_mean": 0.015020840516488708,
+  "fit_y_range_m": [
+    0.5650169849395752,
+    0.7649999856948853
+  ],
+  "fit_depth_range_m": [
+    -0.08020000159740448,
+    0.13104768097400665
+  ],
+  "ready_for_production": false,
+  "true_seam_welded": false,
+  "pose_animation_verified": false,
+  "requires": [
+    "Visual front/side/underside seam QA",
+    "Real 3D host boundary weld",
+    "Animation deformation QA",
+    "Confirm exported animations and working morphs"
+  ],
+  "working_blend": "experiments/gina5-round01-seam/qa/Gina5_Round01_Curved_Fit_Rigged_CANDIDATE.blend",
+  "preview_glb": "experiments/gina5-round01-seam/qa/Gina5_Round01_Rigged_CANDIDATE.glb",
+  "preview_glb_bytes": 31921328
+}
