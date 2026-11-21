@@ -1,7 +1,9 @@
 name: Cecil 1 private release transfer
 
 'on':
-  workflow_dispatch:
+  push:
+    branches: ['transfer/cecil1-once-20261121']
+    paths: ['.github/workflows/cecil1-private-transfer.yml']
 
 permissions:
   contents: read
