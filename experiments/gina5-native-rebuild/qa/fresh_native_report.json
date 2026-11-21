@@ -131,12 +131,14 @@
   "topology_note": "Existing imported Gina original has open geometry edges; do not equate them with new splice. Visual/mesh review still required.",
   "blender_file": "experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.blend",
   "blender_version": "5.0.1",
-  "created_utc": "2026-11-21T22:30:50.881556+00:00",
+  "created_utc": "2026-11-21T22:35:01.113175+00:00",
   "originals_modified": false,
   "owner_approved": false,
   "final_visual_qa_approved": false,
   "production_ready": false,
   "needs_next": "Front/side/underside owner review; animation and GLB re-import QA",
+  "preview_glb_includes_actions": false,
+  "blender_file_includes_actions": true,
   "glb_preview_file": "experiments/gina5-native-rebuild/qa/Gina5_Fresh_Native_Anatomy_CANDIDATE.glb",
-  "glb_preview_bytes": 24610492
+  "glb_preview_bytes": 19911888
 }
