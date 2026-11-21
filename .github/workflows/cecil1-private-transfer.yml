@@ -1,0 +1,57 @@
+name: Cecil 1 private release transfer
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  transfer:
+    if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the two original release assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_DEBUG: ''
+          GH_PROMPT_DISABLED: '1'
+          RELEASE_TAG: cecil1-native-body-skin-44659600875
+        run: |
+          set +x
+          set -euo pipefail
+          out="$RUNNER_TEMP/cecil1-transfer"
+          mkdir -m 700 -- "$out"
+
+          fetch_and_check() {
+            local name="$1" bytes="$2" digest="$3" got
+            if ! gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+              --pattern "$name" --output "$out/$name" >/dev/null 2>&1; then
+              printf 'Download failed: %s\n' "$name" >&2
+              return 1
+            fi
+            got="$(stat -c %s -- "$out/$name")"
+            if [[ "$got" != "$bytes" ]]; then
+              printf 'Size mismatch for %s: expected %s, got %s bytes\n' "$name" "$bytes" "$got" >&2
+              return 1
+            fi
+            printf '%s  %s\n' "$digest" "$out/$name" | sha256sum --check --strict
+          }
+
+          fetch_and_check Cecil1-Body-Skin.blend 16211230 \
+            2c254d5f941f09fa8c7d455cba5a5484eace033f8294928d5a86b4db9edf671f
+          fetch_and_check Cecil1-Body-Skin.glb 22434672 \
+            c88aaa099bc2bccdbb2b579ab86d903768fc0bd1759e19e68faf38357a76c326
+
+      - name: Store the originals in a short-lived private artifact
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: Cecil1-original-release-binaries
+          path: |
+            ${{ runner.temp }}/cecil1-transfer/Cecil1-Body-Skin.blend
+            ${{ runner.temp }}/cecil1-transfer/Cecil1-Body-Skin.glb
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
