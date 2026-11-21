@@ -1,0 +1,46 @@
+name: Gina 5 — PRIVATE Blender 4.3.2 candidate inspection
+on:
+  push:
+    branches:
+      - experiment/gina5-clothing-private-20261121
+    paths:
+      - .github/workflows/gina5-private-blender-verify.yml
+      - Character-Vault/Gina5-Experiment/20261121/inspect_candidate_blender.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  blender-inspect-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout only private Gina 5 working-copy files
+        uses: actions/checkout@v4
+        with:
+          ref: experiment/gina5-clothing-private-20261121
+          persist-credentials: true
+          sparse-checkout: |
+            Character-Vault/Gina5-Experiment/20261121
+      - name: Download official Blender 4.3.2 Linux distribution
+        run: |
+          curl --fail --location --retry 3 --silent --show-error \
+            'https://download.blender.org/release/Blender4.3/blender-4.3.2-linux-x64.tar.xz' \
+            -o /tmp/blender-4.3.2.tar.xz
+          tar -xf /tmp/blender-4.3.2.tar.xz -C /tmp/
+          /tmp/blender-4.3.2-linux-x64/blender --background --factory-startup --python-expr "import bpy; assert bpy.app.version[:3] == (4,3,2); print('VERSION VERIFIED', bpy.app.version_string)"
+      - name: Read-only open genuine private candidate and test real skinned pose samples
+        run: |
+          /tmp/blender-4.3.2-linux-x64/blender --background --factory-startup --python \
+            Character-Vault/Gina5-Experiment/20261121/inspect_candidate_blender.py -- \
+            Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/blender_candidate.json \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_candidate.json
+      - name: Preserve inspection report on private experimental branch only
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Character-Vault/Gina5-Experiment/20261121/qa/blender_candidate.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Save Blender 4.3.2 numerical inspection of private Gina5 clothing candidate [skip ci]"
+            git push origin HEAD:experiment/gina5-clothing-private-20261121
+          fi
