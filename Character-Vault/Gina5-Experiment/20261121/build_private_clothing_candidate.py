@@ -28,13 +28,27 @@ DTYPES={5120:"i1",5121:"u1",5122:"<i2",5123:"<u2",5125:"<u4",5126:"<f4"}
 WIDTHS={"SCALAR":1,"VEC2":2,"VEC3":3,"VEC4":4,"MAT4":16}
 
 def unpack_accessor(g, idx):
-    a=g["doc"]["accessors"][idx]
-    if "sparse" in a: raise RuntimeError("Sparse accessor unsupported: %s"%idx)
-    bv=g["doc"]["bufferViews"][a["bufferView"]]
+    """Decode ordinary and glTF 2.0 sparse accessors without changing original bytes."""
+    d=g["doc"];binary=g["binary"];a=d["accessors"][idx]
     dtype=np.dtype(DTYPES[a["componentType"]]);width=WIDTHS[a["type"]]
-    start=bv.get("byteOffset",0)+a.get("byteOffset",0)
-    stride=bv.get("byteStride",dtype.itemsize*width)
-    return np.ndarray((a["count"],width),dtype=dtype,buffer=g["binary"],offset=start,strides=(stride,dtype.itemsize)).copy()
+    def from_view(view_idx,offset,count,dt,nwidth):
+        bv=d["bufferViews"][view_idx]
+        start=bv.get("byteOffset",0)+offset
+        stride=bv.get("byteStride",dt.itemsize*nwidth)
+        return np.ndarray((count,nwidth),dtype=dt,buffer=binary,offset=start,
+                          strides=(stride,dt.itemsize)).copy()
+    if "bufferView" in a:
+        out=from_view(a["bufferView"],a.get("byteOffset",0),a["count"],dtype,width)
+    else:
+        out=np.zeros((a["count"],width),dtype=dtype)
+    if "sparse" in a:
+        s=a["sparse"];idat=s["indices"];vdat=s["values"]
+        index_dtype=np.dtype(DTYPES[idat["componentType"]])
+        ids=from_view(idat["bufferView"],idat.get("byteOffset",0),s["count"],index_dtype,1).reshape(-1)
+        vals=from_view(vdat["bufferView"],vdat.get("byteOffset",0),s["count"],dtype,width)
+        if ids.size and (ids.max()>=a["count"] or ids.min()<0):raise RuntimeError("Invalid sparse morph accessor indices")
+        out[ids.astype(np.int64)]=vals
+    return out
 
 def make_flag_png():
     img=Image.new("RGB",(512,512),"white");d=ImageDraw.Draw(img)
