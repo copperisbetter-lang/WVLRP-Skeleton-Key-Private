@@ -6,6 +6,7 @@ on:
     paths:
       - .github/workflows/gina5-private-blender-verify.yml
       - Character-Vault/Gina5-Experiment/20261121/inspect_candidate_blender.py
+      - Character-Vault/Gina5-Experiment/20261121/inspect_clothing_clearance.py
       - Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE.glb
   workflow_dispatch:
 permissions:
@@ -37,11 +38,19 @@ jobs:
             Character-Vault/Gina5-Experiment/20261121/qa/blender_candidate.json \
             Character-Vault/Gina5-Experiment/20261121/qa/clothing_candidate.json
           test -s Character-Vault/Gina5-Experiment/20261121/qa/blender_candidate.json
+      - name: Numerically probe clothing-to-body signed clearance during eight poses
+        run: |
+          /tmp/blender-4.3.2-linux-x64/blender --background --factory-startup --python \
+            Character-Vault/Gina5-Experiment/20261121/inspect_clothing_clearance.py -- \
+            Character-Vault/Gina5-Experiment/20261121/working/Gina5_GoldDonor_Fit_CANDIDATE.glb \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_clearance.json \
+            Character-Vault/Gina5-Experiment/20261121/qa/clothing_candidate.json
+          test -s Character-Vault/Gina5-Experiment/20261121/qa/clothing_clearance.json
       - name: Preserve inspection report on private experimental branch only
         run: |
           git config user.name "GitHub Actions"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add Character-Vault/Gina5-Experiment/20261121/qa/blender_candidate.json
+          git add Character-Vault/Gina5-Experiment/20261121/qa/blender_candidate.json Character-Vault/Gina5-Experiment/20261121/qa/clothing_clearance.json
           if ! git diff --cached --quiet; then
             git commit -m "Save Blender 4.3.2 numerical inspection of private Gina5 clothing candidate [skip ci]"
             git pull --rebase origin experiment/gina5-clothing-private-20261121
