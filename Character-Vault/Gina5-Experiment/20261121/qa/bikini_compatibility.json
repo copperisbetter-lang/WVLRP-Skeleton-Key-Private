@@ -1,0 +1,89 @@
+{
+  "scope": "Inspect genuine Gina5 and Gina6 source binaries from their existing public GitHub branches inside a private Actions worker. No mesh edits, no viewer deployment, no original changes.",
+  "gina5_sha256": "1f30b81b2e59484251ba71ecef6c0987ca4ea9172534340c6c156dddead976a4",
+  "gina5_bytes": 21314700,
+  "gina6_gold_donor_sha256": "7c3738d2ccd7cab26a610e53a02a3e0b727039214ecc21ffc80ad4ca5fe53505",
+  "gina6_gold_donor_bytes": 18084504,
+  "gina5_mesh_primitive_count": 8,
+  "gina6_mesh_primitive_count": 14,
+  "same_number_of_skeleton_joints": true,
+  "joint_count_gina5": 69,
+  "joint_count_donor": 69,
+  "identical_joint_names_in_index_order": true,
+  "joint_name_mismatches": [],
+  "gina5_mesh_nodes": [
+    [
+      0,
+      "Gina_5_Ara_V1_AsianBrunette",
+      0,
+      0
+    ]
+  ],
+  "donor_mesh_nodes": [
+    [
+      0,
+      "Gina_6_FITTED_GOLD_BIKINI",
+      0,
+      0
+    ]
+  ],
+  "gina5_morph_target_count": 34,
+  "donor_morph_target_count": 34,
+  "same_vertex_count_for_base_geometry": false,
+  "same_sample_indices_for_positions": false,
+  "sampled_body_vertex_distance_m": {
+    "count": 0,
+    "mean": null,
+    "max": null
+  },
+  "genuine_gold_donor_clothing_primitives": [
+    {
+      "primitive_index": 7,
+      "material_name": "Bikini bottom",
+      "vertex_count": 73238,
+      "index_count": 3192,
+      "morph_count": 34
+    },
+    {
+      "primitive_index": 8,
+      "material_name": "Bikini strings",
+      "vertex_count": 73238,
+      "index_count": 3480,
+      "morph_count": 34
+    },
+    {
+      "primitive_index": 9,
+      "material_name": "Bikini strings",
+      "vertex_count": 73238,
+      "index_count": 6744,
+      "morph_count": 34
+    },
+    {
+      "primitive_index": 10,
+      "material_name": "Bikini top",
+      "vertex_count": 73238,
+      "index_count": 5796,
+      "morph_count": 34
+    },
+    {
+      "primitive_index": 11,
+      "material_name": "Bikini strings",
+      "vertex_count": 73238,
+      "index_count": 5280,
+      "morph_count": 34
+    },
+    {
+      "primitive_index": 12,
+      "material_name": "Bikini strings",
+      "vertex_count": 73238,
+      "index_count": 8340,
+      "morph_count": 34
+    }
+  ],
+  "donor_hair_material": "Hair",
+  "limits": [
+    "Matching joint order does not guarantee clothing fits morphologically different body or all 77 animations",
+    "This is source compatibility, not visual pose, clipping, skeleton weight, mobile or Blender QA",
+    "Gina 5 original does not include the gold garment; source is Gina 6, so it must be labeled donor/provisional"
+  ]
+}
