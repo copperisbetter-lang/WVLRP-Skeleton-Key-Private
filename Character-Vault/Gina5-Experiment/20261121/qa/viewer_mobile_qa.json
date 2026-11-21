@@ -1,0 +1,41 @@
+{
+  "mode": "Mobile viewport simulation on private CI browser, NOT a real Android device",
+  "loaded": true,
+  "garmentParts": 6,
+  "clips": 77,
+  "variantTests": [
+    {
+      "name": "Original gold",
+      "passed": true
+    },
+    {
+      "name": "American flag",
+      "passed": true
+    },
+    {
+      "name": "Solid white",
+      "passed": true
+    },
+    {
+      "name": "Solid red",
+      "passed": true
+    },
+    {
+      "name": "Solid blue",
+      "passed": true
+    },
+    {
+      "name": "Solid pink",
+      "passed": true
+    }
+  ],
+  "animationMenuTest": true,
+  "canvasPresent": true,
+  "errors": [],
+  "status": "PASS: real source opened in headless mobile-size Chromium, six variants switch and animation selection responds",
+  "limitations": [
+    "No physical Android device was tested",
+    "No private public web hosting or one-tap owner link created",
+    "Browser render interaction does not establish body/garment collision-free deformation"
+  ]
+}
