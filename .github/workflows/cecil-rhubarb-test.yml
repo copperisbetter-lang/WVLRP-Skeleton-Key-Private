@@ -1,0 +1,38 @@
+name: Cecil isolated Rhubarb lip-sync analysis
+on:
+  push:
+    branches: [experiment/cecil1-rhubarb-20261123]
+    paths: ['.github/workflows/cecil-rhubarb-test.yml']
+permissions:
+  contents: write
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyze existing recordings locally on runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          cd "$work"
+          curl -fsSL --retry 2 'https://github.com/DanielSWolf/rhubarb-lip-sync/releases/download/v1.13.0/Rhubarb-Lip-Sync-1.13.0-Linux.zip' -o rhubarb.zip
+          unzip -q rhubarb.zip
+          bin="$(find "$work" -type f -name rhubarb -print -quit)"
+          chmod +x "$bin"
+          "$bin" --version
+          curl -fsSL --retry 2 'https://github.com/copperisbetter-lang/Wvlrp/releases/download/Dadsfiles/AQNlyqfJFr6ksZE_Jbr_RknArSqaFGYLjR3wDb_GIfo-UBx3zZINp2tXypFTWDlf3bRrJdub4YeN3w5CaGYoPs0.mp4' -o a.mp4
+          curl -fsSL --retry 2 'https://github.com/copperisbetter-lang/Wvlrp/releases/download/Dadsfiles/AQPjj2UNaR8zZpwimrxFpmIOW8zNz7SoahxZZc6Bnu6V8nX8aZXx3xMmrWXO0OyYNCRwLAZOpPrACNlbE2h6SxA.mp4' -o b.mp4
+          ffmpeg -v error -i a.mp4 -t 10.4 -vn -ac 1 -ar 16000 -c:a pcm_s16le a.wav
+          ffmpeg -v error -ss 3 -i b.mp4 -t 9.666667 -vn -ac 1 -ar 16000 -c:a pcm_s16le b.wav
+          mkdir -p "$GITHUB_WORKSPACE/experiments/cecil-rhubarb"
+          for c in a b; do
+            "$bin" -r pocketSphinx -f json -o "$GITHUB_WORKSPACE/experiments/cecil-rhubarb/$c.json" "$c.wav"
+          done
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add experiments/cecil-rhubarb/a.json experiments/cecil-rhubarb/b.json
+          git commit -m "Store actual Rhubarb mouth cues for two Cecil excerpts"
+          git push origin HEAD
