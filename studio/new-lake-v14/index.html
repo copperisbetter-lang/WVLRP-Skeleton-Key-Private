@@ -2,6 +2,7 @@
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#aabec5;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#info{position:fixed;top:12px;left:12px;background:#172c2cdb;padding:12px;border-radius:8px;pointer-events:none;max-width:75vw}#info strong{font-size:17px}#controls{position:fixed;bottom:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:95vw}button{background:#203d34;color:#fff;border:1px solid #fff6;border-radius:8px;padding:12px;touch-action:manipulation}#err{position:fixed;top:45%;left:8%;right:8%;background:#38221e;padding:12px;display:none}
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>V16 freshwater test · V15 celestial sky</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="waterMode">WATER</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {layout as L} from './layout.js';
 import {makePhysics} from './physics.js';
@@ -141,6 +142,59 @@ const wg=new T.BufferGeometry();wg.setAttribute('position',new T.Float32BufferAt
 const waterMat=new T.ShaderMaterial({uniforms:{time:{value:0},deep:{value:new T.Color(0x30483b)},shallow:{value:new T.Color(0x777d56)}},vertexShader:'varying vec3 w; void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float time;uniform vec3 deep;uniform vec3 shallow;varying vec3 w;void main(){float r=length(w.xz);float edge=smoothstep(62.,80.,r);float ripple=sin(w.x*2.5+w.z*1.5+time*1.8)*sin(w.z*3.1-w.x*.6-time*1.1);vec3 col=mix(deep,shallow,edge)+ripple*.018;gl_FragColor=vec4(col,.91);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',transparent:true,depthWrite:false,side:T.DoubleSide});
 const rocks=makeRocks(T,scene,P);panoramaStatus.onPhoto=rocks.loadPhoto;
 const shoreline=plantShoreline(T,scene,L,P);
+
+ // Alex placement-first candidate. Keep all existing water, sky and physics unchanged.
+ const alex={state:'loading',clip:null,error:null,x:79.0683058,z:-9.7521454,y:null};
+ let alexMixer=null;
+ const alexY=P.ground(alex.x,alex.z);
+ alex.y=alexY;
+ const alexSite=new T.Group();alexSite.name='Alex — right bank before cliff';
+ alexSite.position.set(alex.x,alexY??0,alex.z);
+ alexSite.rotation.y=Math.atan2(-0.9924795346,0.1224106752);
+ const alexModel=new T.Group();alexModel.name='Alex';alexSite.add(alexModel);
+ const chair=new T.Group();chair.name='Alex camping chair (provisional fit)';alexSite.add(chair);
+ const fabric=new T.MeshStandardMaterial({color:0x394b37,roughness:1});
+ const metal=new T.MeshStandardMaterial({color:0x373b38,roughness:.75});
+ function chairBox(w,h,d,x,y,z,material){const m=new T.Mesh(new T.BoxGeometry(w,h,d),material);m.position.set(x,y,z);chair.add(m);return m;}
+ function chairBar(a,b){const p=new T.Vector3(...a),q=new T.Vector3(...b),v=q.clone().sub(p);const m=new T.Mesh(new T.CylinderGeometry(.012,.012,v.length(),6),metal);m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());chair.add(m);}
+ function buildAlexChair(seat){
+  chairBox(.55,.025,.46,0,seat,0,fabric);
+  const back=chairBox(.55,.48,.028,0,seat+.23,-.23,fabric);back.rotation.x=-.12;
+  for(const side of [-1,1]){const x=side*.26;chairBar([x,.015,-.27],[x,seat,.22]);chairBar([x,.015,.27],[x,seat,-.22]);chairBar([x,seat,-.23],[x,seat+.49,-.29]);chairBar([x,seat+.17,-.23],[x,seat+.17,.22]);}
+ }
+ if(alexY===null||alexY<0){alex.state='invalid terrain';}
+ else {
+  scene.add(alexSite);
+  const url='https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/4dc4095c71881261c85ccd534d516289c69db2fc/avatar-work/mason/ara/Mason_Ara_Fishing.glb';
+  new GLTFLoader().load(url,gltf=>{
+   try{
+    const model=gltf.scene;alexModel.add(model);
+    model.updateMatrixWorld(true);
+    const restBox=new T.Box3().setFromObject(model,true);
+    const h=restBox.max.y-restBox.min.y;
+    if(!Number.isFinite(h)||h<=0)throw new Error('Invalid Alex model bounds');
+    if(h<1.2||h>2.3)model.scale.multiplyScalar(1.75/h);
+    const clip=gltf.animations.find(a=>a.name==='Sit idle (chair)');
+    alex.clipCount=gltf.animations.length;
+    if(!clip)throw new Error('Native seated clip missing');
+    alexMixer=new T.AnimationMixer(model);alexMixer.clipAction(clip).play();alexMixer.update(Math.min(.1,clip.duration*.1));
+    alexSite.updateMatrixWorld(true);
+    const localPos=name=>{const bone=model.getObjectByName(name);return bone?alexSite.worldToLocal(bone.getWorldPosition(new T.Vector3())):null;};
+    const hip=localPos('Hips'),knee=localPos('LeftLeg');
+    if(hip&&knee){const dx=knee.x-hip.x,dz=knee.z-hip.z;if(Math.hypot(dx,dz)>.08)alexModel.rotation.y=-Math.atan2(dx,dz);}
+    alexSite.updateMatrixWorld(true);
+    const seatedBox=new T.Box3().setFromObject(model,true);
+    if(Number.isFinite(seatedBox.min.y))alexModel.position.y+=alexY-seatedBox.min.y+.02;
+    alexSite.updateMatrixWorld(true);
+    const seatedHip=localPos('Hips');
+    const seat=seatedHip?Math.max(.36,Math.min(.56,seatedHip.y-.10)):.45;
+    if(seatedHip){chair.position.x=seatedHip.x;chair.position.z=seatedHip.z;}
+    buildAlexChair(seat);
+    alex.clip=clip.name;alex.state='seated candidate loaded; visual contact QA pending';
+   }catch(e){alex.state='setup failed';alex.error=String(e);console.warn('Alex setup:',e);}
+  },undefined,e=>{alex.state='asset load failed';alex.error=String(e);console.warn('Alex asset:',e);});
+ }
+
 const forest={status:'panorama forest'};
 const originalWater=new T.Mesh(surface.geometry,surface.material);originalWater.renderOrder=2;scene.add(originalWater);originalWater.visible=false;
 const freshwater=makeFreshwater(T,L,P,renderer,skyUniforms,worldLight);const water=freshwater.water;scene.add(water);
@@ -165,7 +219,7 @@ document.querySelector('#shore').onclick=()=>pose(6,3,105,0,5,-60);
 document.querySelector('#cliff').onclick=()=>pose(5,22,-38,0,15,-84);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 let frames=0,last=performance.now();const start=last;
-function frame(now){freshwater.update((now-start)/1000);waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();updateSky((now-start)/1000,skyHidden);if(!skyHidden){scene.fog.color.setHex(0x0c1424).lerp(new T.Color(0x86b8de),skyUniforms.uDaylight.value);}renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · water '+waterMode+' · '+clock.date().toLocaleString('en-US',{timeZone:config.zone})+' · '+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:water.geometry.index.count/3,freshwater,setWaterMode,originalWater,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stars,clock,getCelestial:()=>celestial,stage:'V16 freshwater test; V15 branch unchanged; original water toggle; device QA pending'};
+function frame(now){freshwater.update((now-start)/1000);waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(alexMixer)alexMixer.update(dt);if(walking)movement(dt);else orbit.update();updateSky((now-start)/1000,skyHidden);if(!skyHidden){scene.fog.color.setHex(0x0c1424).lerp(new T.Color(0x86b8de),skyUniforms.uDaylight.value);}renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · water '+waterMode+' · '+clock.date().toLocaleString('en-US',{timeZone:config.zone})+' · '+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+window.newLakeDiagnostics={alex,alexSite,layout:L,terrainTriangles:idx.length/3,waterTriangles:water.geometry.index.count/3,freshwater,setWaterMode,originalWater,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stars,clock,getCelestial:()=>celestial,stage:'V16 freshwater test; V15 branch unchanged; original water toggle; device QA pending'};
 } catch(e){error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
 </script></body></html>
