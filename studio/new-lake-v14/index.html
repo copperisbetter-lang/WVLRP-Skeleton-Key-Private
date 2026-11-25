@@ -1,9 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Wild · New Lake — Terrain 14</title><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#aabec5;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#info{position:fixed;top:12px;left:12px;background:#172c2cdb;padding:12px;border-radius:8px;pointer-events:none;max-width:75vw}#info strong{font-size:17px}#controls{position:fixed;bottom:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:95vw}button{background:#203d34;color:#fff;border:1px solid #fff6;border-radius:8px;padding:12px;touch-action:manipulation}#err{position:fixed;top:45%;left:8%;right:8%;background:#38221e;padding:12px;display:none}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs · dynamic sky</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs · blue sky V2</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
-import {Sky} from 'three/addons/objects/Sky.js';
 import {layout as L} from './layout.js';
 import {makePhysics} from './physics.js';
 import {installPhoto,lakeSurface} from './photo-water.js';
@@ -61,8 +60,8 @@ function installStaceyRealisticClouds(THREE, scene, {
   const uniforms = {
     uTime: { value: 0 },
     uSunDir: { value: sunDirection.clone().normalize() },
-    uCoverage: { value: 0.49 },
-    uOpacity: { value: 0.91 },
+    uCoverage: { value: 0.57 },
+    uOpacity: { value: 0.84 },
   };
 
   // Direction-based cloud coordinates avoid the huge flat white horizon sheet
@@ -182,11 +181,15 @@ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicTone
 const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.2,850);camera.position.set(0,95,132);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,0,0);orbit.maxDistance=165;orbit.minDistance=2;orbit.maxPolarAngle=Math.PI*.495;orbit.enableDamping=true;
 scene.add(new T.HemisphereLight(0xdde8ed,0x625c44,1.5));const sun=new T.DirectionalLight(0xffe8c4,2.3);sun.position.set(-100,160,95);scene.add(sun);
-// New Lake V14 dynamic sky: real atmospheric shader and recovered Cloud Lab V2.
-// Camera-centered and non-colliding; both hidden while underwater or inside cave.
-const sky=new Sky();sky.scale.setScalar(700);sky.frustumCulled=false;sky.renderOrder=-20;
-const su=sky.material.uniforms;su.turbidity.value=2.2;su.rayleigh.value=1.6;su.mieCoefficient.value=.003;su.mieDirectionalG.value=.82;
-const sunDir=sun.position.clone().normalize();su.sunPosition.value.copy(sunDir);scene.add(sky);
+// V14 sky color matched to owner-approved blue panorama; no exposure washout.
+// Camera-centered shader dome with explicit display RGB and independent animated clouds.
+const skyMat=new T.ShaderMaterial({
+ vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+ fragmentShader:'varying vec3 d;void main(){float y=normalize(d).y;vec3 horizon=vec3(.52,.70,.89);vec3 mid=vec3(.34,.57,.84);vec3 zenith=vec3(.22,.43,.73);vec3 c=mix(horizon,mid,smoothstep(-.08,.38,y));c=mix(c,zenith,smoothstep(.38,1.,y));gl_FragColor=vec4(c,1.);}',
+ side:T.BackSide,depthWrite:false,depthTest:false,fog:false,toneMapped:false
+});
+const sky=new T.Mesh(new T.SphereGeometry(700,32,20),skyMat);sky.frustumCulled=false;sky.renderOrder=-20;
+const sunDir=sun.position.clone().normalize();scene.add(sky);
 const clouds=installStaceyRealisticClouds(T,scene,{camera,sunDirection:sunDir,mobile:matchMedia('(pointer: coarse)').matches});
 let skyHidden=false;
 function updateSky(seconds,hidden){skyHidden=hidden;sky.visible=!hidden;sky.position.copy(camera.position);if(clouds.dome){clouds.dome.visible=!hidden;clouds.update(seconds,camera,sunDir);}}
@@ -243,6 +246,6 @@ document.querySelector('#cliff').onclick=()=>pose(5,22,-38,0,15,-84);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 let frames=0,last=performance.now();const start=last;
 function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();updateSky((now-start)/1000,skyHidden);renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stage:'V14 original terrain and backdrop preserved; dynamic Three.js Sky + recovered Cloud Lab V2; device QA pending'};
+window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stage:'V14 original terrain and backdrop preserved; blue gradient sky dome + recovered Cloud Lab V2; device QA pending'};
 } catch(e){error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
 </script></body></html>
