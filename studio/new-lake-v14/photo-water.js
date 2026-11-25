@@ -42,7 +42,7 @@ export function installPhoto(T,scene,terrain,L,report){
  }
  for(let i=0;i<segments;i++){let a=2*i,b=a+2;idx.push(a,b,a+1,b,b+1,a+1)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(coords,2));g.setIndex(idx);
- const mat=new T.MeshBasicMaterial({side:T.DoubleSide,fog:false,toneMapped:false,transparent:true,depthWrite:false});
+ const mat=new T.MeshBasicMaterial({side:T.DoubleSide,fog:false,toneMapped:false,transparent:true,depthWrite:false,alphaTest:.012});
  mat.onBeforeCompile=s=>{
   s.vertexShader='varying float backdropY;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nbackdropY=position.y;');
   s.fragmentShader='varying float backdropY;\n'+s.fragmentShader.replace('#include <opaque_fragment>','diffuseColor.a*=1.-smoothstep(77.,102.,backdropY);\n#include <opaque_fragment>');
@@ -64,10 +64,28 @@ export function installPhoto(T,scene,terrain,L,report){
  async function load(blob){
   const bmp=await createImageBitmap(blob);if(bmp.width!==1774||bmp.height!==887){bmp.close();throw Error('Select new 1774 × 887 cliffside panorama, not the old photo')}
   const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;c.getContext('2d').drawImage(bmp,0,0);bmp.close();
-  oldRing?.dispose();oldRing=texture(c);mat.map=oldRing;mat.needsUpdate=true;
+  // Preserve the original cached panorama (also used by rocks). Mask a separate texture.
+  const cut=document.createElement('canvas');cut.width=c.width;cut.height=c.height;
+  const ctx=cut.getContext('2d',{willReadFrequently:true});ctx.drawImage(c,0,0);
+  const im=ctx.getImageData(0,0,cut.width,cut.height),a=im.data,w=cut.width,h=cut.height;
+  // Top-connected sky/white clouds only, never chroma-key the whole forest.
+  // A sustained run of darker or green/brown pixels locates the ridgeline.
+  function skyPixel(x,y){const i=4*(y*w+x),r=a[i],g=a[i+1],b=a[i+2],hi=Math.max(r,g,b),lo=Math.min(r,g,b);
+    return (b>=r+8&&b>=g-2&&g>=r-5&&hi>105)||(lo>150&&hi-lo<55&&b>=r-15);
+  }
+  const edge=new Int16Array(w);const limit=Math.floor(h*.535);
+  for(let x=0;x<w;x++){let run=0,found=limit;
+    for(let y=0;y<limit;y++){if(skyPixel(x,y))run=0;else if(++run>=5){found=Math.max(0,y-4);break}}
+    edge[x]=found;
+  }
+  // Retain fine canopy silhouette but remove isolated one-pixel edge spikes.
+  const raw=edge.slice();for(let x=0;x<w;x++){const v=[raw[Math.max(0,x-1)],raw[x],raw[Math.min(w-1,x+1)]].sort((a,b)=>a-b);edge[x]=v[1]}
+  for(let x=0;x<w;x++)for(let y=0;y<Math.min(h,edge[x]+2);y++){const i=4*(y*w+x);a[i+3]=Math.round(255*Math.max(0,Math.min(1,(y-edge[x]+.5)/2)));}
+  ctx.putImageData(im,0,0);report.skyRemoved=true;report.skylineMin=Math.min(...edge);report.skylineMax=Math.max(...edge);
+  oldRing?.dispose();oldRing=texture(cut);mat.map=oldRing;mat.needsUpdate=true;
   report.onPhoto?.(c);ready=true;status();report.width=c.width;report.height=c.height;sync()
  }
- function status(){report.state=(ready?'V13 forest loaded':'restoring V13 forest')+' · '+(cliffReady?'new cliff loaded':'loading new cliff')+' · real water'}
+ function status(){report.state=(ready?'V13 forest · sky cut':'restoring V13 forest')+' · '+(cliffReady?'new cliff loaded':'loading new cliff')+' · real water'}
  async function loadCliff(){
   const response=await fetch(new URL('./cliff-v14.jpg',import.meta.url));if(!response.ok)throw Error('cliff image HTTP '+response.status);
   const bmp=await createImageBitmap(await response.blob());
