@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Wild · New Lake — Terrain 14</title><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#aabec5;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#info{position:fixed;top:12px;left:12px;background:#172c2cdb;padding:12px;border-radius:8px;pointer-events:none;max-width:75vw}#info strong{font-size:17px}#controls{position:fixed;bottom:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:95vw}button{background:#203d34;color:#fff;border:1px solid #fff6;border-radius:8px;padding:12px;touch-action:manipulation}#err{position:fixed;top:45%;left:8%;right:8%;background:#38221e;padding:12px;display:none}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs · sky V3 · skyless panorama</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>V15 celestial test · V14 terrain preserved</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {layout as L} from './layout.js';
@@ -8,6 +8,9 @@ import {makePhysics} from './physics.js';
 import {installPhoto,lakeSurface} from './photo-water.js?rev=sky-cut-v3';
 import {plantShoreline} from './shoreline.js';
 import {makeRocks} from './rocks.js';
+import {config,createClock,celestialState} from './celestial-clock.js';
+import starCatalog from './celestial-stars.js';
+import * as A from 'https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/+esm';
 
 
 const P=makePhysics(L);
@@ -19,18 +22,19 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,1));renderer.setSize(innerWidth
 renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;document.body.prepend(renderer.domElement);
 const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.2,850);camera.position.set(0,95,132);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,0,0);orbit.maxDistance=165;orbit.minDistance=2;orbit.maxPolarAngle=Math.PI*.495;orbit.enableDamping=true;
-scene.add(new T.HemisphereLight(0xdde8ed,0x625c44,1.5));const sun=new T.DirectionalLight(0xffe8c4,2.3);sun.position.set(-100,160,95);scene.add(sun);
+const ambient=new T.HemisphereLight(0xdde8ed,0x625c44,1.5);scene.add(ambient);const sun=new T.DirectionalLight(0xffe8c4,2.3);sun.position.set(-100,160,95);scene.add(sun);
 // V14 sky V3: one opaque camera-centered dome. No transparent cloud shell or
 // sine-based noise hash; continuous local-direction noise avoids precision seams.
 const cloudMode=new URLSearchParams(location.search).get('clouds')||'on';
-const skyUniforms={uTime:{value:0},uClouds:{value:cloudMode==='off'?0:1},uWeather:{value:0},uDaylight:{value:1},uSunDir:{value:sun.position.clone().normalize()}};
+const clock=createClock(config.start,config.realHoursPerDay);const worldLight={value:1};const moonLight=new T.DirectionalLight(0xc0d2ff,0);scene.add(moonLight);
+const skyUniforms={uMoonDir:{value:new T.Vector3(0,1,0)},uMoonStrength:{value:0},uTime:{value:0},uClouds:{value:cloudMode==='off'?0:1},uWeather:{value:0},uDaylight:{value:1},uSunDir:{value:sun.position.clone().normalize()}};
 const skyMat=new T.ShaderMaterial({
  uniforms:skyUniforms,
  vertexShader:`varying highp vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
  fragmentShader:`precision highp float;
  varying highp vec3 vDir;
  uniform float uTime,uClouds,uWeather,uDaylight;
- uniform vec3 uSunDir;
+ uniform vec3 uSunDir,uMoonDir;uniform float uMoonStrength;
  float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  float noise3(vec3 p){
  vec3 i=floor(p),f=fract(p);
@@ -44,19 +48,26 @@ const skyMat=new T.ShaderMaterial({
  vec3 horizon=vec3(.52,.70,.89),mid=vec3(.35,.58,.84),zenith=vec3(.24,.45,.75);
  vec3 base=mix(horizon,mid,smoothstep(-.07,.4,y));base=mix(base,zenith,smoothstep(.4,1.,y));
  base=mix(base,vec3(.42,.47,.53),uWeather);
- base=mix(vec3(.025,.04,.095),base,uDaylight);
+ base=mix(vec3(.007,.012,.026),base,uDaylight);
+ float md=dot(d,uMoonDir);
+ if(uMoonDir.y>-.02 && md>.99995){
+  vec3 q=d-md*uMoonDir;float r=length(q)/.00465;
+  if(r<1.){vec3 normal=q/.00465-uMoonDir*sqrt(max(0.,1.-r*r));float lit=smoothstep(-.025,.025,dot(normal,uSunDir));float textureValue=.72+.21*noise3(normal*9.)+.07*noise3(normal*24.);base=mix(base,vec3(.88,.90,.96)*textureValue*mix(.025,1.,lit), (1.-smoothstep(.86,1.,r))*(1.-uDaylight*.35));}
+ }
  if(uClouds>.5){
-  vec3 p=d*9.+vec3(uTime*.014,0.,uTime*.009);
+  float cloudScale=mix(15.,9.,uDaylight);
+  vec3 p=(d+vec3(uTime*.014/9.,0.,uTime*.009/9.))*cloudScale;
   vec3 warp=vec3(noise3(p*.61+7.),noise3(p*.63+21.),noise3(p*.67+41.))-.5;
-  p+=warp*1.7;
+  p+=warp*mix(.65,1.7,uDaylight);
   float n=fbm(p);
-  float threshold=mix(.49,.32,uWeather);
+  float threshold=mix(mix(.59,.49,uDaylight),.32,uWeather);
   float cover=smoothstep(threshold-.035,threshold+.10,n)*smoothstep(-.08,.12,y);
-  float detail=fbm(p+normalize(uSunDir)*.38);
+  float detail=fbm(p+normalize(mix(uMoonDir,uSunDir,uDaylight))*.38);
   float light=clamp(.76+(n-detail)*1.9,.48,1.);
   vec3 cloud=mix(vec3(.64,.70,.78),vec3(1.,.99,.97),light);
-  cloud=mix(cloud,vec3(.34,.38,.44),uWeather*.8)*mix(.19,1.,uDaylight);
-  base=mix(base,cloud,cover*.97);
+  vec3 nightCloud=mix(vec3(.015,.023,.042),vec3(.10,.13,.18),clamp(light*uMoonStrength*pow(max(0.,dot(d,uMoonDir)),3.),0.,1.));
+  cloud=mix(nightCloud,mix(cloud,vec3(.34,.38,.44),uWeather*.8),uDaylight);
+  base=mix(base,cloud,cover*mix(.72,.97,uDaylight));
  }
  gl_FragColor=vec4(base,1.);
  }`,
@@ -65,7 +76,34 @@ const skyMat=new T.ShaderMaterial({
 const sky=new T.Mesh(new T.SphereGeometry(700,64,40),skyMat);sky.frustumCulled=false;sky.renderOrder=-20;scene.add(sky);
 const clouds={dome:cloudMode==='off'?null:sky,status:{state:'continuous cloud shader V3',mode:cloudMode}};
 let skyHidden=false;
-function updateSky(seconds,hidden){skyHidden=hidden;sky.visible=!hidden;sky.position.copy(camera.position);skyUniforms.uTime.value=seconds;}
+const starPos=[],starMag=[];
+for(const [ra,dec,mag] of starCatalog){const a=ra*Math.PI/180,h=dec*Math.PI/180;starPos.push(Math.cos(h)*Math.cos(a),Math.cos(h)*Math.sin(a),Math.sin(h));starMag.push(mag);}
+const starGeo=new T.BufferGeometry();starGeo.setAttribute('position',new T.Float32BufferAttribute(starPos,3));starGeo.setAttribute('magnitude',new T.Float32BufferAttribute(starMag,1));
+const starUniforms={...skyUniforms,uRotation:{value:new T.Matrix3()}};
+const starMat=new T.ShaderMaterial({uniforms:starUniforms,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending,toneMapped:false,
+vertexShader:`precision highp float;attribute float magnitude;uniform mat3 uRotation;uniform float uTime,uClouds,uDaylight,uWeather;uniform vec3 uMoonDir;varying float alpha;
+ float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+ float noise3(vec3 p){
+ vec3 i=floor(p),f=fract(p);
+ f=f*f*f*(f*(f*6.-15.)+10.);
+ return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ float fbm(vec3 p){float sum=0.,amp=.53;for(int j=0;j<5;j++){sum+=amp*noise3(p);p=p*2.03+vec3(4.7,8.1,2.3);amp*=.49;}return sum;}
+
+void main(){vec3 d=normalize(uRotation*position);float horizon=smoothstep(.01,.13,d.y);float cover=0.;if(uClouds>.5){float scale=mix(15.,9.,uDaylight);vec3 p=(d+vec3(uTime*.014/9.,0.,uTime*.009/9.))*scale;vec3 warp=vec3(noise3(p*.61+7.),noise3(p*.63+21.),noise3(p*.67+41.))-.5;p+=warp*mix(.65,1.7,uDaylight);float threshold=mix(mix(.59,.49,uDaylight),.32,uWeather);cover=smoothstep(threshold-.035,threshold+.10,fbm(p))*smoothstep(-.08,.12,d.y);}float moonMask=1.-smoothstep(.99997,.999989,dot(d,uMoonDir));alpha=clamp(pow(10.,-.22*(magnitude-1.)),.035,1.)*horizon*(1.-smoothstep(0.,.45,uDaylight))*(1.-cover*.96)*moonMask;gl_PointSize=clamp(2.2-magnitude*.20,1.,3.);gl_Position=projectionMatrix*modelViewMatrix*vec4(d*690.,1.);}`,
+fragmentShader:`varying float alpha;void main(){float f=1.-smoothstep(.08,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(.82,.87,1.,alpha*f);}`});
+const stars=new T.Points(starGeo,starMat);stars.frustumCulled=false;stars.renderOrder=-19;scene.add(stars);
+let lastCelestial=-1,celestial;
+function updateSky(seconds,hidden){
+ skyHidden=hidden;sky.visible=!hidden;sky.position.copy(camera.position);stars.position.copy(camera.position);skyUniforms.uTime.value=seconds;
+ if(lastCelestial<0||seconds-lastCelestial>=.25){if(lastCelestial>=0)clock.advance(seconds-lastCelestial);lastCelestial=seconds;celestial=celestialState(A,clock.date(),config.latitude,config.longitude);
+ const d=celestial.daylight,rot=celestial.starRotation.rot;skyUniforms.uDaylight.value=d;skyUniforms.uSunDir.value.fromArray(celestial.sun.direction);skyUniforms.uMoonDir.value.fromArray(celestial.moon.direction);
+ starUniforms.uRotation.value.set(-rot[0][1],-rot[1][1],-rot[2][1],rot[0][2],rot[1][2],rot[2][2],-rot[0][0],-rot[1][0],-rot[2][0]);
+ const moonStrength=(.5-.5*Math.cos(celestial.moonPhaseDegrees*Math.PI/180))*Math.max(0,Math.min(1,celestial.moon.altitude/15));skyUniforms.uMoonStrength.value=moonStrength;
+ sun.position.copy(skyUniforms.uSunDir.value).multiplyScalar(180);sun.intensity=2.3*d;ambient.intensity=.10+1.40*d;moonLight.position.copy(skyUniforms.uMoonDir.value).multiplyScalar(180);moonLight.intensity=.22*moonStrength*(1-d);worldLight.value=.10+.90*d;
+ }
+ stars.visible=!hidden&&skyUniforms.uDaylight.value<.45;
+}
 updateSky(0,false);
 const p=[],c=[],idx=[];const color=new T.Color();
 for(let i=0;i<L.N;i++){
@@ -86,6 +124,10 @@ terrain.material.onBeforeCompile=s=>{
  s.fragmentShader='varying vec3 vCavePos;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+P.cave.clipGLSL());
 };
 const panoramaStatus={};const photo=installPhoto(T,scene,terrain,L,panoramaStatus);const surface=lakeSurface(T,L,photo);let photoOn=true;
+// Darken baked photo scenery and water only on the isolated night branch.
+const oldPhotoCompile=terrain.material.onBeforeCompile;terrain.material.onBeforeCompile=sh=>{oldPhotoCompile(sh);sh.uniforms.worldLight=worldLight;sh.fragmentShader='uniform float worldLight;\n'+sh.fragmentShader.replace('mix(outgoingLight,px,vPhotoWeight)','mix(outgoingLight,px*worldLight,vPhotoWeight)');};
+const backdrop=scene.getObjectByName('V13 uniform radius forest backdrop');if(backdrop){const old=backdrop.material.onBeforeCompile;backdrop.material.onBeforeCompile=sh=>{old(sh);sh.uniforms.worldLight=worldLight;sh.fragmentShader='uniform float worldLight;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','outgoingLight*=worldLight;\n#include <opaque_fragment>');};}
+surface.material.uniforms.worldLight=worldLight;surface.material.fragmentShader='uniform float worldLight;\n'+surface.material.fragmentShader.replace('max(col,vec3(0.))','max(col*worldLight,vec3(0.))');
 document.getElementById('choosePhoto').onclick=()=>document.getElementById('photoFile').click();
 document.getElementById('photoToggle').onclick=()=>{photoOn=!photoOn;panoramaStatus.setVisible(photoOn)};
 function dataGeometry(data){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data.vertices,3));g.setIndex(data.indices);g.computeVertexNormals();return g}
@@ -118,7 +160,7 @@ document.querySelector('#shore').onclick=()=>pose(6,3,105,0,5,-60);
 document.querySelector('#cliff').onclick=()=>pose(5,22,-38,0,15,-84);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 let frames=0,last=performance.now();const start=last;
-function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();updateSky((now-start)/1000,skyHidden);renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stage:'V14 original terrain and backdrop preserved; single continuous cloud/sky dome V3; panorama sky mask; device QA pending'};
+function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();updateSky((now-start)/1000,skyHidden);if(!skyHidden){scene.fog.color.setHex(0x0c1424).lerp(new T.Color(0x86b8de),skyUniforms.uDaylight.value);}renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+clock.date().toLocaleString('en-US',{timeZone:config.zone})+' · '+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stars,clock,getCelestial:()=>celestial,stage:'V15 isolated celestial test; original V14 branch unchanged; device QA pending'};
 } catch(e){error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
 </script></body></html>
