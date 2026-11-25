@@ -1,14 +1,176 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Wild · New Lake — Terrain 14</title><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#aabec5;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#info{position:fixed;top:12px;left:12px;background:#172c2cdb;padding:12px;border-radius:8px;pointer-events:none;max-width:75vw}#info strong{font-size:17px}#controls{position:fixed;bottom:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:95vw}button{background:#203d34;color:#fff;border:1px solid #fff6;border-radius:8px;padding:12px;touch-action:manipulation}#err{position:fixed;top:45%;left:8%;right:8%;background:#38221e;padding:12px;display:none}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs · dynamic sky</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
 import * as T from 'three';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {Sky} from 'three/addons/objects/Sky.js';
 import {layout as L} from './layout.js';
 import {makePhysics} from './physics.js';
 import {installPhoto,lakeSurface} from './photo-water.js';
 import {plantShoreline} from './shoreline.js';
 import {makeRocks} from './rocks.js';
 
+
+/**
+ * The Wild / Stacey Lake — isolated soft volumetric-style cloud experiment.
+ *
+ * Adaptation target: the soft look of leoawen/volumetric-clouds (MIT),
+ * not its demonstration scene. No colored spheres, grid, or postprocess
+ * compositor are used; the lake retains its existing Three.js Sky.
+ *
+ * Explicit opt-in: ?clouds=on; ?clouds=off preserves the existing build.
+ * Keeps the clouds behind the nearby forest ring, non-colliding and separate
+ * from approved terrain, water, waterfall, characters and lighting.
+ * This is an exploratory low-cost layered noise renderer for Android/WebGL1,
+ * not a direct transplant or verified performance match of the upstream demo.
+ */
+function installStaceyRealisticClouds(THREE, scene, {
+  camera,
+  sunDirection,
+  mobile = false,
+  diagnostics = null,
+} = {}) {
+  const q = typeof location !== 'undefined'
+    ? (new URLSearchParams(location.search).get('clouds') || 'on')
+    : null;
+  const status = {
+    state: 'disabled',
+    mode: q === 'on' || q === 'low' ? 'test enabled' : 'off',
+    cloudType: 'animated layered procedural volumetric-style clouds',
+    samples: 0,
+    performance: 'unmeasured on device',
+    collisions: false,
+  };
+  if (typeof window !== 'undefined') window.staceyCloudLab = status;
+  if (q !== 'on' && q !== 'low') {
+    if (diagnostics) diagnostics.assets['cloud lab'] = 'OFF (append ?clouds=on)';
+    return { status, update() {}, dispose() {} };
+  }
+  if (!camera || !sunDirection) {
+    status.state = 'invalid setup';
+    if (diagnostics) diagnostics.assets['cloud lab'] = 'ERROR: missing camera/sun';
+    return { status, update() {}, dispose() {} };
+  }
+
+  // Three lightweight stratified layers on a phone; richer on desktop.
+  // ?clouds=low is a two-sample fallback for mid-range GPUs.
+  const STEPS = q === 'low' ? 2 : mobile ? 3 : 5;
+  const OCTAVES = mobile ? 2 : 3;
+  status.samples = STEPS;
+  status.state = 'initialized';
+  const uniforms = {
+    uTime: { value: 0 },
+    uSunDir: { value: sunDirection.clone().normalize() },
+    uCoverage: { value: 0.49 },
+    uOpacity: { value: 0.91 },
+  };
+
+  // Direction-based cloud coordinates avoid the huge flat white horizon sheet
+  // caused by near-horizontal ray/flat-plane intersection in the V1 shader.
+  // Noise is continuous on the sphere and winds across its entire upper half.
+  const fragmentShader = [
+    'precision highp float;',
+    'varying vec3 vWorld;',
+    'uniform float uTime;',
+    'uniform vec3 uSunDir;',
+    'uniform float uCoverage;',
+    'uniform float uOpacity;',
+    'float hash3(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}',
+    'float noise3(vec3 p){',
+    ' vec3 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f);',
+    ' float n000=hash3(i),n100=hash3(i+vec3(1.,0.,0.));',
+    ' float n010=hash3(i+vec3(0.,1.,0.)),n110=hash3(i+vec3(1.,1.,0.));',
+    ' float n001=hash3(i+vec3(0.,0.,1.)),n101=hash3(i+vec3(1.,0.,1.));',
+    ' float n011=hash3(i+vec3(0.,1.,1.)),n111=hash3(i+vec3(1.,1.,1.));',
+    ' return mix(mix(mix(n000,n100,f.x),mix(n010,n110,f.x),f.y),',
+    '            mix(mix(n001,n101,f.x),mix(n011,n111,f.x),f.y),f.z);',
+    '}',
+    'float fbm3(vec3 p){',
+    ' float sum=0.0,amp=0.5,norm=0.0;',
+    ' for(int j=0;j<__OCTAVES__;j++){',
+    '    sum+=amp*noise3(p);norm+=amp;p=p*2.1+vec3(5.7,17.1,9.2);amp*=0.5;',
+    ' }',
+    ' return sum/max(norm,0.001);',
+    '}',
+    'void main(){',
+    ' vec3 dir=normalize(vWorld-cameraPosition);',
+    ' if(dir.y < -0.06)discard;',
+    ' float skyFade=smoothstep(-0.055,0.16,dir.y);',
+    ' vec3 wind=vec3(uTime*0.0021,0.0,uTime*0.0014);',
+    ' float cloudAlpha=0.0;',
+    ' float shadowSum=0.0;',
+    ' for(int i=0;i<__STEPS__;i++){',
+    '   float layer=float(i)/float(__STEPS__);',
+    '   vec3 coord=dir*(4.8+layer*0.8) + vec3(layer*13.2,layer*4.9,layer*8.3)+wind;',
+    '   float large=fbm3(coord);',
+    '   float shape=noise3(coord*2.7+vec3(1.6,3.8,2.3));',
+    '   float density=smoothstep(uCoverage-0.065,uCoverage+0.14,large*0.80+shape*0.20);',
+    '   density*=0.77+0.23*noise3(coord*3.9);',
+    '   float sliceOpacity=density*(1.05/float(__STEPS__));',
+    '   float contribution=(1.0-cloudAlpha)*sliceOpacity;',
+    '   cloudAlpha+=contribution;',
+    '   float lightFacing=0.63+0.30*clamp(dot(normalize(vec3(dir.x,0.45,dir.z)),normalize(uSunDir))*0.5+0.5,0.,1.);',
+    '   shadowSum+=contribution*lightFacing*(0.82+0.16*layer);',
+    ' }',
+    ' // Cut off gradually near the horizon; never use a hard level cloud plane.',
+    ' float alpha=clamp(cloudAlpha*skyFade*uOpacity*1.65,0.0,0.90);',
+    ' if(alpha<0.018)discard;',
+    ' float shade=clamp(shadowSum/max(cloudAlpha,0.01),0.57,1.0);',
+    ' vec3 daylight=vec3(0.98,0.985,1.0);',
+    ' vec3 warm=vec3(1.0,0.82,0.67);',
+    ' vec3 cloudTint=mix(warm,daylight,smoothstep(-0.09,0.50,uSunDir.y));',
+    ' // Soft gray shadowing inside each billow, brighter silver edges.',
+    ' vec3 litColor=cloudTint*mix(vec3(0.72,0.76,0.82),vec3(1.0),shade);',
+    ' gl_FragColor=vec4(litColor,alpha);',
+    '}',
+  ].join('\n').replace(/__STEPS__/g, String(STEPS))
+               .replace(/__OCTAVES__/g, String(OCTAVES));
+
+  const vertexShader = [
+    'varying vec3 vWorld;',
+    'void main(){',
+    ' vec4 world=modelMatrix*vec4(position,1.0);',
+    ' vWorld=world.xyz;',
+    ' gl_Position=projectionMatrix*viewMatrix*world;',
+    '}',
+  ].join('\n');
+
+  const material = new THREE.ShaderMaterial({
+    uniforms, vertexShader, fragmentShader,
+    side: THREE.BackSide,
+    transparent: true,
+    depthWrite: false,
+    depthTest: true,
+    fog: false,
+    toneMapped: false,
+  });
+  const dome = new THREE.Mesh(
+    new THREE.SphereGeometry(650, mobile ? 32 : 48, mobile ? 16 : 24),
+    material,
+  );
+  dome.name = 'Stacey Lake realistic moving clouds (test only)';
+  dome.renderOrder = -10; // after existing Sky, before near-scene 360 forest
+  dome.frustumCulled = false;
+  dome.userData.isSceneryBackdrop = true;
+  dome.userData.nonColliding = true;
+  scene.add(dome);
+  status.state = 'ready (not phone verified)';
+  if (diagnostics) diagnostics.assets['cloud lab'] = 'TEST ENABLED / mobile GPU unverified';
+
+  const update = (seconds, viewCamera = camera, light = sunDirection) => {
+    // The dome travels with the player like a sky, never becoming walkable.
+    dome.position.copy(viewCamera.position);
+    uniforms.uTime.value = seconds;
+    uniforms.uSunDir.value.copy(light).normalize();
+  };
+  update(0, camera, sunDirection);
+  return {
+    status,
+    dome,
+    update,
+    dispose() { scene.remove(dome); dome.geometry.dispose(); material.dispose(); status.state='disposed'; },
+  };
+}
 
 const P=makePhysics(L);
 const error=document.querySelector('#err');
@@ -20,6 +182,15 @@ renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicTone
 const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.2,850);camera.position.set(0,95,132);
 const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,0,0);orbit.maxDistance=165;orbit.minDistance=2;orbit.maxPolarAngle=Math.PI*.495;orbit.enableDamping=true;
 scene.add(new T.HemisphereLight(0xdde8ed,0x625c44,1.5));const sun=new T.DirectionalLight(0xffe8c4,2.3);sun.position.set(-100,160,95);scene.add(sun);
+// New Lake V14 dynamic sky: real atmospheric shader and recovered Cloud Lab V2.
+// Camera-centered and non-colliding; both hidden while underwater or inside cave.
+const sky=new Sky();sky.scale.setScalar(700);sky.frustumCulled=false;sky.renderOrder=-20;
+const su=sky.material.uniforms;su.turbidity.value=2.2;su.rayleigh.value=1.6;su.mieCoefficient.value=.003;su.mieDirectionalG.value=.82;
+const sunDir=sun.position.clone().normalize();su.sunPosition.value.copy(sunDir);scene.add(sky);
+const clouds=installStaceyRealisticClouds(T,scene,{camera,sunDirection:sunDir,mobile:matchMedia('(pointer: coarse)').matches});
+let skyHidden=false;
+function updateSky(seconds,hidden){skyHidden=hidden;sky.visible=!hidden;sky.position.copy(camera.position);if(clouds.dome){clouds.dome.visible=!hidden;clouds.update(seconds,camera,sunDir);}}
+updateSky(0,false);
 const p=[],c=[],idx=[];const color=new T.Color();
 for(let i=0;i<L.N;i++){
  const ring=L.rings[i]; const a=i/L.N*Math.PI*2;
@@ -64,14 +235,14 @@ for(const evt of ['pointerup','pointercancel','lostpointercapture'])renderer.dom
 document.getElementById('walk').onclick=()=>{walking=true;orbit.enabled=false;player=P.spawn();yaw=0;pitch=0};
 document.getElementById('caveTest').onclick=()=>{walking=true;orbit.enabled=false;player={x:0,z:-P.cave.r-P.cave.start+.35,y:-3.5,mode:'dive',cave:false};yaw=0;pitch=0};
 function movement(dt){const f=Number(pressed.has('forward'))-Number(pressed.has('back')),s=Number(pressed.has('right'))-Number(pressed.has('left'));player=P.step(player,(Math.sin(yaw)*f+Math.cos(yaw)*s)*3.2*dt,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*3.2*dt,dt,pressed.has('submerge'),pressed.has('rise'));
-const eye=player.y+(player.mode==='swim'?1.05:player.mode==='dive'?.25:1.62);camera.position.set(player.x,eye,player.z);camera.lookAt(player.x+Math.sin(yaw)*Math.cos(pitch),eye+Math.sin(pitch),player.z-Math.cos(yaw)*Math.cos(pitch));caveLamp.visible=!!player.cave;if(player.cave)caveLamp.position.copy(camera.position);const submerged=eye<0;panoramaStatus.setSubmerged(submerged||!!player.cave);scene.fog.color.setHex(submerged?0x354f3d:0x86b8de);scene.fog.density=submerged?.115:.0017;scene.background.setHex(submerged?0x354f3d:0x86b8de);}
-function pose(x,y,z,tx,ty,tz){walking=false;panoramaStatus.setSubmerged(false);caveLamp.visible=false;orbit.enabled=true;scene.fog.color.setHex(0x86b8de);scene.fog.density=.0017;scene.background.setHex(0x86b8de);camera.position.set(x,y,z);orbit.target.set(tx,ty,tz);orbit.update()}
+const eye=player.y+(player.mode==='swim'?1.05:player.mode==='dive'?.25:1.62);camera.position.set(player.x,eye,player.z);camera.lookAt(player.x+Math.sin(yaw)*Math.cos(pitch),eye+Math.sin(pitch),player.z-Math.cos(yaw)*Math.cos(pitch));caveLamp.visible=!!player.cave;if(player.cave)caveLamp.position.copy(camera.position);const submerged=eye<0;panoramaStatus.setSubmerged(submerged||!!player.cave);skyHidden=submerged||!!player.cave;scene.fog.color.setHex(submerged?0x354f3d:0x86b8de);scene.fog.density=submerged?.115:.0017;scene.background.setHex(submerged?0x354f3d:0x86b8de);}
+function pose(x,y,z,tx,ty,tz){walking=false;skyHidden=false;panoramaStatus.setSubmerged(false);caveLamp.visible=false;orbit.enabled=true;scene.fog.color.setHex(0x86b8de);scene.fog.density=.0017;scene.background.setHex(0x86b8de);camera.position.set(x,y,z);orbit.target.set(tx,ty,tz);orbit.update()}
 document.querySelector('#air').onclick=()=>pose(0,95,132,0,0,0);
 document.querySelector('#shore').onclick=()=>pose(6,3,105,0,5,-60);
 document.querySelector('#cliff').onclick=()=>pose(5,22,-38,0,15,-84);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 let frames=0,last=performance.now();const start=last;
-function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+forest.status+' · '+panoramaStatus.state+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,stage:'V13 backdrop unchanged; V14 independent wooded cliff texture; device QA pending'};
+function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();updateSky((now-start)/1000,skyHidden);renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,sky,clouds,stage:'V14 original terrain and backdrop preserved; dynamic Three.js Sky + recovered Cloud Lab V2; device QA pending'};
 } catch(e){error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
 </script></body></html>
