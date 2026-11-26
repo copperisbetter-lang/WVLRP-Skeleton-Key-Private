@@ -3,7 +3,7 @@
 </style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>V21 · isolated stages</div><div id="stats">Loading terrain</div><div><div id="stageNav" style="pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px"></div><div id="saved" style="white-space:pre-line"></div></div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="waterMode">WATER</button><button id="alexView">ALEX</button><button id="cloudSwitch">CLOUDS</button><button id="starSwitch">STARS</button><button id="npcSwitch">NPC</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script>
 
 const STAGES=['Terrain + walk','FAST water','Photos / shoreline / rocks / cave','Sky / clouds / stars','Alex + animation','REFLECT water'];
-const stage=Math.max(1,Math.min(6,Number(new URLSearchParams(location.search).get('stage'))||1));
+const stage=Math.max(1,Math.min(6,Math.floor(Number(new URLSearchParams(location.search).get('stage')))||1));
 const key='wild-lake-v21-isolation';
 let history={},storageOK=true;
 try{history=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){storageOK=false}
@@ -154,7 +154,6 @@ if(stage>=3){
 // Darken baked photo scenery and water only on the isolated night branch.
 const oldPhotoCompile=terrain.material.onBeforeCompile;terrain.material.onBeforeCompile=sh=>{oldPhotoCompile(sh);sh.uniforms.worldLight=worldLight;sh.fragmentShader='uniform float worldLight;\n'+sh.fragmentShader.replace('mix(outgoingLight,px,vPhotoWeight)','mix(outgoingLight,px*worldLight,vPhotoWeight)');};
 const backdrop=scene.getObjectByName('V13 uniform radius forest backdrop');if(backdrop){const old=backdrop.material.onBeforeCompile;backdrop.material.onBeforeCompile=sh=>{old(sh);sh.uniforms.worldLight=worldLight;sh.fragmentShader='uniform float worldLight;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','outgoingLight*=worldLight;\n#include <opaque_fragment>');};}
-surface.material.uniforms.worldLight=worldLight;surface.material.fragmentShader='uniform float worldLight;\n'+surface.material.fragmentShader.replace('max(col,vec3(0.))','max(col*worldLight,vec3(0.))');
 document.getElementById('choosePhoto').onclick=()=>document.getElementById('photoFile').click();
 document.getElementById('photoToggle').onclick=()=>{photoOn=!photoOn;panoramaStatus.setVisible(photoOn)};
  function dataGeometry(data){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data.vertices,3));g.setIndex(data.indices);g.computeVertexNormals();return g}
@@ -261,11 +260,11 @@ function frame(now){
  if(rec.status==='running'){
  frames++;max=Math.max(max,elapsed);if(elapsed>50)stalls++;
  const ms=now-start;rec.elapsed=Math.round(ms/1000);rec.fps=Math.round(1000*frames/Math.max(1,ms));rec.max=Math.round(max);rec.stalls=stalls;
- if(ms>=60000)rec.status='complete';
- if(now-lastSave>=2000||rec.status==='complete'){lastSave=now;rec.drawCalls=renderer.info.render.calls;rec.triangles=renderer.info.render.triangles;rec.textures=renderer.info.memory.textures;rec.geometries=renderer.info.memory.geometries;rec.water=waterMode;rec.photo=panoramaStatus.state;rec.alex=alex.state;persist();journal()}
+ if(ms>=60000)rec.status=stage>=5&&!alex.state.startsWith('seated candidate loaded')?'incomplete asset':stage===6&&waterMode!=='reflect'?'reflection unsupported':'complete';
+ if(now-lastSave>=2000||rec.status!=='running'){lastSave=now;rec.drawCalls=renderer.info.render.calls;rec.triangles=renderer.info.render.triangles;rec.textures=renderer.info.memory.textures;rec.geometries=renderer.info.memory.geometries;rec.water=waterMode;rec.photo=panoramaStatus.state;rec.alex=alex.state;persist();journal()}
  }
- if(now-lastDraw>=1000){lastDraw=now;const live=Math.round(winFrames*1000/Math.max(1,now-winStart));winFrames=0;winStart=now;status.textContent='Stage '+stage+' / 6 · '+live+' FPS now · '+rec.elapsed+'s / 60s · avg '+rec.fps+' · max '+rec.max+'ms · stalls '+rec.stalls+' · '+waterMode+' · '+panoramaStatus.state+' · Alex: '+alex.state+(rec.status==='complete'?' · COMPLETE — choose next stage':'');}
- requestAnimationFrame(frame)
+ if(now-lastDraw>=1000){lastDraw=now;const live=Math.round(winFrames*1000/Math.max(1,now-winStart));winFrames=0;winStart=now;status.textContent='Stage '+stage+' / 6 · '+live+' FPS now · '+rec.elapsed+'s / 60s · avg '+rec.fps+' · max '+rec.max+'ms · stalls '+rec.stalls+' · '+waterMode+' · '+panoramaStatus.state+' · Alex: '+alex.state+(rec.status!=='running'?' · '+rec.status.toUpperCase()+' — choose next stage':'');}
+ if(rec.status==='running')requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame);
 }catch(e){window.isolation.failure(e.message);error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
