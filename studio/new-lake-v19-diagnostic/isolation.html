@@ -1,0 +1,272 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Wild · New Lake — V21 isolated test</title><style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#aabec5;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#info{position:fixed;top:12px;left:12px;background:#172c2cdb;padding:12px;border-radius:8px;pointer-events:none;max-width:75vw}#info strong{font-size:17px}#controls{position:fixed;bottom:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:95vw}button{background:#203d34;color:#fff;border:1px solid #fff6;border-radius:8px;padding:9px;touch-action:manipulation}#err{position:fixed;top:45%;left:8%;right:8%;background:#38221e;padding:12px;display:none}
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>V21 · isolated stages</div><div id="stats">Loading terrain</div><div><div id="stageNav" style="pointer-events:auto;display:flex;flex-wrap:wrap;gap:4px"></div><div id="saved" style="white-space:pre-line"></div></div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="cliff">Cliff edge</button><button id="waterMode">WATER</button><button id="alexView">ALEX</button><button id="cloudSwitch">CLOUDS</button><button id="starSwitch">STARS</button><button id="npcSwitch">NPC</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script>
+
+const STAGES=['Terrain + walk','FAST water','Photos / shoreline / rocks / cave','Sky / clouds / stars','Alex + animation','REFLECT water'];
+const stage=Math.max(1,Math.min(6,Number(new URLSearchParams(location.search).get('stage'))||1));
+const key='wild-lake-v21-isolation';
+let history={},storageOK=true;
+try{history=JSON.parse(localStorage.getItem(key)||'{}')||{}}catch(e){storageOK=false}
+const old=history[stage];
+let rec={stage,status:'starting',time:new Date().toISOString(),elapsed:0};
+function persist(){history[stage]=rec;try{localStorage.setItem(key,JSON.stringify(history))}catch(e){storageOK=false}}
+function journal(){document.getElementById('saved').textContent=(storageOK?'Saved on this browser: ':'Storage unavailable; screenshot results. ')+STAGES.map((s,i)=>{const v=history[i+1];return (i+1)+': '+(v?(v.status==='running'?'last sample':v.status)+(v.fps===undefined?'':' '+v.fps+'fps / max '+v.max+'ms'):'—')}).join(' · ')+(old&&old.status!=='complete'?'\nPrior stage '+stage+' ended without completion at '+old.elapsed+'s (freeze, close or reload possible).':'')}
+persist();journal();
+for(let i=1;i<=6;i++){const b=document.createElement('button');b.textContent=i+' '+STAGES[i-1];b.disabled=i===stage;b.onclick=()=>{if(rec.status==='running'||rec.status==='starting'){rec.status='left early';persist()}location.href='isolation.html?stage='+i};document.getElementById('stageNav').append(b)}
+document.querySelector('#info').style.maxWidth='95vw';
+document.querySelector('#info').style.padding='7px';
+document.getElementById('stats').textContent='Stage '+stage+' — '+STAGES[stage-1]+' — loading';
+function failure(msg){rec.status='error';rec.error=String(msg).slice(0,300);persist();journal()}
+addEventListener('error',e=>failure(e.message||'resource error'));addEventListener('unhandledrejection',e=>failure(e.reason));
+window.isolation={stage,rec,persist,journal,failure};
+
+</script><script type="module">
+import * as T from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {layout as L} from './layout.js';
+import {makePhysics} from './physics.js';
+const P=makePhysics(L);
+const error=document.querySelector('#err');
+try {
+const scene=new T.Scene(); scene.background=new T.Color(0x86b8de); scene.fog=new T.FogExp2(0x86b8de,.0017);
+const renderer=new T.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1));renderer.setSize(innerWidth,innerHeight);
+renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;document.body.prepend(renderer.domElement);
+const camera=new T.PerspectiveCamera(55,innerWidth/innerHeight,.2,850);camera.position.set(0,95,132);
+const orbit=new OrbitControls(camera,renderer.domElement);orbit.target.set(0,0,0);orbit.maxDistance=165;orbit.minDistance=2;orbit.maxPolarAngle=Math.PI*.495;orbit.enableDamping=true;
+const ambient=new T.HemisphereLight(0xdde8ed,0x625c44,1.5);scene.add(ambient);const sun=new T.DirectionalLight(0xffe8c4,2.3);sun.position.set(-100,160,95);scene.add(sun);
+const {stage,rec,persist,journal,failure}=window.isolation;
+const status=document.getElementById('stats');
+let skyHidden=false,skyUpdate=()=>{};
+const worldLight={value:1};
+const skyUniforms={uMoonDir:{value:new T.Vector3(0,1,0)},uMoonStrength:{value:0},uTime:{value:0},uClouds:{value:1},uWeather:{value:0},uDaylight:{value:1},uSunDir:{value:sun.position.clone().normalize()}};
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();failure('WebGL context lost');status.textContent='WebGL context lost — reload another stage';});
+if(stage>=4){
+ const {config,createClock,celestialState}=await import('./celestial-clock.js');
+ const {default:starCatalog}=await import('./celestial-stars.js');
+ const A=await import('https://cdn.jsdelivr.net/npm/astronomy-engine@2.1.19/+esm');
+ const cloudMode='on',clock=createClock(config.start,config.realHoursPerDay);
+ const moonLight=new T.DirectionalLight(0xc0d2ff,0);scene.add(moonLight);
+ const skyMat=new T.ShaderMaterial({
+ uniforms:skyUniforms,
+ vertexShader:`varying highp vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
+ fragmentShader:`precision highp float;
+ varying highp vec3 vDir;
+ uniform float uTime,uClouds,uWeather,uDaylight;
+ uniform vec3 uSunDir,uMoonDir;uniform float uMoonStrength;
+ float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+ float noise3(vec3 p){
+ vec3 i=floor(p),f=fract(p);
+ f=f*f*f*(f*(f*6.-15.)+10.);
+ return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ float fbm(vec3 p){float sum=0.,amp=.53;for(int j=0;j<5;j++){sum+=amp*noise3(p);p=p*2.03+vec3(4.7,8.1,2.3);amp*=.49;}return sum;}
+ void main(){
+ vec3 d=normalize(vDir);
+ float y=d.y;
+ vec3 horizon=vec3(.52,.70,.89),mid=vec3(.35,.58,.84),zenith=vec3(.24,.45,.75);
+ vec3 base=mix(horizon,mid,smoothstep(-.07,.4,y));base=mix(base,zenith,smoothstep(.4,1.,y));
+ base=mix(base,vec3(.42,.47,.53),uWeather);
+ base=mix(vec3(.007,.012,.026),base,uDaylight);
+ float md=dot(d,uMoonDir);
+ if(uMoonDir.y>-.02 && md>.99995){
+  vec3 q=d-md*uMoonDir;float r=length(q)/.00465;
+  if(r<1.){vec3 normal=q/.00465-uMoonDir*sqrt(max(0.,1.-r*r));float lit=smoothstep(-.025,.025,dot(normal,uSunDir));float textureValue=.72+.21*noise3(normal*9.)+.07*noise3(normal*24.);base=mix(base,vec3(.88,.90,.96)*textureValue*mix(.025,1.,lit), (1.-smoothstep(.86,1.,r))*(1.-uDaylight*.35));}
+ }
+ if(uClouds>.5){
+  float cloudScale=mix(15.,9.,uDaylight);
+  vec3 p=(d+vec3(uTime*.014/9.,0.,uTime*.009/9.))*cloudScale;
+  vec3 warp=vec3(noise3(p*.61+7.),noise3(p*.63+21.),noise3(p*.67+41.))-.5;
+  p+=warp*mix(.65,1.7,uDaylight);
+  float n=fbm(p);
+  float threshold=mix(mix(.59,.49,uDaylight),.32,uWeather);
+  float cover=smoothstep(threshold-.035,threshold+.10,n)*smoothstep(-.08,.12,y);
+  float detail=fbm(p+normalize(mix(uMoonDir,uSunDir,uDaylight))*.38);
+  float light=clamp(.76+(n-detail)*1.9,.48,1.);
+  vec3 cloud=mix(vec3(.64,.70,.78),vec3(1.,.99,.97),light);
+  vec3 nightCloud=mix(vec3(.015,.023,.042),vec3(.10,.13,.18),clamp(light*uMoonStrength*pow(max(0.,dot(d,uMoonDir)),3.),0.,1.));
+  cloud=mix(nightCloud,mix(cloud,vec3(.34,.38,.44),uWeather*.8),uDaylight);
+  base=mix(base,cloud,cover*mix(.72,.97,uDaylight));
+ }
+ gl_FragColor=vec4(base,1.);
+ }`,
+ side:T.BackSide,depthWrite:false,depthTest:false,fog:false,toneMapped:false
+});
+const sky=new T.Mesh(new T.SphereGeometry(700,64,40),skyMat);sky.frustumCulled=false;sky.renderOrder=-20;scene.add(sky);
+const clouds={dome:cloudMode==='off'?null:sky,status:{state:'continuous cloud shader V3',mode:cloudMode}};
+
+const starPos=[],starMag=[];
+for(const [ra,dec,mag] of starCatalog){const a=ra*Math.PI/180,h=dec*Math.PI/180;starPos.push(Math.cos(h)*Math.cos(a),Math.cos(h)*Math.sin(a),Math.sin(h));starMag.push(mag);}
+const starGeo=new T.BufferGeometry();starGeo.setAttribute('position',new T.Float32BufferAttribute(starPos,3));starGeo.setAttribute('magnitude',new T.Float32BufferAttribute(starMag,1));
+const starUniforms={...skyUniforms,uRotation:{value:new T.Matrix3()}};
+const starMat=new T.ShaderMaterial({uniforms:starUniforms,transparent:true,depthWrite:false,depthTest:true,blending:T.AdditiveBlending,toneMapped:false,
+vertexShader:`precision highp float;attribute float magnitude;uniform mat3 uRotation;uniform float uTime,uClouds,uDaylight,uWeather;uniform vec3 uMoonDir;varying float alpha;
+ float hash3(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+ float noise3(vec3 p){
+ vec3 i=floor(p),f=fract(p);
+ f=f*f*f*(f*(f*6.-15.)+10.);
+ return mix(mix(mix(hash3(i),hash3(i+vec3(1,0,0)),f.x),mix(hash3(i+vec3(0,1,0)),hash3(i+vec3(1,1,0)),f.x),f.y),
+ mix(mix(hash3(i+vec3(0,0,1)),hash3(i+vec3(1,0,1)),f.x),mix(hash3(i+vec3(0,1,1)),hash3(i+vec3(1,1,1)),f.x),f.y),f.z);}
+ float fbm(vec3 p){float sum=0.,amp=.53;for(int j=0;j<5;j++){sum+=amp*noise3(p);p=p*2.03+vec3(4.7,8.1,2.3);amp*=.49;}return sum;}
+
+void main(){vec3 d=normalize(uRotation*position);float horizon=smoothstep(.01,.13,d.y);float cover=0.;if(uClouds>.5){float scale=mix(15.,9.,uDaylight);vec3 p=(d+vec3(uTime*.014/9.,0.,uTime*.009/9.))*scale;vec3 warp=vec3(noise3(p*.61+7.),noise3(p*.63+21.),noise3(p*.67+41.))-.5;p+=warp*mix(.65,1.7,uDaylight);float threshold=mix(mix(.59,.49,uDaylight),.32,uWeather);cover=smoothstep(threshold-.035,threshold+.10,fbm(p))*smoothstep(-.08,.12,d.y);}float moonMask=1.-smoothstep(.99997,.999989,dot(d,uMoonDir));alpha=clamp(pow(10.,-.22*(magnitude-1.)),.035,1.)*horizon*(1.-smoothstep(0.,.45,uDaylight))*(1.-cover*.96)*moonMask;gl_PointSize=clamp(2.2-magnitude*.20,1.,3.);gl_Position=projectionMatrix*modelViewMatrix*vec4(d*690.,1.);}`,
+fragmentShader:`varying float alpha;void main(){float f=1.-smoothstep(.08,.5,length(gl_PointCoord-.5));gl_FragColor=vec4(.82,.87,1.,alpha*f);}`});
+const stars=new T.Points(starGeo,starMat);stars.frustumCulled=false;stars.renderOrder=-19;scene.add(stars);
+let lastCelestial=-1,celestial;
+function updateSky(seconds,hidden){
+ skyHidden=hidden;sky.visible=!hidden;sky.position.copy(camera.position);stars.position.copy(camera.position);skyUniforms.uTime.value=seconds;
+ if(lastCelestial<0||seconds-lastCelestial>=.25){if(lastCelestial>=0)clock.advance(seconds-lastCelestial);lastCelestial=seconds;celestial=celestialState(A,clock.date(),config.latitude,config.longitude);
+ const d=celestial.daylight,rot=celestial.starRotation.rot;skyUniforms.uDaylight.value=d;skyUniforms.uSunDir.value.fromArray(celestial.sun.direction);skyUniforms.uMoonDir.value.fromArray(celestial.moon.direction);
+ starUniforms.uRotation.value.set(-rot[0][1],-rot[1][1],-rot[2][1],rot[0][2],rot[1][2],rot[2][2],-rot[0][0],-rot[1][0],-rot[2][0]);
+ const moonStrength=(.5-.5*Math.cos(celestial.moonPhaseDegrees*Math.PI/180))*Math.max(0,Math.min(1,celestial.moon.altitude/15));skyUniforms.uMoonStrength.value=moonStrength;
+ sun.position.copy(skyUniforms.uSunDir.value).multiplyScalar(180);sun.intensity=2.3*d;ambient.intensity=.10+1.40*d;moonLight.position.copy(skyUniforms.uMoonDir.value).multiplyScalar(180);moonLight.intensity=.22*moonStrength*(1-d);worldLight.value=.10+.90*d;
+ }
+ stars.visible=!hidden&&skyUniforms.uDaylight.value<.45&&stars.userData.enabled!==false;
+}
+skyUpdate=updateSky;updateSky(0,false);
+}
+const p=[],c=[],idx=[];const color=new T.Color();
+for(let i=0;i<L.N;i++){
+ const ring=L.rings[i]; const a=i/L.N*Math.PI*2;
+ for(let j=0;j<ring.length;j++){
+  p.push(...ring[j]);
+  const cliff=j>=6&&i>=L.cliffStart&&i<=L.cliffEnd&&ring[j][1]>2;
+  const base=j<5?0x535847:j===5||j===6?0x8b8767:cliff?0x777366:0x566b3d;
+  color.setHex(base);color.multiplyScalar(.88+.12*Math.sin(i*2.17+j*5.7)**2);c.push(color.r,color.g,color.b);
+ }
+}
+const M=L.rings[0].length;
+for(let i=0;i<L.N;i++){const n=(i+1)%L.N;for(let j=0;j<M-1;j++){const a=i*M+j,b=n*M+j,d=i*M+j+1,e=n*M+j+1;if(j===0)idx.push(a,e,d);else idx.push(a,b,e,a,e,d);}}
+const terrainGeo=new T.BufferGeometry();terrainGeo.setAttribute('position',new T.Float32BufferAttribute(p,3));terrainGeo.setAttribute('color',new T.Float32BufferAttribute(c,3));terrainGeo.setIndex(idx);terrainGeo.computeVertexNormals();
+const terrain=new T.Mesh(terrainGeo,new T.MeshStandardMaterial({vertexColors:true,roughness:.96,side:T.DoubleSide}));scene.add(terrain);
+const panoramaStatus={setVisible(){},setSubmerged(){},state:'not loaded'};
+let photo=null,caveWater=null,waterMat=null;
+const caveLamp=new T.PointLight(0xffe2b4,9,12,1.6);caveLamp.visible=false;
+if(stage>=3){
+ const {installPhoto}=await import('./photo-water.js?rev=sky-cut-v3');
+ const {plantShoreline}=await import('./shoreline.js');
+ const {makeRocks}=await import('./rocks.js');
+ terrain.material.onBeforeCompile=s=>{
+ s.vertexShader='varying vec3 vCavePos;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCavePos=position;');
+ s.fragmentShader='varying vec3 vCavePos;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+P.cave.clipGLSL());
+};
+ photo=installPhoto(T,scene,terrain,L,panoramaStatus);let photoOn=true;
+// Darken baked photo scenery and water only on the isolated night branch.
+const oldPhotoCompile=terrain.material.onBeforeCompile;terrain.material.onBeforeCompile=sh=>{oldPhotoCompile(sh);sh.uniforms.worldLight=worldLight;sh.fragmentShader='uniform float worldLight;\n'+sh.fragmentShader.replace('mix(outgoingLight,px,vPhotoWeight)','mix(outgoingLight,px*worldLight,vPhotoWeight)');};
+const backdrop=scene.getObjectByName('V13 uniform radius forest backdrop');if(backdrop){const old=backdrop.material.onBeforeCompile;backdrop.material.onBeforeCompile=sh=>{old(sh);sh.uniforms.worldLight=worldLight;sh.fragmentShader='uniform float worldLight;\n'+sh.fragmentShader.replace('#include <opaque_fragment>','outgoingLight*=worldLight;\n#include <opaque_fragment>');};}
+surface.material.uniforms.worldLight=worldLight;surface.material.fragmentShader='uniform float worldLight;\n'+surface.material.fragmentShader.replace('max(col,vec3(0.))','max(col*worldLight,vec3(0.))');
+document.getElementById('choosePhoto').onclick=()=>document.getElementById('photoFile').click();
+document.getElementById('photoToggle').onclick=()=>{photoOn=!photoOn;panoramaStatus.setVisible(photoOn)};
+ function dataGeometry(data){const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(data.vertices,3));g.setIndex(data.indices);g.computeVertexNormals();return g}
+const caveShell=new T.Mesh(dataGeometry(P.cave.meshData()),new T.MeshStandardMaterial({color:0x514b3c,roughness:.97,side:T.DoubleSide}));scene.add(caveShell);
+ scene.add(caveLamp);
+ waterMat=new T.ShaderMaterial({uniforms:{time:{value:0},deep:{value:new T.Color(0x30483b)},shallow:{value:new T.Color(0x777d56)}},vertexShader:'varying vec3 w; void main(){w=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float time;uniform vec3 deep;uniform vec3 shallow;varying vec3 w;void main(){float r=length(w.xz);float edge=smoothstep(62.,80.,r);float ripple=sin(w.x*2.5+w.z*1.5+time*1.8)*sin(w.z*3.1-w.x*.6-time*1.1);vec3 col=mix(deep,shallow,edge)+ripple*.018;gl_FragColor=vec4(col,.91);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',transparent:true,depthWrite:false,side:T.DoubleSide});
+ const rocks=makeRocks(T,scene,P);panoramaStatus.onPhoto=rocks.loadPhoto;
+const shoreline=plantShoreline(T,scene,L,P);
+ caveWater=new T.Mesh(dataGeometry(P.cave.waterData()),waterMat);caveWater.renderOrder=2;scene.add(caveWater);
+}
+let freshwater=null,waterMode='off';
+if(stage>=2){
+ const {makeFreshwater}=await import('./freshwater-v16.js?v=18');
+ freshwater=makeFreshwater(T,L,P,renderer,skyUniforms,worldLight);
+ scene.add(freshwater.water);freshwater.setMode(stage===6?'reflect':'fast');waterMode=freshwater.mode;
+}
+const alex={state:stage>=5?'loading':'not loaded',clip:null,error:null,x:79.0683058,z:-9.7521454,y:null};
+let alexMixer=null;const alexY=P.ground(alex.x,alex.z);
+if(stage>=5){
+ const {GLTFLoader}=await import('three/addons/loaders/GLTFLoader.js');
+  alex.y=alexY;
+ const alexSite=new T.Group();alexSite.name='Alex — right bank before cliff';
+ alexSite.position.set(alex.x,alexY??0,alex.z);
+ alexSite.rotation.y=Math.atan2(-0.9924795346,0.1224106752);
+ const alexModel=new T.Group();alexModel.name='Alex';alexSite.add(alexModel);
+ const chair=new T.Group();chair.name='Alex camping chair (provisional fit)';alexSite.add(chair);
+ const fabric=new T.MeshStandardMaterial({color:0x394b37,roughness:1});
+ const metal=new T.MeshStandardMaterial({color:0x373b38,roughness:.75});
+ function chairBox(w,h,d,x,y,z,material){const m=new T.Mesh(new T.BoxGeometry(w,h,d),material);m.position.set(x,y,z);chair.add(m);return m;}
+ function chairBar(a,b){const p=new T.Vector3(...a),q=new T.Vector3(...b),v=q.clone().sub(p);const m=new T.Mesh(new T.CylinderGeometry(.012,.012,v.length(),6),metal);m.position.copy(p).add(q).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),v.normalize());chair.add(m);}
+ function buildAlexChair(seat){
+  chairBox(.55,.025,.46,0,seat,0,fabric);
+  const back=chairBox(.55,.48,.028,0,seat+.23,-.23,fabric);back.rotation.x=-.12;
+  for(const side of [-1,1]){const x=side*.26;chairBar([x,.015,-.27],[x,seat,.22]);chairBar([x,.015,.27],[x,seat,-.22]);chairBar([x,seat,-.23],[x,seat+.49,-.29]);chairBar([x,seat+.17,-.23],[x,seat+.17,.22]);}
+ }
+ if(alexY===null||alexY<0){alex.state='invalid terrain';}
+ else {
+  scene.add(alexSite);
+  const url='https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/4dc4095c71881261c85ccd534d516289c69db2fc/avatar-work/mason/ara/Mason_Ara_Fishing.glb';
+  new GLTFLoader().load(url,gltf=>{
+   try{
+    const model=gltf.scene;alexModel.add(model);
+    model.updateMatrixWorld(true);
+    const restBox=new T.Box3().setFromObject(model,true);
+    const h=restBox.max.y-restBox.min.y;
+    if(!Number.isFinite(h)||h<=0)throw new Error('Invalid Alex model bounds');
+    if(h<1.2||h>2.3)model.scale.multiplyScalar(1.75/h);
+    const clip=gltf.animations.find(a=>a.name==='Sit idle (chair)');
+    alex.clipCount=gltf.animations.length;
+    if(!clip)throw new Error('Native seated clip missing');
+    alexMixer=new T.AnimationMixer(model);alexMixer.clipAction(clip).play();alexMixer.update(Math.min(.1,clip.duration*.1));
+    alexSite.updateMatrixWorld(true);
+    const localPos=name=>{const bone=model.getObjectByName(name);return bone?alexSite.worldToLocal(bone.getWorldPosition(new T.Vector3())):null;};
+    const hip=localPos('Hips'),knee=localPos('LeftLeg');
+    if(hip&&knee){const dx=knee.x-hip.x,dz=knee.z-hip.z;if(Math.hypot(dx,dz)>.08)alexModel.rotation.y=-Math.atan2(dx,dz);}
+    alexSite.updateMatrixWorld(true);
+    const seatedBox=new T.Box3().setFromObject(model,true);
+    if(Number.isFinite(seatedBox.min.y))alexModel.position.y+=alexY-seatedBox.min.y+.02;
+    alexSite.updateMatrixWorld(true);
+    const seatedHip=localPos('Hips');
+    const seat=seatedHip?Math.max(.36,Math.min(.56,seatedHip.y-.10)):.45;
+    if(seatedHip){chair.position.x=seatedHip.x;chair.position.z=seatedHip.z;}
+    buildAlexChair(seat);
+    alex.clip=clip.name;alex.state='seated candidate loaded; visual contact QA pending';
+   }catch(e){alex.state='setup failed';alex.error=String(e);console.warn('Alex setup:',e);}
+  },undefined,e=>{alex.state='asset load failed';alex.error=String(e);console.warn('Alex asset:',e);});
+ }
+}
+let player=P.spawn(),walking=false,previous=performance.now(),yaw=0,pitch=0,drag=null;const pressed=new Set();
+const keys={KeyW:'forward',ArrowUp:'forward',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyS:'back',ArrowDown:'back',KeyQ:'submerge',KeyE:'rise'};
+addEventListener('keydown',e=>{if(keys[e.code]){pressed.add(keys[e.code]);e.preventDefault()}});addEventListener('keyup',e=>pressed.delete(keys[e.code]));addEventListener('blur',()=>pressed.clear());
+for(const id of ['forward','left','right','back','submerge','rise']){const b=document.getElementById(id);b.style.touchAction='none';b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);pressed.add(id)};b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>pressed.delete(id)}
+renderer.domElement.addEventListener('pointerdown',e=>{if(walking){drag=[e.clientX,e.clientY];renderer.domElement.setPointerCapture(e.pointerId)}});
+renderer.domElement.addEventListener('pointermove',e=>{if(walking&&drag){yaw-=(e.clientX-drag[0])*.005;pitch=Math.max(-1.3,Math.min(1.3,pitch-(e.clientY-drag[1])*.005));drag=[e.clientX,e.clientY]}});
+for(const evt of ['pointerup','pointercancel','lostpointercapture'])renderer.domElement.addEventListener(evt,()=>drag=null);
+document.getElementById('walk').onclick=()=>{walking=true;orbit.enabled=false;player=P.spawn();yaw=0;pitch=0};
+document.getElementById('caveTest').onclick=()=>{walking=true;orbit.enabled=false;player={x:0,z:-P.cave.r-P.cave.start+.35,y:-3.5,mode:'dive',cave:false};yaw=0;pitch=0};
+function movement(dt){const f=Number(pressed.has('forward'))-Number(pressed.has('back')),s=Number(pressed.has('right'))-Number(pressed.has('left'));const steps=Math.max(1,Math.ceil(dt/.05)),stepDt=dt/steps;for(let i=0;i<steps;i++){player=P.step(player,(Math.sin(yaw)*f+Math.cos(yaw)*s)*3.2*stepDt,(-Math.cos(yaw)*f+Math.sin(yaw)*s)*3.2*stepDt,stepDt,pressed.has('submerge'),pressed.has('rise'));}
+const eye=player.y+(player.mode==='swim'?1.05:player.mode==='dive'?.25:1.62);camera.position.set(player.x,eye,player.z);camera.lookAt(player.x+Math.sin(yaw)*Math.cos(pitch),eye+Math.sin(pitch),player.z-Math.cos(yaw)*Math.cos(pitch));caveLamp.visible=!!player.cave;if(player.cave)caveLamp.position.copy(camera.position);const submerged=eye<0;panoramaStatus.setSubmerged(submerged||!!player.cave);skyHidden=submerged||!!player.cave;scene.fog.color.setHex(submerged?0x354f3d:0x86b8de);scene.fog.density=submerged?.115:.0017;scene.background.setHex(submerged?0x354f3d:0x86b8de);}
+function pose(x,y,z,tx,ty,tz){walking=false;skyHidden=false;panoramaStatus.setSubmerged(false);caveLamp.visible=false;orbit.enabled=true;scene.fog.color.setHex(0x86b8de);scene.fog.density=.0017;scene.background.setHex(0x86b8de);camera.position.set(x,y,z);orbit.target.set(tx,ty,tz);orbit.update()}
+document.querySelector('#air').onclick=()=>pose(0,95,132,0,0,0);
+document.querySelector('#shore').onclick=()=>pose(6,3,105,0,5,-60);
+document.querySelector('#cliff').onclick=()=>pose(5,22,-38,0,15,-84);
+document.querySelector('#alexView').onclick=()=>{pressed.clear();const x=alex.x+3,z=alex.z+4;pose(x,(P.ground(x,z)??alexY??0)+1.65,z,alex.x,(alexY??0)+.85,alex.z);};
+for(const id of ['waterMode','cloudSwitch','starSwitch','npcSwitch'])document.getElementById(id).style.display='none';
+for(const id of ['photoToggle','choosePhoto','caveTest','submerge','rise'])if(stage<3)document.getElementById(id).style.display='none';
+if(stage<5)document.getElementById('alexView').style.display='none';
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+let frames=0,stalls=0,max=0,winFrames=0,winStart=0,start=null,lastSave=0,lastDraw=0;
+document.getElementById('shore').click();
+function frame(now){
+ if(rec.status==='error')return;
+ if(start===null){start=now;previous=now;winStart=now;rec.status='running';rec.elapsed=0;persist();journal()}
+ const elapsed=Math.max(0,now-previous);previous=now;const dt=Math.min(.25,elapsed/1000);
+ if(freshwater)freshwater.update((now-start)/1000);
+ if(waterMat)waterMat.uniforms.time.value=(now-start)/1000;
+ if(photo)photo.uniforms.photoTime.value=(now-start)/1000;
+ if(alexMixer)alexMixer.update(Math.min(.1,dt));
+ if(walking)movement(dt);else orbit.update();
+ skyUpdate((now-start)/1000,skyHidden);
+ if(stage>=4&&!skyHidden)scene.fog.color.setHex(0x0c1424).lerp(new T.Color(0x86b8de),skyUniforms.uDaylight.value);
+ renderer.render(scene,camera);
+ winFrames++;
+ if(rec.status==='running'){
+ frames++;max=Math.max(max,elapsed);if(elapsed>50)stalls++;
+ const ms=now-start;rec.elapsed=Math.round(ms/1000);rec.fps=Math.round(1000*frames/Math.max(1,ms));rec.max=Math.round(max);rec.stalls=stalls;
+ if(ms>=60000)rec.status='complete';
+ if(now-lastSave>=2000||rec.status==='complete'){lastSave=now;rec.drawCalls=renderer.info.render.calls;rec.triangles=renderer.info.render.triangles;rec.textures=renderer.info.memory.textures;rec.geometries=renderer.info.memory.geometries;rec.water=waterMode;rec.photo=panoramaStatus.state;rec.alex=alex.state;persist();journal()}
+ }
+ if(now-lastDraw>=1000){lastDraw=now;const live=Math.round(winFrames*1000/Math.max(1,now-winStart));winFrames=0;winStart=now;status.textContent='Stage '+stage+' / 6 · '+live+' FPS now · '+rec.elapsed+'s / 60s · avg '+rec.fps+' · max '+rec.max+'ms · stalls '+rec.stalls+' · '+waterMode+' · '+panoramaStatus.state+' · Alex: '+alex.state+(rec.status==='complete'?' · COMPLETE — choose next stage':'');}
+ requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame);
+}catch(e){window.isolation.failure(e.message);error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
+</script></body></html>
