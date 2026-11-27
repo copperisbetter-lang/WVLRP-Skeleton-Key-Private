@@ -1,6 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The Wild · New Lake — Terrain 14</title><style>
 *{box-sizing:border-box}body{margin:0;overflow:hidden;background:#aabec5;color:#fff;font:13px system-ui}canvas{display:block;touch-action:none}#info{position:fixed;top:12px;left:12px;background:#172c2cdb;padding:12px;border-radius:8px;pointer-events:none;max-width:75vw}#info strong{font-size:17px}#controls{position:fixed;bottom:14px;left:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:95vw}button{background:#203d34;color:#fff;border:1px solid #fff6;border-radius:8px;padding:12px;touch-action:manipulation}#err{position:fixed;top:45%;left:8%;right:8%;background:#38221e;padding:12px;display:none}
-</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs · sky V3 · skyless panorama</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="beachCastView">Beach cast</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.1/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.1/examples/jsm/"}}</script></head><body><div id="info"><strong>THE WILD · NEW LAKE</strong><div>Terrain checkpoint 14 · wooded cliffs · sky V3 · skyless panorama</div><div id="stats">Loading terrain</div><div>Orbit/pinch · WALK to test movement</div></div><div id="controls"><button id="air">Aerial</button><button id="shore">Shore</button><button id="beachCastView">Beach cast</button><button id="sandcastleView">Sandcastles</button><button id="cliff">Cliff edge</button><button id="photoToggle">360 ON/OFF</button><button id="choosePhoto">LOAD PHOTO</button><input id="photoFile" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="walk">WALK</button><button id="caveTest">CAVE TEST</button><button id="forward">▲</button><button id="left">◀</button><button id="right">▶</button><button id="back">▼</button><button id="submerge">DIVE</button><button id="rise">SURFACE</button></div><div id="err"></div><script>addEventListener("error",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+(e.message||"module load failed")}},true);addEventListener("unhandledrejection",e=>{let el=document.getElementById("err");if(el){el.style.display="block";el.textContent="Startup error: "+e.reason}});</script><script type="module">
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { addBeachOutingV2 } from './cast/beach-cast.js?v=20261127';
@@ -121,6 +121,25 @@ document.querySelector('#cliff').onclick=()=>pose(5,22,-38,0,15,-84);
 const castView=document.querySelector('#beachCastView');
 const castOff=new URLSearchParams(location.search).get('beachCast')==='off';
 let beachCast=null,castStartupError=false;
+const sandOff=castOff||new URLSearchParams(location.search).get('sandPlay')==='off';
+const sandView=document.querySelector('#sandcastleView');
+const sandCenter=new T.Vector3(0,P.ground(0,86.62)+.29,86.62);
+let sandPlay=null,sandStarting=false,sandFailed=false;
+function ensureSandPlay(){
+  if(sandOff||sandStarting||sandPlay||sandFailed||!beachCast)return;
+  sandStarting=true;
+  import('./cast/sand-play.js?v=swimwear-1').then(({addSandPlay})=>{
+    sandPlay=addSandPlay({T,scene,physics:P,outing:beachCast.plan,loader:new GLTFLoader()});
+    return sandPlay.done;
+  }).catch(error=>{sandFailed=true;console.warn('Sandcastle scene failed',error);})
+    .finally(()=>{sandStarting=false;});
+}
+sandView.hidden=sandOff;
+sandView.onclick=()=>{
+  const d=Math.max(3.05,2.25/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.aspect));
+  pose(d*.22,2.30,86.71-d,0,1.14,86.63);
+  ensureSandPlay();
+};
 const openCast=()=>{
   const distance=Math.max(10,8.9/(2*Math.tan(T.MathUtils.degToRad(camera.fov/2))*camera.aspect));
   pose(distance*.18,Math.max(3.1,distance*.27),88.85-distance,0,1.25,88.85);
@@ -135,7 +154,7 @@ if(!castOff) requestAnimationFrame(()=>{
 });
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
 let frames=0,last=performance.now();const start=last;
-function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();beachCast?.tick(dt);updateSky((now-start)/1000,skyHidden);renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+(castOff?'':castStartupError?'Beach cast unavailable · ':beachCast?'Beach cast '+beachCast.status.loaded.length+'/'+beachCast.status.total+' · ':'')+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
-window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,getBeachCast:()=>beachCast,sky,clouds,stage:'V14 original terrain and backdrop preserved; single continuous cloud/sky dome V3; panorama sky mask; device QA pending'};
+function frame(now){waterMat.uniforms.time.value=(now-start)/1000;photo.uniforms.photoTime.value=(now-start)/1000;const dt=Math.min(.1,(now-previous)/1000);previous=now;if(walking)movement(dt);else orbit.update();beachCast?.tick(dt);if(!sandOff&&camera.position.distanceToSquared(sandCenter)<38*38){ensureSandPlay();sandPlay?.tick(dt);}updateSky((now-start)/1000,skyHidden);renderer.render(scene,camera);frames++;if(now-last>=1000){document.querySelector('#stats').textContent=(L.area/4046.8564224).toFixed(2)+' acres · '+(100*L.cliffFraction).toFixed(1)+'% cliff arc · '+Math.round(frames*1000/(now-last))+' FPS · '+(castOff?'':castStartupError?'Beach cast unavailable · ':beachCast?'Beach cast '+beachCast.status.loaded.length+'/'+beachCast.status.total+' · ':'')+(sandOff?'':sandFailed?'Sandcastles unavailable · ':sandPlay?'Sandcastle crew '+sandPlay.status.loaded.length+'/4 · ':sandStarting?'Loading sandcastles · ':'')+forest.status+' · '+panoramaStatus.state+' · '+(skyHidden?'sky hidden':clouds.dome?'moving clouds':'sky only')+(walking?' · '+player.mode+(player.cave?' · cave':'')+(player.transitionReady?' · transition point reached':''):'');frames=0;last=now}requestAnimationFrame(frame)}requestAnimationFrame(frame);
+window.newLakeDiagnostics={layout:L,terrainTriangles:idx.length/3,waterTriangles:surface.geometry.index.count/3,physics:P,panorama:panoramaStatus,shoreline,forest,rocks,getPlayer:()=>player,getBeachCast:()=>beachCast,getSandPlay:()=>sandPlay,sky,clouds,stage:'V14 original terrain and backdrop preserved; single continuous cloud/sky dome V3; panorama sky mask; device QA pending'};
 } catch(e){error.style.display='block';error.textContent='Scene failed: '+e.message;throw e}
 </script></body></html>
