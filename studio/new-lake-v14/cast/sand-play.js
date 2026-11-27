@@ -1,3 +1,4 @@
+import {applyPackedSand} from '../real-sand.js?v=1';
 const Z=86.62, X=0.0;
 export const kids=[
  {key:'girl-5',age:5,height:1.09,family:1,x:-.65,z:.24,peak:1.35,role:'Pats a turret'},
@@ -33,10 +34,11 @@ export function castleLayout() {
  shapes.push({kind:'spade',x:-.37,z:.44,r:.030,h:.12,y:.014,shade:'blue'},{kind:'spade',x:.50,z:-.42,r:.030,h:.13,y:.016,shade:'amber'});
  return shapes;
 }
-export function addSandPlay({T,scene,physics,outing,loader}) {
+export function addSandPlay({T,scene,physics,outing,loader,naturalSand=true}) {
  const plan=sandPlayPlan(physics,outing), root=new T.Group();root.name='Four children playing with sand';scene.add(root);
  const palette={sand:0xb89260,amber:0xf1ad37,blue:0x37abcb};
  const mats=Object.fromEntries(Object.entries(palette).map(([k,c])=>[k,new T.MeshStandardMaterial({color:c,roughness:k==='sand'?1:.73})]));
+ if(naturalSand)applyPackedSand(T,mats.sand);
  const configs=castleLayout(),center=plan.center;
  // Combine the small static prop meshes into one geometry per material.
  for(const shade of Object.keys(palette)){

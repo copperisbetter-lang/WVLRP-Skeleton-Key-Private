@@ -10,6 +10,7 @@ import {makePhysics} from './physics.js';
 import {installPhoto,lakeSurface} from './photo-water.js?rev=sky-cut-v3';
 import {plantShoreline} from './shoreline.js';
 import {makeRocks} from './rocks.js';
+import {applyShoreSand} from './real-sand.js?v=1';
 
 
 const P=makePhysics(L);
@@ -87,6 +88,8 @@ terrain.material.onBeforeCompile=s=>{
  s.vertexShader='varying vec3 vCavePos;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvCavePos=position;');
  s.fragmentShader='varying vec3 vCavePos;\n'+s.fragmentShader.replace('#include <clipping_planes_fragment>','#include <clipping_planes_fragment>\n'+P.cave.clipGLSL());
 };
+const naturalSand=new URLSearchParams(location.search).get('naturalSand')!=='off';
+if(naturalSand)applyShoreSand(T,terrain,L);
 const panoramaStatus={};const photo=installPhoto(T,scene,terrain,L,panoramaStatus);const surface=lakeSurface(T,L,photo);let photoOn=true;
 document.getElementById('choosePhoto').onclick=()=>document.getElementById('photoFile').click();
 document.getElementById('photoToggle').onclick=()=>{photoOn=!photoOn;panoramaStatus.setVisible(photoOn)};
@@ -128,8 +131,8 @@ let sandPlay=null,sandStarting=false,sandFailed=false;
 function ensureSandPlay(){
   if(sandOff||sandStarting||sandPlay||sandFailed||!beachCast)return;
   sandStarting=true;
-  import('./cast/sand-play.js?v=swimwear-1').then(({addSandPlay})=>{
-    sandPlay=addSandPlay({T,scene,physics:P,outing:beachCast.plan,loader:new GLTFLoader()});
+  import('./cast/sand-play.js?v=natural-sand-1').then(({addSandPlay})=>{
+    sandPlay=addSandPlay({T,scene,physics:P,outing:beachCast.plan,loader:new GLTFLoader(),naturalSand});
     return sandPlay.done;
   }).catch(error=>{sandFailed=true;console.warn('Sandcastle scene failed',error);})
     .finally(()=>{sandStarting=false;});
