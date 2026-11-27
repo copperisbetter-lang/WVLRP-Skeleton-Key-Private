@@ -1,0 +1,87 @@
+name: Stage neutral Genesis 3 reference for beach NPC
+on:
+  push:
+    branches: [g3-beach-npc-staging]
+    paths: ['.github/workflows/g3-beach-npc-staging.yml']
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download starter source
+        run: |
+          curl -fL --retry 3 'https://github.com/copperisbetter-lang/Wvlrp/releases/download/Daz/IM00021630-01_Genesis3StarterEssentialsFemale.1.zip' -o "$RUNNER_TEMP/g3.zip"
+          test "$(stat -c %s "$RUNNER_TEMP/g3.zip")" = 525911440
+      - name: Create private neutral adult clothed geometry reference
+        run: |
+          python3 - <<'PY'
+          import os, zipfile, json, gzip, struct, pathlib, urllib.parse
+          z=zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP'])/'g3.zip')
+          names=z.namelist()
+          lookup={n.casefold():n for n in names}
+          def read(n):
+              raw=z.read(n)
+              return json.loads(gzip.decompress(raw) if raw.startswith(bytes([31,139])) else raw)
+          def asset(preset):
+              doc=read(preset)
+              urls=[n.get('url','') for n in doc.get('scene',{}).get('nodes',[])]
+              urls += [n.get('url','') for n in doc.get('scene',{}).get('geometries',[])]
+              for url in urls:
+                  path=urllib.parse.unquote(url.split('#')[0]).lstrip('/')
+                  n=lookup.get(('Content/'+path).casefold())
+                  if n:
+                      data=read(n)
+                      if data.get('geometry_library'):
+                          return data['geometry_library'][0],n
+              raise RuntimeError('Cannot resolve garment geometry: '+preset)
+          base='Content/data/DAZ 3D/Genesis 3/Female/Genesis3Female.dsf'
+          body=read(base)['geometry_library'][0]
+          def preset(suffix):
+              matches=[n for n in names if n.casefold().endswith(suffix.casefold())]
+              assert len(matches)==1,matches
+              return matches[0]
+          top,tp=asset(preset('/Clothing/Basic Wear/Top.duf'))
+          shorts,sp=asset(preset('/Clothing/Basic Wear/Shorts.duf'))
+          objects=[('Genesis 3 neutral adult',body,[0.73,0.53,0.42,1]),('Starter top - temporary',top,[0.93,0.94,0.95,1]),('Starter shorts - temporary',shorts,[0.14,0.22,0.34,1])]
+          doc={'asset':{'version':'2.0','generator':'WVLRP private geometry staging'},'scene':0,'scenes':[{'nodes':[]}],'nodes':[],'meshes':[],'materials':[],'accessors':[],'bufferViews':[],'buffers':[{'byteLength':0}]}
+          buf=bytearray()
+          def acc(values,fmt,typ,component,target,minimum=None,maximum=None):
+              while len(buf)%4: buf.append(0)
+              offset=len(buf); raw=struct.pack('<'+fmt*len(values),*values);buf.extend(raw)
+              vi=len(doc['bufferViews']);doc['bufferViews'].append({'buffer':0,'byteOffset':offset,'byteLength':len(raw),'target':target})
+              a={'bufferView':vi,'componentType':component,'count':len(values)//3 if typ=='VEC3' else len(values),'type':typ}
+              if minimum is not None:a.update(min=minimum,max=maximum)
+              i=len(doc['accessors']);doc['accessors'].append(a);return i
+          for label,g,color in objects:
+              verts=[[float(v)*.01 for v in xyz] for xyz in g['vertices']['values']]
+              faces=[p[2:] for p in g['polylist']['values']]
+              tri=[i for f in faces for k in range(1,len(f)-1) for i in (f[0],f[k],f[k+1])]
+              assert len(verts)>100 and len(tri)>300 and max(tri)<len(verts)
+              lo=[min(v[k] for v in verts) for k in range(3)];hi=[max(v[k] for v in verts) for k in range(3)]
+              if label.startswith('Genesis'): assert 1.5<hi[1]-lo[1]<2.1
+              else: assert .05<hi[1]-lo[1]<1.2
+              pos=acc([x for v in verts for x in v],'f','VEC3',5126,34962,lo,hi)
+              ix=acc(tri,'I','SCALAR',5125,34963)
+              n=len(doc['nodes']);doc['nodes'].append({'name':label,'mesh':n});doc['scenes'][0]['nodes'].append(n)
+              doc['materials'].append({'name':label,'pbrMetallicRoughness':{'baseColorFactor':color,'metallicFactor':0,'roughnessFactor':.8},'doubleSided':True})
+              doc['meshes'].append({'name':label,'primitives':[{'attributes':{'POSITION':pos},'indices':ix,'material':n}]})
+              print(label,'vertices',len(verts),'triangles',len(tri),'bounds',lo,hi)
+          doc['buffers'][0]['byteLength']=len(buf)
+          js=json.dumps(doc,separators=(',',':')).encode();js+=b' '*((-len(js))%4)
+          buf+=b'\0'*((-len(buf))%4)
+          result=struct.pack('<4sII',b'glTF',2,12+8+len(js)+8+len(buf))+struct.pack('<I4s',len(js),b'JSON')+js+struct.pack('<I4s',len(buf),b'BIN\0')+buf
+          out=pathlib.Path('g3-beach-npc-staging');out.mkdir(exist_ok=True)
+          (out/'neutral-adult-reference.glb').write_bytes(result)
+          (out/'README.md').write_text('Private static Genesis 3 adult source geometry reference. Temporary starter clothing only. No age morph, UVs, skin textures, hair, skeleton or animations in this geometry validation stage. Not a child character, not for game use or public deployment. Preserve original DSF archive. Clothing fit requires visual QA.\n')
+          print('PRIVATE_G3_GEOMETRY_STAGED',len(result),tp,sp)
+          PY
+      - name: Save only to isolated private branch
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add g3-beach-npc-staging/
+          git commit -m 'Stage clothed neutral Genesis 3 geometry reference'
+          git push origin HEAD:g3-beach-npc-staging
