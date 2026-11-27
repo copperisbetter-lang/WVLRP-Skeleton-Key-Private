@@ -1,0 +1,59 @@
+name: Verify beach cast Genesis 9 source maps
+on:
+  push:
+    branches: [feature/beach-g9-skin-source-intake-20261127]
+    paths: ['.github/workflows/beach-g9-skin-source-intake.yml']
+permissions:
+  contents: read
+jobs:
+  source:
+    if: ${{ github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Verify original release bytes and extract only selected UV and skin inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir input
+          gh release download Dazgen9 --repo "$GITHUB_REPOSITORY" --pattern 'IM00086958-01_Genesis9StarterEssentials1Of3.zip' --pattern 'IM00086958-02_Genesis9StarterEssentials2Of3.zip' --dir input
+          python3 - <<'PY'
+          import hashlib,json,re,zipfile
+          from pathlib import Path
+          part=[
+           ('IM00086958-01_Genesis9StarterEssentials1Of3.zip',975849996,'4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'),
+           ('IM00086958-02_Genesis9StarterEssentials2Of3.zip',729723847,'531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371'),
+          ]
+          output=Path('verified-input'); output.mkdir()
+          hashes={}
+          for i,(name,size,digest) in enumerate(part):
+              p=Path('input')/name
+              assert p.stat().st_size==size, 'archive size mismatch'
+              with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==digest, 'archive checksum mismatch'
+              with zipfile.ZipFile(p) as z:
+                  for n in z.namelist():
+                      bn=Path(n).name
+                      if i==0:
+                          pick=('/Genesis 9/Base/' in n and bn in {'Base Multi UDIM.dsf','BaseMasculine_body_bs_Body.dsf','BaseMasculine_head_bs_Head.dsf'})
+                      else:
+                          pick=bool(re.fullmatch(r'G9Masculine0[1-4]_(Head|Body|Legs|Arms|Nails)_D_100[1-5]\.jpg',bn,re.I))
+                      if not pick: continue
+                      assert bn not in hashes, 'ambiguous duplicated file'
+                      b=z.read(n)
+                      (output/bn).write_bytes(b)
+                      hashes[bn]=hashlib.sha256(b).hexdigest()
+          assert 'Base Multi UDIM.dsf' in hashes, 'UV file missing'
+          for r,t in zip(('Head','Body','Legs','Arms','Nails'),range(1001,1006)):
+              assert f'G9Masculine04_{r}_D_{t}.jpg' in hashes, f'missing male source map for {r}'
+          (output/'sha256.json').write_text(json.dumps(hashes,sort_keys=True,indent=2)+'\n')
+          print(f'Verified {len(hashes)} source inputs from the existing private release; no build, model, or credential uploaded.')
+          PY
+      - name: Retain source inputs privately for one day
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: beach-g9-verified-source
+          path: verified-input/
+          if-no-files-found: error
+          retention-days: 1
