@@ -3,6 +3,7 @@
 Start here, not with the full Issue 29 comment history. This is a documentation-only pilot; existing assets and production remain unchanged.
 
 - [Repositories](Repositories/README.md)
+- [All development files — master inventory](Repositories/All-Development-Files.md)
 - [Lake](Lake/README.md)
 - [Lake characters](Lake-Characters/README.md)
 - [Lake panoramas](Lake-Panoramas/README.md)
