@@ -24,5 +24,15 @@ One entry per file: filename | exact GitHub source link. Use immutable commit li
 - [Repository root](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private)
 - Individual asset inventory pending actual tree enumeration; do not guess.
 
+## DAZ Genesis 9 — original Starter Essentials archives (private)
+
+Release: [Dazgen9](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/tag/Dazgen9).
+
+- [IM00086958-01_Genesis9StarterEssentials1Of3.zip](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/Dazgen9/IM00086958-01_Genesis9StarterEssentials1Of3.zip) — 975,849,996 bytes; asset ID 729774158; [authenticated API asset](https://api.github.com/repos/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/assets/729774158).
+- [IM00086958-02_Genesis9StarterEssentials2Of3.zip](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/Dazgen9/IM00086958-02_Genesis9StarterEssentials2Of3.zip) — 729,723,847 bytes; asset ID 730234066; [authenticated API asset](https://api.github.com/repos/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/assets/730234066).
+- [IM00086958-03_Genesis9StarterEssentials3Of3.zip](https://github.com/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/download/Dazgen9/IM00086958-03_Genesis9StarterEssentials3Of3.zip) — 132,966,907 bytes; asset ID 730242786; [authenticated API asset](https://api.github.com/repos/copperisbetter-lang/WVLRP-Skeleton-Key-Private/releases/assets/730242786).
+
+Verified release metadata 2026-11-28. Archive downloads and ZIP integrity are not verified in this session. Keep original archives private. Part 2 is the previously recorded texture source; consult the source license before use. 
+
 ## Coverage and maintenance
 2026-11-28: 16 public file links recovered from GitHub search/readback. They are source locations, not proof of latest production use or binary integrity. Complete public and private file trees, non-default branches and release assets have not been enumerated. Add all development models, textures, panoramas, scene files, code, build tools and viewers as verified; split by repository/category when large. Keep this master index small enough for direct retrieval. Category folders hold active/current links and status. Historical files must not be mistaken for active versions.
