@@ -1,0 +1,13 @@
+{
+  "repo": "copperisbetter-lang/Wvlrp",
+  "branch_trees": 257,
+  "additional_tag_trees": 3,
+  "reconstruction_failures": [],
+  "unique_blob_hashes": 3953,
+  "unique_file_paths": 2974,
+  "file_occurrences_across_mapped_snapshots": 268426,
+  "unique_blobs_le_1MiB": 3710,
+  "unique_blobs_gt_1MiB": 243,
+  "unique_blob_bytes": 2926102345,
+  "note": "Size classifications are retrieval candidates, not verified content access."
+}
