@@ -1,0 +1,39 @@
+name: Fresh Genesis 9 feminine native source recovery
+on:
+  push:
+    branches: [build/fresh-g9-female-4skins-20261128]
+    paths: [.github/workflows/fresh-g9-female-source-20261128.yml]
+permissions:
+  contents: read
+jobs:
+  source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Recover verified native base and UV, rig carrier
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/source /tmp/out
+          gh release download yan-g9-v1-v9-full-rebuild-backup-2026-11-10 --pattern Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip --dir /tmp/source
+          printf '%s  %s\n' ee70c0587c70358781a009fd12dbaf0730ed6c07da5918d3a3bb47ade565eee6 /tmp/source/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip | sha256sum -c
+          python - <<'PY'
+          import zipfile, pathlib, json, hashlib
+          p=pathlib.Path('/tmp/source/Yan_V1-V9_Rebuildable_Models_Viewers_2026-11-10.zip')
+          out=pathlib.Path('/tmp/out')
+          with zipfile.ZipFile(p) as z:
+              m=json.loads(z.read('YAN_V1_V9_ARCHIVE_MANIFEST.json'))
+              hashes={f['name']:f['sha256'] for f in m['files']}
+              for n in ['G9_First_Real_Base_Figure_Source_Inspection.zip','Yan_G9_Original_DAZ_SkinUV_Assets.zip','Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild.glb','Yan_Genesis9_V9_Genuine_Feminine_Face_Rebuild_Viewer.html']:
+                  data=z.read(n)
+                  assert hashlib.sha256(data).hexdigest()==hashes[n]
+                  (out/n).write_bytes(data)
+                  print(n,len(data),hashes[n])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-fresh-feminine-source
+          path: /tmp/out
+          retention-days: 2
