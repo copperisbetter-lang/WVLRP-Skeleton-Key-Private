@@ -1,4 +1,4 @@
-import {applyPackedSand} from '../real-sand.js?v=1';
+import {applyPackedSand} from '../real-sand.js?v=2';
 const Z=86.62, X=0.0;
 export const kids=[
  {key:'girl-5',age:5,height:1.09,family:1,x:-.65,z:.24,peak:1.35,role:'Pats a turret'},
