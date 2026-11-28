@@ -168,7 +168,8 @@ export function lakeSurface(T,L,photo){
    float sun=pow(max(0.,dot(ray,sunDir)),160.)*.42;
    // Moving shallow swash highlight, tapered by actual terrain depth.
    float phase=dot(q,vec2(.63,.42))-t*1.7+gust.x*.65;
-   float swash=exp(-pow((d-(.075+.045*sin(phase)))/.046,2.))*.028;
+   float sw=(d-(.075+.045*sin(phase)))/.046;
+   float swash=exp(-sw*sw)*.028;
    float edge=smoothstep(0.,.085,d);
    vec3 col=mix(body,reflected,reflectWeight)+sun*edge+swash;
    float opacity=mix((1.-exp(-optical*.48))*.91,.97,reflectWeight)*edge;
@@ -179,4 +180,56 @@ export function lakeSurface(T,L,photo){
   }`,extensions:{derivatives:true},transparent:true,depthWrite:false,side:T.DoubleSide
  });
  return {geometry:g,material:m};
+}
+
+// Low-resolution mirror camera. Only the candidate viewer calls this function.
+// Render the actual above-water scene, not an invented panorama or tiled normal map.
+export function installLakeReflection(T,renderer,scene,camera,water,caveWater,sky,enabled=true){
+ const uniforms=water.material.uniforms;
+ const mirror=new T.PerspectiveCamera(),normal=new T.Vector3(0,1,0);
+ const plane=new T.Plane(normal,-.012),viewPlane=new T.Plane();
+ const clip=new T.Vector4(),q=new T.Vector4(),direction=new T.Vector3(),up=new T.Vector3();
+ const savedSky=new T.Vector3(),cameraPos=new T.Vector3(),look=new T.Vector3();
+ const target=new T.WebGLRenderTarget(1,1,{minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:true,stencilBuffer:false});
+ target.texture.generateMipmaps=false;target.texture.colorSpace=T.NoColorSpace;
+ uniforms.reflectionMap.value=target.texture;
+ let last=-Infinity,mode=enabled,interval=66,ema=16,failed=false;
+ const stats={enabled:mode,frames:0,width:0,height:0,intervalMs:interval,error:null};
+ function resize(){
+  const width=Math.min(400,Math.max(128,Math.round(innerWidth*.43)));
+  const height=Math.min(512,Math.max(128,Math.round(innerHeight*.43)));
+  if(width!==stats.width||height!==stats.height){target.setSize(width,height);stats.width=width;stats.height=height;last=-Infinity;uniforms.reflectionReady.value=0;}
+ }
+ function setEnabled(v){mode=!!v&&!failed;stats.enabled=mode;last=-Infinity;uniforms.reflectionReady.value=0;}
+ function render(now,dt){
+  if(!mode||!sky.visible||camera.position.y<=.065){uniforms.reflectionReady.value=0;last=-Infinity;return;}
+  ema=ema*.96+Math.min(100,dt*1000)*.04;
+  interval=ema>28?150:ema>20?100:66;stats.intervalMs=interval;
+  resize();
+  if(now-last<interval)return;
+  camera.updateMatrixWorld();camera.getWorldPosition(cameraPos);camera.getWorldDirection(direction);
+  up.set(0,1,0).applyQuaternion(camera.quaternion).reflect(normal);
+  mirror.position.copy(cameraPos);mirror.position.y=.024-cameraPos.y;
+  direction.reflect(normal);look.copy(mirror.position).add(direction);mirror.up.copy(up);mirror.lookAt(look);
+  mirror.near=camera.near;mirror.far=camera.far;mirror.projectionMatrix.copy(camera.projectionMatrix);
+  mirror.updateMatrixWorld();
+  // Oblique near clip: retain above-water geometry, not the lake bottom.
+  viewPlane.copy(plane).applyMatrix4(mirror.matrixWorldInverse);
+  clip.set(viewPlane.normal.x,viewPlane.normal.y,viewPlane.normal.z,viewPlane.constant);
+  const e=mirror.projectionMatrix.elements;
+  q.set((Math.sign(clip.x)+e[8])/e[0],(Math.sign(clip.y)+e[9])/e[5],-1,(1+e[10])/e[14]);
+  const denom=clip.dot(q);if(Math.abs(denom)<1e-5)return;
+  clip.multiplyScalar(2/denom);e[2]=clip.x;e[6]=clip.y;e[10]=clip.z+1-.001;e[14]=clip.w;
+  mirror.projectionMatrixInverse.copy(mirror.projectionMatrix).invert();
+  const previousTarget=renderer.getRenderTarget(),previousWater=water.visible,previousCave=caveWater.visible,previousXR=renderer.xr.enabled,previousShadow=renderer.shadowMap.autoUpdate;
+  savedSky.copy(sky.position);
+  try{
+   water.visible=false;caveWater.visible=false;sky.position.copy(mirror.position);renderer.xr.enabled=false;renderer.shadowMap.autoUpdate=false;
+   renderer.setRenderTarget(target);renderer.clear();renderer.render(scene,mirror);
+   uniforms.reflectionVP.value.multiplyMatrices(mirror.projectionMatrix,mirror.matrixWorldInverse);
+   uniforms.reflectionReady.value=1;last=now;stats.frames++;
+  }catch(error){failed=true;setEnabled(false);stats.error=String(error);console.error('R3 reflection disabled',error);}
+  finally{renderer.setRenderTarget(previousTarget);renderer.xr.enabled=previousXR;renderer.shadowMap.autoUpdate=previousShadow;water.visible=previousWater;caveWater.visible=previousCave;sky.position.copy(savedSky);}
+ }
+ return {render,setEnabled,stats};
 }
