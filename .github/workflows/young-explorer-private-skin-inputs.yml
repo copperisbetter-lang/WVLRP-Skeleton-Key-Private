@@ -1,0 +1,66 @@
+name: Young Explorer private texture source staging
+on:
+  push:
+    branches: [ops/young-explorer-private-skin-inputs-20261128]
+    paths: ['.github/workflows/young-explorer-private-skin-inputs.yml']
+permissions:
+  contents: read
+jobs:
+  stage:
+    if: ${{ github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Recover original sources for visible-skin mapping
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p input staging
+          gh release download Dazgen9 --repo "$GITHUB_REPOSITORY" --pattern 'IM00086958-01_Genesis9StarterEssentials1Of3.zip' --pattern 'IM00086958-02_Genesis9StarterEssentials2Of3.zip' --dir input
+          curl -fLsS --retry 2 'https://raw.githubusercontent.com/copperisbetter-lang/Wvlrp/c854a29aa2264d5354eea72ba5cbc2badff17546/world-creator/assets/beach-npc-gameplay-preview.glb' -o staging/gameplay.glb
+          python3 - <<'PY'
+          import hashlib, json, re, struct, zipfile
+          from pathlib import Path
+          root = Path('staging')
+          files = [
+              ('IM00086958-01_Genesis9StarterEssentials1Of3.zip', 975849996, '4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745'),
+              ('IM00086958-02_Genesis9StarterEssentials2Of3.zip', 729723847, '531fd84a65486b9cde09845df19174624c5c0b904f5ae626a649000f25e3e371')]
+          manifest = {}
+          for idx,(name,size,sha) in enumerate(files):
+              p=Path('input')/name
+              assert p.stat().st_size==size
+              with p.open('rb') as f: assert hashlib.file_digest(f,'sha256').hexdigest()==sha
+              with zipfile.ZipFile(p) as z:
+                  for n in z.namelist():
+                      n=n.replace(chr(92),'/')
+                      bn=Path(n).name
+                      if idx==0:
+                          pick=('/Genesis 9/Base/' in n and bn in {'Genesis9.dsf','Base Multi UDIM.dsf'}) or bool(re.fullmatch(r'G9 Feminine Skin 0[1-4] MAT\.duf',bn,re.I))
+                      else:
+                          pick=bool(re.search(r'/Feminine_0[1-4]/',n,re.I)) and bool(re.search(r'_(Head|Body|Arms|Legs|Nails)_D_100[1-5]\.jpg$',bn,re.I))
+                      if not pick: continue
+                      dst=root/('part'+str(idx+1))/n
+                      dst.parent.mkdir(parents=True,exist_ok=True)
+                      b=z.read(n); dst.write_bytes(b)
+                      manifest[str(dst.relative_to(root))]={'size':len(b),'sha256':hashlib.sha256(b).hexdigest()}
+          maps=[k for k in manifest if k.startswith('part2/')]
+          assert len(maps)==20, f'Expected 20 source diffuse maps; found {len(maps)}'
+          assert any(k.endswith('Genesis9.dsf') for k in manifest), 'Native source geometry missing'
+          assert any(k.endswith('Base Multi UDIM.dsf') for k in manifest), 'Native UV data missing'
+          data=(root/'gameplay.glb').read_bytes()
+          assert data[:4]==b'glTF' and struct.unpack_from('<I',data,8)[0]==len(data)
+          j=json.loads(data[20:20+struct.unpack_from('<I',data,12)[0]])
+          assert any('real CC0 face and body skin UV' in m.get('name','') for m in j['materials'])
+          manifest['gameplay.glb']={'size':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+          (root/'manifest.json').write_text(json.dumps(manifest,indent=2,sort_keys=True))
+          print('Validated source input count:',len(manifest),'diffuse maps:',len(maps),'target GLB:',len(data))
+          PY
+      - name: Retain inputs privately for authorized mapping work
+        uses: actions/upload-artifact@v4
+        with:
+          name: young-explorer-verified-private-inputs
+          path: staging/
+          retention-days: 1
+          if-no-files-found: error
