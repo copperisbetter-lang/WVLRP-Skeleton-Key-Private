@@ -103,10 +103,57 @@ export function installPhoto(T,scene,terrain,L,report){
 }
 
 export function lakeSurface(T,L,photo){
- const p=[],uv=[],idx=[],N=L.N;
- for(let i=0;i<=N;i++){let k=i%N,[x,z]=L.shore[k],r=Math.hypot(x,z);for(let j=0;j<=4;j++){let f=[0,.42,.68,.86,1][j];p.push(x*f,.012,z*f);const u=photo.bearing(k);uv.push(u,r*(1-f),photo.weight(k),photo.waterline(u))}}
- for(let i=0;i<N;i++)for(let j=0;j<4;j++){let a=i*5+j,b=a+5;if(j===0)idx.push(a,b+1,a+1);else idx.push(a,b,b+1,a,b+1,a+1)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('waterPhotoUV',new T.Float32BufferAttribute(uv,4));g.setIndex(idx);
- const m=new T.ShaderMaterial({uniforms:{...photo.uniforms,deep:{value:new T.Color(0x285343)},shallow:{value:new T.Color(0x637e63)}},vertexShader:'attribute vec4 waterPhotoUV;varying vec3 wp;varying vec4 vPhoto;void main(){wp=position;vPhoto=waterPhotoUV;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float photoTime,photoReady,above;uniform sampler2D lakePhoto;uniform vec3 deep,shallow;varying vec3 wp;varying vec4 vPhoto;void main(){float d=vPhoto.y,t=photoTime;float a=sin(wp.x*1.7+wp.z*2.1+t*1.2),b=sin(wp.x*3.9-wp.z*1.1-t*.8),c=sin(wp.z*7.2+wp.x*.6+t*2.0);float ripple=a*.007+b*.004+c*.002+pow(max(0.,a*.4+b*.35+c*.25),12.)*.025;vec3 col=mix(deep,shallow,1.-smoothstep(0.,8.,d))+ripple;float u=vPhoto.x+.0025*sin(wp.z*.9+t*.75)+.0015*b;float v=1.-(vPhoto.w+.007+(0.97-vPhoto.w)*clamp(d/37.,0.,1.)+.002*a);float blend=photoReady*above*vPhoto.z*(1.-smoothstep(7.,37.,d));if(blend>0.001){vec3 photographed=texture2D(lakePhoto,vec2(clamp(u,.12,.88),v)).rgb;col=mix(col,photographed+ripple*.65,blend);}gl_FragColor=vec4(max(col,vec3(0.)),mix(.82,.96,blend));\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}',transparent:true,depthWrite:false,side:T.DoubleSide});
+ // Use the actual terrain cross-section: depth is sampled at matching ring vertices,
+ // with no new scene objects or extra reflection render pass.
+ const p=[],depth=[],idx=[],N=L.N,M=6;
+ for(let i=0;i<=N;i++){
+  const ring=L.rings[i%N];
+  for(let j=0;j<M;j++){const q=ring[j];p.push(q[0],.012,q[2]);depth.push(Math.max(0,-q[1]));}
+ }
+ for(let i=0;i<N;i++)for(let j=0;j<M-1;j++){
+  const a=i*M+j,b=a+M;
+  if(j===0)idx.push(a,b+1,a+1);else idx.push(a,b,b+1,a,b+1,a+1);
+ }
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(p,3));
+ g.setAttribute('waterDepth',new T.Float32BufferAttribute(depth,1));g.setIndex(idx);
+ const m=new T.ShaderMaterial({
+  uniforms:{...photo.uniforms,deep:{value:new T.Color(0x304f40)},shallow:{value:new T.Color(0x827f63)},sunDir:{value:new T.Vector3(-100,160,95).normalize()}},
+  vertexShader:`attribute float waterDepth;
+  varying vec3 wp;varying float vDepth;
+  void main(){wp=(modelMatrix*vec4(position,1.)).xyz;vDepth=waterDepth;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+  fragmentShader:`uniform float photoTime,above;
+  uniform vec3 deep,shallow,sunDir;
+  varying vec3 wp;varying float vDepth;
+  void main(){
+   float t=photoTime;
+   vec2 q=wp.xz;
+   // Small, intersecting wind ripples, not ocean swell.
+   float a=dot(q,vec2(1.2,2.6))+t*1.15;
+   float b=dot(q,vec2(-3.8,1.3))-t*.86;
+   float c=dot(q,vec2(.8,6.1))+t*1.7;
+   vec2 slope=.027*cos(a)*vec2(1.2,2.6)+.012*cos(b)*vec2(-3.8,1.3)+.004*cos(c)*vec2(.8,6.1);
+   vec3 n=normalize(vec3(-slope.x,1.,-slope.y));
+   vec3 v=normalize(cameraPosition-wp);
+   float d=max(0.,vDepth);
+   float depthMix=1.-exp(-d*.48);
+   vec3 body=mix(shallow,deep,depthMix);
+   float facing=clamp(abs(dot(n,v)),0.,1.);
+   float fresnel=.022+.978*pow(1.-facing,5.);
+   vec3 r=reflect(-v,n);
+   // Analytic sky/wooded horizon approximation, not a second scene render.
+   vec3 horizon=vec3(.18,.24,.19),sky=vec3(.37,.55,.72);
+   vec3 reflected=mix(horizon,sky,smoothstep(.02,.48,r.y));
+   float spec=pow(max(0.,dot(r,sunDir)),95.)*.29;
+   float nearEdge=smoothstep(0.,.22,d);
+   vec3 col=mix(body,reflected,fresnel*.84)+spec*nearEdge;
+   float opacity=(1.-exp(-d*.85))*0.82;
+   opacity=mix(opacity,.91,fresnel*.82)*nearEdge;
+   if(above<.5){col=mix(body,vec3(.17,.25,.24),facing*.42);opacity=mix(.22,.79,depthMix)*nearEdge;}
+   gl_FragColor=vec4(max(col,vec3(0.)),opacity);
+   #include <tonemapping_fragment>
+   #include <colorspace_fragment>
+  }`,transparent:true,depthWrite:false,side:T.DoubleSide
+ });
  return {geometry:g,material:m};
 }
