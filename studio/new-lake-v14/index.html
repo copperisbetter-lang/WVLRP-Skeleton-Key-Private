@@ -7,10 +7,10 @@ import { addBeachOutingV2 } from './cast/beach-cast.js?v=20261127';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {layout as L} from './layout.js';
 import {makePhysics} from './physics.js';
-import {installPhoto,lakeSurface} from './photo-water.js?rev=sky-cut-v3';
+import {installPhoto,lakeSurface} from './photo-water.js?rev=freshwater-test-1';
 import {plantShoreline} from './shoreline.js';
 import {makeRocks} from './rocks.js';
-import {applyShoreSand} from './real-sand.js?v=1';
+import {applyShoreSand} from './real-sand.js?v=2';
 
 
 const P=makePhysics(L);
@@ -131,7 +131,7 @@ let sandPlay=null,sandStarting=false,sandFailed=false;
 function ensureSandPlay(){
   if(sandOff||sandStarting||sandPlay||sandFailed||!beachCast)return;
   sandStarting=true;
-  import('./cast/sand-play.js?v=natural-sand-1').then(({addSandPlay})=>{
+  import('./cast/sand-play.js?v=natural-sand-2').then(({addSandPlay})=>{
     sandPlay=addSandPlay({T,scene,physics:P,outing:beachCast.plan,loader:new GLTFLoader(),naturalSand});
     return sandPlay.done;
   }).catch(error=>{sandFailed=true;console.warn('Sandcastle scene failed',error);})
