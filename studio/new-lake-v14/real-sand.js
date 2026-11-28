@@ -37,8 +37,8 @@ uniform sampler2D lakeSandGrains;
 varying vec3 vLakeSandPos;
 vec3 lakeSandColor(vec4 g, float field, float wet){
   // Linear-space freshwater sand: tan/silt, dark mineral grit and quartz.
-  vec3 dry=mix(vec3(.365,.255,.142),vec3(.505,.376,.230),field);
-  vec3 damp=mix(vec3(.123,.081,.043),vec3(.205,.143,.084),field);
+  vec3 dry=mix(vec3(.365,.282,.183),vec3(.505,.412,.288),field);
+  vec3 damp=mix(vec3(.123,.093,.063),vec3(.205,.161,.107),field);
   vec3 sand=mix(dry,damp,wet);
   sand*=.842+g.r*.31;
   sand=mix(sand,sand*vec3(.43,.43,.49),g.b*.59);
@@ -68,7 +68,7 @@ export function applyShoreSand(T,terrain,L){
   float sandWet=0.0;
   float sandMask=smoothstep(.04,.91,vLakeSandBand.x);
   // Compute gradients before branching for legal stable mip selection near the blend edge.
-  vec2 fineUv=vLakeSandPos.xz*.84;
+  vec2 fineUv=vLakeSandPos.xz*2.1;
   vec2 macroUv=mat2(.071,-.038,.038,.071)*vLakeSandPos.xz;
   vec2 fineDx=dFdx(fineUv),fineDy=dFdy(fineUv);
   vec2 macroDx=dFdx(macroUv),macroDy=dFdy(macroUv);
@@ -89,8 +89,8 @@ export function applyPackedSand(T,mat){
   vertex:{header:'varying vec3 vLakeSandPos;',body:'vLakeSandPos=position;'},
   fragment:{header:'',body:`
    vec3 p=vLakeSandPos;
-   vec4 g=texture2D(lakeSandGrains,vec2(p.x+p.y*.63,p.z+p.y*.81)*1.17);
-   diffuseColor.rgb=lakeSandColor(g,.38+g.g*.22,.27);
+   vec4 g=texture2D(lakeSandGrains,vec2(p.x+p.y*.63,p.z+p.y*.81)*2.1);
+   diffuseColor.rgb=lakeSandColor(g,.38+g.g*.22,.12);
   `}
  });
 }
