@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   export:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Get three authentic G3 female presets
@@ -18,11 +18,16 @@ jobs:
           gh release download Daz --repo copperisbetter-lang/Wvlrp --pattern 'IM00021630-01_Genesis3StarterEssentialsFemale.1.zip' --pattern 'IM00037205-01_NalaforGenesis3Female.zip' --pattern 'IM00044227-01_AndreaforGenesis3Female.zip' --dir "$RUNNER_TEMP"
           mkdir -p "$RUNNER_TEMP/daz"
           for f in "$RUNNER_TEMP"/IM*.zip; do unzip -oq "$f" -d "$RUNNER_TEMP/daz"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
       - name: Install Blender Python and native Daz importer
         run: |
-          python3 -m venv "$RUNNER_TEMP/venv"
-          "$RUNNER_TEMP/venv/bin/pip" install 'bpy==4.5.3'
-          git clone --depth 1 https://github.com/Diffeomorphic/import_daz.git "$RUNNER_TEMP/import_daz"
+          python --version
+          python -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --extra-index-url https://download.blender.org/pypi/ 'bpy==5.2.0'
+          "$RUNNER_TEMP/venv/bin/python" -c "import bpy; print(bpy.app.version_string)"
+          git clone --depth 1 --branch version_5_2_0 https://github.com/Diffeomorphic/import_daz.git "$RUNNER_TEMP/import_daz"
       - name: Import and validate separate rigged character bases
         run: |
           cat > "$RUNNER_TEMP/build.py" <<'PY'
@@ -30,15 +35,14 @@ jobs:
           root=pathlib.Path(os.environ["RUNNER_TEMP"])
           sys.path.insert(0,str(root))
           import addon_utils
-          addon_utils.enable("import_daz", default_set=False, persistent=True)
+          assert addon_utils.enable("import_daz", default_set=True, persistent=True) is not None, "DAZ registration failed"
           from import_daz import api
           api.set_global_setting("contentDirs",[str(root/"daz"/"Content")])
-          from import_daz import globvars
-          if hasattr(globvars,"GS"):
-              gs=globvars.GS
-              gs.contentDirs=[str(root/"daz"/"Content")]
-              if hasattr(gs,"setRootPaths"): gs.setRootPaths()
-          print("ROOTS",api.get_root_paths(),flush=True)
+          from import_daz.settings import GS
+          GS.contentDirs=[str(root/"daz"/"Content")]
+          GS.setRootPaths()
+          print("DAZ content roots",api.get_root_paths(),flush=True)
+          print("ROOT",str(root/"daz"/"Content"),flush=True)
           out=root/"g3-adults";out.mkdir(exist_ok=True)
           presets={"woman-1":"People/Genesis 3 Female/Genesis 3 Female.duf","woman-2":"People/Genesis 3 Female/Characters/Nala.duf","woman-3":"People/Genesis 3 Female/Characters/FR Andrea.duf"}
           report={}
@@ -81,8 +85,10 @@ jobs:
               (out/"report.json").write_text(json.dumps(report,indent=2))
               print("CHECKPOINT",name,report[name],flush=True)
           print("RESULT",json.dumps(report),flush=True)
+          assert all("error" not in x for x in report.values()), "One or more native exports failed"
           PY
           "$RUNNER_TEMP/venv/bin/python" "$RUNNER_TEMP/build.py"
+
       - name: Retain owner-private draft assets
         if: always()
         uses: actions/upload-artifact@v4
@@ -90,4 +96,4 @@ jobs:
           name: g3-adult-private-drafts
           path: ${{ runner.temp }}/g3-adults/
           if-no-files-found: warn
-          retention-days: 7
+          retention-days: 30
