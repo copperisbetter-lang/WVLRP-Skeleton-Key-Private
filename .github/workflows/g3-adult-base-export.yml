@@ -1,0 +1,93 @@
+name: Private Genesis 3 adult base export
+on:
+  push:
+    branches: [g3-beach-npc-staging]
+    paths: ['.github/workflows/g3-adult-base-export.yml']
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Get three authentic G3 female presets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download Daz --repo copperisbetter-lang/Wvlrp --pattern 'IM00021630-01_Genesis3StarterEssentialsFemale.1.zip' --pattern 'IM00037205-01_NalaforGenesis3Female.zip' --pattern 'IM00044227-01_AndreaforGenesis3Female.zip' --dir "$RUNNER_TEMP"
+          mkdir -p "$RUNNER_TEMP/daz"
+          for f in "$RUNNER_TEMP"/IM*.zip; do unzip -oq "$f" -d "$RUNNER_TEMP/daz"; done
+      - name: Install Blender Python and native Daz importer
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install 'bpy==4.5.3'
+          git clone --depth 1 https://github.com/Diffeomorphic/import_daz.git "$RUNNER_TEMP/import_daz"
+      - name: Import and validate separate rigged character bases
+        run: |
+          cat > "$RUNNER_TEMP/build.py" <<'PY'
+          import bpy, os, sys, pathlib, json, traceback, struct
+          root=pathlib.Path(os.environ["RUNNER_TEMP"])
+          sys.path.insert(0,str(root))
+          import addon_utils
+          addon_utils.enable("import_daz", default_set=False, persistent=True)
+          from import_daz import api
+          api.set_global_setting("contentDirs",[str(root/"daz"/"Content")])
+          from import_daz import globvars
+          if hasattr(globvars,"GS"):
+              gs=globvars.GS
+              gs.contentDirs=[str(root/"daz"/"Content")]
+              if hasattr(gs,"setRootPaths"): gs.setRootPaths()
+          print("ROOTS",api.get_root_paths(),flush=True)
+          out=root/"g3-adults";out.mkdir(exist_ok=True)
+          presets={"woman-1":"People/Genesis 3 Female/Genesis 3 Female.duf","woman-2":"People/Genesis 3 Female/Characters/Nala.duf","woman-3":"People/Genesis 3 Female/Characters/FR Andrea.duf"}
+          report={}
+          for name,rel in presets.items():
+              try:
+                  bpy.ops.object.select_all(action='SELECT')
+                  bpy.ops.object.delete(use_global=False)
+                  path=root/"daz"/"Content"/rel
+                  assert path.is_file(),str(path)
+                  api.set_selection([str(path)])
+                  op=bpy.ops.daz.easy_import_daz
+                  opts={"fitMeshes":"UNIQUE","useMakePosable":True,"useMergeRigs":True,"useTransferClothes":True,"materialMethod":"PRINCIPLED"}
+                  props=op.get_rna_type().properties
+                  opts={k:v for k,v in opts.items() if k in props and (props[k].type!='ENUM' or v in props[k].enum_items.keys())}
+                  if "fitMeshes" in props:
+                      choices=props["fitMeshes"].enum_items.keys()
+                      for value in ("UNIQUE","SHARED","DAZFILE"):
+                          if value in choices: opts["fitMeshes"]=value; break
+                  if "files" in props and "directory" in props:
+                      opts.update(files=[{"name":path.name}],directory=str(path.parent))
+                  result=op(**opts)
+                  print("IMPORT",name,result,flush=True)
+                  rigs=[o for o in bpy.context.scene.objects if o.type=="ARMATURE" and len(o.data.bones)>20]
+                  meshes=[o for o in bpy.context.scene.objects if o.type=="MESH" and len(o.data.vertices)>1000 and any(m.type=="ARMATURE" for m in o.modifiers)]
+                  assert rigs and meshes, "No authentic imported deform rig and weighted mesh"
+                  for o in meshes:
+                      for m in list(o.modifiers):
+                          if m.type=="SUBSURF": o.modifiers.remove(m)
+                  bpy.ops.file.pack_all()
+                  bpy.ops.wm.save_as_mainfile(filepath=str(out/(name+".blend")))
+                  bpy.ops.export_scene.gltf(filepath=str(out/(name+".glb")),export_format="GLB",export_animations=False,export_yup=True)
+                  p=out/(name+".glb"); raw=p.read_bytes()
+                  assert raw[:4]==b"glTF"
+                  n=struct.unpack_from("<I",raw,12)[0]; doc=json.loads(raw[20:20+n])
+                  assert doc.get("skins") and any("JOINTS_0" in prim["attributes"] for mesh in doc.get("meshes",[]) for prim in mesh["primitives"])
+                  report[name]={"source":rel,"bones":sum(len(r.data.bones) for r in rigs),"weighted_mesh_vertices":sum(len(m.data.vertices) for m in meshes),"bytes":len(raw),"status":"base export only; hair, clothing, proportions and pose require visual QA"}
+              except Exception as e:
+                  traceback.print_exc()
+                  report[name]={"error":str(e)}
+              (out/"report.json").write_text(json.dumps(report,indent=2))
+              print("CHECKPOINT",name,report[name],flush=True)
+          print("RESULT",json.dumps(report),flush=True)
+          PY
+          "$RUNNER_TEMP/venv/bin/python" "$RUNNER_TEMP/build.py"
+      - name: Retain owner-private draft assets
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: g3-adult-private-drafts
+          path: ${{ runner.temp }}/g3-adults/
+          if-no-files-found: warn
+          retention-days: 7
