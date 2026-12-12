@@ -1,4 +1,5 @@
 import game from './index.js';
+import {outfitsInD1} from './staging-outfits.mjs';
 const forbidden = (code=403) => new Response('Private game test. Sign in through Cloudflare Access.', {status:code,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
 const issuerPattern=/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/;
 const base64url = (value) => Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
@@ -45,7 +46,7 @@ export default {
   hdr.delete('oai-authenticated-user-email');
   hdr.set('oai-authenticated-user-id', 'cloudflare-access:'+subject);
   hdr.set('oai-authenticated-user-email','staging-verified-owner');
-  const result=await game.fetch(new Request(req,{headers:hdr}),env,ctx);
+  const result=await game.fetch(new Request(req,{headers:hdr}),{...env,OUTFITS:env.OUTFITS??outfitsInD1(env.DB)},ctx);
   const out=new Response(result.body,result);
   out.headers.set('Cache-Control','private, no-store');
   out.headers.set('X-Robots-Tag','noindex');
