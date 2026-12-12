@@ -18,7 +18,7 @@ async function keysFor(issuer, force=false) {
 export async function verifyAccess(request,env,loadKeys=keysFor,now=Math.floor(Date.now()/1000)) {
  const issuer=env.WILD_ACCESS_ISSUER, audience=env.WILD_ACCESS_AUD, owner=env.WILD_STAGE_OWNER;
  if(!issuerPattern.test(issuer)||!/^[a-f0-9]{64}$/.test(audience)||typeof owner!=='string'||!owner.includes('@'))return null;
- const token=request.headers.get('Cf-Access-Jwt-Assertion');
+ const token=request.headers.get('Cf-Access-Jwt-Assertion') ?? request.headers.get('Cookie')?.split(';').map(v=>v.trim()).find(v=>v.startsWith('CF_Authorization='))?.slice('CF_Authorization='.length);
  if(!token||token.length>8192||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(token))return null;
  try{
   const [h,p,s]=token.split('.');
@@ -39,7 +39,15 @@ export async function verifyAccess(request,env,loadKeys=keysFor,now=Math.floor(D
 }
 export default {
  async fetch(req,env,ctx){
-  const subject=await verifyAccess(req,env);
+  let subject=await verifyAccess(req,env);
+  // Some Workers receive a provider-verified Access context instead of a forwarded assertion.
+  if(!subject && ctx?.access?.aud===env.WILD_ACCESS_AUD && typeof ctx.access.getIdentity==='function' && typeof env.WILD_STAGE_OWNER==='string'){
+   try{
+    const identity=await ctx.access.getIdentity();
+    const sub=identity?.user_uuid??identity?.id??ctx.access.sub;
+    if(typeof identity?.email==='string' && identity.email.trim().toLowerCase()===env.WILD_STAGE_OWNER.trim().toLowerCase() && typeof sub==='string'&&sub)subject=sub;
+   }catch{/* fail closed */}
+  }
   if(!subject)return forbidden();
   const hdr=new Headers(req.headers);
   hdr.delete('oai-authenticated-user-id');
