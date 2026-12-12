@@ -37,6 +37,23 @@ export async function verifyAccess(request,env,loadKeys=keysFor,now=Math.floor(D
   return claim.sub;
  }catch{return null;}
 }
+// Ask the same, fixed Cloudflare Access application to validate the
+// browser's session when an upstream token variant has no usable user claim.
+// Do not derive this URL from request headers or follow redirects.
+async function verifiedSession(req,env) {
+ const origin='https://the-wild-game-staging.copperisbetter.workers.dev';
+ if(new URL(req.url).origin!==origin || typeof env.WILD_STAGE_OWNER!=='string')return null;
+ const cookie=req.headers.get('Cookie')?.split(';').map(v=>v.trim()).find(v=>v.startsWith('CF_Authorization='))?.slice('CF_Authorization='.length);
+ const value=cookie??req.headers.get('Cf-Access-Jwt-Assertion');
+ if(!value||value.length>8192||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(value))return null;
+ try {
+  const proof=await fetch(origin+'/cdn-cgi/access/get-identity',{headers:{Cookie:'CF_Authorization='+value,'Cache-Control':'no-store'},redirect:'manual',signal:AbortSignal.timeout(5000)});
+  if(!proof.ok || !proof.headers.get('content-type')?.includes('json'))return null;
+  const id=await proof.json();
+  if(typeof id?.email!=='string'||id.email.trim().toLowerCase()!==env.WILD_STAGE_OWNER.trim().toLowerCase())return null;
+  return typeof id.user_uuid==='string'&&id.user_uuid?id.user_uuid:null;
+ }catch{return null;}
+}
 export default {
  async fetch(req,env,ctx){
   let subject=await verifyAccess(req,env);
@@ -48,6 +65,7 @@ export default {
     if(typeof identity?.email==='string' && identity.email.trim().toLowerCase()===env.WILD_STAGE_OWNER.trim().toLowerCase() && typeof sub==='string'&&sub)subject=sub;
    }catch{/* fail closed */}
   }
+  if(!subject)subject=await verifiedSession(req,env);
   if(!subject)return forbidden();
   const hdr=new Headers(req.headers);
   hdr.delete('oai-authenticated-user-id');
