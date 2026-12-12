@@ -1,0 +1,33 @@
+/* Bottom panel leaves the current third-person model live in the game viewport. */
+.wild-character-editor[hidden], .wild-character-editor [hidden]{display:none!important}
+.wild-character-editor{
+ position:fixed;z-index:21;left:50%;bottom:max(8px,env(safe-area-inset-bottom));
+ transform:translateX(-50%);width:min(32rem,calc(100vw - 1rem));
+ max-height:min(52dvh,27rem);overflow:auto;overscroll-behavior:contain;
+ box-sizing:border-box;border:1px solid #829481;border-radius:1rem;
+ color:#f4f4df;background:#182a25f5;box-shadow:0 10px 40px #0008;
+ font:1rem/1.35 system-ui,sans-serif;touch-action:pan-y
+}
+.wild-character-editor-form{margin:0;padding:.75rem clamp(.8rem,3vw,1.25rem);display:grid;gap:.65rem}
+.wild-character-editor-top,.wild-character-editor-actions{display:flex;align-items:center;justify-content:space-between;gap:.65rem}
+.wild-character-editor h2{font:650 1.14rem/1.2 system-ui;margin:0}
+.wild-character-editor-sub,.wild-character-editor-status{font-size:.87rem;margin:.2rem 0 0;color:#cfdecf}
+.wild-character-editor-status{min-height:1.15rem;flex:1}
+.wild-character-editor-wardrobe{margin:0;min-width:0;padding:0;border:0}
+.wild-character-editor-wardrobe legend{font-weight:650;margin:0 0 .28rem;padding:0}
+.wild-character-editor-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+.wild-character-editor-choice{min-height:44px;position:relative;display:flex;align-items:center;justify-content:center;gap:.22rem;font-size:.92rem;background:#243b33;border:1px solid #678477;border-radius:.55rem;cursor:pointer;padding:0 .25rem;box-sizing:border-box}
+.wild-character-editor-choice:has(input:checked){background:#335b49;border-color:#b8d2ac;box-shadow:inset 0 0 0 1px #b8d2ac}
+.wild-character-editor-choice:has(input:focus-visible){outline:2px solid #f6d891;outline-offset:2px}
+.wild-character-editor-choice input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.wild-character-editor-dot{width:.68rem;height:.68rem;border-radius:50%;background:var(--swatch);border:1px solid #cad4b7;flex:none}
+.wild-character-editor-motion{display:flex;align-items:center;gap:.6rem;justify-content:space-between;font-weight:650}
+.wild-character-editor button,.wild-character-editor select{
+ min-height:44px;margin:0;box-sizing:border-box;
+ background:#315046;color:#f4f4df;border:1px solid #819d8e;border-radius:.55rem;
+ padding:.3rem .65rem;font:600 .93rem system-ui;cursor:pointer
+}
+.wild-character-editor-save{white-space:nowrap}
+.wild-character-editor button:disabled{opacity:.5;cursor:default}
+.wild-character-editor button:focus-visible,.wild-character-editor select:focus-visible{outline:2px solid #f6d891;outline-offset:2px}
+@media(max-width:360px){.wild-character-editor-dot{display:none}.wild-character-editor-choice{font-size:.87rem}}
