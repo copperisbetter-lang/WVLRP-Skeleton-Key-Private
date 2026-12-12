@@ -21,3 +21,5 @@ Choose **Save and Deploy**. Under **Settings → Build**, disable other-branch p
 Copy and verify the complete game source/assets, including the Lake, cabin and camp, under a separate deployable package. The existing console snapshot isn't a runnable game. Replace the Sites-specific owner identity with verified owner access on the new deployment, then test logins and wardrobe on separate D1 and R2 staging resources. Preserve live account/saved outfit data with a verified migration plan; never put it in GitHub. Verify on a staging link before changing the live game or WVLRP domain.
 
 [Cloudflare Workers Builds setup](https://developers.cloudflare.com/workers/ci-cd/builds/)
+
+A README-only change can be used to verify the staging build trigger without modifying runtime behavior.
