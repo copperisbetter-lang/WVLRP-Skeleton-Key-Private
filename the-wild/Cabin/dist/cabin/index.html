@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>The Wild · Doug’s Cabin</title>
+<style>*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#b68b63;color:#fff;font:13px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:fixed;top:12px;left:14px;pointer-events:none;text-shadow:0 2px 5px #171c12}header strong{font:22px Georgia;letter-spacing:.08em}header small{display:block;margin-top:4px}#controls{position:fixed;right:12px;top:12px;display:flex;gap:6px;flex-wrap:wrap;max-width:52%;justify-content:flex-end}button,a{background:#233b30dc;color:white;border:1px solid #d4c5a97a;border-radius:8px;padding:9px 12px;font:inherit;text-decoration:none;touch-action:manipulation}#pad{position:fixed;bottom:24px;left:24px;border:1px solid #fffc;border-radius:50%;width:104px;height:104px;background:#243a2c66;touch-action:none}#nub{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:#ffffff91;pointer-events:none}#hint{position:fixed;bottom:12px;right:12px;background:#263426cc;border-radius:8px;padding:8px;max-width:48%;pointer-events:none}#error{position:fixed;inset:30% 10%;background:#273b30;padding:24px;display:none}@media(max-width:520px){header strong{font-size:17px}#controls{max-width:55%}button,a{font-size:11px;padding:8px}#pad{width:88px;height:88px}#nub{left:27px;top:27px;width:34px;height:34px}}#anim-menu{position:fixed;right:12px;bottom:calc(48px + env(safe-area-inset-bottom));z-index:2;display:flex;gap:6px;align-items:center;background:#172016dd;border:1px solid #dfcebd60;border-radius:12px;padding:8px;font-size:14px}#anim-menu select{font:16px system-ui;background:#2b3929;color:white;border:1px solid #ffffff50;border-radius:8px;min-height:38px;min-width:82px}#view[aria-pressed="true"]{background:#4b5d32}#controls{max-width:min(170px,43vw)}#controls button,#controls a{white-space:normal} @media(max-height:430px){#anim-menu{bottom:12px}} #framing{position:fixed;left:12px;top:62px;display:flex;gap:4px;align-items:center;z-index:3}#framing button{min-width:36px;min-height:37px;padding:6px 9px}#pan[aria-pressed="true"]{background:#536739} #test-trips{max-width:136px}#test-trips summary{background:#233b30dc;color:#fff;border:1px solid #d4c5a97a;border-radius:8px;padding:8px 10px;cursor:pointer}#test-trips a{display:block;margin-top:4px}#wardrobe-shortcuts{position:fixed;top:calc(106px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));display:flex;gap:5px;z-index:3;align-items:center}#wardrobe-shortcuts a{min-height:44px;display:flex;align-items:center} @media(max-width:520px){#wardrobe-shortcuts{gap:4px}#wardrobe-shortcuts a{font-size:12px;padding:6px 8px}} </style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script></head>
+<body><header><strong>PERSONAL CABIN</strong><small>THE WILD · YAN R87</small></header><nav id="wardrobe-shortcuts" aria-label="Wardrobe"><a href="https://wvlrp-daylight-beach-cast.copperisbetter.chatgpt.site/play?destination=lake&amp;wardrobe=upload">Upload outfit</a><a href="https://wvlrp-daylight-beach-cast.copperisbetter.chatgpt.site/play?destination=lake&amp;wardrobe=stored">Stored clothing</a></nav><div id="controls"><button id="door">Open door</button><button id="view" aria-pressed="false">View: first person</button><button id="aerial">Aerial</button><button id="home">Reset view</button><button id="quality">Quality: mobile</button><button id="cabin-sound" type="button" aria-pressed="false">Enable sound</button><a href="https://wvlrp.com/world-creator/worlds/index.html">Worlds</a><details id="test-trips"><summary>Test trips</summary><a href="https://wvlrp-daylight-beach-cast.copperisbetter.chatgpt.site/play?destination=lake">Stacey Lake</a><a href="https://dads-campsite.copperisbetter.chatgpt.site/?player=yan">Dad’s camp</a></details></div><div id="framing" role="group" aria-label="Camera framing"><button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-reset" aria-label="Reset zoom and pan">100%</button><button id="zoom-in" aria-label="Zoom in">+</button><button id="pan" aria-pressed="false">Pan</button></div><div id="pad"><div id="nub"></div></div><label id="anim-menu" for="animation">Animations <select id="animation" aria-label="Yan animations"><option value="auto">Auto</option><option value="stand">Stand</option><option value="walk">Walk</option><option value="run">Run</option><option value="wave">Wave</option><option value="sit">Sit</option><option value="crawl">Crawl</option><option value="hands-knees">Hands &amp; Knees</option><option value="elbows-knees">Elbows &amp; Knees</option><option value="look-back">Look Back</option><option value="lie-down">Lie Down</option></select></label><div id="hint" role="status">Loading cabin and Yan R87…</div><div id="error"></div>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadCabinEditor} from './jan-play.mjs?v=jess1';
+import {loadYanR87, updateYanR87, CABIN_SPAWN, EXACT_CABIN_SPAWN, chasePosition, POSE_META} from './player.js?v=steer1';
+import {crawlStep} from './crawl-navigation.mjs';
+import {createStickSteering} from './stick-steering.mjs';
+import {installFire,installStumps} from './fire-and-stumps.js?v=unity-labs1';
+import {createFraming} from './camera-controls.js?v=cabin-zoom800';
+import {outdoorGround,outdoorPond,outdoorPlants,bankRadius} from './outdoor-detail.js?v=pond-photo2';
+import {installCabinSound} from './cabin-sound.mjs?v=1';
+import {installPondRocks} from './pond-rocks.js?v=hearth2';
+try{
+const scene=new T.Scene(), renderer=new T.WebGLRenderer({antialias:false,powerPreference:'default'});document.body.prepend(renderer.domElement);
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;renderer.outputColorSpace=T.SRGBColorSpace;
+scene.fog=new T.FogExp2(0xc2d8e2,.009);const cam=new T.PerspectiveCamera(62,innerWidth/innerHeight,.06,210);
+const V=(x,y,z)=>new T.Vector3(x,y,z);let seed=39851;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),r=(a,b)=>a+(b-a)*rand();
+// Clear late-morning daylight. The sky disc and shadow light share a direction.
+const dayDirection=V(32,26,5).normalize();
+const hemi=new T.HemisphereLight(0xe4f1ff,0xb0a38a,1.40);scene.add(hemi);
+const sun=new T.DirectionalLight(0xfff2d8,3.65);
+sun.position.copy(dayDirection).multiplyScalar(44);sun.castShadow=true;
+Object.assign(sun.shadow.camera,{left:-19,right:19,top:19,bottom:-19,near:7,far:83});
+sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.00019;sun.shadow.normalBias=.018;
+sun.shadow.radius=2;
+scene.add(sun);
+const sky=new T.Mesh(new T.SphereGeometry(180,40,24),new T.ShaderMaterial({
+ side:T.BackSide,depthWrite:false,fog:false,
+ uniforms:{sunDir:{value:dayDirection}},
+ vertexShader:'varying vec3 v;void main(){v=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`
+ varying vec3 v;
+ uniform vec3 sunDir;
+ float hash(vec2 q){return fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453123);}
+ float noise(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.-2.*f);
+ return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+ void main(){
+  vec3 d=normalize(v);float h=max(d.y,0.);
+  vec3 c=mix(vec3(.83,.91,.96),vec3(.25,.57,.86),pow(h,.46));
+  float s=max(dot(d,sunDir),0.);
+  vec2 q=d.xz/(max(d.y,.03)+.18)*3.8+vec2(5.4,4.9);
+  float n=noise(q)*.56+noise(q*2.07)*.25+noise(q*4.11)*.12+noise(q*8.09)*.07;
+  float cloud=smoothstep(.56,.72,n)*smoothstep(.04,.17,h)*(1.-smoothstep(.55,.95,h));
+  c=mix(c,mix(vec3(.82,.88,.93),vec3(.995,.992,.97),smoothstep(.54,.77,n)),cloud*.81);
+  c+=vec3(1.,.81,.54)*(pow(s,180.)*.18+pow(s,16.)*.064);
+  c=mix(c,vec3(1.,.992,.935),smoothstep(.99991,.999965,s));
+  gl_FragColor=vec4(c,1.);
+ }`
+}));scene.add(sky);
+const texLoader=new T.TextureLoader(), base='https://wvlrp.com/world-creator/assets/building/';
+function photo(id,rep=1){const t=texLoader.load(base+id+'_diffuse_1k.jpg',undefined,undefined,()=>{});t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=4;return t}
+function smallLocalMap(name,rep=1){const t=texLoader.load('./textures/'+name+'.webp');t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rep,rep);t.anisotropy=4;return t}
+const mat=(color,extra={})=>new T.MeshStandardMaterial({color,roughness:.88,...extra});
+const wood=mat(0xbb8252,{map:photo('raw_plank_wall')}),trim=mat(0xb77a42,{map:photo('rough_pine_door')}),siding=mat(0x996340,{map:photo('weathered_planks',2)}),floor=mat(0xd29b63,{map:photo('wood_planks',3)}),stone=mat(0xb0a398,{map:smallLocalMap('hearth-stone',2)}),roof=mat(0x77716a,{map:photo('roof_slates_03',3)}),dark=mat(0x33271d),iron=mat(0x252827,{metalness:.55}),glass=mat(0xcde1e6,{transparent:true,opacity:.12,depthWrite:false,roughness:.19,side:T.DoubleSide}),warm=mat(0xffdf99,{emissive:0xffa43e,emissiveIntensity:2}),cloth=mat(0x7c3b31),cream=mat(0xd7c6a4),bark=mat(0x62503a,{map:smallLocalMap('camp-bark')}),grass=mat(0xffffff,{vertexColors:true}),gravel=mat(0x918273),rockMats=[0x77776a,0x989286,0x655f50,0x777c58].map(c=>mat(c));
+const unit=new T.BoxGeometry(1,1,1),sphere=new T.IcosahedronGeometry(1,1),cyl=new T.CylinderGeometry(1,1,1,8),batch=new Map(),tmp=new T.Object3D();
+function instance(geo,m,x,y,z,w,h,d,rx=0,ry=0,rz=0,shadow=true){let key=geo.uuid+m.uuid+shadow;if(!batch.has(key))batch.set(key,{geo,m,shadow,items:[]});tmp.position.set(x,y,z);tmp.scale.set(w,h,d);tmp.rotation.set(rx,ry,rz);tmp.updateMatrix();batch.get(key).items.push(tmp.matrix.clone())}
+const box=(m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>instance(unit,m,x,y,z,w,h,d,rx,ry,rz);
+function mesh(g,m,x,y,z,parent=scene){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function beam(m,a,b,w=.15,d=w){const delta=b.clone().sub(a),mid=a.clone().add(b).multiplyScalar(.5);const o=mesh(new T.BoxGeometry(w,delta.length(),d),m,mid.x,mid.y,mid.z);o.quaternion.setFromUnitVectors(V(0,1,0),delta.normalize());return o}
+function cylinderBetween(m,a,b,rad1,rad2){const v=b.clone().sub(a),p=a.clone().add(b).multiplyScalar(.5),o=mesh(new T.CylinderGeometry(rad2,rad1,v.length(),7),m,p.x,p.y,p.z);o.quaternion.setFromUnitVectors(V(0,1,0),v.normalize());return o}
+const W=6.4,D=7.4,F=3.7,FL=.48,E=3.32,R=5.05,over=3.65,front=6.2;
+box(stone,0,.17,0,6.7,.34,7.7);box(dark,0,.398,0,W,.14,D);
+box(stone,0,.17,4.95,6.7,.34,2.5);box(floor,0,.41,4.95,6.6,.14,2.5);
+// Stagger long floorboards and vary stain in modest bands without changing the walking surface.
+const stains=[0xc2a080,0xd6b08c,0xe1be99,0xcfae8c,0xe3ba90,0xab896c,0xd1a982].map(color=>mat(color,{map:floor.map,roughness:.70}));
+for(let i=0;i<29;i++){
+ const spacing=W/29,x=-W/2+spacing*(i+.5), breaks=[-F,-2.35+(i%5)*.34,.31+((i*3)%7)*.23,2.17+(i%4)*.29,F];
+ for(let j=1;j<breaks.length;j++)instance(unit,stains[(i*11+j*5)%stains.length],x,FL-.014,(breaks[j]+breaks[j-1])*.5,spacing-.004,.028,breaks[j]-breaks[j-1]-.005,0,0,0,false);
+}
+// Fir baseboards and window trim give the painted wood believable depth.
+box(trim,0,FL+.057,-3.583,6.24,.114,.065);
+for(const sign of [-1,1]){box(trim,sign*3.074,FL+.057,0,.065,.114,7.26);box(trim,sign*1.92,FL+.057,3.58,2.55,.114,.065);}
+
+function wallX(x0,x1,y0,y1,z){if(x1<=x0||y1<=y0)return;box(siding,(x0+x1)/2,(y0+y1)/2,z,x1-x0,y1-y0,.19);for(let x=x0+.13;x<x1-.04;x+=.25)box(trim,x,(y0+y1)/2,z+(z>0?.105:-.105),.035,y1-y0,.045)}
+function wallZ(z0,z1,y0,y1,x){if(z1<=z0||y1<=y0)return;box(siding,x,(y0+y1)/2,(z0+z1)/2,.19,y1-y0,z1-z0);for(let z=z0+.12;z<z1-.04;z+=.25)box(trim,x+Math.sign(x)*.105,(y0+y1)/2,z,.04,y1-y0,.035)}
+const openings=[[-2.65,-1.05,.99,2.65],[-.52,.52,FL,2.72],[1.05,2.65,.99,2.65]];
+let pos=-3.2;for(const [a,b,lo,hi] of openings){wallX(pos,a,FL,E,F);wallX(a,b,FL,lo,F);wallX(a,b,hi,E,F);pos=b}wallX(pos,3.2,FL,E,F);
+wallX(-3.2,3.2,FL,E,-F);
+for(const x of [-3.2,3.2]){wallZ(-F,-1.15,FL,E,x);wallZ(-1.15,.55,FL,1.05,x);wallZ(-1.15,.55,2.65,E,x);wallZ(.55,F,FL,E,x)}
+function windowAt(x,y,z,w,h,rot=0){const g=new T.Group();g.position.set(x,y,z);g.rotation.y=rot;scene.add(g);function b(m,x,y,z,w,h,d){return mesh(new T.BoxGeometry(w,h,d),m,x,y,z,g)}const pane=b(glass,0,0,0,w,h,.025);pane.castShadow=false;for(const xx of [-w/2,0,w/2])b(dark,xx,0,.045,.075,h+.12,.12);for(const yy of [-h/2,h/2,.17,.48])b(dark,0,yy,.045,w+.12,.075,.12);b(trim,0,-h/2-.07,.1,w+.25,.09,.22);b(trim,0,h/2+.06,0,w+.2,.12,.21);for(const xx of [-w/2-.06,w/2+.06])b(trim,xx,0,0,.12,h+.24,.20)}
+windowAt(-1.85,1.82,F,1.6,1.66);windowAt(1.85,1.82,F,1.6,1.66);windowAt(-3.2,1.85,-.3,1.7,1.6,-Math.PI/2);windowAt(3.2,1.85,-.3,1.7,1.6,Math.PI/2);
+for(const x of [-3.17,3.17])for(const z of [-F,F])box(trim,x,(E+FL)/2,z,.22,E-FL,.22);
+for(const z of [-F,F]){const shape=new T.Shape();shape.moveTo(-3.2,E);shape.lineTo(3.2,E);shape.lineTo(0,R);shape.closePath();const g=new T.ShapeGeometry(shape);const m=mesh(g,siding,0,0,z);m.material.side=T.DoubleSide;for(let x=-3.05;x<3.1;x+=.2){const hi=R-Math.abs(x)*(R-E)/3.2;box(trim,x,(hi+E)/2,z+Math.sign(z)*.04,.035,hi-E,.05)}}
+function gable(zA,zB,e,ridge,span){const run=span,rise=ridge-e,ang=Math.atan2(rise,run),len=Math.hypot(run,rise),z=(zA+zB)/2,depth=zB-zA;for(const s of [-1,1]){box(roof,s*run/2,(e+ridge)/2,z,len,.18,depth,0,0,-s*ang);box(trim,s*run/2,(e+ridge)/2-.11,zA,len+.12,.21,.18,0,0,-s*ang);box(trim,s*run/2,(e+ridge)/2-.11,zB,len+.12,.21,.18,0,0,-s*ang);for(let i=0;i<depth;i+=.65)box(trim,s*run/2,(e+ridge)/2-.19,zA+i,len,.12,.12,0,0,-s*ang);for(let i=1;i<11;i++){let t=i/11;box(roof,s*run*t,ridge-rise*t+.10,z,.045,.04,depth)}}box(roof,0,ridge+.10,z,.23,.15,depth)}
+gable(-4.2,4.15,E-.16,R,over);gable(3.48,6.58,2.98,4.58,3.65);
+for(const x of [-2.84,2.84]){box(stone,x,.84,5.95,.65,.87,.65);box(trim,x,1.29,5.95,.73,.11,.73);const col=mesh(new T.CylinderGeometry(.17,.26,1.72,4,1),trim,x,2.18,5.95);col.rotation.y=Math.PI/4;box(trim,x,3.05,5.95,.44,.20,.44);beam(trim,V(x,2.47,5.95),V(x*.69,3.13,5.95),.15);beam(trim,V(x,2.5,5.95),V(x,3.03,5.14),.14)}
+box(trim,0,3.12,6.04,6.75,.24,.22);beam(trim,V(-3.55,3.02,6.12),V(0,4.57,6.12),.17);beam(trim,V(3.55,3.02,6.12),V(0,4.57,6.12),.17);beam(trim,V(0,3.18,6.12),V(0,4.56,6.12),.15);for(const s of [-1,1])beam(trim,V(s*.95,3.22,6.12),V(0,4.38,6.12),.13);
+for(const s of [-1,1]){for(let x=1.05;x<2.6;x+=.19)box(trim,s*x,.88,6.04,.055,.77,.055);box(trim,s*1.89,1.28,6.04,1.65,.12,.14);for(let z=4.15;z<5.75;z+=.2)box(trim,s*3.1,.88,z,.06,.77,.06);box(trim,s*3.1,1.28,5,.14,.12,2)}
+for(let i=0;i<3;i++){let y=.08+i*.13,z=6.86-i*.28;box(stone,0,y,z,2.12,.16+i*.13,.42);box(stone,0,y+.085+i*.065,z,2.22,.065,.44)}
+// Actual swinging door, not a texture on a solid wall.
+const door=new T.Group();door.position.set(-.52,FL,F+.015);scene.add(door);
+function doorBox(m,x,y,z,w,h,d){return mesh(new T.BoxGeometry(w,h,d),m,x,y,z,door)}
+doorBox(wood,.52,1.12,0,1.02,2.24,.1);for(const x of [.14,.9])doorBox(trim,x,1.12,.06,.10,2.15,.07);for(const y of [.12,.95,1.52,2.13])doorBox(trim,.52,y,.06,.91,.11,.07);doorBox(glass,.52,1.85,.068,.68,.49,.025);for(const x of [.29,.52,.75])doorBox(dark,x,1.85,.09,.035,.49,.045);doorBox(dark,.52,1.85,.09,.7,.035,.04);doorBox(iron,.91,1.01,.12,.075,.13,.07);for(const x of [-.59,.59])box(trim,x,1.59,F+.065,.14,2.26,.19);box(trim,0,2.77,F+.07,1.32,.16,.2);
+const chimneyX=3.53,chimneyZ=-1.9;box(stone,chimneyX,2.85,chimneyZ,.94,5.7,1.15);box(stone,chimneyX,5.76,chimneyZ,1.14,.19,1.33);box(iron,chimneyX,5.95,chimneyZ,.8,.13,.93);
+for(let i=0;i<23;i++){const y=.13+i*.235;for(let j=0;j<3;j++){let z=chimneyZ-.38+j*.37+(i%2)*.045;instance(sphere,rockMats[(i+j)%4],4.01,y,z,.07,.125,.19,0,r(-.25,.25),r(-.2,.2))}}
+function lantern(x,y,z){box(iron,x,y,z,.28,.42,.28);box(warm,x,y,z,.21,.29,.30);box(warm,x,y,z,.30,.29,.21);for(const a of [-1,1])for(const b of [-1,1])box(iron,x+a*.125,y,z+b*.125,.034,.39,.034);box(iron,x,y+.24,z,.34,.09,.34);box(iron,x,y-.24,z,.34,.08,.34);const l=new T.PointLight(0xffad53,7,5,2);l.position.set(x,y,z+.1);scene.add(l)}
+lantern(0,2.90,5.8);
+// One room: fireplace, bed, writing desk, shelving, rug and chair.
+const soot=mat(0x332b24,{map:stone.map,roughness:.99});
+box(stone,2.63,.57,-1.9,.95,.16,1.8);
+box(soot,3.047,1.0,-1.9,.16,.76,1.13);
+for(const dz of [-.632,.632]){
+ box(stone,2.79,1.12,-1.9+dz,.55,.94,.315);
+ for(let i=0;i<4;i++)box(stone,2.492,.765+i*.212,-1.9+dz,.095,.173,.298,0,0,i%2?.023:-.023);
+}
+box(stone,2.83,1.46,-1.90,.66,.36,1.59);
+box(trim,2.65,1.68,-1.9,.85,.13,1.72);
+box(stone,2.94,2.41,-1.9,.38,1.36,1.10);
+const ember=mat(0x471a0b,{emissive:0xe14d14,emissiveIntensity:.43,roughness:.98});
+const char=mat(0x2e2119,{map:bark.map,roughness:.98});
+for(const [y,z,a,len] of [[.74,-1.89,.26,.63],[.79,-1.96,-.38,.57],[.83,-1.86,.17,.46]]){
+ const log=mesh(new T.CylinderGeometry(.063,.074,len,10),char,2.78,y,z);
+ log.rotation.set(Math.PI/2,a,.14);
+}
+for(let i=0;i<15;i++){
+ const f=i/14;instance(sphere,ember,2.65+.18*Math.sin(i*9),.68+.012*(i%3),-2.23+f*.63,.016+.010*(i%3),.010,.027,0,0,0,false);
+}
+const firelight=new T.PointLight(0xffad6c,9,4.6,2);firelight.position.set(2.23,1,-1.9);scene.add(firelight);
+const hearthFlicker=installFire(T,scene,{x:2.68,y:.765,z:-1.9,w:.78,h:.58,seed:2.71,light:firelight,power:9});
+box(wood,-2.17,.67,-2.15,1.65,.37,2.1);box(cream,-2.17,.92,-2.15,1.58,.23,2.0);box(cloth,-2.17,1.045,-1.87,1.6,.045,1.46);box(cream,-2.17,1.08,-2.93,1.18,.18,.42);box(trim,-2.17,1.13,-3.24,1.7,.8,.12);
+function table(x,z,w,d,h){box(floor,x,h,z,w,.1,d);for(const a of [-1,1])for(const b of [-1,1])box(trim,x+a*(w/2-.09),(h+FL)/2,z+b*(d/2-.09),.09,h-FL,.09)}
+table(-1.78,2.45,1.45,.65,1.25);box(dark,-1.88,1.33,2.45,.42,.045,.30);box(cream,-1.88,1.36,2.45,.38,.025,.27);box(iron,-2.25,1.42,2.45,.1,.30,.1);mesh(new T.CylinderGeometry(.17,.25,.22,12),warm,-2.25,1.62,2.45);const lamp=new T.PointLight(0xffd092,5,3,2);lamp.position.set(-2.25,1.58,2.45);scene.add(lamp);
+for(let y=.7;y<2.6;y+=.43){box(trim,.9,y,-3.37,1.6,.07,.32);for(let j=0;j<12;j++){const m=[cloth,cream,wood,dark][j%4];box(m,.2+j*.115,y+.15,-3.35,.1,r(.16,.29),.24)}}
+for(const x of [.05,1.74])box(trim,x,1.6,-3.37,.09,2.35,.35);
+// A thin headless bear hide, with individually shaded strands, a rough nap and contact shadow.
+const fur=texLoader.load('./textures/cabins-bear-pelt.webp');fur.colorSpace=T.SRGBColorSpace;fur.anisotropy=8;
+const nap=texLoader.load('./textures/cabins-bear-pelt-bump.webp');nap.anisotropy=8;
+const hideShade=texLoader.load('./textures/cabins-bear-pelt-shadow.webp');hideShade.colorSpace=T.SRGBColorSpace;
+const hideShadow=new T.Mesh(new T.PlaneGeometry(3.08,3.66),new T.MeshBasicMaterial({map:hideShade,transparent:true,depthWrite:false,opacity:.65,polygonOffset:true,polygonOffsetFactor:-1}));
+hideShadow.name='Bearskin contact shadow';hideShadow.rotation.x=-Math.PI/2;hideShadow.position.set(.31,FL+.003,-.50);hideShadow.renderOrder=2;scene.add(hideShadow);
+const hideGeo=new T.PlaneGeometry(3.08,3.66,28,32),hp=hideGeo.attributes.position;
+for(let i=0;i<hp.count;i++){
+ const x=hp.getX(i),z=hp.getY(i),shoulder=Math.exp(-((z-.58)**2)),ridge=Math.exp(-((x/.41)**2));
+ hp.setZ(i,.004+ridge*(.012+.009*shoulder)+.003*Math.sin(x*12+z*7)**2);
+}
+hideGeo.computeVertexNormals();
+const hideRug=new T.Mesh(hideGeo,mat(0xffffff,{map:fur,bumpMap:nap,bumpScale:.028,roughness:.98,alphaTest:.44}));
+hideRug.name='Headless black bearskin rug';hideRug.rotation.x=-Math.PI/2;hideRug.position.set(.31,FL+.009,-.50);hideRug.receiveShadow=true;
+scene.add(hideRug);
+
+function chair(x,z,yaw,baseY=0){const g=new T.Group();g.position.set(x,baseY,z);g.rotation.y=yaw;scene.add(g);const b=(m,x,y,z,w,h,d,rx=0)=>{let o=mesh(new T.BoxGeometry(w,h,d),m,x,y,z,g);o.rotation.x=rx;return o};for(const x of [-.29,.29]){b(trim,x,.27,.13,.08,.53,.08);b(trim,x,.24,-.23,.08,.48,.08);b(trim,x,.61,.02,.10,.08,.64);b(trim,x,.67,-.23,.08,.7,.09,-.23)}for(let i=0;i<6;i++){b(wood,-.25+i*.10,.43,0,.085,.07,.57,-.12);b(wood,-.25+i*.10,.72,-.27,.085,.66,.055,-.23)}return g}
+chair(-2.03,5.02,Math.PI*.10,FL);table(-1.15,5.05,.43,.43,.98);box(cream,-1.15,1.06,5.05,.11,.12,.11);chair(-1.75,1.55,Math.PI,FL);
+// Terrain and water: compact 50 x 50 m playable plot, extended wooded scenery.
+const PX=-8.8,PZ=10.2,PRX=5.8,PRZ=4.1;
+function pondD(x,z){return Math.hypot((x-PX)/PRX,(z-PZ)/PRZ)}
+function height(x,z){
+ const qx=(x-PX)/PRX,qz=(z-PZ)/PRZ,d=pondD(x,z)/bankRadius(Math.atan2(qz,qx));
+ const base=.09*Math.sin(x*.32)*Math.sin(z*.22)+Math.max(0,Math.hypot(x,z)-18)*.12*Math.sin(x*.08+z*.06);
+ if(d<1.12){const f=T.MathUtils.smoothstep(d,.94,1.12);return T.MathUtils.lerp(-.87+Math.pow(d,2.12)*.67,base,f)}
+ if(Math.abs(x)<4.1&&z>-4.5&&z<7.1)return 0;
+ return base;
+}
+const pond=[PX,PZ,PRX,PRZ],pondClock={value:0};
+function detailPhoto(name,srgb=true){
+ const t=texLoader.load('./textures/'+name+'.webp?v=pond-photo2');
+ if(srgb)t.colorSpace=T.SRGBColorSpace;
+ t.anisotropy=4;t.wrapS=t.wrapT=T.RepeatWrapping;return t;
+}
+const meadowPhoto=detailPhoto('woodland-floor'),soilPhoto=detailPhoto('woodland-floor-dry'),ripplePhoto=detailPhoto('lake-ripple-detail',false);
+const terrain=new T.PlaneGeometry(100,100,150,150);terrain.rotateX(-Math.PI/2);
+const pa=terrain.attributes.position;
+for(let i=0;i<pa.count;i++){pa.setY(i,height(pa.getX(i),pa.getZ(i)))}
+terrain.computeVertexNormals();outdoorGround(T,grass,pond,meadowPhoto,soilPhoto);
+const ground=mesh(terrain,grass,0,0,0);ground.castShadow=false;
+outdoorPond(T,scene,pond,pondClock,ripplePhoto,soilPhoto,dayDirection);
+const shoreRockCount=installPondRocks(T,scene,i=>detailPhoto('shore-stone-'+i),pond,height,bankRadius);
+function pathX(z){return .6+7.8*Math.pow(Math.max(0,(z-6.7)/17),1.25)}
+// Pebbles sit in the ground along the worn track, not on a flat ribbon.
+for(let i=0;i<460;i++){
+ const z=r(6.77,24.2),s=r(-1.14,1.14),x=pathX(z)+s;
+ if(pondD(x,z)<1.1)continue;
+ instance(sphere,rockMats[i%4],x,height(x,z)+.011,z,r(.016,.052),r(.011,.025),r(.021,.058),0,r(0,6),0,false)
+}
+// Fire circle and wood store to the left of cabin.
+const FX=-7.6,FZ=2.4;const plantStats=outdoorPlants(T,scene,{height,pondD,pond,pathX,campX:FX,campZ:FZ});
+installPondRocks(T,scene,i=>detailPhoto('shore-stone-'+i),[FX,FZ,1,1],height,()=>.65,true);
+instance(cyl,char,FX,height(FX,FZ)+.052,FZ,.53,.10,.53,0,.22,0,false);
+for(let i=0;i<6;i++){
+ const a=i*2.39996;
+ instance(cyl,i<3?char:bark,FX+Math.cos(a)*.17,height(FX,FZ)+.16+(i%3)*.036,FZ+Math.sin(a)*.14,.076,.68-(i%3)*.053,.079,Math.PI/2,0,a,false);
+}
+for(let i=0;i<14;i++){
+ const a=i*2.39996,r=.30*Math.sqrt((i+.5)/14);
+ instance(sphere,ember,FX+r*Math.cos(a),height(FX,FZ)+.105+(i%3)*.014,FZ+r*Math.sin(a),.019,.013,.024,0,a,0,false);
+}
+// Window-side bounced sky light and a soft center fill, all shadow-free on mobile.
+const roomLights=[
+ [0,2.67,.20,44,6.9,0xfff0d8],
+ [-2.60,1.84,-.28,24,5.3,0xdcecff],
+ [2.60,1.92,-.28,30,6.2,0xfff1db],
+ [-1.74,1.89,3.22,19,5.1,0xe3efff],
+ [1.76,1.91,3.20,19,5.1,0xeef4ff]
+];
+for(const [lx,ly,lz,power,distance,color] of roomLights){
+ const lamp=new T.PointLight(color,power,distance,1.85);
+ lamp.position.set(lx,ly,lz);scene.add(lamp);
+}
+const campLight=new T.PointLight(0xff973c,10,5,2);campLight.position.set(FX,height(FX,FZ)+.65,FZ);scene.add(campLight);
+const pitFlicker=installFire(T,scene,{x:FX,y:height(FX,FZ)+.14,z:FZ,w:1.13,h:1.15,seed:6.37,light:campLight,power:6.5});
+const stumpSeats=[{x:FX-1.60,z:FZ+.12,r:.292,h:.47,seed:.55},{x:FX+1.58,z:FZ-.10,r:.311,h:.44,seed:2.11}];
+installStumps(T,scene,{seats:stumpSeats.map(s=>({...s,y:height(s.x,s.z)})),bark});
+const sx=-8.7,sz=-1.25;for(const x of [-.85,.85])for(const z of [-.5,.5])box(trim,sx+x,.8,sz+z,.13,1.6,.13);box(roof,sx,1.65,sz,2.05,.13,1.4,.17);for(let j=0;j<5;j++)for(let i=0;i<8;i++)instance(cyl,bark,sx-.68+i*.19,.15+j*.18,sz,.10,.85,.10,Math.PI/2,0,0);
+// Locally sharpened approved forest, remapped at twice its former texel density.
+// A short periodic blend keeps the wrap continuous; the original alpha leaves the sky independent.
+const perimeterRadius=30.48;
+const forestPath='./textures/cabin-forest-wrap-crisp.webp';
+window.cabinScenery={shoreRockCount,...plantStats,radiusMetres:perimeterRadius,source:forestPath,photo:'loading',sky:'independent'};
+new T.TextureLoader().load(forestPath,t=>{
+ t.colorSpace=T.SRGBColorSpace;
+ t.wrapS=T.RepeatWrapping;
+ t.repeat.x=2;
+ t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
+ const m=new T.MeshBasicMaterial({map:t,side:T.BackSide,transparent:true,alphaTest:.025,depthWrite:false,fog:false,toneMapped:false});
+ const ring=new T.Mesh(new T.CylinderGeometry(perimeterRadius,perimeterRadius,22,160,1,true),m);
+ ring.name='100-foot 360 forest wrap · approved cutout';
+ ring.position.y=9.2;ring.renderOrder=-5;
+ scene.add(ring);
+ window.cabinScenery.photo='ready';
+ window.cabinScenery.width=t.image.width;
+ window.cabinScenery.effectiveHorizontalTexels=t.image.width*t.repeat.x;
+ window.cabinScenery.height=t.image.height;
+},undefined,e=>{
+ window.cabinScenery.photo='error';console.warn('Cabin forest cutout unavailable',e);
+});
+for(const {geo,m,items,shadow} of batch.values()){const o=new T.InstancedMesh(geo,m,items.length);items.forEach((v,i)=>o.setMatrixAt(i,v));o.castShadow=shadow;o.receiveShadow=true;o.instanceMatrix.needsUpdate=true;scene.add(o)}
+// First person navigation, solid exterior walls, opening doorway and gentle step-up.
+const mode=new URLSearchParams(location.search),character=mode.get('player'),editorMode=character==='jan'||character==='jess';
+if(editorMode){
+ document.querySelector('header small').textContent='THE WILD · '+character.toUpperCase();
+ document.querySelector('a[href*="dads-campsite"]')?.remove();
+}
+const cabinAudio=installCabinSound({button:document.querySelector('#cabin-sound'),debug:mode.has('audioDebug'),layout:{pond,camp:{x:FX,z:FZ},hearth:{x:2.68,z:-1.9},front:F,side:W/2}});
+const exact=editorMode||mode.get('mode')!=='motions'&&mode.get('rev')!=='mannequin3';
+const rest=!editorMode&&exact&&(mode.get('mode')==='rest'||mode.get('rev')==='exact-r87');
+const runtimeMotions=exact&&!rest;
+const spawn=exact?EXACT_CABIN_SPAWN:CABIN_SPAWN;
+let {x,z,yaw,pitch}=spawn,fly=false,third=exact,action="auto",doorOpen=false,quality=false,joyX=0,joyY=0;const keys=new Set(),canvas=renderer.domElement,pad=document.querySelector('#pad'),nub=document.querySelector('#nub'),hint=document.querySelector('#hint');
+const framing=createFraming(cam,document.querySelector('#zoom-reset')),panButton=document.querySelector('#pan');
+let panMode=false;
+framing.resize(innerWidth,innerHeight);
+panButton.onclick=()=>{panMode=!panMode;panButton.setAttribute('aria-pressed',String(panMode))};
+document.querySelector('#zoom-out').onclick=()=>framing.zoom(1/1.24);
+document.querySelector('#zoom-in').onclick=()=>framing.zoom(1.24);
+document.querySelector('#zoom-reset').onclick=()=>framing.reset();
+function reset(){stickSteering(yaw,0,0,0,false);({x,z,yaw,pitch}=spawn);framing.reset();fly=false;document.querySelector('#aerial').textContent='Aerial'}
+function walkY(x,z){if(Math.abs(x)<3.24&&z>-3.76&&z<6.25)return FL;if(Math.abs(x)<1.13&&z>=6.25&&z<7.12)return Math.max(0,(7.12-z)*FL/.87);return height(x,z)}
+function blocked(x,z){if(Math.hypot(x,z)>25||pondD(x,z)<1.01)return true;if(Math.abs(z-F)<.22&&Math.abs(x)<3.39&&(!doorOpen||Math.abs(x)>.35))return true;if(Math.abs(z+F)<.25&&Math.abs(x)<3.4)return true;if(Math.abs(Math.abs(x)-3.2)<.25&&Math.abs(z)<3.96)return true;if(Math.abs(x)>2.47&&Math.abs(x)<3.28&&Math.abs(z-5.95)<.48)return true;if(Math.hypot(x-FX,z-FZ)<.9||stumpSeats.some(seat=>(x-seat.x)**2+(z-seat.z)**2<(seat.r*1.25)**2))return true;return false}
+document.querySelector('#door').onclick=()=>{doorOpen=!doorOpen;document.querySelector('#door').textContent=doorOpen?'Close door':'Open door'};
+document.querySelector('#aerial').onclick=()=>{fly=!fly;document.querySelector('#aerial').textContent=fly?'Walk':'Aerial';if(fly){yaw=.49;pitch=-.77}else reset()};
+const viewButton=document.querySelector('#view'), animationSelect=document.querySelector('#animation');
+if(!runtimeMotions)animationSelect.querySelector('[value=look-back]').remove();
+if(exact){
+ document.querySelector('header small').textContent=editorMode?'THE WILD · '+character.toUpperCase():rest?'THE WILD · YAN R87 ORIGINAL':'THE WILD · YAN R88';
+ if(rest)document.querySelector('#anim-menu').style.display='none';
+ viewButton.setAttribute('aria-pressed','true');
+ viewButton.textContent='View: third person';
+}
+viewButton.onclick=()=>{fly=false;third=!third;viewButton.setAttribute('aria-pressed',String(third));viewButton.textContent=third?'View: third person':'View: first person';document.querySelector('#aerial').textContent='Aerial'};
+animationSelect.onchange=()=>{action=animationSelect.value;if(action!=='auto'&&action!=='stand'){if(!third)viewButton.click();else if(fly){fly=false;document.querySelector('#aerial').textContent='Aerial'}}};
+document.querySelector('#home').onclick=reset;document.querySelector('#quality').onclick=()=>{quality=!quality;renderer.setPixelRatio(Math.min(devicePixelRatio,quality?2:1.35));sun.shadow.mapSize.set(quality?2048:1024,quality?2048:1024);sun.shadow.map?.dispose();sun.shadow.map=null;document.querySelector('#quality').textContent=quality?'Quality: high':'Quality: mobile'};
+addEventListener('keydown',e=>{keys.add(e.key.toLowerCase());if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(e.key.toLowerCase()))e.preventDefault()});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));addEventListener('blur',()=>{keys.clear();joyX=joyY=0});
+const fingers=new Map();
+const gesture=()=>{const [a,b]=fingers.values();return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:null};
+canvas.addEventListener('pointerdown',e=>{fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{
+ const before=fingers.get(e.pointerId);if(!before)return;
+ const old=gesture(),dx=e.clientX-before.x,dy=e.clientY-before.y;
+ fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ const next=gesture();
+ if(old&&next){if(old.d>6)framing.zoom(next.d/old.d);framing.pan(next.x-old.x,next.y-old.y);return}
+ if(panMode||e.shiftKey){framing.pan(dx,dy);return}
+ yaw-=dx*.005;pitch=Math.max(-1.42,Math.min(1.25,pitch-dy*.004));
+});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,e=>fingers.delete(e.pointerId));
+canvas.addEventListener('wheel',e=>{e.preventDefault();framing.zoom(Math.exp(-e.deltaY*.002))},{passive:false});
+const stickSteering=createStickSteering();
+let jid=null;function updatePad(e){const a=pad.getBoundingClientRect(),rx=(e.clientX-a.left-a.width/2)/(a.width*.32),ry=(e.clientY-a.top-a.height/2)/(a.height*.32),n=Math.max(1,Math.hypot(rx,ry));joyX=rx/n;joyY=-ry/n;nub.style.transform='translate('+joyX*a.width*.31+'px,'+-joyY*a.height*.31+'px)'}
+pad.addEventListener('pointerdown',e=>{jid=e.pointerId;stickSteering(yaw,0,0,0,false);pad.setPointerCapture(jid);updatePad(e)});pad.addEventListener('pointermove',e=>{if(e.pointerId===jid)updatePad(e)});for(const ev of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(ev,e=>{if(e.pointerId!==jid)return;jid=null;joyX=joyY=0;stickSteering(yaw,0,0,0,false);nub.style.transform=''});
+addEventListener('resize',()=>{framing.resize(innerWidth,innerHeight);renderer.setSize(innerWidth,innerHeight)});
+const fetchMotionJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error('Motion library failed to load');return r.json()};
+const motionPack=runtimeMotions&&!editorMode?await Promise.all([
+ fetchMotionJSON('../motion-editor/r87-motions.json'),
+ fetchMotionJSON('./motions/elbows-knees-tucked.json?v=knees-tuck2'),
+ fetchMotionJSON('./motions/look-back.json?v=look-back1')
+]).then(([pack,corrected,glance])=>[...pack.map(clip=>clip.name===corrected.name?corrected:clip),glance]):null;
+const player=editorMode?await loadCabinEditor({T,GLTFLoader,scene,character,outfit:mode.get('outfit')}):await loadYanR87({T,GLTFLoader,scene,baseURL:new URL('./',location.href),exact,motionPack,seamBlend:runtimeMotions});
+if(editorMode)for(const option of [...animationSelect.options])if(!['auto','stand','walk'].includes(option.value))option.remove();
+let last=performance.now(),frames=0,elapsed=0,fps=0;function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;let f=joyY+(keys.has('w')||keys.has('arrowup')?1:0)-(keys.has('s')||keys.has('arrowdown')?1:0),s=joyX+(keys.has('d')||keys.has('arrowright')?1:0)-(keys.has('a')||keys.has('arrowleft')?1:0);
+const steering=stickSteering(yaw,joyX,joyY,dt,!fly&&POSE_META[action]?.speed!==0);
+if(steering){yaw=steering.yaw;f=steering.forward;s=0;}
+else if(!fly&&Math.hypot(joyX,joyY)<=.10){f-=joyY;s-=joyX;}
+const n=Math.max(1,Math.hypot(f,s)),speed=fly?7:POSE_META[action]?.speed??(runtimeMotions?(action==="run"?2.2:1.05):(action==="run"?4.5:2.8));const dx=(-Math.sin(yaw)*f+Math.cos(yaw)*s)*dt*speed/n,dz=(-Math.cos(yaw)*f-Math.sin(yaw)*s)*dt*speed/n;
+const x0=x,z0=z;
+if(fly){x+=dx;z+=dz;const rr=Math.hypot(x,z);if(rr>25){x*=25/rr;z*=25/rr}}else if(action==='crawl'){if(!steering||f>=.12)({x,z}=crawlStep({x,z,yaw,dt,forward:f,side:s,blocked}));}else{if(!blocked(x+dx,z))x+=dx;if(!blocked(x,z+dz))z+=dz}
+const ground=walkY(x,z);
+const chase=third&&!fly?chasePosition({x,z,ground,yaw,pitch,blocked}):null;
+const nearWall=chase&&chase.distance<.62&&!POSE_META[action]?.ground;
+const showThird=!!chase&&!nearWall;
+updateYanR87(player,{x,z,ground,yaw,fly,steerFacing:!!steering,third:showThird,action,moving:Math.hypot(x-x0,z-z0)>1e-5,moveX:x-x0,moveZ:z-z0,dt});
+if(showThird){
+ cam.position.set(chase.x,chase.y,chase.z);
+ cam.lookAt(x,ground+(POSE_META[action]?.target??1.31),z);
+}else{
+ const target=fly?19:ground+(POSE_META[action]?.eye??player.eyeHeight);
+ cam.position.set(x,T.MathUtils.lerp(cam.position.y||target,target,Math.min(1,dt*12)),z);
+ cam.rotation.order='YXZ';cam.rotation.set(pitch,yaw,0);
+}sky.position.copy(cam.position);door.rotation.y=T.MathUtils.lerp(door.rotation.y,doorOpen?Math.PI/2:0,Math.min(1,dt*7));hearthFlicker(now*.001,cam);pitFlicker(now*.001,cam);pondClock.value=now*.001;cabinAudio.step({x,z,altitude:fly?19:1.6,doorOpen,rightX:Math.cos(yaw),rightZ:-Math.sin(yaw)});renderer.render(scene,cam);frames++;elapsed+=dt;if(elapsed>.8){fps=Math.round(frames/elapsed);hint.textContent=(fly?'Aerial · ':rest?'Original R87 · Drag to look · ':action==='crawl'?'Crawling · Joystick to steer · ':'Drag to look · Joystick to turn and walk · ')+fps+' FPS';elapsed=frames=0}requestAnimationFrame(frame)}reset();cam.position.set(x,walkY(x,z)+player.eyeHeight,z);requestAnimationFrame(frame);
+}catch(e){console.error(e);const error=document.querySelector('#error');error.style.display='block';error.textContent='Cabin world could not start: '+e.message;document.querySelector('#hint').textContent='Cabin didn’t load'}
+</script></body></html>
