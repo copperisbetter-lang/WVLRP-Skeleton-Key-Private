@@ -1,0 +1,54 @@
+import game from './index.js';
+const forbidden = (code=403) => new Response('Private game test. Sign in through Cloudflare Access.', {status:code,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
+const issuerPattern=/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/;
+const base64url = (value) => Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
+const decode = (value) => JSON.parse(new TextDecoder().decode(base64url(value)));
+const keyCache=new Map();
+async function keysFor(issuer, force=false) {
+ const cached=keyCache.get(issuer), ms=Date.now();
+ if(cached&&cached.expires>ms&&(!force||cached.refreshAfter>ms)) return cached.keys;
+ const response=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error',signal:AbortSignal.timeout(5000)});
+ if(!response.ok)throw Error('Could not verify Access signature');
+ const {keys}=await response.json();
+ if(!Array.isArray(keys))throw Error('Invalid verification keys');
+ keyCache.set(issuer,{keys,expires:ms+300000,refreshAfter:ms+30000});
+ return keys;
+}
+export async function verifyAccess(request,env,loadKeys=keysFor,now=Math.floor(Date.now()/1000)) {
+ const issuer=env.WILD_ACCESS_ISSUER, audience=env.WILD_ACCESS_AUD, owner=env.WILD_STAGE_OWNER;
+ if(!issuerPattern.test(issuer)||!/^[a-f0-9]{64}$/.test(audience)||typeof owner!=='string'||!owner.includes('@'))return null;
+ const token=request.headers.get('Cf-Access-Jwt-Assertion');
+ if(!token||token.length>8192||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(token))return null;
+ try{
+  const [h,p,s]=token.split('.');
+  const header=decode(h), claim=decode(p);
+  if(header.alg!=='RS256'||typeof header.kid!=='string'||claim.iss!==issuer||
+    !Array.isArray(claim.aud)||!claim.aud.includes(audience)||
+    !Number.isSafeInteger(claim.exp)||claim.exp<=now||
+    (claim.nbf!==undefined&&(!Number.isSafeInteger(claim.nbf)||claim.nbf>now))||
+    typeof claim.email!=='string'||claim.email.trim().toLowerCase()!==owner.trim().toLowerCase()||
+    typeof claim.sub!=='string'||!claim.sub)return null;
+  const select=k=>k.kid===header.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256');
+  const jwk=(await loadKeys(issuer)).find(select)??(await loadKeys(issuer,true)).find(select);
+  if(!jwk)return null;
+  const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,base64url(s),new TextEncoder().encode(h+'.'+p)))return null;
+  return claim.sub;
+ }catch{return null;}
+}
+export default {
+ async fetch(req,env,ctx){
+  const subject=await verifyAccess(req,env);
+  if(!subject)return forbidden();
+  const hdr=new Headers(req.headers);
+  hdr.delete('oai-authenticated-user-id');
+  hdr.delete('oai-authenticated-user-email');
+  hdr.set('oai-authenticated-user-id', 'cloudflare-access:'+subject);
+  hdr.set('oai-authenticated-user-email','staging-verified-owner');
+  const result=await game.fetch(new Request(req,{headers:hdr}),env,ctx);
+  const out=new Response(result.body,result);
+  out.headers.set('Cache-Control','private, no-store');
+  out.headers.set('X-Robots-Tag','noindex');
+  return out;
+ }
+};
