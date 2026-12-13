@@ -1,6 +1,6 @@
 import game from './index.js';
 import {outfitsInD1} from './staging-outfits.mjs';
-const forbidden = (code=403) => new Response('Private game test. Sign in through Cloudflare Access.', {status:code,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
+const forbidden = (reason='unknown') => new Response('Private game test. Sign in through Cloudflare Access. Reference: '+reason+'.', {status:403,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
 const issuerPattern=/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/;
 const base64url = (value) => Uint8Array.from(atob(value.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
 const decode = (value) => JSON.parse(new TextDecoder().decode(base64url(value)));
@@ -15,24 +15,29 @@ async function keysFor(issuer, force=false) {
  keyCache.set(issuer,{keys,expires:ms+300000,refreshAfter:ms+30000});
  return keys;
 }
-export async function verifyAccess(request,env,loadKeys=keysFor,now=Math.floor(Date.now()/1000)) {
+export async function verifyAccess(request,env,loadKeys=keysFor,now=Math.floor(Date.now()/1000),trace=()=>{}) {
+ const no=reason=>{trace(reason);return null;};
  const issuer=env.WILD_ACCESS_ISSUER, audience=env.WILD_ACCESS_AUD, owner=env.WILD_STAGE_OWNER;
- if(!issuerPattern.test(issuer)||!/^[a-f0-9]{64}$/.test(audience)||typeof owner!=='string'||!owner.includes('@'))return null;
+ if(!issuerPattern.test(issuer)||!/^[a-f0-9]{64}$/.test(audience)||typeof owner!=='string'||!owner.includes('@'))return no('configuration');
  const token=request.headers.get('Cf-Access-Jwt-Assertion') ?? request.headers.get('Cookie')?.split(';').map(v=>v.trim()).find(v=>v.startsWith('CF_Authorization='))?.slice('CF_Authorization='.length);
- if(!token||token.length>8192||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(token))return null;
+ if(!token)return no('missing-proof');
+ if(token.length>8192||!/^[-\w]+\.[-\w]+\.[-\w]+$/.test(token))return no('proof-format');
  try{
   const [h,p,s]=token.split('.');
   const header=decode(h), claim=decode(p);
-  if(header.alg!=='RS256'||typeof header.kid!=='string'||claim.iss!==issuer||
-    !Array.isArray(claim.aud)||!claim.aud.includes(audience)||
-    !Number.isSafeInteger(claim.exp)||claim.exp<=now||
-    (claim.nbf!==undefined&&(!Number.isSafeInteger(claim.nbf)||claim.nbf>now))||
-    typeof claim.email!=='string'||claim.email.trim().toLowerCase()!==owner.trim().toLowerCase()||
-    typeof claim.sub!=='string'||!claim.sub)return null;
+  if(header.alg!=='RS256'||typeof header.kid!=='string')return no('proof-algorithm');
+  if(claim.iss!==issuer)return no('proof-issuer');
+  if(!Array.isArray(claim.aud)||!claim.aud.includes(audience))return no('proof-audience');
+  if(!Number.isSafeInteger(claim.exp)||claim.exp<=now||(claim.nbf!==undefined&&(!Number.isSafeInteger(claim.nbf)||claim.nbf>now)))return no('proof-lifetime');
+  if(typeof claim.email!=='string'||claim.email.trim().toLowerCase()!==owner.trim().toLowerCase())return no('proof-owner');
+  if(typeof claim.sub!=='string'||!claim.sub)return no('proof-subject');
   const select=k=>k.kid===header.kid&&k.kty==='RSA'&&(!k.alg||k.alg==='RS256');
+  trace('key-retrieval');
   const jwk=(await loadKeys(issuer)).find(select)??(await loadKeys(issuer,true)).find(select);
-  if(!jwk)return null;
+  if(!jwk)return no('verification-key');
+  trace('key-import');
   const key=await crypto.subtle.importKey('jwk',jwk,{name:'RSASSA-PKCS1-v1_5',hash:'SHA-256'},false,['verify']);
+  trace('proof-signature');
   if(!await crypto.subtle.verify('RSASSA-PKCS1-v1_5',key,base64url(s),new TextEncoder().encode(h+'.'+p)))return null;
   return claim.sub;
  }catch{return null;}
@@ -56,7 +61,8 @@ async function verifiedSession(req,env) {
 }
 export default {
  async fetch(req,env,ctx){
-  let subject=await verifyAccess(req,env);
+  let reason='proof-decoding';
+  let subject=await verifyAccess(req,env,undefined,undefined,value=>{reason=value;});
   // Some Workers receive a provider-verified Access context instead of a forwarded assertion.
   if(!subject && ctx?.access?.aud===env.WILD_ACCESS_AUD && typeof ctx.access.getIdentity==='function' && typeof env.WILD_STAGE_OWNER==='string'){
    try{
@@ -66,7 +72,7 @@ export default {
    }catch{/* fail closed */}
   }
   if(!subject)subject=await verifiedSession(req,env);
-  if(!subject)return forbidden();
+  if(!subject)return forbidden(reason);
   const hdr=new Headers(req.headers);
   hdr.delete('oai-authenticated-user-id');
   hdr.delete('oai-authenticated-user-email');
