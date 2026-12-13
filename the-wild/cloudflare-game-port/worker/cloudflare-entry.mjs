@@ -1,4 +1,5 @@
 import game from './index.js';
+import {publicKeySnapshot} from './cloudflare-public-keys.mjs';
 import {outfitsInD1} from './staging-outfits.mjs';
 const forbidden = (reason='unknown') => new Response('Private game test. Sign in through Cloudflare Access. Reference: '+reason+'.', {status:403,headers:{'cache-control':'no-store','x-robots-tag':'noindex'}});
 const issuerPattern=/^https:\/\/[a-z0-9-]+\.cloudflareaccess\.com$/;
@@ -8,10 +9,18 @@ const keyCache=new Map();
 async function keysFor(issuer, force=false) {
  const cached=keyCache.get(issuer), ms=Date.now();
  if(cached&&cached.expires>ms&&(!force||cached.refreshAfter>ms)) return cached.keys;
- const response=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error',signal:AbortSignal.timeout(5000)});
- if(!response.ok)throw Error('Could not verify Access signature');
- const {keys}=await response.json();
- if(!Array.isArray(keys))throw Error('Invalid verification keys');
+ let keys;
+ const controller=new AbortController();
+ const timer=setTimeout(()=>controller.abort(),5000);
+ try{
+  const response=await fetch(issuer+'/cdn-cgi/access/certs',{redirect:'error',signal:controller.signal});
+  if(!response.ok)throw new Error('Signing keys unavailable');
+  ({keys}=await response.json());
+  if(!Array.isArray(keys)||!keys.length)throw new Error('Invalid signature keys');
+ }catch(error){
+  if(issuer!==publicKeySnapshot.issuer||ms>=Date.parse(publicKeySnapshot.until))throw error;
+  return publicKeySnapshot.keys;
+ }finally{clearTimeout(timer);}
  keyCache.set(issuer,{keys,expires:ms+300000,refreshAfter:ms+30000});
  return keys;
 }
