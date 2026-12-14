@@ -1,0 +1,46 @@
+name: Stage official Base Feminine morphs privately
+on:
+  push:
+    branches: [review/stock-genesis9-recovery]
+    paths: [.github/workflows/stock-genesis9-feminine-stage.yml]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/stock-genesis9-recovery
+          sparse-checkout: .github/workflows
+      - name: Retrieve the exact official body and head morphs
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/stock-genesis9-recovery
+          test "$(gh repo view --json isPrivate --jq .isPrivate)" = true
+          export A="$RUNNER_TEMP/IM00086958-01_Genesis9StarterEssentials1Of3.zip"
+          gh release download Dazgen9 --pattern "$(basename "$A")" --dir "$RUNNER_TEMP"
+          echo "4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  $A" | sha256sum -c
+          python - <<'PY'
+          import os, pathlib, zipfile
+          with zipfile.ZipFile(os.environ["A"]) as z:
+              for n in ("BaseFeminine_body_bs_Body.dsf","BaseFeminine_head_bs_Head.dsf"):
+                  found=[x for x in z.namelist() if x.endswith("/"+n)]
+                  assert len(found)==1,found
+                  (pathlib.Path(os.environ["RUNNER_TEMP"])/n).write_bytes(z.read(found[0]))
+          PY
+          mkdir -p stock-feminine-source
+          tar -C "$RUNNER_TEMP" -czf "$RUNNER_TEMP/feminine.tar.gz" BaseFeminine_body_bs_Body.dsf BaseFeminine_head_bs_Head.dsf
+          base64 -w 0 "$RUNNER_TEMP/feminine.tar.gz" | fold -w 80000 | split -l 1 -d -a 3 - stock-feminine-source/piece-
+          sha256sum "$RUNNER_TEMP/feminine.tar.gz" | cut -d ' ' -f 1 > stock-feminine-source/archive.sha256
+          ls stock-feminine-source/piece-* | sed 's@^.*/@@' > stock-feminine-source/pieces.txt
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add --sparse stock-feminine-source
+          git commit -m 'Stage native Base Feminine shape files in the private review branch'
+          git push origin HEAD:refs/heads/review/stock-genesis9-recovery
