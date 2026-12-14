@@ -1,0 +1,26 @@
+name: Assemble Jan base GLB
+on:
+  push:
+    branches: [assets/jan-genesis9-original]
+    paths: [.github/workflows/assemble-jan-base.yml]
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Assemble and verify original bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(find .jan-transfer -maxdepth 1 -name '*.b64' | wc -l)" = 8
+          mkdir -p assets/characters/Jan
+          cat .jan-transfer/part-*.b64 | base64 --decode | gzip --decompress > assets/characters/Jan/Jan.glb
+          echo 'f09b88de9dd278c9ef636f9010e72be2578f4a4dbd32fd2a6bb3d9564cf20c8a  assets/characters/Jan/Jan.glb' | sha256sum -c -
+          printf '%s\n' '# Jan' '' 'Unmodified stock Genesis 9 base export. This copy is not the fitted mold study and is not connected to the game account.' '' 'Open Jan.glb and select Download raw file, or import it into Blender as glTF 2.0. Keep the source private.' > assets/characters/Jan/README.md
+          git rm -r .jan-transfer
+          git add assets/characters/Jan/
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Store Jan.glb as an unmodified Genesis 9 base'
+          git push origin HEAD:refs/heads/assets/jan-genesis9-original
