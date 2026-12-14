@@ -1,0 +1,42 @@
+name: Stage verified stock mesh in private review branch
+on:
+  push:
+    branches: [review/stock-genesis9-recovery]
+    paths: [.github/workflows/stock-genesis9-private-stage.yml]
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/stock-genesis9-recovery
+      - name: Extract the two verified files and save only to the private review branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/review/stock-genesis9-recovery
+          test "$(gh repo view --json isPrivate --jq .isPrivate)" = true
+          mkdir -p "$RUNNER_TEMP/native" stock-viewer-source
+          archive=IM00086958-01_Genesis9StarterEssentials1Of3.zip
+          gh release download Dazgen9 --pattern "$archive" --dir "$RUNNER_TEMP"
+          test "$(stat -c %s "$RUNNER_TEMP/$archive")" = 975849996
+          echo "4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  $RUNNER_TEMP/$archive" | sha256sum -c
+          unzip -p "$RUNNER_TEMP/$archive" 'Content/data/Daz 3D/Genesis 9/Base/Genesis9.dsf' > "$RUNNER_TEMP/native/Genesis9.dsf"
+          unzip -p "$RUNNER_TEMP/$archive" 'Content/People/Genesis 9/Genesis 9.duf' > "$RUNNER_TEMP/native/Genesis 9.duf"
+          test "$(stat -c %s "$RUNNER_TEMP/native/Genesis9.dsf")" = 5714210
+          test "$(stat -c %s "$RUNNER_TEMP/native/Genesis 9.duf")" = 567534
+          tar -C "$RUNNER_TEMP/native" -czf "$RUNNER_TEMP/stock.tar.gz" .
+          base64 -w 0 "$RUNNER_TEMP/stock.tar.gz" | fold -w 80000 | split -l 1 -d -a 3 - stock-viewer-source/piece-
+          sha256sum "$RUNNER_TEMP/stock.tar.gz" | cut -d ' ' -f 1 > stock-viewer-source/archive.sha256
+          ls stock-viewer-source/piece-* | sed 's@^.*/@@' > stock-viewer-source/pieces.txt
+          git config user.name github-actions\[bot\]
+          git config user.email 41898282+github-actions\[bot\]@users.noreply.github.com
+          git add stock-viewer-source
+          git commit -m 'Stage verified native Genesis 9 stock sources for owner review'
+          git push origin HEAD:refs/heads/review/stock-genesis9-recovery
