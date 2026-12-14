@@ -30,7 +30,7 @@ jobs:
           import os, pathlib, zipfile
           with zipfile.ZipFile(os.environ["A"]) as z:
               for n in ("BaseFeminine_body_bs_Body.dsf","BaseFeminine_head_bs_Head.dsf"):
-                  found=[x for x in z.namelist() if x.endswith("/"+n)]
+                  found=[x for x in z.namelist() if x.startswith("Content/data/Daz 3D/Genesis 9/Base/Morphs/") and x.endswith("/"+n)]
                   assert len(found)==1,found
                   (pathlib.Path(os.environ["RUNNER_TEMP"])/n).write_bytes(z.read(found[0]))
           PY
