@@ -1,0 +1,36 @@
+name: Recover stock Genesis 9 for private review
+on:
+  push:
+    branches: [review/stock-genesis9-recovery]
+    paths: [.github/workflows/stock-genesis9-recovery.yml]
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Verify approved archive and extract native stock files
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive=IM00086958-01_Genesis9StarterEssentials1Of3.zip
+          gh release download Dazgen9 --pattern "$archive"
+          test "$(stat -c %s "$archive")" = 975849996
+          echo "4a4ad039683a9b1b877df26e92f7a57acd74cb120d2a6974587519f03b98a745  $archive" | sha256sum -c
+          mkdir stock-g9
+          unzip -p "$archive" 'Content/data/Daz 3D/Genesis 9/Base/Genesis9.dsf' > stock-g9/Genesis9.dsf
+          unzip -p "$archive" 'Content/People/Genesis 9/Genesis 9.duf' > stock-g9/'Genesis 9.duf'
+          test "$(stat -c %s stock-g9/Genesis9.dsf)" = 5714210
+          test "$(stat -c %s stock-g9/'Genesis 9.duf')" = 567534
+          (cd stock-g9 && sha256sum *.dsf *.duf > SHA256SUMS)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: stock-genesis9-native-owner-review
+          path: ${{ runner.temp }}/stock-g9/
+          if-no-files-found: error
+          retention-days: 1
