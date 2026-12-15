@@ -23,31 +23,31 @@
   "front_hair_vertices_swept": 1707,
   "aesthetic_approval": false,
   "physical_samsung_tested": false,
-  "built_utc": "2026-12-07T03:46:18.177216+00:00",
+  "built_utc": "2026-12-15T03:41:04.229242+00:00",
   "outputs": {
     "BUILD_REPORT.json": {
       "bytes": 2471,
-      "sha256": "d873247df6390ad9606aff0c76699123ead31da636096a331ab0dfdd6d907175"
+      "sha256": "0921c6154e76473dd2008d6d48ceef83924f9020ddef9ccfecf433c489602138"
     },
     "JENNIE_V2_BACK.png": {
-      "bytes": 421474,
-      "sha256": "f2a22637272958ec10b82391a21f6ccf88d6eafebb975bdd58a3a45a107edc1f"
+      "bytes": 421480,
+      "sha256": "53dded863a219670e7353d3159eda93901e69c9ebac690ba971228e9d2960fb1"
     },
     "JENNIE_V2_FRONT.png": {
-      "bytes": 416148,
-      "sha256": "582fe5a278d07c5034ca944523a02b97158e5fc739f91b8c97472cfd4b6d5cb9"
+      "bytes": 416252,
+      "sha256": "232f296e76984029f33a4e6b8e2048db356c8401c9ef417eb88b6bbfa85e3987"
     },
     "Jennie_Genesis8_V2_LongHair_Chrome_Viewer.html": {
       "bytes": 43904404,
       "sha256": "c3a9d7f4c5ab1d814618e8b4f3c6fb2fd630b19c198e09bace52319cd4682b30"
     },
     "Jennie_Genesis8_V2_LongHair_EDITABLE.blend": {
-      "bytes": 29553979,
-      "sha256": "528131b39838d6d18f03aa8775d433959efa88d1ee79b4628d1b3f0977ce5230"
+      "bytes": 29553986,
+      "sha256": "33a6affb1b838c0b7028652902f9d1c5ac3111fdc0bbfb3db22c1a024731bc68"
     },
     "Jennie_Genesis8_V2_LongHair_EDITABLE.blend1": {
-      "bytes": 29553984,
-      "sha256": "f97ac1edc979f938789d623418ef3a2b4127c9a66b8e7e894bac6d0179be9af2"
+      "bytes": 29553979,
+      "sha256": "528131b39838d6d18f03aa8775d433959efa88d1ee79b4628d1b3f0977ce5230"
     },
     "Jennie_Genesis8_V2_LongHair_RIGGED.glb": {
       "bytes": 32220912,
