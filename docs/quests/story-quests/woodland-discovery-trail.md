@@ -1,17 +1,21 @@
 # The Woodland Discovery Trail
 
-**Status:** Story treatment; verify each build status before shipping. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-Jenny holds two leaves flat against the ranger station window. “Somebody put the wrong names on the signs.” From outside, both look like little brown hands. Then she turns one over and the veins catch daylight.
+Jenny holds two leaves against the station window. The labels say one thing; the trees above the signs say another. Retired teacher Ada and retired sign painter June both insist their old school sketch was right.
 
-## Clues and choices
+## Investigation and player choices
 
-Meet Jenny and follow her onto the woodland trail. Compare the first leaf with the tree overhead and look for acorns before calling it an oak. At the next stop, match the shape and the paired winged seeds to the maple. A wrong answer earns a new observation rather than a restart.
+Follow Jenny, look up for acorns, then match the maple’s paired winged seeds. Use a classroom photo to orient the sketch by the old school steps. A wrong guess prompts another observation, not a restart.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Back at the station, set both findings beside the original field cards. Nobody swapped the signs for a prank: the sketch showing where they belonged had been pinned upside down. Jenny turns it around and asks the player to label it. On a return visit, the two corrected signs are visible for that player.
+The sketch was mounted upside down when the signs were replaced. Correct the signs, then pick which of the two women gets to show Jenny the old photograph. They went years without speaking after the school closed; June finally asks Ada to walk the newly marked trail with her.
+
+## Historical grounding and continuity
+
+One-room schoolhouses inform the fictional school; see the Snodgrass photograph. The second chance belongs to the adults. Jenny is the field naturalist. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # The Ranger’s Missing Keys
 
-**Status:** Story treatment; verify each build status before shipping. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-A red thread is caught in the gate latch. Someone has wiped a thumb-sized patch of dust off the lock. At the station the ranger pats his pocket twice before admitting he was the last person through.
+A red thread catches the gate latch. Elin, the trail carpenter, recognizes the stitching on a repair glove she gave Mara years ago. Mara, back for a season as ranger, says she hasn’t been past the gate since spring.
 
-## Clues and choices
+## Investigation and player choices
 
-Read the maintenance route. Gloves and a repair note at the picnic table explain the red flagging. A scrap at the repaired fork points to a creek stop left out of the log. Find the key ring under the leaf caught between the sitting log and rock. Out-of-order tapping doesn’t reveal it.
+Compare the glove, picnic repair note and the gate’s maintenance log. Read the old key-board diagram: red thread marked borrowed equipment, not the last person through. Follow the missing stop to the creek and find the ring beneath a leaf between the sitting log and rock. It only appears once the evidence is in order.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Return the ring, then revisit the gate and read the changed sign. Ask the ranger for entry; he authorizes permanent access for that player. Others can witness the gate open without gaining access. This draft chooses the saved permission-first variant over the automatic opening. Any approved sponsor fob is optional artwork, never a requirement.
+Return the ring and ask Mara for permission. The gate opens only for that player after she grants it. Elin owns up to leaving a message at the creek instead of having the hard conversation. Mara asks her to dinner, off duty; the player can leave them privacy.
+
+## Historical grounding and continuity
+
+Fictional maintenance history draws on archival park-tool and shelter records. The optional sponsor fob stays cosmetic. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

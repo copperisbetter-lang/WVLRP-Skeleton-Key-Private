@@ -1,17 +1,21 @@
 # The Ranger’s Sealed Map
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The only envelope without a name says, “Open when the last red X is gone.” The working log has one red mark left.
+A sealed envelope says ‘Open when the last red X is gone.’ In the margin of the working map, a second handwriting marks a turnout ‘Come see it when you’re done.’
 
-## Clues and choices
+## Investigation and player choices
 
-Ask the ranger rather than breaking the seal. The retired surveyor filed two maps: unfinished routes outside, a finished one inside. At the last mark, find the dead-end spur hikers used to mistake for the main trail. Compare the new guidepost with the surveyor’s sightline and follow the intended loop back.
+Ask the ranger before opening. Use the dated survey, replacement guidepost and signed loop to remove the last red X; the spur was a dead end, not the main trail. If used as the survey finale, check that the required reports are filed first.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The ranger signs the correction and unseals a hand-drawn panorama: “For whoever finishes the loop.” Award the drawing in the journal and mark the signed overlook. In a larger arc, require the related survey reports to be filed before this last check.
+The retired surveyor draws a panorama with two seats facing the overlook. One was for her partner, who had walked every bad version of the route with her. Give them their walk and award a copy of the artwork, not access to private land.
+
+## Historical grounding and continuity
+
+Fictional park survey and route correction. A small terminal romance beat closes the arc without gating the view. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

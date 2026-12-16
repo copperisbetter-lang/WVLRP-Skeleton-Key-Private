@@ -1,17 +1,21 @@
 # The Three Lights on Briar Hill
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-One visitor saw three flashes at the top of Briar Hill. Another swears they were near the bottom. Their sketches agree on the rhythm, not the location.
+Two people saw three flashes on Briar Hill, from different elevations. Their witness sketches, made decades apart, also show a windmill that was never quite plumb. One of the sketches is signed twice.
 
-## Clues and choices
+## Investigation and player choices
 
-Watch from the rail at sunset, then move a few steps and see the apparent light climb. Overlay the witness angles on the survey. A windmill’s blades cross the sightline. On a cloudy evening they still turn, but the flashes disappear. A ridge photo shows a reflective patch on the spring shelter.
+Watch from both positions at sunset, then compare a cloudy evening. Overlay the lines in the survey: low sun reflects off the shelter roof and the mill blades interrupt it. The drawing with two signatures is the first sketch the witnesses made together after getting engaged.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Low sunlight glanced off the shelter roof; the blades intermittently blocked it. Pin a pencil sketch of the sightlines beside both witness accounts. Players can try both viewing positions and decide why neither person was lying.
+The witnesses were both right about what they saw from their own spot. After years of disagreeing about the story, they make a new drawing from the same bench, each tracing the view the other had. Keep their old drawings beside it.
+
+## Historical grounding and continuity
+
+Fictional spring-shelter and windmill history uses local park infrastructure as reference. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # Mud on a Dry Day
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The tin says “Upper trail, noon, no rain for nine days.” A pale strip of mud curls off the lid. A visitor reports a flooded trail that no one else has seen.
+There’s mud in a tin marked ‘no rain for nine days.’ An old shelter sketch shows an overflow, and the two volunteers who dated back when they worked there remember the grate on opposite sides of the bench.
 
-## Clues and choices
+## Investigation and player choices
 
-Use the desk lens to compare pale grit and fibers with darker creek-bank mud. Stay on dry trail and wait for a timed surge from under the mossy edge near the spring shelter. Work out its timing, then watch from the shelter window as the ranger checks the grate.
+Compare pale grit to the creek sample. Use the dated bench relocation in the shelter log to resolve both memories. Observe the timed surge from dry trail, then have maintenance inspect the overflow rather than reaching into it.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Leaves blocked the overflow. The basin spills into the path only when it fills, which explains the conflicting reports. Record the interval, have maintenance clear the grate, and revisit to hear water back in its old channel.
+Leaves blocked the grate; it spills only when the basin fills. The volunteers find the old bench photo, and one asks the other to meet there again without making it a work call. Visit after the repair to see the restored channel.
+
+## Historical grounding and continuity
+
+Fictional shelter maintenance history; West Virginia parks’ New Deal-era shelter records are visual context. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # The Stake With No Number
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-Rain washes orange paint from a south-field hollow. A stake stands in the middle, marked only with two cuts like a bird’s foot. The station plans show nothing there.
+Fresh rain reveals a stake stamped with two cuts. Someone has penciled ‘hers’ on the edge of a contact sheet, and a visitor treats it as proof of an old property claim.
 
-## Clues and choices
+## Investigation and player choices
 
-View the stake without moving it. The cut marks are older than the paint. Match them to the surveyor’s pocket card: “reference only,” not a property boundary. Use the documented sightline toward a smooth stone to line up two photographs a decade apart.
+Leave the stake in place. Match the cuts to ‘reference only’ on the surveyor’s pocket card, then align two dated regrowth photos using the stone sightline. Take a third from the permitted position.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-It’s a fixed stand point for a forest regrowth survey. Take a third picture from the permitted trail position. At the station, slide between the three images to see the trees swallow the old field fence one section at a time.
+The stake marked a repeat-photo point. ‘Hers’ notes which photographer took the shot, part of a survey she alternated with her partner. Credit both rather than inventing a land claim; let players slide between the three photographs.
+
+## Historical grounding and continuity
+
+Fictional reforestation survey. Use public reference materials for context, not spurious claims about ownership. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

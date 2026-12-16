@@ -1,17 +1,21 @@
 # The Line Under the Line
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-Rowan sets down a rain-wrinkled patrol page. The final line looks like tally marks. “I know what I heard,” she says. “I’d like to know what I wrote.”
+Rowan’s wet patrol page ends with a vertical slash beside ‘twelve.’ A tape stored with early trail-radio logs has one sharp clang, then a voice calling someone home.
 
-## Clues and choices
+## Investigation and player choices
 
-Tilt the page under a desk lamp. The ink ran, but the pencil impressions give three strokes and “again at twelve.” Match the strokes to an old patrol notation for knocks. Listen at the overlook at night, then return by daylight to see exactly where a loose sign bracket strikes its post.
+Raise pencil impressions under the desk lamp. Check the dated patrol notation and listen at midnight from the overlook; note one sharp strike, not the oak’s pitched taps. In daylight compare the sign’s loose bracket to a depot salvage ledger.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Archive the recovered line: “Three knocks, again at twelve. Not footsteps.” Pair the recording with the wind direction and the ranger’s repair note. The next visit makes that part of the trail quiet for a reason the player can explain.
+The bracket came from a long-closed depot; wind makes it strike at the overlook. The archivist recognizes the recorded voice as her grandfather calling his wife after her shift. With permission, separate the family excerpt from the field evidence; maintenance fixes the bracket.
+
+## Historical grounding and continuity
+
+Fictional railroad salvage, family recording and nighttime patrol. Offer captions and a replay instead of a real-world waiting requirement. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

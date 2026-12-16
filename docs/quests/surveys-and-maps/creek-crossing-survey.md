@@ -1,17 +1,21 @@
 # The Other Side of the Crossing
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The stepping stones on the old survey run into a wall of roots. In the margin someone wrote, “Don’t cross where you’re standing.”
+An old sketch sends hikers straight into a wall of roots: ‘Don’t cross where you’re standing.’ The note is in an old volunteer’s hand, beside the date she and her husband canceled a dance to help look after the crossing.
 
-## Clues and choices
+## Investigation and player choices
 
-Inspect both banks from dry ground. The stones point toward an older notch in the slope than anything in the current map. Overlay two dated flood photos and trace how the creek turned around its old landing. Use three fixed sights from the higher trail to align the dry approach to the existing footbridge.
+Compare both banks from dry ground and overlay two flood photos. Follow landmarks to the higher approach and existing footbridge; never send players wading. Cross-reference the volunteer log to see which old landing the stones served.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Post the high route in place of the misleading sketch. The old stones remain visible from a signed viewpoint as a piece of valley history, not a shortcut. No wading is required at any step.
+Correct the route while preserving the old sketch as history. The couple return, put their shoes down on the safe side of the bridge, and finish the dance to a radio tune if the player lingers. The waypoint is available without watching the scene.
+
+## Historical grounding and continuity
+
+Fictional flood volunteers and crossing, informed by documented West Virginia bridge washouts and detours. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

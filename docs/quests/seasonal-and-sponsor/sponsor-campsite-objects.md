@@ -1,16 +1,21 @@
 # The Brass Tag at Camp Seven
 
-**Status:** Proposed event; no sponsor or rollout assumed. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
-Somebody has left a brass tag on the stump outside the old supply shelter. There is a sponsor’s mark on one side and a raised number seven on the other. The camp register stops at six.
+## Opening scene
 
-## Investigation
-1. Inspect the campsite equipment without taking it apart. An enamel mug, a lantern hook and a field box bear the same stamp, but each is struck over an older number.
-2. Trace the earlier numbers through the donation ledger at the station. They refer to emergency supply boxes, not campsites. Box seven was recorded as “returned empty” after a flood.
-3. Match a pencil rubbing of the tag to its notch in the field-box rack. In the slot behind it is a waterproof card naming the things borrowed that night and where each was returned.
+The register stops at six. A brass tag says seven and the matching stamp on a mug sits over an older mark. A donation ledger dates the mismatch to the week a flood separated the two halves of the volunteer crew.
 
-## Reveal and payoff
-The tag was placed where the last person on an old volunteer route would see it. It was the all-clear after the supply boxes were restocked. Finish the loop with Cindy and put a new all-clear tag on the stump. An optional credits note can identify an approved sponsor, but there is no purchase gate, and no sponsor is assumed. The Moses key-fob idea remains an optional skin for the separate Missing Keys quest.
+## Investigation and player choices
+
+Trace the overwritten stamps to flood supply boxes rather than campsite numbers. Fit a rubbing of the tag to the rack notch. Read the waterproof all-clear card and follow the public route with Cindy, tracing where the gear was returned.
+
+## Resolution and relationship payoff
+
+The tag told the last volunteer the boxes were restocked. She and the partner who worked the far side of the creek kept their first exchange on the back: ‘Same place tomorrow?’ Put a new all-clear tag on the stump; an approved sponsor credit is optional and never a purchase gate.
+
+## Historical grounding and continuity
+
+Real West Virginia flood archives ground the fictional mutual-aid story. Keep unrelated Missing Keys sponsor artwork separate. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

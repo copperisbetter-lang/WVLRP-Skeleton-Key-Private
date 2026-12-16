@@ -1,17 +1,21 @@
 # The Postcard That Came Home
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-Rain has blurred everything but five words: “Tell her the steps are still there.” The picture shows a bridge the ranger swears was taken down before he started. There’s no stamp.
+A rain-blurred postcard reads, ‘Tell her the steps are still there.’ Miss Vance recognizes the picture but says the bridge disappeared years ago. Her old friend Ruthie made the print the summer they almost left the valley together.
 
-## Clues and choices
+## Investigation and player choices
 
-Line up the old picture from the lakeside overlook using the slanted abutment and a notch in the ridge. Three stones show through the ferns. Back at the desk, angle the card under a lamp to read an impression left by a letter: “M. Vance,” and the date of a recent reunion.
+Align the ridge notch and three exposed stones with the old bridge photo. Read ‘M. Vance’ and a reunion date by angling the card under a lamp. Ask permission before reading the second card tucked into the reunion album.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Mrs. Vance recognizes her brother’s habit of hand-delivering postcards. They used to eat lunch after school on those steps. Take a new picture from the same marked spot. The reunion card and the player’s photograph go into the station album side by side.
+Miss Vance’s brother hand-delivered a note from Ruthie, who wanted her to know the steps where they ate lunch still stood. Let Miss Vance decide whether the album shows only the paired bridge photographs or includes her own caption about that summer.
+
+## Historical grounding and continuity
+
+Historic American Engineering Record bridge photographs inspire the fictional site; verify Miss Vance continuity against Bell canon before shipping. Ruthie is a proposed adult from her past, distinct from Ruth Bell. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # The Light Under the Bench
 
-**Status:** Draft based on a saved environmental idea. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-“It’s dull gray,” the visitor writes about her missing zipper pull. “Looks like every little piece of gravel.” The bench in the picture has already been searched twice.
+Jo’s zipper pull is dull gray. The crescent scratch she sketched belonged to a replacement cut from a reflector after a trail race. The same crescent shows in a dated club photo of the bench.
 
-## Clues and choices
+## Investigation and player choices
 
-In daylight, look for the distinctive crescent scratch shown in her sketch. None of the pale bits under the bench match. The pack’s repair label mentions a glow strip the owner never noticed. When night comes, revisit the bench and look for the faint crescent from the trail side.
+Compare the bench and repair tag by daylight. At night, look from the path for the curved glow strip; don’t make players collect random gravel. Supply a high-contrast mode and an in-game return shortcut.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Return the pull to the owner. She installs it and leaves a second glow tag by the ranger’s lamp for the next person who drops something. The journal records why a location can be right even when a daylight search finds nothing.
+Return the pull. Jo asks the person who repaired her pack if they’ll walk the old race route together, a first date she’s suggested twice and backed out of before. The person says yes if the player lingers; the completed journal entry stands without the scene.
+
+## Historical grounding and continuity
+
+Fictional trail club and repair tradition. Keep short daylight/night loop distinct from Cricket’s rescue. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

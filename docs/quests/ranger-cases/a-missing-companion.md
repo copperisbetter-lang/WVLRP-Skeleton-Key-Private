@@ -1,17 +1,21 @@
 # A Missing Companion
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-The poster shows a little brindle dog on a porch step. “His name is Cricket. He comes when he can.” There are no directions. At a distant trail bend, a faint squeak comes from beyond the brush.
+Cricket’s missing poster shows him on a porch by a carved step. The same notch appears in an old photo of Anna and her then-fiancée standing beside a creek-side footbridge. The bench squeak is a chewed toy, not the dog.
 
-## Clues and choices
+## Investigation and player choices
 
-Find the chewed blue rubber duck away from the station. An angler saw something blue below the tree where the owl calls. Follow the owl after dark to learn the location. Return by daylight and look twice: from standing height there are only roots, but from the lower marked path there are paw prints beside a dry shelf.
+Find the toy away from the station. Follow the owl call after dark with a directional visual cue available. Return in daylight, use the old footbridge photo to identify the correct bank, and search a second time from the approved lower path. Mark the dry shelf for the crew.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Report the safe approach; the ranger’s team gets Cricket out. The owner thanks you and leaves a separate optional missing-collar notice. This proposed full rescue extends the old case, and Cricket is not Penny or one of Jenny’s pups.
+Cricket comes out with the rescue team. Anna and her former fiancée agree that looking for him was easier than deciding whether to try again. They start with a public walk, not a grand reunion. The collar remains an optional follow-up; Cricket is separate from Jenny’s dogs.
+
+## Historical grounding and continuity
+
+Historic bridge photographs inspire the fictional landmark, not the dog story or people in it. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

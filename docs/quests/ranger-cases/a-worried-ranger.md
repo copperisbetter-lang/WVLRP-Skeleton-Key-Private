@@ -1,17 +1,21 @@
 # A Worried Ranger
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-The last paper in the woodland stack is written on the back of a coffee receipt. Equipment keeps vanishing while the ranger is checking the cameras. “Funny part is, nothing goes missing on my day off.”
+Last in the woodland stack is a coffee receipt: equipment disappears whenever the ranger is on duty. Tessa notices the note names a shelf that hasn’t been called by that name since she and her wife redid the shift schedule.
 
-## Clues and choices
+## Investigation and player choices
 
-The maintenance tag outside has the ranger’s own handwriting. Apply lessons from the first three reports: compare look-alike places, check whether evidence moved by accident, and ask where a volunteer might put a loose find. The camera crews use two identical-looking repair benches, but only one has a tin labeled for the next shift.
+Require the preceding three reports. Read the maintenance tag, recognize the look-alike benches, and check shift names against an archived floor plan. The tin for the next team was moved to the other shelf when two crews started sharing the station.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The missing equipment is in the tin. Nobody realized the ranger was checking the other shelf. He crumples that player’s notice, labels both stations, and hands over a field badge. The three prior quests are prerequisites, not optional hints.
+Recover the gear and label both benches. Tessa and her wife find an old note penciled underneath: ‘Last one out, wait for me.’ They choose to keep that note private and leave the practical handoff visible. Retire only that player’s case slip and award the field badge.
+
+## Historical grounding and continuity
+
+Fictional station staffing history. The marriage beat is about how small routines outlast job changes. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

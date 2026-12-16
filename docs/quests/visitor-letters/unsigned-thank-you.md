@@ -1,17 +1,21 @@
 # Thank You for Leaving It There
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-“You could have thrown it away. Thank you for putting it back.” There’s no signature, only a blue ring on the edge of the card.
+A card has no signature, only a blue ring and ‘Thank you for putting it back.’ In an old picnic photo, a young woman has the same cup in her lap and a folded note in her sleeve.
 
-## Clues and choices
+## Investigation and player choices
 
-Match the ring to a dented enamel cup in a shelter photograph. Find the cup on its nail at the lower picnic shelter. The maintenance log says “put back,” not “discarded.” Cindy remembers rehanging it after a storm; Mrs. Vance knows the dent by sight.
+Match the ring to the dented enamel cup at the public shelter. Follow the log’s ‘put back’ entry to Cindy. Miss Vance recognizes the dent and explains that her sister used to measure biscuit flour with it and trade notes there.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The cup belonged to Mrs. Vance’s sister, who used it to measure biscuit flour at picnics. The sisters left each other notes in it. Mrs. Vance doesn’t ask for the cup. She asks whether she can add a photograph beside it, and leaves the player a second note, signed this time.
+The sisters’ note ritual began when Vance’s sister was courting her future husband and asked Vance to stand lookout for the biscuits, not for the boy. Leave the cup where it belongs. Miss Vance can approve the family photo for display and sign the new thank-you herself.
+
+## Historical grounding and continuity
+
+Fictional picnic recipes and enamel cookware. Keep Miss Vance styling consistent with the Bell books; don’t assume new family details are canon. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

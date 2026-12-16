@@ -1,17 +1,21 @@
 # Poachers
 
-**Status:** Story treatment; verify each build status before shipping. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The ranger lays three camera records on the desk: a doe, an empty trail, and a blank image timestamped in the middle of the afternoon. Two callers put the same vehicle on opposite sides of the creek. “I don’t need you to follow anybody. I need these places in the right order.”
+A doe appears in one camera record; the next image shows a bare trail at the same time of day. At the desk, wildlife technician Bea takes one look at the printed times and asks for her old mentor’s field journals. The ranger has filed them under his name, not hers.
 
-## Clues and choices
+## Investigation and player choices
 
-Across four chapters, line up camera dates against ordinary wildlife observations, work out which report belongs to which site, earn an in-game fishing permit and bring a fish to the wary woodland resident, then return with useful observations rather than accusations. His recollection exposes a missing stretch of the timeline. When evidence turns fresh, mark the place from the public path and let the wildlife team respond. Deepen play with route reconstruction and return visits, not artificial waits.
+1. Match camera records to fence posts and seasonal wildlife notes, correcting for a clock reset. 2. Resolve the inconsistent vehicle reports using an old logging-grade map; neither witness saw the same crossing. 3. Earn the in-game fishing permit and bring a fish to a wary resident who remembers when the road washed out. 4. Mark fresh evidence from the public path and hand it to the wildlife team; never follow a suspect.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Help the team choose a quiet habitat to release a recovered animal. Watch it appear on a new camera feed. The ranger’s log credits the pieces that made the rescue possible. Longer paid direction is saved; exact wildlife, culprit and final reward remain proposals.
+The missing interval explains why the team was searching the wrong drainage. At the proposed release, returning map conservator Ellis gives Bea her journal credit before asking whether she’d like to see the next camera check together. The player can stay to watch the feed or file the report immediately.
+
+## Historical grounding and continuity
+
+Logging-road and flood records inspire the fictional route. Confirm species, culprit, reward and any paid chapter scope separately; the love story never drives a purchase. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

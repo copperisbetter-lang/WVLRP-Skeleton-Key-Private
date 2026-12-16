@@ -1,16 +1,21 @@
 # The Egg That Never Was
 
-**Status:** Proposed event; no sponsor or rollout assumed. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
-At the first spring opening of the visitor porch, Cindy finds an egg basket hanging on the doorknob. Five paper eggs are tucked inside. The note beneath them says, “Please put back the sixth.” Nobody in the station remembers a sixth egg.
+## Opening scene
 
-## Investigation
-1. Match shapes cut from the paper eggs to old photographs on the porch. Each photograph points to a painted wooden egg along a public trail: blue at the rain barrel, yellow by the footbridge, and so on.
-2. Lay the wooden eggs in the order of the photos. Their painted shadows line up like the spokes of a wheel, except for a triangular space at the top.
-3. Check the porch at midmorning, when the rail’s triangular shadow fills that space. It points to a little weatherproof drawer under the basket hook.
+Cindy finds five paper eggs and a note that says ‘Please put back the sixth.’ A dated porch photo shows two volunteers who met here on the first spring opening, before the porch had a railing.
 
-## Reveal and payoff
-Inside is a mirror cut into an egg shape. The previous trail volunteer called it the sixth egg because whoever finished the hunt was supposed to see themselves in it. Return the eggs, close the drawer, and Cindy posts the player’s name on that season’s trail roll if they opt in. No live nests are touched.
+## Investigation and player choices
+
+Match the cutouts to painted wooden eggs along the public trail. Order them by the old porch photographs; the painted shadows leave a triangle. At midmorning the modern railing shadow fills it and points to a drawer under the basket hook.
+
+## Resolution and relationship payoff
+
+The sixth egg is a mirror. The original volunteer made it for the person who would one day finish the route beside her; her wife takes a turn at the end of this year’s hunt. Let the player opt into the seasonal roll. No nests or real eggs are disturbed.
+
+## Historical grounding and continuity
+
+Fictional park spring-opening tradition. Mirror reveal works as a family event; the older couple’s exchange is optional. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

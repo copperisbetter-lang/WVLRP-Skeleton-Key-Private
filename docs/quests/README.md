@@ -1,6 +1,6 @@
 # The Wild: quest story drafts
 
-Private development notes. **37 first-pass stories**, one per saved starter, organized below. These files include solutions and are not meant for the player-facing journal. Newly invented dialogue, minor characters, evidence, rewards and endings are proposals, not confirmed canon. Jenny’s Secret follows the existing signed-in quest; older Ranger Station cases below are expanded from the 360° versions, not replacements or claims about the current 3D game. No code or live world changes are included.
+Private development notes. **37 revised stories**, one per saved starter, organized below. Each pairs a mystery with local history and an optional adult relationship thread. These files include solutions and are not meant for the player-facing journal. Newly invented dialogue, minor characters, evidence, rewards and endings are proposals, not confirmed canon. Jenny’s Secret follows the existing signed-in quest; older Ranger Station cases below are expanded from the 360° versions, not replacements or claims about the current 3D game. No code or live world changes are included.
 
 ## Shared play rules
 
@@ -9,6 +9,23 @@ Private development notes. **37 first-pass stories**, one per saved starter, org
 - Older design calls for first chapters to begin in the live-camera area. Keep approved game exceptions, especially the current Ranger Station start of Jenny’s Secret. Treat delivery placement for other drafts as a design decision.
 - Use daylight and nighttime as clues when the difference matters. Provide equivalent readable cues where audio is essential, without exposing future clues.
 - Keep primary routes and promised rescue outcomes clear. Leave Doug’s private cabin out of all quest paths. Where historical notes disagree, keep both variants recorded rather than silently changing an approved quest.
+
+## Design direction
+
+- The mystery must work on its own. Use romance to deepen the reason someone cares about a clue, not as a reward the player has to accept. Players can skip personal scenes and still finish the case. Make room for first sparks, second chances, long marriages, and connection after loss.
+- Give women across generations work, expertise and choices of their own. Protect letters, family photographs, and recordings with an in-story permission choice where appropriate. Avoid a single romance route, forced flirting, or relationship paywalls.
+- Keep Jenny and other child characters in age-appropriate stories. Their adults can have quiet family moments without interrupting the investigation.
+- Retain per-player saves, established quest order and routes, no entry to Doug’s private cabin, and text or visual equivalents for key sounds. Treat time changes as in-game states rather than requiring players to wait in real time.
+
+## History and canon
+
+The park, its quest events, record labels and newly proposed NPCs are fictional. Use the sources below for regional context and prop references. Don’t present a fictional bridge, date, romance, record, or disaster story as documented history. Keep the actual title **Miss Vance** if these quests use the character from the revised Bell books, and approve proposed relationships separately before casting or recording lines. Real source images require a separate rights check before reuse.
+
+- [West Virginia’s New Deal park and forest resources](https://wvculture.org/wp-content/uploads/2021/03/New-deal-resources-in-west-virginia-state-parks-forests.pdf): historical context for trail work, shelters and park crews.
+- [West Virginia Archives and History: Flood of 1985](https://archive.wvculture.org/history/disasters/flood198503.html): reports of damaged bridges, changed access and local relief; not the fictional valley flood from these quests.
+- [Library of Congress: Staats Mill Covered Bridge survey](https://www.loc.gov/item/wv0252/): archival photo angles, bridge details and engineering documentation.
+- [Library of Congress: Snodgrass One-Room Schoolhouse](https://www.loc.gov/pictures/item/2015631593/): a regional visual reference for the fictional school and its photo clues.
+- [Library of Congress: Tygart Valley homesteads, 1936–1939](https://www.loc.gov/pictures/item/2004680649/): archival photographs of a community, its school, bridge construction and valley life.
 
 ## Story quests
 

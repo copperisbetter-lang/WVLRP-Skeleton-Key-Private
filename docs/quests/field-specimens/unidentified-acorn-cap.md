@@ -1,17 +1,21 @@
 # The Oak with No Name
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-An acorn cap nearly big enough to wear on a thumb sits beside a hand-drawn oak. A twist of red thread caught in its shaggy rim is the only clue to where it came from.
+A shaggy acorn cup holds a red thread. Mae has her grandmother’s school planting ledger; her partner Margot holds the photo but won’t take credit for piecing the names together without Mae.
 
-## Clues and choices
+## Investigation and player choices
 
-Compare the fringed cup with field cards; bur oak is a candidate. Follow the margin drawing to a double stone step at an old homesite. From the path, photograph fallen caps and compare the leaf lobes with the station records. The school planting ledger connects red ribbons to one student.
+Compare the fringed cap and leaf lobes, find the double stone step from the margins, and match the red ribbon to a pupil’s planting entry. Photograph the caps from the trail rather than carrying specimens away.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Add the oak to the guide and transcribe her entry: “For shade when I’m big.” From the old stone step the player can sit in the shade she meant to leave somebody, with the child’s name kept out of the public label if the archive doesn’t authorize it.
+The bur oak was planted ‘For shade when I’m big.’ The couple finish the label together and ask if the station will put a bench nearby, where neither of them has to hurry. Keep the student’s name off the public label unless the archive permits it.
+
+## Historical grounding and continuity
+
+Fictional one-room school history. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,16 +1,21 @@
 # The Package That Came Back
 
-**Status:** Proposed event; no sponsor or rollout assumed. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
-A gift wrapped in brown paper keeps coming back to the station. One volunteer dropped it at the cabin turnout; another left it at the winter coat drive. Each time somebody brought it back thinking it was meant for the ranger. The only words on it are “for the person who kept the light on.”
+## Opening scene
 
-## Investigation
-1. Examine the three rejected delivery tags. Each has the same green thread caught under the knot. Match it to the garland from the old storm shelter in a framed photograph.
-2. At the shelter, compare initials in the guestbook to names on an old snowfall log. Three people stayed late that night, but only one annotated the margin with lamp oil and dry blankets.
-3. Bring the package and the copied entry to Cindy. She recognizes the initials of the retired volunteer who still checks the shelter at dusk.
+One brown-paper parcel keeps coming back. Its only address is ‘For the person who kept the light on.’ Three tags show different deliveries and the same green thread.
 
-## Reveal and payoff
-The package holds panes for a lantern the volunteer lent out years ago. Cindy asks the player to deliver it by hand at the next lighting. The volunteer sets the repaired lantern in the window and leaves it there for the next traveler. Reward: a winter lantern postcard.
+## Investigation and player choices
+
+Match the green knot to an old storm-shelter photo. Cross-check initials against the snowfall and lamp-oil logs; only one person stayed after the last check to set out blankets. Send the player along public routes and never to Doug’s cabin.
+
+## Resolution and relationship payoff
+
+The parcel contains panes for the borrowed lantern. The retired volunteer finally opens a note her future partner taped to the underside of the shelf during the storm: ‘Wait for me after the thaw.’ They light the repaired lantern for the next traveler. Reward: winter lantern postcard.
+
+## Historical grounding and continuity
+
+Fictional winter shelter, mutual aid and courtship. Distinguish the archived initials from the couple’s private note. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

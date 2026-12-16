@@ -1,17 +1,21 @@
 # The Silent Clearing
 
-**Status:** Story treatment; verify each build status before shipping. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-At the live bird feed the usual chatter drops out. The picture isn’t frozen: a twig sways. Where the stream used to be there’s only wet stone, and a leaf slides sideways across the frame.
+The live bird feed falls quiet. On screen, a wet leaf slides sideways across stones that ought to be underwater. Wren, the audio volunteer, recognizes the sound of the old channel from a recording her late partner made at the clearing.
 
-## Clues and choices
+## Investigation and player choices
 
-Visit the clearing. Compare the old streambed with a fresh line of wet leaves; the tracks divide upstream. At the fork, a fallen log has pushed water into low woods. Find and mark the flooded burrows before reporting to the ranger. The kids’ version lets a squirrel ask the player directly; the general version uses tracks and an animal waiting at the water’s edge.
+Compare that recording with present-day creek and bird sounds, or use matching visual captions. Follow the wet leaf line upstream, find the fallen log and flooded burrows, and mark both for the ranger. The kids’ version can use the squirrel guide; field observations carry the general route.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The crew gradually restores the old channel. On the return, the player hears water first, then one bird calling and a second answering from farther off. The bird feed sounds like itself again, with no quest banner interrupting the first call.
+Once the crew restores the channel, wait for the first bird call and its reply. Jo, a retired stream volunteer, offers to help Wren record the answer. Wren proposes coffee herself, and keeps the original recording intact. Visiting for the sound alone is a complete ending.
+
+## Historical grounding and continuity
+
+Fictional before-and-after field recordings give the clearing a local conservation history. Later-life connection is tentative and never presented as replacing a deceased partner. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

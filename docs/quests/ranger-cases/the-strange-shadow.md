@@ -1,17 +1,21 @@
 # The Strange Shadow
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-A caller said something tall opened its arms behind a bare persimmon. The old slip says to refer the caller to the Kentucky Live Research Project. “That’s fine,” he tells the ranger later. “I just wish somebody had looked at the tree.”
+A caller saw a long figure open its arms behind a persimmon. Juniper, an archive volunteer, discovers the same spot on a hand-tinted photograph taken the day her grandparents agreed to meet there again.
 
-## Clues and choices
+## Investigation and player choices
 
-Stand where the witness did. A fallen log cuts off the base of the tree. The first impression looks like a long foot; a sharper print beside it shows toes and claw marks. Compare the overlaps and check the bent branches and fruit below them.
+Align the old photo and check the sightline from the reported spot. Compare overlapping prints with the clearer claw marks; examine fallen fruit and branches. The old report stays in the record even when the explanation changes.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The long shape was overlapping bear prints. From the witness’s angle, a bear reaching for fruit looked taller than it was. Keep his original slip next to the ranger’s amended report. “I knew what I saw,” the caller says. “I didn’t know what I was seeing.”
+The figure was a bear reaching for fruit. Juniper finds that the people in the photograph weren’t posed as a couple at all: the photographer caught one rolling up a sleeve to help the other gather fruit, a story she can finally caption correctly.
+
+## Historical grounding and continuity
+
+Use fictional family photographs and local orchard memory. Keep the original Kentucky Live Research Project referral as an archive note, not an investigation of real people. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

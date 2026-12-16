@@ -1,17 +1,21 @@
 # Honey, I Miss You
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-Bees keep leaving an old hive box and flying to a hollow tree. Cindy reads the beekeeper’s note: “The honey disappeared overnight. The bees didn’t.”
+The wax at the fork is blue on one edge. A keeper’s daughter wants it called theft; her other mother recognizes the paint from the first box the couple built together and wants to see it before anybody files a report.
 
-## Clues and choices
+## Investigation and player choices
 
-Compare wax at the woodland fork with old comb from the box. The latch is intact, but a blue corner has pulled away. After rain, tracks from the slipping stand show where a branch caught and tilted it. From a safe viewing point, watch the flight line between the drips and the hollow tree.
+Check the intact latch, compare the wax to the old comb and follow the rain marks from a shifted hive stand. Watch the bees from the public viewing point. A family photo shows when the box was last moved and separates the old paint damage from the fresh tilt.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The tilt exposed the honey; the bees found it and carried it off. The keeper closes up the old box and leaves the wild colony alone. Replace “robbed” in the field report with what the player actually observed; award the pollinator stamp. This is a proposed ending, not a change to the existing short case.
+A branch tilted the box and exposed honey; bees carried it away. The two keepers amend the report together, then read the old label they made for their first market stall. The player can file the pollinator stamp without sharing the family photo.
+
+## Historical grounding and continuity
+
+Fictional household beekeeping and market history. Keep the established wax clue and label the ending as an expansion of the older case. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

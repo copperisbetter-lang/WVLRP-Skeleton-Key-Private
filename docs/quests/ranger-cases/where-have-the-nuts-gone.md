@@ -1,17 +1,21 @@
 # Where Have the Nuts Gone?
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-The squirrel has put a stick in every hole he’s dug. There are thirty-seven sticks. He puts in a thirty-eighth while you watch. “Someone’s stealing them,” he says. “And bothering to put the dirt back.”
+Someone has stuck a twig into every hole in the squirrel wood. In the family version the squirrel calls this a theft. The site used to be two adjoining kitchen gardens, and the only surviving picture shows two women holding a crooked walnut branch between them.
 
-## Clues and choices
+## Investigation and player choices
 
-Inspect the cracked shells and pale gravel. The squirrel remembers soft black soil, the sound of water and a walnut tree with a branch like a crooked elbow. Find it by an old creek bed. Looking up triggers his missing memory: a falling walnut knocked him on the head while he was eating.
+Compare pale gravel to black creek soil and find the crooked-elbow tree. The field sketch puts the original clearing a little farther back, where the apparent fence line is a row of young trees.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The real clearing is hidden in plain sight. It isn’t a clearing anymore: the nuts he buried over several years grew into rows of young trees. He takes one of his marker sticks to the first tree. “So I can find them next time.” Keep the talking squirrel in the kids’ version; use tracked observations in the general one.
+The buried nuts grew. The tree line also marks the spot where the two gardeners first met over an argument about the fence. Their granddaughter has both seed boxes and gives permission to display the photo. Keep the squirrel’s final act of marking one tree for next time.
+
+## Historical grounding and continuity
+
+Kitchen-garden boundaries and saved seeds are fictional valley history. The romance is a remembered first meeting, not part of the animal plot. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

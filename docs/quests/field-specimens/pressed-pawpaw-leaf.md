@@ -1,17 +1,21 @@
 # The Leaf from the Wrong Bank
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The pressed leaf has two labels. One says “West Bank.” Under it someone wrote “Check the bend before you cross.” No surveyor will own the second label.
+A pressed pawpaw leaf carries two bank labels. Corinne, a map librarian, wants to correct it. Her wife Luz insists the first label was accurate when she wrote it during their first field season.
 
-## Clues and choices
+## Investigation and player choices
 
-Compare the leaf’s proportions and smooth margin with the station cards. From the marked trail, sight the twin-trunk tree and the bend in the sketch, both on the east side today. Overlay the old map and new one using the stone bridge footings, not the banks, as the fixed points.
+Match the leaf and twin-trunk tree from the dry trail. Anchor the two maps on the stone bridge footings, not the water edges. Compare dates and watch the channel move between flood surveys.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-High water cut a new channel. The specimen’s observation site never moved; the creek did. File both locations and keep the old label under the corrected one. Visitors can find the pawpaw patch from the existing route without stepping into it.
+Both labels were correct for their date. Add the updated location without erasing the old label, and set the two women’s photo from that season beside their new one if they agree. Keep public visitors on the existing route.
+
+## Historical grounding and continuity
+
+West Virginia Archives and History’s 1985 flood coverage supplies regional context for the fictional channel change. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

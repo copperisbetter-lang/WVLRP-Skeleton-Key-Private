@@ -1,17 +1,21 @@
 # A Bird with Somebody Else’s Voice
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-On the back of a grocery receipt is a sketch of a gray bird and the question “Why does it sound like my screen door?” Cindy has pinned the receipt beside a short recording.
+The visitor note says a gray bird sounds like his screen door. Tess, a retired radio repairer, recognizes the sound in a recording labeled ‘choir rehearsal’ in her late husband’s collection.
 
-## Clues and choices
+## Investigation and player choices
 
-Listen from the trail at first light. A squeak, a whistle and a rough little mew all come from the same shrub. Use the stationary binoculars to see a black cap and rusty patch under the tail. Compare two recordings and the station field cards; the mew recurs between very different phrases.
+Listen near the shrub at first light and compare the bird’s recurring mew, black cap and rusty undertail with the field cards. Sort the old audio by background sounds; the ‘choir’ recording includes Tess and her husband opening their first shop.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-File the identification as gray catbird and annotate the receipt with useful field marks. The camper asks for a copy of the sound for his grandson, who’s still convinced there’s a kitten in the brush. Add the comparison clips to the listening board.
+Identify a gray catbird, then let Tess choose whether to lend a short bird excerpt to the listening board. She keeps the conversation at the end of the tape. A camper can take home the bird sound for his grandson.
+
+## Historical grounding and continuity
+
+Fictional local radio shop and family audio archive. A lasting marriage is present without turning grief into an objective. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

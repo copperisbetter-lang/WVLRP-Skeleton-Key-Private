@@ -1,17 +1,21 @@
 # The Trail That Climbed Overnight
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The third blaze agrees with the map. The fourth is ten feet above the path. “I put that one at shoulder height,” the ranger says. “I remember hitting my thumb.”
+The fourth blaze is above the ranger’s head. On a dated wedding-hike photograph, the same blaze sits at shoulder height next to two people who stopped to mend a boot lace.
 
-## Clues and choices
+## Investigation and player choices
 
-From the viewing rail, photograph the roots beneath the high marker: there are two sets. The reroute log describes a washout but the old route was never struck from the map. Align three stones and look again; the marker was nailed to a snag that tipped across another tree.
+Compare the root sets and match three stones to the washout log. The marked snag fell across a standing tree, carrying the blaze up. Walk the dry reroute with the crew after they close the unstable spur.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The crew closes the washed-out spur and walks the surviving extension with the player. Mark the dry route on the crew map. Hikers get the route they thought they had lost, and the lifted blaze stays as a curiosity off the trail.
+The couple in the old photo return for an anniversary walk; one has brought spare laces without announcing why. Their approved photo goes beside the corrected route. Leave the high blaze in place as a landmark to view from a distance.
+
+## Historical grounding and continuity
+
+West Virginia’s flood archives inspired the fictional washout and route closure. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

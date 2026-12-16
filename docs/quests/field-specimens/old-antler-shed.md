@@ -1,17 +1,21 @@
 # The Antler That Wouldn’t Be Rescued
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-Two field photos show the same forked antler in different places. The second has an annoyed note: “Stop putting it back.” Cindy says she hasn’t touched it.
+The forked antler has moved again. One note accuses the person who restored the old field boundary. Two newly dating volunteers disagree on whether the old camera or the handwritten log is more reliable.
 
-## Clues and choices
+## Investigation and player choices
 
-Match the split tip and dark stain in the photos. Put three trail-camera stills in order: the antler moves a little downhill on dry nights, too. Look for paired scrape marks and review the frames just after the trigger, when the subject leaves the middle of the image.
+Match the split tip and stain, align the camera frames by fence posts, and inspect the dry-night scrape marks from the edge of the trail. Include the frames after the trigger, before concluding that a person moved it.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-A squirrel braces against the antler, gnaws, and nudges one end until it rolls. Leave it in the woods. Replace the accusation in the catalogue with the evidence frame and award a Field Observer stamp without collecting anything.
+A squirrel gnawed the shed and nudged it downhill. File the image, leave the antler alone and earn the Field Observer stamp. The volunteers stop keeping score about who was right and agree to do the next camera round together.
+
+## Historical grounding and continuity
+
+Fictional farm-fence and volunteer survey history. Use a visual clue track for players who skip the dialogue. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # The Ranger’s Trail Marker
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-At the fork, two bolt holes are empty. A ribbon somebody hung in their place points whichever way the wind blows. A visitor swears the trail took him in a circle. “The trail hasn’t moved,” the ranger says. “The marker has.”
+Two empty bolt holes, a loose ribbon and a visitor who walked in a circle. Former trail crew members Nessa and Robin both drew the fork, but only one drawing shows where they used to stop to share supper.
 
-## Clues and choices
+## Investigation and player choices
 
-Look for the broken washer at the post. Silt carried it downhill in the last storm. Search that direction for a fleck of gray paint on a young beech; the marker lies face down beyond it. Verify the correct route against the station map and the older blazes before reporting it.
+Find the washer below the post, follow silt and a paint scrape to the fallen marker, then compare the older blazes with the maintenance map. Use the supper spot only as a reference; don’t cross the washed-out bank.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The trail crew installs the marker rather than asking players to rig their own. On the next visit the sign points through the gap the visitor walked past. Award the trail steward stamp when the report is filed.
+The crew reinstalls the marker in the correct direction. The two women, now partners again on the trail crew, share supper there for the first time since retirement. The player can join the crew picnic or just collect the trail steward stamp.
+
+## Historical grounding and continuity
+
+New Deal-era park trail work is real regional context; this sign and crew are fictional. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

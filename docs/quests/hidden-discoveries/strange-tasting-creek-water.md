@@ -1,17 +1,21 @@
 # The Creek With the Copper Taste
 
-**Status:** Draft based on a saved environmental idea. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-A note under the ranger’s mug reads: “Creek tasted like pennies yesterday. Today it smelled like wet leaves.” He posts a notice before anyone can repeat the test. “Nobody needs to taste it again.”
+Two reports with different dates have been stapled together: a creek smelled like wet leaves and water at an old outlet was described as metallic. Violet wants to post one warning; her long-time partner June brings her the old campground plumbing plan and a second pushpin.
 
-## Clues and choices
+## Investigation and player choices
 
-Separate the two sites in the report: a creek bank with storm runoff and an old campground outlet with a weathered label. From the bank, observe flooded leaf litter. Compare the outlet label against an archive photograph, and enter both locations and times so the ranger can arrange separate samples.
+Separate bank runoff from the disused campground outlet by comparing dates and labels. Observe the bank from the trail and submit both locations for the ranger’s tests. Don’t ask the player to touch or taste the water.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The fictional results distinguish iron in old outlet plumbing from storm runoff at the creek. Maintenance closes the outlet, replaces its sign, and updates the map to point to the maintained drinking-water station. Progress is earned by separating the reports, never by tasting water.
+The fictional reports show iron at the old outlet and storm runoff in the creek. Close the outlet and post directions to maintained drinking water. Violet asks June to help update the old plan; it was the first drawing they argued over on a date.
+
+## Historical grounding and continuity
+
+Fictional campground water infrastructure and relationship. The test result is a game clue, not real safety advice. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # The Bell at Base Camp
 
-**Status:** Draft based on a saved environmental idea. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-A bare hook clicks against its post in the wind. At the station, a bell lies silent in lost-and-found, wrapped in faded green canvas.
+A bell lies in a faded green wrap at lost-and-found. The empty hook at Base Camp matches its plate. On a crew photo, the person holding the bell and the person holding its strap are looking at each other instead of the camera.
 
-## Clues and choices
+## Investigation and player choices
 
-Compare the crooked post holes with the bell’s mounting plate and align the upside-down Base Camp stamp. Find the old photo behind the official board. The green wrap matches a wind strap the crew used to stop the striker ringing by itself during storms.
+Compare the bolt holes and upside-down stamp. Find a duplicate photo behind the camp roster and match the wrap to the wind strap. Have the ranger rehang the bell with the strap, rather than asking players to repair the hardware.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Have the ranger refit the bell with its strap. Players who solve the case can ring it once and hear it carry across the clearing. Restoration is saved per player. Don’t announce this hidden discovery on an ordinary quest board.
+Ring it once across the clearing. Two retired caretakers who met on the closing shift recognize the sound and make a date to walk the loop. The player can read the old roster or let the two have the bench to themselves. Save restoration per player.
+
+## Historical grounding and continuity
+
+Fictional campground and shift history. This is the object at Base Camp, not the Bell family or Bell Farm. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # Jenny’s Secret
 
-**Status:** Narrative treatment of the existing signed-in quest. Not a live change. New details are proposed unless identified as established.
+**Status:** Proposed expansion of the existing signed-in quest. The current game route and state are unchanged.
 
-## Opening
+## Opening scene
 
-Liz lowers her voice as Cindy slides a map across the desk. “She’s been gone most of the day. Yesterday she took a bowl. Today it was a towel.” Liz points to none of the trails. “She keeps coming home with sand in her shoes, though.”
+The towel was gone again. Liz tells Cindy this in a whisper, then lays an old rescue ledger beside the trail map. The last entry, in Paul’s handwriting, ends with the same three-trunk beech Jenny drew on the back of a lemonade card.
 
-## Clues and choices
+## Investigation and player choices
 
-Overhear Liz and Cindy to start. Read Jenny’s envelope at the lemonade stand. Follow Lakeside Trail to the three-trunk beech and overturned bowl. Find muddy prints near the wall of brush. Up close, there’s a shadowed cave mouth. Inside, a low sound comes from beyond a fallen limb.
+Overhear Liz and Cindy, open Jenny’s envelope at the stand, and follow the beech, bowl and muddy prints to the cave. Use the ledger’s sketch to show the adults the side entrance. Terry coordinates over the radio and Bev leads the rescue; the player doesn’t enter a risky passage alone.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-Jenny is sitting on a rock beside Penny and four pups. Rather than carrying them out alone, show the adults the side entrance; Terry coordinates over the radio and Bev takes over the rescue. Report back to Cindy. After the time skip, there’s an optional adoption of Tuck, the brown pup with the white tail tip. This draft follows the built route; added dialogue is proposed.
+Jenny has Penny and four pups. At the station Liz learns that Paul kept track of local rescues long before Jenny was born. The two tell Jenny what they did wrong when they tried to help an animal on their own, and what they learned. Report to Cindy; after the time skip, Tuck’s adoption remains optional.
+
+## Historical grounding and continuity
+
+Fictional family rescue records; Liz and Paul’s marriage is a quiet thread about learning to trust each other as parents. Jenny has no romantic storyline. Preserve the existing signed-in quest and its progression. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

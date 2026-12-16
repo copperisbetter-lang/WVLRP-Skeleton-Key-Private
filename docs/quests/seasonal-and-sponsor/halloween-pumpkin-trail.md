@@ -1,16 +1,21 @@
 # The Pumpkin That Faced Away
 
-**Status:** Proposed event; no sponsor or rollout assumed. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
-Every lantern on the autumn trail faces the path except one. Each night a volunteer turns it toward the walkers. By dawn it’s facing the woods again. The carving has a lopsided eye and no mouth, and a child’s hand has drawn a mouth on the railing behind it.
+## Opening scene
 
-## Investigation
-1. Walk the marked loop and compare the carvings. Three repeating shapes, a wave, a star and a bridge, also appear on little trail-height posts. Put them in the order a walker meets them.
-2. At the last post, look back toward the porch. Reversed, the three symbols become old directions on the trail board. They identify a small stone bench safely reachable from the main route.
-3. From the bench, look through the mouth drawn on the railing. The lopsided eye and all three porch lanterns line up.
+One lantern on the autumn trail keeps facing the woods. The mouth drawn on the railing is at a child’s height, but the three woodcut shapes on it come from an old lantern-parade program.
 
-## Reveal and payoff
-The volunteer who carved the pumpkin has been resetting a little shadow show. She set it up so a shy young visitor could see the parade lights from a quiet seat without joining the crowd. Help her set a sign pointing to the quiet viewing spot. Reward: the pumpkin lantern pattern, not a jump scare.
+## Investigation and player choices
+
+Follow wave, star and bridge posts in walking order. Reverse them to read the old route board, then use the stone bench and the painted mouth to line up the pumpkin’s eye with the porch lanterns.
+
+## Resolution and relationship payoff
+
+It’s a quiet shadow show for a shy young visitor, not a scare. The carver and her partner met through that parade and still keep the old program on their fridge. Help them mark the viewing spot and earn the pattern; keep the child’s scene free of romance.
+
+## Historical grounding and continuity
+
+Fictional valley parade and hand-carved lantern tradition. The adults share a brief optional memory. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

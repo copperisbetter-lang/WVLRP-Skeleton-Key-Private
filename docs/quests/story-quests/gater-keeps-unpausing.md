@@ -1,17 +1,21 @@
 # Gater Keeps Unpausing at the Wrong Time
 
-**Status:** Story treatment; verify each build status before shipping. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-The station radio says, “Hold that thought,” then goes dead. Later: “All right, where were we?” Both calls have the same time in the printed log, and Gater’s name is beside each.
+The radio says “Hold that thought,” then repeats it in the same voice at the same timestamp. In the paused lantern scene two cups wait beside a logbook open to the night the overlook first opened.
 
-## Clues and choices
+## Investigation and player choices
 
-Let Gater discover a paused lantern, a daylight trail image stamped after dark, and a radio recording that ends midword. Lay them out on Cindy’s desk in the order they actually happened. An optional hint helps with ordering, never with the reveal. The lantern responds only after the other two props have been understood.
+Match the stopped clock in the scenic photo, the shortened radio recording and the lantern’s shadow to the opening-night schedule. Restore the records in actual order. An optional prompt gives a timing hint without naming the guest.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The right sequence restores the props and opens a one-time surprise scene. Leave the identity behind the prank and the closing line for the guest author to supply separately. No answer is stored in this folder, and this is not a public or mandatory quest.
+The restored sequence reveals that the two cups were set out for a date interrupted by an opening-night call. The player can step aside to let the moment finish, or wait for the guest’s reveal. Identity and final line stay in the guest author’s hands; the folder contains neither.
+
+## Historical grounding and continuity
+
+Fictional park-opening archive. Keep it one-time, optional and private; Gater is the investigator, not a forced romance target. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

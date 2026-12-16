@@ -1,17 +1,21 @@
 # Water Behind the Hill
 
-**Status:** Draft based on a preview paper. New details are proposed unless identified as established.
+**Status:** Private story draft; not implemented by this revision.
 
-## Opening
+## Opening scene
 
-A photograph shows a basin full of clear water. On the back: “Never freezes.” The penciled coordinates land halfway up a dry ridge.
+A basin photo says ‘Never freezes,’ but the map lands on a dry ridge. At the station, an older artist sketches the tree from memory and puts the scar on the wrong side too.
 
-## Clues and choices
+## Investigation and player choices
 
-Line up the crooked hemlock from the photo. The scar is on the wrong side until the player notices the old print is reversed. Use the corrected view to pick out frost-free moss and listen behind the stone shelf from the trail. Match the basin’s chipped edge to the original photograph.
+Use the scar and the photographer’s reversed jacket button to identify a flipped print. From the trail, find the frost-free moss and match the chipped basin edge. The artist’s spouse still has the contact sheet.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-The spring rises into a rock pocket below the ridge rather than spilling off its top. Record it as an observation, not a drinking source. Put the corrected coordinates on the private maintenance map and protect the fragile ground by leaving the public route unchanged.
+The spring is in a rock pocket below the ridge. Mark it privately for maintenance; don’t promote drinking or off-trail use. The two women discover they had kept opposite orientations of the photograph since their first winter there, and choose which one to frame.
+
+## Historical grounding and continuity
+
+Fictional spring and photo history. Keep the public route unchanged; regional park records are inspiration only. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)

@@ -1,17 +1,21 @@
 # The Missing Pocketknife
 
-**Status:** Expanded draft of an older short case. New details are proposed unless identified as established.
+**Status:** Proposed expansion of an older 360° case; not a claim about the 3D game.
 
-## Opening
+## Opening scene
 
-A star is drawn on the handle in the lost notice. “If you find it, leave it shut. The spring sticks. I was making something and I’d like to finish it.” There’s no drawing of the something.
+A star stamped on a knife handle is the only identifying mark on the notice. Its owner insists it was for making a replacement bird, but the station has never had a bird on its porch.
 
-## Clues and choices
+## Investigation and player choices
 
-Find the whittled stick near the trail bench. Match its half-finished wing to the piece tucked below the seat. The owner remembers setting down the knife when he heard something in the leaves. A volunteer swept the bench afterward; check where the volunteer filed small items.
+Follow the whittled branch and the wing under the bench; check the volunteer’s desk after finding the owner’s sketch. The knife is wrapped with pencils and catalogued as a folding sharpener. Have Cindy return it shut. An earlier porch photograph shows the missing wooden wren.
 
-## Reveal and payoff
+## Resolution and relationship payoff
 
-A closed knife wrapped with pencils was logged as a folding pencil sharpener. The star confirms the match; have the owner collect it from Cindy. Later, a finished wooden wren perches over the bulletin board, and the rough wing remains beside it.
+The carving was made for Mae, a woman who used to wait on that porch for the last shift to end. She brings her half-finished carving to the same bench and asks if the owner will finish theirs side by side. The wren goes over the bulletin board.
+
+## Historical grounding and continuity
+
+Fictional porch and volunteer-craft history. Keep the older report’s whittled-branch clue and the closed-blade handling. See the [research and canon notes](../README.md#history-and-canon).
 
 [Back to the quest index](../README.md)
