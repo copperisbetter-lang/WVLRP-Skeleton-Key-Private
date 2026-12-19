@@ -1,0 +1,45 @@
+name: Jan private Lara download
+'on':
+  push:
+    branches: ['handoff/jan-lara-20261219']
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - name: Verify original release files
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_PROMPT_DISABLED: '1'
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/jan-lara"
+          mkdir -m 700 -- "$out"
+          fetch_one() {
+            local name="$1" bytes="$2" digest="$3"
+            gh release download 'Test.rigs' --repo "$GITHUB_REPOSITORY" --pattern "$name" --output "$out/$name"
+            [[ "$(stat -c %s -- "$out/$name")" == "$bytes" ]]
+            printf '%s  %s\n' "$digest" "$out/$name" | sha256sum --check --strict
+          }
+          fetch_one lara4_beta2_YtxWreQ.blend 269288373 643087d220b554f63a2b3124c2d62b94b4561e36a9b035b0e3aeec3da8f56833
+          fetch_one lara_textures_beta2.zip 597202285 8804e0e0db5291d8d8546a4d8c4eb2f4eca595573df528d0e119bd2b9f59a9bf
+      - name: Store the Blender original privately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Jan-Lara-original-blender
+          path: ${{ runner.temp }}/jan-lara/lara4_beta2_YtxWreQ.blend
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
+      - name: Store the texture archive privately
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: Jan-Lara-original-textures
+          path: ${{ runner.temp }}/jan-lara/lara_textures_beta2.zip
+          if-no-files-found: error
+          retention-days: 3
+          compression-level: 0
