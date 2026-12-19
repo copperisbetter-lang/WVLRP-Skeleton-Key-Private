@@ -1,8 +1,0 @@
-{
-  "$schema": "https://developers.cloudflare.com/workers/wrangler/configuration/",
-  "name": "the-wild-staging",
-  "main": "worker.mjs",
-  "compatibility_date": "2026-12-12",
-  "workers_dev": true,
-  "preview_urls": false
-}
