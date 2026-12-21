@@ -1,0 +1,71 @@
+name: Jan private original Yuffie transfer
+on:
+  push:
+    branches: [handoff/jan-yuffie-download-20261221]
+    paths: [.github/workflows/jan-yuffie-transfer.yml]
+permissions:
+  contents: write
+jobs:
+  manifest:
+    if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify both ends of the private asset and prepare expiring manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import datetime as dt, json, os, pathlib, urllib.request as u, urllib.parse as p, urllib.error as e
+          class NoRedirect(u.HTTPRedirectHandler):
+              def redirect_request(self, req, fp, code, msg, headers, newurl):
+                  return None
+          opener=u.build_opener(NoRedirect())
+          name='Yuffie_model_v1_Delta_Fxx.zip'
+          size=1943716138
+          sha='f85b6b3b5e6cce899f34f08b034cb26865b0ec3de00992546a9008e3600a2932'
+          aid=913957512
+          api='https://api.github.com/repos/'+os.environ['GITHUB_REPOSITORY']
+          headers={'Authorization':'Bearer '+os.environ['GH_TOKEN'],'Accept':'application/vnd.github+json','User-Agent':'private-transfer','X-GitHub-Api-Version':'2022-11-28'}
+          with opener.open(u.Request(api+'/releases/tags/New.medel',headers=headers),timeout=20) as resp:
+              release=json.load(resp)
+          a=next(x for x in release['assets'] if x['id']==aid)
+          assert a['name']==name and a['size']==size
+          if a.get('digest'): assert a['digest']=='sha256:'+sha
+          headers['Accept']='application/octet-stream'
+          try:
+              with opener.open(u.Request(api+'/releases/assets/'+str(aid),headers=headers),timeout=20) as resp:
+                  assert False, 'Expected a signed redirect, got a direct response'
+          except e.HTTPError as err:
+              if err.code not in (301,302,303,307,308): raise RuntimeError('Asset API returned HTTP '+str(err.code)) from None
+              url=err.headers['Location']
+          parts=p.urlsplit(url)
+          assert parts.scheme=='https' and parts.hostname in {'release-assets.githubusercontent.com','objects.githubusercontent.com'}
+          exp=p.parse_qs(parts.query).get('se',[None])[0]
+          if not exp: raise RuntimeError('GitHub redirect has no explicit expiration')
+          now=dt.datetime.now(dt.timezone.utc)
+          expires=dt.datetime.fromisoformat(exp.replace('Z','+00:00'))
+          assert expires-now > dt.timedelta(minutes=6)
+          for start,end in [(0,3),(size-32,size-1)]:
+              try:
+                  with opener.open(u.Request(url,headers={'Range':f'bytes={start}-{end}','User-Agent':'private-transfer'}),timeout=30) as resp:
+                      assert resp.status==206 and resp.headers['Content-Range']==f'bytes {start}-{end}/{size}'
+                      b=resp.read(64)
+                      assert len(b)==end-start+1
+                      if start==0: assert b==bytes.fromhex('504b0304')
+              except e.URLError:
+                  raise RuntimeError('Private asset range check failed') from None
+          d={'recipient':'Jan','source':'Private GitHub release New.medel','created_utc':now.isoformat(),'assets':[{'name':name,'asset_id':aid,'size_bytes':size,'sha256':sha,'expires_utc':expires.isoformat(),'download_url':url}]}
+          pathlib.Path('yuffie-transfer.json').write_text(json.dumps(d,indent=2)+'\n')
+          print('Verified byte ranges, private asset ID, and byte count. Link expires at',expires.isoformat())
+          PY
+      - name: Save to the private handoff branch without logging the URL
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- yuffie-transfer.json
+          git commit -m "Provide Jan an expiring original Yuffie download"
+          git push origin HEAD:refs/heads/handoff/jan-yuffie-download-20261221
