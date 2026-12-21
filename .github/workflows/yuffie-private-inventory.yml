@@ -75,3 +75,96 @@ jobs:
                   out('MAPS',[m.name,[[n.label,n.image.name,bool(n.image.packed_file)] for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]])
           PY
           blender-runtime/blender-5.2.3-linux-x64/blender -b --factory-startup --disable-autoexec -t 2 yuffie-source/Yuffie_model_v1.blend --python-exit-code 1 --python inspect_yuffie.py
+      - name: Export a static inspection copy with original outfit collections
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir -p result
+          cat > export_yuffie.py <<'PY'
+          import bpy, collections, json, pathlib, re
+          root=pathlib.Path('yuffie-source').resolve()
+          images=collections.defaultdict(list)
+          for p in root.rglob('*'):
+              if p.is_file(): images[p.name.casefold()].append(p)
+          groups={'Original Clothing':'Original','Casual':'Casual (jeans)','Casual 2':'Casual (shorts)'}
+          keep={}
+          for o in bpy.context.scene.objects:
+              if o.type!='MESH': continue
+              cs={c.name for c in o.users_collection}
+              g=next((key for key in groups if key in cs),None)
+              if g is not None or (o.visible_get() and cs & {'Yuffie','Hair'}):
+                  keep[o.name]=g
+          for key in groups: assert key in keep.values(),key
+          # Restore relative image references using only files present in this ZIP.
+          used={m for name in keep for m in bpy.data.objects[name].data.materials if m and m.node_tree}
+          used_images={n.image for m in used for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image}
+          ok=set(); missing=[]
+          for im in sorted(used_images,key=lambda i:i.name):
+              p=pathlib.Path(im.filepath.replace(chr(92),'/'))
+              candidates=images.get(p.name.casefold(),[])
+              if len(candidates)>1:
+                  exact=[x for x in candidates if x.parent.name.casefold()==p.parent.name.casefold()]
+                  candidates=exact or candidates
+              if not im.packed_file and len(candidates)==1:
+                  im.filepath=str(candidates[0])
+                  im.reload()
+              if not im.has_data:
+                  missing.append(im.name)
+                  continue
+              ok.add(im.name)
+              w,h=im.size
+              if max(w,h)>1024:
+                  s=1024/max(w,h)
+                  im.scale(max(1,round(w*s)),max(1,round(h*s)))
+                  im.pack()
+          print('MAPPED',len(ok),'MISSING',json.dumps(missing,ensure_ascii=True),flush=True)
+          for m in used:
+              if m.name.startswith(('Body-','Face-','Legs-','Arms-','Torso-','Head-')):
+                  ns=[n for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image and n.image.name in ok and 'basecolor' in n.image.name.lower()]
+                  assert ns, f'Original base color missing: {m.name}'
+                  output=next((n for n in m.node_tree.nodes if n.type=='OUTPUT_MATERIAL' and n.is_active_output),None)
+                  bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None)
+                  if output is None: output=m.node_tree.nodes.new('ShaderNodeOutputMaterial')
+                  if bs is None: bs=m.node_tree.nodes.new('ShaderNodeBsdfPrincipled')
+                  m.node_tree.links.new(ns[0].outputs['Color'],bs.inputs['Base Color'])
+                  m.node_tree.links.new(bs.outputs['BSDF'],output.inputs['Surface'])
+          scene=bpy.context.scene
+          export=bpy.data.collections.new('Phone preview')
+          scene.collection.children.link(export)
+          for layer in bpy.context.view_layer.layer_collection.children:
+              if layer.collection==export: continue
+              def reveal(l):
+                  l.exclude=False;l.hide_viewport=False;l.collection.hide_viewport=False
+                  for c in l.children: reveal(c)
+              reveal(layer)
+          for name in keep:
+              o=bpy.data.objects[name];o.hide_viewport=False;o.hide_set(False)
+              for md in o.modifiers:
+                  if md.type in {'SUBSURF','MULTIRES'}: md.levels=0
+          bpy.context.view_layer.update()
+          deps=bpy.context.evaluated_depsgraph_get()
+          bpy.ops.object.select_all(action='DESELECT')
+          manifest={k:[] for k in groups}
+          for i,(name,g) in enumerate(keep.items()):
+              orig=bpy.data.objects[name]
+              ev=orig.evaluated_get(deps)
+              mesh=bpy.data.meshes.new_from_object(ev,preserve_all_data_layers=True,depsgraph=deps)
+              name2=('outfit_'+str(list(groups).index(g)) if g else 'base')+'_'+str(i)
+              obj=bpy.data.objects.new(name2,mesh);export.objects.link(obj)
+              obj.matrix_world=ev.matrix_world.copy()
+              obj.select_set(True)
+              if g: manifest[g].append(name2)
+          result=pathlib.Path('result').resolve()
+          bpy.ops.export_scene.gltf(filepath=str(result/'yuffie.glb'),export_format='GLB',use_selection=True,export_animations=False,export_skins=False)
+          (result/'outfits.json').write_text(json.dumps({'model':'yuffie.glb','outfits':[{'label':v,'nodes':manifest[k]} for k,v in groups.items()]}))
+          print('PREVIEW SIZE', (result/'yuffie.glb').stat().st_size, flush=True)
+          PY
+          blender-runtime/blender-5.2.3-linux-x64/blender -b --factory-startup --disable-autoexec -t 2 yuffie-source/Yuffie_model_v1.blend --python-exit-code 1 --python export_yuffie.py
+      - name: Save private phone preview
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: yuffie-original-outfit-preview
+          path: ${{ runner.temp }}/result/
+          if-no-files-found: error
+          retention-days: 1
+          compression-level: 0
