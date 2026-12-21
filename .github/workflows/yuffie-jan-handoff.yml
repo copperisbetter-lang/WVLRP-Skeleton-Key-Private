@@ -1,0 +1,69 @@
+name: Package Yuffie for Jan
+on:
+  push:
+    branches: [asset-inspection/yuffie-original]
+    paths: [.github/workflows/yuffie-jan-handoff.yml]
+permissions:
+  contents: write
+jobs:
+  package:
+    if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Package and verify the standalone GLB
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import base64,hashlib,json,pathlib,struct,zipfile
+          src=pathlib.Path('preview/yuffie-shorts')
+          m=json.loads((src/'manifest.json').read_text())
+          raw=base64.b64decode(b''.join((src/p).read_bytes().strip() for p in m['parts']),validate=True)
+          assert len(raw)==m['bytes']==1662464
+          assert hashlib.sha256(raw).hexdigest()==m['sha256']=='6391a33b33c9ccf846d918fb795661c42969043fc03d1badd43d526ee50764b3'
+          magic,version,total,length,kind=struct.unpack('<4s4I',raw[:20])
+          assert (magic,version,total,kind)==(b'glTF',2,len(raw),0x4e4f534a)
+          d=json.loads(raw[20:20+length])
+          assert all('uri' not in buf for buf in d.get('buffers',[]))
+          assert all('bufferView' in im and 'uri' not in im for im in d['images'])
+          assert not d.get('skins') and not d.get('animations')
+          with zipfile.ZipFile('Yuffie-GLB.zip','w',zipfile.ZIP_DEFLATED) as z:
+              z.writestr('Yuffie.glb',raw)
+          with zipfile.ZipFile('Yuffie-GLB.zip') as z:
+              assert z.namelist()==['Yuffie.glb'] and z.read('Yuffie.glb')==raw
+          print('GLB bytes, embedded images:',len(raw),len(d['images']))
+          PY
+      - name: Keep all original textures in a separate ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download New.medel --repo "$GITHUB_REPOSITORY" --pattern Yuffie_model_v1_Delta_Fxx.zip
+          echo 'f85b6b3b5e6cce899f34f08b034cb26865b0ec3de00992546a9008e3600a2932  Yuffie_model_v1_Delta_Fxx.zip' | sha256sum -c -
+          cp Yuffie_model_v1_Delta_Fxx.zip Yuffie-Textures.zip
+          zip -d Yuffie-Textures.zip '*.blend' '*.blend1'
+          python - <<'PY'
+          import pathlib,stat,zipfile
+          exts={'.png','.jpg','.hdr','.tif'}
+          with zipfile.ZipFile('Yuffie_model_v1_Delta_Fxx.zip') as src, zipfile.ZipFile('Yuffie-Textures.zip') as dest:
+              expected={i.filename:(i.file_size,i.CRC) for i in src.infolist() if not i.is_dir() and pathlib.PurePosixPath(i.filename).suffix.lower() in exts}
+              actual={}
+              for i in dest.infolist():
+                  p=pathlib.PurePosixPath(i.filename.replace(chr(92),'/'))
+                  assert not p.is_absolute() and '..' not in p.parts and not stat.S_ISLNK(i.external_attr >> 16) and not (p.parts and ':' in p.parts[0])
+                  if not i.is_dir(): actual[i.filename]=(i.file_size,i.CRC)
+              assert expected==actual and len(actual)==216
+              assert dest.testzip() is None
+              print('Verified texture files:',len(actual))
+          assert pathlib.Path('Yuffie-Textures.zip').stat().st_size < 2_000_000_000
+          PY
+      - name: Upload ZIPs to the private GitHub release and check both assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG=yuffie-jan-inspection-v1
+          gh release create "$TAG" Yuffie-GLB.zip Yuffie-Textures.zip --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title 'Yuffie: Jan inspection files' --notes 'Standalone clothed GLB preview with embedded viewer maps, plus all 216 original texture files in a separate ZIP. Static preview, not a rigged export. No changes to the source model or the game.' --prerelease --latest=false
+          sha256sum Yuffie-GLB.zip Yuffie-Textures.zip
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,assets --jq '{url,assets:[.assets[]|{name,size,state,url,apiUrl}]}'
