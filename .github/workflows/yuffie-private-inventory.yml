@@ -7,6 +7,8 @@ permissions:
   contents: read
 jobs:
   inventory:
+    permissions:
+      contents: write
     if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
     runs-on: ubuntu-latest
     timeout-minutes: 12
@@ -170,11 +172,13 @@ jobs:
           os._exit(0)
           PY
           blender-runtime/blender-5.2.3-linux-x64/blender -b --factory-startup --disable-autoexec -t 2 yuffie-source/Yuffie_model_v1.blend --python-exit-code 1 --python export_yuffie.py
-      - name: Save private phone preview
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: yuffie-original-outfit-preview
-          path: ${{ runner.temp }}/result/
-          if-no-files-found: error
-          retention-days: 1
-          compression-level: 0
+      - name: Publish only the derivative as a separate private prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/result"
+          test -s yuffie.glb && test -s outfits.json
+          sha256sum yuffie.glb > yuffie-preview.sha256
+          split -b 15M -d -a 2 --additional-suffix=.bin yuffie.glb yuffie-part-
+          gh release create yuffie-outfit-preview-private-v1 --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --latest=false --title 'Yuffie outfit preview (private inspection)' --notes 'Phone viewer derivative only. Original release untouched.' outfits.json yuffie-preview.sha256 yuffie-part-*.bin
