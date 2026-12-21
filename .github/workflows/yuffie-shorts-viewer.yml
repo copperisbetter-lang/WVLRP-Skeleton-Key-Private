@@ -1,0 +1,77 @@
+name: Yuffie shorts and shirt phone preview
+on:
+  push:
+    branches: [asset-inspection/yuffie-original]
+    paths: [.github/workflows/yuffie-shorts-viewer.yml]
+permissions:
+  contents: write
+jobs:
+  pack:
+    if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read verified preview from private release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/yuffiePhone"
+          mkdir -p "$dir"
+          cd "$dir"
+          gh release download yuffie-outfit-preview-private-v1 --repo "$GITHUB_REPOSITORY" --pattern 'yuffie-part-*.bin' --pattern outfits.json --pattern yuffie-preview.sha256
+          cat yuffie-part-*.bin > yuffie.glb
+          sha256sum -c yuffie-preview.sha256
+      - name: Keep the actual shorts and shirt and compress the inspection copy
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/yuffiePhone"
+          npm install --no-audit --no-fund @gltf-transform/core@4.2.1 @gltf-transform/extensions@4.2.1 @gltf-transform/functions@4.2.1 sharp@0.33.5 meshoptimizer@0.22.0
+          cat > pack.mjs <<'JS'
+          import { NodeIO } from '@gltf-transform/core';
+          import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
+          import { prune, dedup, simplify, meshopt, textureCompress } from '@gltf-transform/functions';
+          import { MeshoptSimplifier, MeshoptEncoder, MeshoptDecoder } from 'meshoptimizer';
+          import sharp from 'sharp';
+          import { readFileSync } from 'node:fs';
+          await Promise.all([MeshoptSimplifier.ready,MeshoptEncoder.ready,MeshoptDecoder.ready]);
+          const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.encoder':MeshoptEncoder,'meshopt.decoder':MeshoptDecoder});
+          const doc=await io.read('yuffie.glb');
+          const raw=JSON.parse(readFileSync('outfits.json','utf8'));
+          const outfit=raw.outfits.find(o=>o.label==='Casual (shorts)');
+          if (!outfit || outfit.nodes.length<3) throw Error('Shorts outfit missing');
+          const nodes=doc.getRoot().listNodes();
+          if(!outfit.nodes.every(name=>nodes.some(n=>n.getName()===name&&n.getMesh()))) throw Error('Outfit incomplete');
+          const remove=new Set(raw.outfits.filter(o=>o!==outfit).flatMap(o=>o.nodes));
+          for(const n of nodes) if(remove.has(n.getName())) n.dispose();
+          await doc.transform(prune(),dedup(),simplify({simplifier:MeshoptSimplifier,ratio:0.38,error:0.002,lockBorder:true}),meshopt({encoder:MeshoptEncoder,level:'medium'}),textureCompress({encoder:sharp,targetFormat:'webp',resize:[640,640],quality:83}));
+          if(!outfit.nodes.every(name=>doc.getRoot().listNodes().some(n=>n.getName()===name&&n.getMesh()))) throw Error('Missing a garment after optimization');
+          if(!doc.getRoot().listMaterials().filter(m=>/^(Face|Body|Legs|Arms|Torso)-/.test(m.getName())&&m.getBaseColorTexture()).length) throw Error('Missing original skin textures');
+          await io.write('yuffie-phone.glb',doc);
+          console.log('Mobile GLB size',readFileSync('yuffie-phone.glb').length,'textures',doc.getRoot().listTextures().length,'garments',outfit.nodes);
+          JS
+          node pack.mjs
+      - name: Save compact preview on its private work branch only
+        run: |
+          set -euo pipefail
+          target="$GITHUB_WORKSPACE/preview/yuffie-shorts"
+          mkdir -p "$target"
+          cd "$RUNNER_TEMP/yuffiePhone"
+          cp node_modules/meshoptimizer/meshopt_decoder.module.js "$target/meshopt_decoder.module.js"
+          python - "$target" <<'PY'
+          import base64,hashlib,json,pathlib,sys
+          data=pathlib.Path('yuffie-phone.glb').read_bytes()
+          assert 50000<len(data)<=16000000 and data[:4]==b'glTF'
+          root=pathlib.Path(sys.argv[1]); files=[]
+          for i,n in enumerate(range(0,len(data),393216)):
+              name=f'part-{i:03}.txt'; files.append(name)
+              (root/name).write_bytes(base64.b64encode(data[n:n+393216]))
+          (root/'manifest.json').write_text(json.dumps(dict(bytes=len(data),sha256=hashlib.sha256(data).hexdigest(),parts=files)))
+          PY
+          cd "$GITHUB_WORKSPACE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- preview/yuffie-shorts
+          git commit -m 'Save private shorts and shirt inspection preview'
+          git push origin HEAD:refs/heads/asset-inspection/yuffie-original
