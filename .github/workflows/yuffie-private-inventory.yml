@@ -81,7 +81,7 @@ jobs:
           cd "$RUNNER_TEMP"
           mkdir -p result
           cat > export_yuffie.py <<'PY'
-          import bpy, collections, json, pathlib, re
+          import bpy, collections, json, pathlib, re, os
           root=pathlib.Path('yuffie-source').resolve()
           images=collections.defaultdict(list)
           for p in root.rglob('*'):
@@ -102,6 +102,7 @@ jobs:
           used={m for name in keep for m in bpy.data.objects[name].data.materials if m and m.node_tree}
           used_images={n.image for m in used for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image}
           ok=set(); missing=[]
+          compact=pathlib.Path('preview-textures').resolve();compact.mkdir()
           for im in sorted(used_images,key=lambda i:i.name):
               p=pathlib.Path(im.filepath.replace(chr(92),'/'))
               candidates=images.get(p.name.casefold(),[])
@@ -118,10 +119,11 @@ jobs:
                   missing.append([im.name,p.name,len(candidates)])
                   continue
               ok.add(im.name)
-              if max(w,h)>1024:
-                  s=1024/max(w,h)
+              cap=1024 if 'BaseColor_1001' in im.name else 512
+              if max(w,h)>cap:
+                  s=cap/max(w,h)
                   im.scale(max(1,round(w*s)),max(1,round(h*s)))
-                  im.pack()
+                  im.file_format='PNG'; im.filepath_raw=str(compact / (str(len(ok))+'.png')); im.save(); im.reload(); assert max(im.size)<=cap
           print('MAPPED',len(ok),'MISSING',json.dumps(missing,ensure_ascii=True),flush=True)
           for m in used:
               if m.name.startswith(('Body-','Face-','Legs-','Arms-','Torso-','Head-')):
@@ -160,9 +162,12 @@ jobs:
               obj.select_set(True)
               if g: manifest[g].append(name2)
           result=pathlib.Path('result').resolve()
-          bpy.ops.export_scene.gltf(filepath=str(result/'yuffie.glb'),export_format='GLB',use_selection=True,export_animations=False,export_skins=False)
+          bpy.ops.export_scene.gltf(filepath=str(result/'yuffie.glb'),export_format='GLB',use_selection=True,export_animations=False,export_skins=False,export_image_format='JPEG',export_jpeg_quality=82)
           (result/'outfits.json').write_text(json.dumps({'model':'yuffie.glb','outfits':[{'label':v,'nodes':manifest[k]} for k,v in groups.items()]}))
-          print('PREVIEW SIZE', (result/'yuffie.glb').stat().st_size, flush=True)
+          f=result/'yuffie.glb'
+          assert f.open('rb').read(4)==b'glTF'
+          print('PREVIEW SIZE', f.stat().st_size, flush=True)
+          os._exit(0)
           PY
           blender-runtime/blender-5.2.3-linux-x64/blender -b --factory-startup --disable-autoexec -t 2 yuffie-source/Yuffie_model_v1.blend --python-exit-code 1 --python export_yuffie.py
       - name: Save private phone preview
