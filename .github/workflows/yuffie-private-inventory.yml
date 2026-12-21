@@ -31,3 +31,47 @@ jobs:
               picks=[{'path':i.filename,'bytes':i.file_size,'encrypted':bool(i.flag_bits & 1)} for i in items if pathlib.PurePosixPath(i.filename).suffix.lower() in model]
               print(json.dumps({'files':len(items),'types':dict(counts),'model_candidates':picks[:80]},ensure_ascii=True).replace(':', ': '))
           PY
+      - name: Extract only the model and images
+        run: |
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import pathlib, shutil, stat, zipfile
+          root=pathlib.Path('yuffie-source').resolve()
+          root.mkdir()
+          total=0
+          with zipfile.ZipFile('Yuffie_model_v1_Delta_Fxx.zip') as z:
+              for i in z.infolist():
+                  name=i.filename.replace(chr(92),'/')
+                  p=pathlib.PurePosixPath(name)
+                  if i.is_dir() or p.suffix.lower() not in {'.blend','.png','.jpg','.jpeg','.hdr','.tif','.tiff'}: continue
+                  if p.is_absolute() or '..' in p.parts or stat.S_ISLNK(i.external_attr >> 16): raise ValueError('Unsafe path')
+                  total+=i.file_size
+                  if total>6_000_000_000: raise ValueError('Source is too large to extract safely')
+                  target=root.joinpath(*p.parts)
+                  target.parent.mkdir(parents=True,exist_ok=True)
+                  with z.open(i) as src, target.open('xb') as dst: shutil.copyfileobj(src,dst)
+          PY
+      - name: Read Blender model metadata with embedded scripts disabled
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          mkdir blender-runtime
+          gh release download blender-5.2.3-linux --repo "$GITHUB_REPOSITORY" --pattern 'blender-5.2.3-linux-x64.1.tar.xz' --dir blender-runtime
+          echo '78486c018b4443efe5e75ab54c290ed8c15abafd249b862c2c9ce2530a918eec  blender-runtime/blender-5.2.3-linux-x64.1.tar.xz' | sha256sum -c -
+          tar -xJf blender-runtime/blender-5.2.3-linux-x64.1.tar.xz -C blender-runtime
+          cat > inspect_yuffie.py <<'PY'
+          import bpy, json
+          def out(kind, data): print('YU-'+kind+' '+json.dumps(data, ensure_ascii=True),flush=True)
+          out('FILE',list(bpy.data.version))
+          for c in bpy.data.collections:
+              out('COLLECTION',[c.name,c.hide_viewport,c.hide_render,len(c.all_objects)])
+          for o in bpy.context.scene.objects:
+              if o.type=='MESH':
+                  out('MESH',[o.name,o.hide_viewport,o.hide_render,o.visible_get(),len(o.data.vertices),[c.name for c in o.users_collection],[m.name for m in o.data.materials if m]])
+          for m in bpy.data.materials:
+              if m.node_tree:
+                  out('MAPS',[m.name,[[n.label,n.image.name,bool(n.image.packed_file)] for n in m.node_tree.nodes if n.type=='TEX_IMAGE' and n.image]])
+          PY
+          blender-runtime/blender-5.2.3-linux-x64/blender -b --factory-startup --disable-autoexec -t 2 yuffie-source/Yuffie_model_v1.blend --python-exit-code 1 --python inspect_yuffie.py
