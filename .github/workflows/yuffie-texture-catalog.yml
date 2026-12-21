@@ -1,0 +1,35 @@
+name: Catalog Yuffie original textures
+on:
+  push:
+    branches: [asset-inspection/yuffie-original]
+    paths: [.github/workflows/yuffie-texture-catalog.yml]
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.repository == 'copperisbetter-lang/WVLRP-Skeleton-Key-Private' && github.event.repository.private == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Retrieve and verify the original archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          gh release download New.medel --repo "$GITHUB_REPOSITORY" --pattern Yuffie_model_v1_Delta_Fxx.zip
+          echo 'f85b6b3b5e6cce899f34f08b034cb26865b0ec3de00992546a9008e3600a2932  Yuffie_model_v1_Delta_Fxx.zip' | sha256sum -c -
+      - name: Inspect archive directory without running its contents
+        run: |
+          cd "$RUNNER_TEMP"
+          python - <<'PY'
+          import collections, json, pathlib, zipfile
+          with zipfile.ZipFile('Yuffie_model_v1_Delta_Fxx.zip') as z:
+              items=[i for i in z.infolist() if not i.is_dir()]
+              counts=collections.Counter(pathlib.PurePosixPath(i.filename).suffix.lower() for i in items)
+              model={'.glb','.gltf','.blend','.fbx','.obj','.dae','.duf','.zip','.rar','.7z'}
+              picks=[{'path':i.filename,'bytes':i.file_size,'encrypted':bool(i.flag_bits & 1)} for i in items if pathlib.PurePosixPath(i.filename).suffix.lower() in model]
+              for i in items:
+                  if pathlib.PurePosixPath(i.filename).suffix.lower() in {'.png','.jpg','.jpeg','.tif'}: print('TEXTURE_ENTRY',json.dumps(i.filename,ensure_ascii=True))
+              print(json.dumps({'files':len(items),'types':dict(counts),'model_candidates':picks[:80]},ensure_ascii=True).replace(':', ': '))
+          PY
