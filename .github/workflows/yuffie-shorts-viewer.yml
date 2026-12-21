@@ -220,7 +220,7 @@ jobs:
           set -euo pipefail
           target="$GITHUB_WORKSPACE/preview/yuffie-shorts"
           mkdir -p "$target"
-          cd "$RUNNER_TEMP/yuffiePhone"
+          cd "$RUNNER_TEMP/result"
           cp node_modules/meshoptimizer/meshopt_decoder.module.js "$target/meshopt_decoder.module.js"
           python - "$target" <<'PY'
           import base64,hashlib,json,pathlib,sys
