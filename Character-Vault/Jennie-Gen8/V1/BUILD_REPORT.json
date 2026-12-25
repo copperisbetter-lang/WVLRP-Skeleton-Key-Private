@@ -25,19 +25,19 @@
   "prior_Emma_original_and_Ruth_untouched": true,
   "animations": "not tested",
   "user_aesthetic_approval": false,
-  "built_utc": "2026-12-21T04:31:07.721263+00:00",
+  "built_utc": "2026-12-25T06:54:07.376097+00:00",
   "outputs": {
     "BUILD_REPORT.json": {
       "bytes": 2828,
-      "sha256": "688b5546ebfa21d41f114124932b558795c32dec1ebd8b404ebfba6c19fbfb69"
+      "sha256": "9338a47b7936c7b2fcbe5ab1ac71ddf92b42369b61e294b47af86289dddbfd8f"
     },
     "JENNIE_V1_FACE.png": {
-      "bytes": 477612,
-      "sha256": "186fae639363e379e2e6a87ed97adafd5361b70b2246567a43f9ef03d3afc038"
+      "bytes": 477571,
+      "sha256": "017ab29b8e1733b9cc9700f68c1ee4521ae91ce14170d717704e48c76834b706"
     },
     "JENNIE_V1_FULL_BODY.png": {
-      "bytes": 410825,
-      "sha256": "c09a24d3d8cf1b370fdf60fc0905b0c514facc2f71fb95ba71baea5ade99868f"
+      "bytes": 410743,
+      "sha256": "f066f28070251904f1e993ea035ba4731f14d2d530bf2aea69c4bb0c882ecada"
     },
     "Jennie_Genesis8_V1_Chrome_Viewer.html": {
       "bytes": 42767284,
@@ -45,11 +45,11 @@
     },
     "Jennie_Genesis8_V1_EDITABLE.blend": {
       "bytes": 29038195,
-      "sha256": "602c41d56cfcb067a8eb7aed44aca446c5e98698eed713bcb07823304edb5c1c"
+      "sha256": "bc9ca77111665bb1443937dc65e95473e1b73e5acae506171f8a4cfb1cadc2bb"
     },
     "Jennie_Genesis8_V1_EDITABLE.blend1": {
-      "bytes": 29038194,
-      "sha256": "0d0958c806eb5c8a3ab899be81ad6e1ea63c8cc2e965d8e710409f9b7feb540f"
+      "bytes": 29038195,
+      "sha256": "602c41d56cfcb067a8eb7aed44aca446c5e98698eed713bcb07823304edb5c1c"
     },
     "Jennie_Genesis8_V1_RIGGED.glb": {
       "bytes": 31374016,
