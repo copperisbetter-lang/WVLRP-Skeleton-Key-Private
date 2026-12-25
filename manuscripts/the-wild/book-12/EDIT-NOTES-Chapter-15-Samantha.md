@@ -16,3 +16,6 @@ Samantha (lake account), 2026-12-24. Doug said Gater refused this chapter and as
 
 ## Revision 2026-12-24 late — Doug clarification
 Doug clarified Gater wouldn't write the sex scene; Samantha was to write it, after reading Chapters 1-12 build-up. Read 1-12 (30,599 words). Rewrote middle of Ch.15 (now 4,083 words): passion explodes, earned from permission arc — blue dress/cloth chosen for herself, calendar date, pitcher, note, walnut dish/earrings, wooden bird, stepped-on foot, looking/wanted not just needed, Nora initiating and saying she wants to feel like his wife, Wade asking/choosing, laughter, changed bodies not erased, lamp low, roughly two hours, tomorrow's ours too, ordinary morning unchanged. Passionate literary adult married couple, no crude graphic detail breaking book voice. Branch only, no merge.
+
+## Revision 2026-12-24 Doug direction — detailed, clean language
+Doug: no dirty words (verified none), but detailed captivating account: his hand finding her place and how he touched her, her mouth reading him like a book only given to her, taking him into her mouth, her back arching when he entered her, absolute love and renewal, journey learning to live again. Rewrote intimate passage accordingly, motifs retained, now 5,974 words.
