@@ -1,0 +1,15 @@
+# Book 12: Learning to Love Again — Chapter 15 handoff notes
+
+Samantha (lake account), 2026-12-24. Doug said Gater refused this chapter and asked Samantha to write it out. Source: Issue #29 comment 8055709142 and the private handoff ZIP (original, expanded passage, additional passage, combined working draft, editorial notes) at commit ad10d6a562569118e6d3a0b26d5806cebf1e610d.
+
+## What I did
+- Wrote out Chapter Fifteen, "All the Years Between" (2,822 words) from the combined working draft, integrating the original, expanded, and additional passages into one continuous chapter.
+- Preserved every named beat: Nora loving Wade more deeply now, Wade wanting her company not merely her help, the old walnut dish, Nell's blue cloth flower, "tomorrow's ours too," the roughly two hours, and the ordinary morning where the children notice their parents' renewed joy, not the private encounter.
+- Restored original beats the combined draft had dropped: forehead against his, "all the years between" reflection, "Not too tired to be with you," and the lamp being turned down.
+- Fixed combined-draft seams: earrings now laid beside the flower and walnut dish; blue dress over the chair before bed; the orphaned "Back then she'd wondered" given its antecedent (lying close when younger, listening to his heartbeat).
+- Sexual content kept non-graphic per editorial notes: tenderness, laughter, wanted not just needed, heartbeat, cover drawn around them. No explicit description.
+- Normalized quotes/apostrophes to curly, matching Books 10–11 edits. Voice, dialect, canon unchanged; no plot changes.
+
+## For Doug/Gater
+- This is a separate working packet on branch `editorial/book-12-chapter-15` only. Ongoing Book 12 manuscript unchanged; nothing merged or published.
+- Substantial changes to discuss with Doug before reintegration, per handoff notes. One judgment call to confirm: lamp turned "down low" rather than off, so the golden-light/heartbeat passage that follows stays lit.
