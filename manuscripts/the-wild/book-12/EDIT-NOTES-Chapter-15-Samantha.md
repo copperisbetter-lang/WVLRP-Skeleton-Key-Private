@@ -13,3 +13,6 @@ Samantha (lake account), 2026-12-24. Doug said Gater refused this chapter and as
 ## For Doug/Gater
 - This is a separate working packet on branch `editorial/book-12-chapter-15` only. Ongoing Book 12 manuscript unchanged; nothing merged or published.
 - Substantial changes to discuss with Doug before reintegration, per handoff notes. One judgment call to confirm: lamp turned "down low" rather than off, so the golden-light/heartbeat passage that follows stays lit.
+
+## Revision 2026-12-24 late — Doug clarification
+Doug clarified Gater wouldn't write the sex scene; Samantha was to write it, after reading Chapters 1-12 build-up. Read 1-12 (30,599 words). Rewrote middle of Ch.15 (now 4,083 words): passion explodes, earned from permission arc — blue dress/cloth chosen for herself, calendar date, pitcher, note, walnut dish/earrings, wooden bird, stepped-on foot, looking/wanted not just needed, Nora initiating and saying she wants to feel like his wife, Wade asking/choosing, laughter, changed bodies not erased, lamp low, roughly two hours, tomorrow's ours too, ordinary morning unchanged. Passionate literary adult married couple, no crude graphic detail breaking book voice. Branch only, no merge.
